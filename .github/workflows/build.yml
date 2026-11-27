@@ -198,7 +198,11 @@ jobs:
           # succeed while this very run is the one creating the release. Skip
           # (green) until a published release exists; from the second release
           # on this step exercises install.sh / install.ps1 for real.
-          RELEASE_URL=$(curl -sIL -o /dev/null -w '%{url_effective}' https://github.com/karlmoriaty/OfficeCTRL/releases/latest)
+          # Write headers to a real file instead of /dev/null: this step sets
+          # MSYS_NO_PATHCONV=1, so on windows-latest the native curl.exe gets a
+          # literal "/dev/null" and fails with exit 23 (write error).
+          RELEASE_URL=$(curl -sIL -o "$RUNNER_TEMP/latest_release_headers.txt" \
+            -w '%{url_effective}' https://github.com/karlmoriaty/OfficeCTRL/releases/latest || true)
           case "$RELEASE_URL" in
             */releases/tag/v*) ;;
             *) echo "::notice::No published release yet - skipping installer smoke (first-release bootstrap)."; exit 0 ;;
