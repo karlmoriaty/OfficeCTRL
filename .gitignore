@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+publish/
+*.user
+*.suo
+.vs/
+*.pdb
+
+# Node
+node_modules/
+
+# Local scratch / editor state
+.tmp/
+.workbuddy/
+.DS_Store
+Thumbs.db

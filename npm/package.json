@@ -1,0 +1,54 @@
+{
+  "name": "@officectrl/officectrl",
+  "version": "1.0.123",
+  "description": "officectrl — CLI for reading and writing Office documents (.docx, .xlsx, .pptx) via a document DOM API. The native binary is fetched on install for your platform.",
+  "license": "Apache-2.0",
+  "author": "karlmoriaty",
+  "homepage": "https://github.com/karlmoriaty/OfficeCTRL",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karlmoriaty/OfficeCTRL.git"
+  },
+  "bugs": {
+    "url": "https://github.com/karlmoriaty/OfficeCTRL/issues"
+  },
+  "keywords": [
+    "office",
+    "docx",
+    "xlsx",
+    "pptx",
+    "word",
+    "excel",
+    "powerpoint",
+    "ooxml",
+    "cli"
+  ],
+  "bin": {
+    "officectrl": "officectrl.js"
+  },
+  "main": "lib/install-binary.js",
+  "exports": {
+    ".": "./lib/install-binary.js"
+  },
+  "scripts": {
+    "postinstall": "node install.js"
+  },
+  "files": [
+    "officectrl.js",
+    "lib/install-binary.js",
+    "install.js",
+    "README.md"
+  ],
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "engines": {
+    "node": ">=14"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "@officectrl/sdk",
+  "version": "0.1.2",
+  "description": "Node.js SDK for officectrl — a thin async client over the officectrl resident pipe (read/write .docx/.xlsx/.pptx).",
+  "license": "Apache-2.0",
+  "author": "karlmoriaty",
+  "homepage": "https://github.com/karlmoriaty/OfficeCTRL/tree/main/sdk/node",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karlmoriaty/OfficeCTRL.git",
+    "directory": "sdk/node"
+  },
+  "bugs": {
+    "url": "https://github.com/karlmoriaty/OfficeCTRL/issues"
+  },
+  "keywords": [
+    "officectrl",
+    "office",
+    "docx",
+    "xlsx",
+    "pptx",
+    "word",
+    "excel",
+    "powerpoint",
+    "ooxml",
+    "sdk"
+  ],
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@officectrl/officectrl": "^1.0.0"
+  }
+}

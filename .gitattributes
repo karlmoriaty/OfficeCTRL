@@ -1,0 +1,28 @@
+# Normalize text to LF in the repository so the shell installers stay
+# runnable on macOS/Linux regardless of which OS committed the change.
+* text=auto eol=lf
+
+# Windows-only scripts must keep CRLF.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Office files and media: never touch their bytes.
+*.docx binary
+*.docm binary
+*.dotx binary
+*.xlsx binary
+*.xlsm binary
+*.xltx binary
+*.pptx binary
+*.pptm binary
+*.potx binary
+*.glb binary
+*.gif binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary

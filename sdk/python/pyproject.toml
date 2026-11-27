@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]   # >=77 for the PEP 639 SPDX `license` string
+build-backend = "setuptools.build_meta"
+
+[project]
+# Distribution (pip) name. NOT the import name — the module stays `officectrl`
+# (`import officectrl`), like `pip install pillow` → `import PIL`.
+name = "officectrl-sdk"
+version = "0.1.7"
+description = "Thin Python SDK for the officectrl resident pipe — forwards officectrl commands to a running resident, no per-command process spawn."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "Apache-2.0"   # PEP 639 SPDX expression (do NOT also add a License:: classifier — PyPI rejects the combo)
+authors = [{ name = "karlmoriaty" }]
+maintainers = [{ name = "karlmoriaty" }]
+keywords = ["officectrl", "office", "docx", "xlsx", "pptx", "ooxml"]
+dependencies = []  # standard library only
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+]
+# TODO(maintainer): add a contact email here if you want one published on PyPI.
+
+[project.urls]
+Homepage = "https://github.com/karlmoriaty/OfficeCTRL"
+Repository = "https://github.com/karlmoriaty/OfficeCTRL"
+
+# IMPORTANT: this package is only the SDK. It shells out to the `officectrl`
+# CLI binary, which must be installed separately and on PATH (Homebrew, etc.).
+# pip cannot install that binary for you — see README.
+
+[tool.setuptools]
+py-modules = ["officectrl"]  # single-file module: officectrl.py
