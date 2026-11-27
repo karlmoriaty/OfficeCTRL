@@ -173,11 +173,11 @@ officectrl add deck.pptx / --type slide --prop title="Q4 Report"
 | Excel (.xlsx) | ✅ | ✅ | ✅ |
 | PowerPoint (.pptx) | ✅ | ✅ | ✅ |
 
-**Word** — 完整的 [i18n 与 RTL 支持](https://github.com/karlmoriaty/OfficeCTRL/wiki/i18n)（按脚本字体槽位、按脚本 BCP-47 语言标签 `lang.latin/ea/cs`、复杂脚本粗体/斜体/字号、`direction=rtl` 在段落/文本片段/节/表格/样式/页眉/页脚/docDefaults 间级联、`rtlGutter` + `pgBorders` 简写、印地语/阿拉伯语/泰语/中日韩本地化页码）、[段落](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-paragraph)、[文本片段](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-run)、[表格](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-table)、[样式](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-style)、[页眉/页脚](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-header-footer)、[图片](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-picture)（PNG/JPG/GIF/SVG）、[公式](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-equation)、[批注](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-comment)、[脚注](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-footnote)、[水印](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-watermark)、[书签](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-bookmark)、[目录](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-toc)、[图表](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-chart)、[超链接](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-hyperlink)、[节](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-section)、[表单域](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-formfield)、[内容控件 (SDT)](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-sdt)、[域](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-field)（22 种零参数 + MERGEFIELD / REF / PAGEREF / SEQ / STYLEREF / DOCPROPERTY / IF）、[OLE 对象](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-ole)、[文档属性](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-document)
+**Word** — 完整的 [i18n 与 RTL 支持](docs/i18n.md)（按脚本字体槽位、按脚本 BCP-47 语言标签 `lang.latin/ea/cs`、复杂脚本粗体/斜体/字号、`direction=rtl` 在段落/文本片段/节/表格/样式/页眉/页脚/docDefaults 间级联、`rtlGutter` + `pgBorders` 简写、印地语/阿拉伯语/泰语/中日韩本地化页码）、[段落](docs/reference/docx.md)、[文本片段](docs/reference/docx.md)、[表格](docs/reference/docx.md)、[样式](docs/reference/docx.md)、[页眉/页脚](docs/reference/docx.md)、[图片](docs/reference/docx.md)（PNG/JPG/GIF/SVG）、[公式](docs/reference/docx.md)、[批注](docs/reference/docx.md)、[脚注](docs/reference/docx.md)、[水印](docs/reference/docx.md)、[书签](docs/reference/docx.md)、[目录](docs/reference/docx.md)、[图表](docs/reference/docx.md)、[超链接](docs/reference/docx.md)、[节](docs/reference/docx.md)、[表单域](docs/reference/docx.md)、[内容控件 (SDT)](docs/reference/docx.md)、[域](docs/reference/docx.md)（22 种零参数 + MERGEFIELD / REF / PAGEREF / SEQ / STYLEREF / DOCPROPERTY / IF）、[OLE 对象](docs/reference/docx.md)、[文档属性](docs/reference/docx.md)
 
-**Excel** — [单元格](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-cell)（添加时支持音标/振假名）、公式（内置 350+ 函数自动求值，可溢出的动态数组自动加 `_xlfn.` 前缀，含财务/债券与统计函数族）、[工作表](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-sheet)（visible/hidden/veryHidden、打印边距、printTitleRows/Cols、RTL `sheetView`、级联感知的工作表重命名）、[表格](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-table)、[排序](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-sort)（工作表/区域、多键、附属感知）、[条件格式](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-conditionalformatting)、[图表](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-chart)（含箱线图、[帕累托图](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-chart-add) 自动排序 + 累计百分比、对数轴）、[数据透视表](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-pivottable)（多字段、日期分组、showDataAs、排序、总计、分类汇总、紧凑/大纲/表格布局、重复项目标签、空白行、计算字段）、[切片器](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-slicer)、[命名范围](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-namedrange)、[数据验证](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-validation)、[图片](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-picture)（PNG/JPG/GIF/SVG，双重表示回退）、[迷你图](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-sparkline)、[批注](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-comment)（RTL）、[自动筛选](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-autofilter)、[形状](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-shape)、[OLE 对象](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-ole)、CSV/TSV 导入、`$Sheet:A1` 单元格寻址
+**Excel** — [单元格](docs/reference/xlsx.md)（添加时支持音标/振假名）、公式（内置 350+ 函数自动求值，可溢出的动态数组自动加 `_xlfn.` 前缀，含财务/债券与统计函数族）、[工作表](docs/reference/xlsx.md)（visible/hidden/veryHidden、打印边距、printTitleRows/Cols、RTL `sheetView`、级联感知的工作表重命名）、[表格](docs/reference/xlsx.md)、[排序](docs/reference/xlsx.md)（工作表/区域、多键、附属感知）、[条件格式](docs/reference/xlsx.md)、[图表](docs/reference/xlsx.md)（含箱线图、[帕累托图](docs/reference/xlsx.md) 自动排序 + 累计百分比、对数轴）、[数据透视表](docs/reference/xlsx.md)（多字段、日期分组、showDataAs、排序、总计、分类汇总、紧凑/大纲/表格布局、重复项目标签、空白行、计算字段）、[切片器](docs/reference/xlsx.md)、[命名范围](docs/reference/xlsx.md)、[数据验证](docs/reference/xlsx.md)、[图片](docs/reference/xlsx.md)（PNG/JPG/GIF/SVG，双重表示回退）、[迷你图](docs/reference/xlsx.md)、[批注](docs/reference/xlsx.md)（RTL）、[自动筛选](docs/reference/xlsx.md)、[形状](docs/reference/xlsx.md)、[OLE 对象](docs/reference/xlsx.md)、CSV/TSV 导入、`$Sheet:A1` 单元格寻址
 
-**PowerPoint** — [幻灯片](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-slide)（页眉/页脚/日期/页码切换、隐藏）、[形状](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-shape)（图案填充、模糊效果、超链接提示 + 跳转幻灯片链接）、[图片](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-picture)（PNG/JPG/GIF/SVG，填充模式：stretch/contain/cover/tile，亮度/对比度/发光/阴影）、[表格](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-table)、[图表](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-chart)、[动画](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-slide)、[morph 过渡](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-morph-check)、[3D 模型（.glb）](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-3dmodel)、[幻灯片缩放](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-zoom)、[公式](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-equation)、[主题](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-theme)、[连接线](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-connector)、[视频/音频](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-video)、[组合](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-group)、[备注](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-notes)（RTL、lang）、[批注](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-comment)（RTL）、[OLE 对象](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-ole)、[占位符](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-placeholder)（按 phType 添加/设置）
+**PowerPoint** — [幻灯片](docs/reference/pptx.md)（页眉/页脚/日期/页码切换、隐藏）、[形状](docs/reference/pptx.md)（图案填充、模糊效果、超链接提示 + 跳转幻灯片链接）、[图片](docs/reference/pptx.md)（PNG/JPG/GIF/SVG，填充模式：stretch/contain/cover/tile，亮度/对比度/发光/阴影）、[表格](docs/reference/pptx.md)、[图表](docs/reference/pptx.md)、[动画](docs/reference/pptx.md)、[morph 过渡](docs/reference/pptx.md)、[3D 模型（.glb）](docs/reference/pptx.md)、[幻灯片缩放](docs/reference/pptx.md)、[公式](docs/reference/pptx.md)、[主题](docs/reference/pptx.md)、[连接线](docs/reference/pptx.md)、[视频/音频](docs/reference/pptx.md)、[组合](docs/reference/pptx.md)、[备注](docs/reference/pptx.md)（RTL、lang）、[批注](docs/reference/pptx.md)（RTL）、[OLE 对象](docs/reference/pptx.md)、[占位符](docs/reference/pptx.md)（按 phType 添加/设置）
 
 ## 使用场景
 
@@ -333,7 +333,7 @@ officectrl batch deck.pptx --input updates.json --stop-on-error --json
 > officectrl save report.docx           # 落盘, 保留常驻进程(或 `close` = 落盘 + 释放)
 > python my_reader.py report.docx      # 此时才能看到改动
 > ```
-> 常驻进程闲置约 10s 后也会自动落盘一次。完整落盘模型(auto-save / auto-close / save / close、环境变量调节):[wiki → open / close](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-open#when-the-file-on-disk-is-refreshed)。
+> 常驻进程闲置约 10s 后也会自动落盘一次。完整落盘模型(auto-save / auto-close / save / close、环境变量调节):[文档 → open / close](docs/commands/open.md)。
 
 ### 三层架构
 
@@ -511,28 +511,28 @@ officectrl get report.docx /body --depth 1 --json
 
 | 命令 | 说明 |
 |------|------|
-| [`create`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-create) | 创建空白 .docx、.xlsx 或 .pptx（根据扩展名判断类型） |
-| [`view`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-view) | 查看内容（模式：`outline`、`text`、`annotated`、`stats`、`issues`、`html`） |
-| [`get`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-get) | 获取元素及子元素（`--depth N`、`--json`） |
-| [`query`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-query) | CSS 风格查询（`[attr=value]`、`:contains()`、`:has()` 等） |
-| [`set`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-set) | 修改元素属性 |
-| [`add`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-add) | 添加元素（或通过 `--from <path>` 克隆） |
-| [`remove`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-remove) | 删除元素 |
-| [`move`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-move) | 移动元素（`--to <parent>`、`--index N`、`--after <path>`、`--before <path>`） |
-| [`swap`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-swap) | 交换两个元素 |
-| [`validate`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-validate) | OpenXML 模式校验 |
-| [`batch`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-batch) | 单次打开/保存周期内执行多条操作（stdin、`--input` 或 `--commands`；默认原子化——只要有一条失败整批回滚，`--best-effort` 保留已成功部分，`--stop-on-error` 提前中止） |
-| [`merge`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-merge) | 模板合并 — 用 JSON 数据替换 `{{key}}` 占位符 |
-| [`watch`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-watch) | 在浏览器中实时 HTML 预览，自动刷新 |
-| [`mcp`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-mcp) | 启动 MCP 服务器，用于 AI 工具集成 |
-| [`raw`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-raw) | 查看文档部件的原始 XML |
-| [`raw-set`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-raw) | 通过 XPath 修改原始 XML |
+| [`create`](docs/commands/create.md) | 创建空白 .docx、.xlsx 或 .pptx（根据扩展名判断类型） |
+| [`view`](docs/commands/view.md) | 查看内容（模式：`outline`、`text`、`annotated`、`stats`、`issues`、`html`） |
+| [`get`](docs/commands/get.md) | 获取元素及子元素（`--depth N`、`--json`） |
+| [`query`](docs/commands/query.md) | CSS 风格查询（`[attr=value]`、`:contains()`、`:has()` 等） |
+| [`set`](docs/commands/set.md) | 修改元素属性 |
+| [`add`](docs/commands/add.md) | 添加元素（或通过 `--from <path>` 克隆） |
+| [`remove`](docs/commands/remove.md) | 删除元素 |
+| [`move`](docs/commands/move.md) | 移动元素（`--to <parent>`、`--index N`、`--after <path>`、`--before <path>`） |
+| [`swap`](docs/commands/swap.md) | 交换两个元素 |
+| [`validate`](docs/commands/validate.md) | OpenXML 模式校验 |
+| [`batch`](docs/commands/batch.md) | 单次打开/保存周期内执行多条操作（stdin、`--input` 或 `--commands`；默认原子化——只要有一条失败整批回滚，`--best-effort` 保留已成功部分，`--stop-on-error` 提前中止） |
+| [`merge`](docs/commands/merge.md) | 模板合并 — 用 JSON 数据替换 `{{key}}` 占位符 |
+| [`watch`](docs/commands/watch.md) | 在浏览器中实时 HTML 预览，自动刷新 |
+| [`mcp`](docs/commands/mcp.md) | 启动 MCP 服务器，用于 AI 工具集成 |
+| [`raw`](docs/commands/raw.md) | 查看文档部件的原始 XML |
+| [`raw-set`](docs/commands/raw.md) | 通过 XPath 修改原始 XML |
 | `add-part` | 添加新的文档部件（页眉、图表等） |
-| [`open`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-open) | 启动驻留模式（文档保持在内存中） |
+| [`open`](docs/commands/open.md) | 启动驻留模式（文档保持在内存中） |
 | `close` | 保存并关闭驻留模式 |
-| [`install`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-install) | 安装二进制文件 + 技能文件 + MCP（`all`、`claude`、`cursor` 等） |
+| [`install`](docs/commands/install.md) | 安装二进制文件 + 技能文件 + MCP（`all`、`claude`、`cursor` 等） |
 | `config` | 获取或设置配置 |
-| `help <format> <command>` | [内置帮助](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-reference)（如 `officectrl help pptx set shape`） |
+| `help <format> <command>` | [内置帮助](docs/commands/README.md)（如 `officectrl help pptx set shape`） |
 
 ## 端到端工作流示例
 
@@ -611,12 +611,12 @@ print(slide["attributes"]["text"])
 
 ## 文档
 
-[Wiki](https://github.com/karlmoriaty/OfficeCTRL/wiki) 提供了每个命令、元素类型和属性的详细指南：
+[文档](docs/README.md) 提供了每个命令、元素类型和属性的详细指南：
 
-- **按格式查看：**[Word](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-reference) | [Excel](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-reference) | [PowerPoint](https://github.com/karlmoriaty/OfficeCTRL/wiki/powerpoint-reference)
-- **工作流：**[端到端示例](https://github.com/karlmoriaty/OfficeCTRL/wiki/workflows) -- Word 报告、Excel 数据表、PPT 演示、批量修改、驻留模式
-- **故障排除：**[常见错误与解决方案](https://github.com/karlmoriaty/OfficeCTRL/wiki/troubleshooting)
-- **AI 智能体指南：**[Wiki 导航决策树](https://github.com/karlmoriaty/OfficeCTRL/wiki/agent-guide)
+- **按格式查看：**[Word](docs/reference/docx.md) | [Excel](docs/reference/xlsx.md) | [PowerPoint](docs/reference/pptx.md)
+- **工作流：**[端到端示例](examples/README.md) -- Word 报告、Excel 数据表、PPT 演示、批量修改、驻留模式
+- **故障排除：**[常见错误与解决方案](docs/troubleshooting.md)
+- **AI 智能体指南：**[文档导航决策树](SKILL.md)
 
 ## 从源码构建
 

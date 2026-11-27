@@ -173,11 +173,11 @@ officectrl add deck.pptx / --type slide --prop title="Q4 Report"
 | Excel (.xlsx) | ✅ | ✅ | ✅ |
 | PowerPoint (.pptx) | ✅ | ✅ | ✅ |
 
-**Word** — 완전한 [i18n 및 RTL 지원](https://github.com/karlmoriaty/OfficeCTRL/wiki/i18n) (스크립트별 글꼴 슬롯, 스크립트별 BCP-47 언어 태그 `lang.latin/ea/cs`, 복합 스크립트 굵게/기울임/크기, 단락/런/섹션/표/스타일/머리글/바닥글/docDefaults에 캐스케이드되는 `direction=rtl`, `rtlGutter` + `pgBorders` 단축형, 힌디/아랍어/태국어/CJK 로캘 인식 페이지 번호), [단락](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-paragraph), [런](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-run), [표](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-table), [스타일](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-style), [머리글/바닥글](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-header-footer), [이미지](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-picture) (PNG/JPG/GIF/SVG), [수식](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-equation), [메모](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-comment), [각주](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-footnote), [워터마크](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-watermark), [북마크](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-bookmark), [목차](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-toc), [차트](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-chart), [하이퍼링크](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-hyperlink), [섹션](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-section), [양식 필드](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-formfield), [콘텐츠 컨트롤 (SDT)](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-sdt), [필드](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-field) (22개 무인수 + MERGEFIELD / REF / PAGEREF / SEQ / STYLEREF / DOCPROPERTY / IF), [OLE 객체](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-ole), [문서 속성](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-document)
+**Word** — 완전한 [i18n 및 RTL 지원](docs/i18n.md) (스크립트별 글꼴 슬롯, 스크립트별 BCP-47 언어 태그 `lang.latin/ea/cs`, 복합 스크립트 굵게/기울임/크기, 단락/런/섹션/표/스타일/머리글/바닥글/docDefaults에 캐스케이드되는 `direction=rtl`, `rtlGutter` + `pgBorders` 단축형, 힌디/아랍어/태국어/CJK 로캘 인식 페이지 번호), [단락](docs/reference/docx.md), [런](docs/reference/docx.md), [표](docs/reference/docx.md), [스타일](docs/reference/docx.md), [머리글/바닥글](docs/reference/docx.md), [이미지](docs/reference/docx.md) (PNG/JPG/GIF/SVG), [수식](docs/reference/docx.md), [메모](docs/reference/docx.md), [각주](docs/reference/docx.md), [워터마크](docs/reference/docx.md), [북마크](docs/reference/docx.md), [목차](docs/reference/docx.md), [차트](docs/reference/docx.md), [하이퍼링크](docs/reference/docx.md), [섹션](docs/reference/docx.md), [양식 필드](docs/reference/docx.md), [콘텐츠 컨트롤 (SDT)](docs/reference/docx.md), [필드](docs/reference/docx.md) (22개 무인수 + MERGEFIELD / REF / PAGEREF / SEQ / STYLEREF / DOCPROPERTY / IF), [OLE 객체](docs/reference/docx.md), [문서 속성](docs/reference/docx.md)
 
-**Excel** — [셀](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-cell) (추가 시 음성 가이드/후리가나), 수식(150개 이상의 내장 함수 자동 계산, 동적 배열 함수에 `_xlfn.` 자동 접두사), [시트](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-sheet) (visible/hidden/veryHidden, 인쇄 여백, printTitleRows/Cols, RTL `sheetView`, 캐스케이드 인식 시트 이름 변경), [테이블](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-table), [정렬](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-sort) (시트/범위, 다중 키, 사이드카 인식), [조건부 서식](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-conditionalformatting), [차트](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-chart) (상자 수염, [파레토](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-chart-add) 자동 정렬 + 누적%, 로그 축 포함), [피벗 테이블](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-pivottable) (다중 필드, 날짜 그룹화, showDataAs, 정렬, 총합계, 부분합, 압축/개요/표 형식 레이아웃, 항목 레이블 반복, 빈 행, 계산 필드), [슬라이서](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-slicer), [이름 범위](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-namedrange), [데이터 유효성 검사](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-validation), [이미지](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-picture) (PNG/JPG/GIF/SVG, 이중 표현 폴백), [스파크라인](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-sparkline), [메모](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-comment) (RTL), [자동 필터](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-autofilter), [도형](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-shape), [OLE 객체](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-ole), CSV/TSV 가져오기, `$Sheet:A1` 셀 주소 지정
+**Excel** — [셀](docs/reference/xlsx.md) (추가 시 음성 가이드/후리가나), 수식(150개 이상의 내장 함수 자동 계산, 동적 배열 함수에 `_xlfn.` 자동 접두사), [시트](docs/reference/xlsx.md) (visible/hidden/veryHidden, 인쇄 여백, printTitleRows/Cols, RTL `sheetView`, 캐스케이드 인식 시트 이름 변경), [테이블](docs/reference/xlsx.md), [정렬](docs/reference/xlsx.md) (시트/범위, 다중 키, 사이드카 인식), [조건부 서식](docs/reference/xlsx.md), [차트](docs/reference/xlsx.md) (상자 수염, [파레토](docs/reference/xlsx.md) 자동 정렬 + 누적%, 로그 축 포함), [피벗 테이블](docs/reference/xlsx.md) (다중 필드, 날짜 그룹화, showDataAs, 정렬, 총합계, 부분합, 압축/개요/표 형식 레이아웃, 항목 레이블 반복, 빈 행, 계산 필드), [슬라이서](docs/reference/xlsx.md), [이름 범위](docs/reference/xlsx.md), [데이터 유효성 검사](docs/reference/xlsx.md), [이미지](docs/reference/xlsx.md) (PNG/JPG/GIF/SVG, 이중 표현 폴백), [스파크라인](docs/reference/xlsx.md), [메모](docs/reference/xlsx.md) (RTL), [자동 필터](docs/reference/xlsx.md), [도형](docs/reference/xlsx.md), [OLE 객체](docs/reference/xlsx.md), CSV/TSV 가져오기, `$Sheet:A1` 셀 주소 지정
 
-**PowerPoint** — [슬라이드](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-slide) (머리글/바닥글/날짜/슬라이드 번호 토글, 숨김), [도형](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-shape) (패턴 채우기, 흐림 효과, 하이퍼링크 툴팁 + 슬라이드 점프 링크), [이미지](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-picture) (PNG/JPG/GIF/SVG, 채우기 모드: stretch/contain/cover/tile, 밝기/대비/광선/그림자), [표](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-table), [차트](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-chart), [애니메이션](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-slide), [모프 전환](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-morph-check), [3D 모델 (.glb)](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-3dmodel), [슬라이드 줌](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-zoom), [수식](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-equation), [테마](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-theme), [연결선](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-connector), [비디오/오디오](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-video), [그룹](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-group), [노트](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-notes) (RTL, lang), [메모](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-comment) (RTL), [OLE 객체](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-ole), [플레이스홀더](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-placeholder) (phType로 추가/설정)
+**PowerPoint** — [슬라이드](docs/reference/pptx.md) (머리글/바닥글/날짜/슬라이드 번호 토글, 숨김), [도형](docs/reference/pptx.md) (패턴 채우기, 흐림 효과, 하이퍼링크 툴팁 + 슬라이드 점프 링크), [이미지](docs/reference/pptx.md) (PNG/JPG/GIF/SVG, 채우기 모드: stretch/contain/cover/tile, 밝기/대비/광선/그림자), [표](docs/reference/pptx.md), [차트](docs/reference/pptx.md), [애니메이션](docs/reference/pptx.md), [모프 전환](docs/reference/pptx.md), [3D 모델 (.glb)](docs/reference/pptx.md), [슬라이드 줌](docs/reference/pptx.md), [수식](docs/reference/pptx.md), [테마](docs/reference/pptx.md), [연결선](docs/reference/pptx.md), [비디오/오디오](docs/reference/pptx.md), [그룹](docs/reference/pptx.md), [노트](docs/reference/pptx.md) (RTL, lang), [메모](docs/reference/pptx.md) (RTL), [OLE 객체](docs/reference/pptx.md), [플레이스홀더](docs/reference/pptx.md) (phType로 추가/설정)
 
 ## 사용 사례
 
@@ -498,28 +498,28 @@ officectrl get report.docx /body --depth 1 --json
 
 | 명령어 | 설명 |
 |--------|------|
-| [`create`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-create) | 빈 .docx, .xlsx, .pptx 생성 (확장자로 유형 결정) |
-| [`view`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-view) | 콘텐츠 보기 (모드: `outline`, `text`, `annotated`, `stats`, `issues`, `html`) |
-| [`get`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-get) | 요소와 하위 요소 가져오기 (`--depth N`, `--json`) |
-| [`query`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-query) | CSS 스타일 쿼리 (`[attr=value]`, `:contains()`, `:has()` 등) |
-| [`set`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-set) | 요소 속성 수정 |
-| [`add`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-add) | 요소 추가 (또는 `--from <path>`로 복제) |
-| [`remove`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-remove) | 요소 삭제 |
-| [`move`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-move) | 요소 이동 (`--to <parent>`, `--index N`, `--after <path>`, `--before <path>`) |
-| [`swap`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-swap) | 두 요소 교체 |
-| [`validate`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-validate) | OpenXML 스키마 검증 |
-| [`batch`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-batch) | 한 번의 open/save 사이클에서 여러 작업 실행 (stdin, `--input`, 또는 `--commands`; 기본적으로 첫 오류에서 중지, `--force`로 계속) |
-| [`merge`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-merge) | 템플릿 병합 — `{{key}}` 플레이스홀더를 JSON 데이터로 교체 |
-| [`watch`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-watch) | 브라우저에서 라이브 HTML 미리보기, 자동 새로고침 |
-| [`mcp`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-mcp) | AI 도구 통합용 MCP 서버 시작 |
-| [`raw`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-raw) | 문서 파트의 원시 XML 보기 |
-| [`raw-set`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-raw) | XPath로 원시 XML 수정 |
+| [`create`](docs/commands/create.md) | 빈 .docx, .xlsx, .pptx 생성 (확장자로 유형 결정) |
+| [`view`](docs/commands/view.md) | 콘텐츠 보기 (모드: `outline`, `text`, `annotated`, `stats`, `issues`, `html`) |
+| [`get`](docs/commands/get.md) | 요소와 하위 요소 가져오기 (`--depth N`, `--json`) |
+| [`query`](docs/commands/query.md) | CSS 스타일 쿼리 (`[attr=value]`, `:contains()`, `:has()` 등) |
+| [`set`](docs/commands/set.md) | 요소 속성 수정 |
+| [`add`](docs/commands/add.md) | 요소 추가 (또는 `--from <path>`로 복제) |
+| [`remove`](docs/commands/remove.md) | 요소 삭제 |
+| [`move`](docs/commands/move.md) | 요소 이동 (`--to <parent>`, `--index N`, `--after <path>`, `--before <path>`) |
+| [`swap`](docs/commands/swap.md) | 두 요소 교체 |
+| [`validate`](docs/commands/validate.md) | OpenXML 스키마 검증 |
+| [`batch`](docs/commands/batch.md) | 한 번의 open/save 사이클에서 여러 작업 실행 (stdin, `--input`, 또는 `--commands`; 기본적으로 첫 오류에서 중지, `--force`로 계속) |
+| [`merge`](docs/commands/merge.md) | 템플릿 병합 — `{{key}}` 플레이스홀더를 JSON 데이터로 교체 |
+| [`watch`](docs/commands/watch.md) | 브라우저에서 라이브 HTML 미리보기, 자동 새로고침 |
+| [`mcp`](docs/commands/mcp.md) | AI 도구 통합용 MCP 서버 시작 |
+| [`raw`](docs/commands/raw.md) | 문서 파트의 원시 XML 보기 |
+| [`raw-set`](docs/commands/raw.md) | XPath로 원시 XML 수정 |
 | `add-part` | 새 문서 파트 추가 (머리글, 차트 등) |
-| [`open`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-open) | 레지던트 모드 시작 (문서를 메모리에 유지) |
+| [`open`](docs/commands/open.md) | 레지던트 모드 시작 (문서를 메모리에 유지) |
 | `close` | 저장하고 레지던트 모드 종료 |
-| [`install`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-install) | 바이너리 + 스킬 + MCP 설치 (`all`, `claude`, `cursor` 등) |
+| [`install`](docs/commands/install.md) | 바이너리 + 스킬 + MCP 설치 (`all`, `claude`, `cursor` 등) |
 | `config` | 설정 가져오기 또는 변경 |
-| `help <format> <command>` | [내장 도움말](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-reference) (예: `officectrl help pptx set shape`) |
+| `help <format> <command>` | [내장 도움말](docs/commands/README.md) (예: `officectrl help pptx set shape`) |
 
 ## 엔드투엔드 워크플로우 예시
 
@@ -598,12 +598,12 @@ print(slide["attributes"]["text"])
 
 ## 문서
 
-[Wiki](https://github.com/karlmoriaty/OfficeCTRL/wiki)에서 모든 명령어, 요소 유형, 속성의 상세 가이드를 확인하세요:
+[문서](docs/README.md)에서 모든 명령어, 요소 유형, 속성의 상세 가이드를 확인하세요:
 
-- **형식별:** [Word](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-reference) | [Excel](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-reference) | [PowerPoint](https://github.com/karlmoriaty/OfficeCTRL/wiki/powerpoint-reference)
-- **워크플로우:** [엔드투엔드 예시](https://github.com/karlmoriaty/OfficeCTRL/wiki/workflows) -- Word 보고서, Excel 대시보드, PPT 프레젠테이션, 일괄 수정, 레지던트 모드
-- **문제 해결:** [자주 발생하는 오류와 해결책](https://github.com/karlmoriaty/OfficeCTRL/wiki/troubleshooting)
-- **AI 에이전트 가이드:** [Wiki 내비게이션 결정 트리](https://github.com/karlmoriaty/OfficeCTRL/wiki/agent-guide)
+- **형식별:** [Word](docs/reference/docx.md) | [Excel](docs/reference/xlsx.md) | [PowerPoint](docs/reference/pptx.md)
+- **워크플로우:** [엔드투엔드 예시](examples/README.md) -- Word 보고서, Excel 대시보드, PPT 프레젠테이션, 일괄 수정, 레지던트 모드
+- **문제 해결:** [자주 발생하는 오류와 해결책](docs/troubleshooting.md)
+- **AI 에이전트 가이드:** [문서 내비게이션 결정 트리](SKILL.md)
 
 ## 소스에서 빌드
 

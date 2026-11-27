@@ -14,12 +14,17 @@ jobs:
     strategy:
       matrix:
         include:
-          - rid: osx-arm64
-            name: officectrl-mac-arm64
-            os: macos-latest
-          - rid: osx-x64
-            name: officectrl-mac-x64
-            os: macos-latest
+          # macOS legs are disabled for the first release: the codesign and
+          # notarize steps below are unconditional and need Apple Developer ID
+          # secrets (BUILD_CERTIFICATE_BASE64, P12_PASSWORD, KEYCHAIN_PASSWORD,
+          # APPLE_ID, APP_SPECIFIC_PASSWORD, TEAM_ID). Re-enable these two rows
+          # once those secrets are configured.
+          # - rid: osx-arm64
+          #   name: officectrl-mac-arm64
+          #   os: macos-latest
+          # - rid: osx-x64
+          #   name: officectrl-mac-x64
+          #   os: macos-latest
           - rid: linux-x64
             name: officectrl-linux-x64
             os: ubuntu-latest
@@ -188,6 +193,16 @@ jobs:
           MSYS_NO_PATHCONV: '1'
           MSYS2_ARG_CONV_EXCL: '*'
         run: |
+          # The installers download from /releases/latest. On the very first
+          # release that URL has no tag to follow yet, so the download cannot
+          # succeed while this very run is the one creating the release. Skip
+          # (green) until a published release exists; from the second release
+          # on this step exercises install.sh / install.ps1 for real.
+          RELEASE_URL=$(curl -sIL -o /dev/null -w '%{url_effective}' https://github.com/karlmoriaty/OfficeCTRL/releases/latest)
+          case "$RELEASE_URL" in
+            */releases/tag/v*) ;;
+            *) echo "::notice::No published release yet - skipping installer smoke (first-release bootstrap)."; exit 0 ;;
+          esac
           if [ "$RUNNER_OS" == "Windows" ]; then
             pwsh -NoProfile -ExecutionPolicy Bypass -File ./install.ps1
             test -f "$LOCALAPPDATA/officectrl/officectrl.exe" || { echo "FAIL: officectrl.exe not installed"; exit 1; }

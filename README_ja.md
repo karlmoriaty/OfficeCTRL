@@ -173,11 +173,11 @@ officectrl add deck.pptx / --type slide --prop title="Q4 Report"
 | Excel (.xlsx) | ✅ | ✅ | ✅ |
 | PowerPoint (.pptx) | ✅ | ✅ | ✅ |
 
-**Word** — 完全な [i18n & RTL サポート](https://github.com/karlmoriaty/OfficeCTRL/wiki/i18n)（スクリプト別フォントスロット、スクリプト別 BCP-47 言語タグ `lang.latin/ea/cs`、複雑スクリプトの太字/斜体/サイズ、段落/ラン/セクション/表/スタイル/ヘッダー/フッター/docDefaults をカスケードする `direction=rtl`、`rtlGutter` + `pgBorders` ショートハンド、ヒンディー語/アラビア語/タイ語/CJK のロケール対応ページ番号）、[段落](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-paragraph)、[ラン](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-run)、[表](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-table)、[スタイル](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-style)、[ヘッダー/フッター](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-header-footer)、[画像](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-picture)（PNG/JPG/GIF/SVG）、[数式](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-equation)、[コメント](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-comment)、[脚注](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-footnote)、[透かし](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-watermark)、[ブックマーク](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-bookmark)、[目次](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-toc)、[チャート](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-chart)、[ハイパーリンク](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-hyperlink)、[セクション](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-section)、[フォームフィールド](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-formfield)、[コンテンツコントロール (SDT)](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-sdt)、[フィールド](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-field)（22 種類のゼロ引数 + MERGEFIELD / REF / PAGEREF / SEQ / STYLEREF / DOCPROPERTY / IF）、[OLE オブジェクト](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-ole)、[文書プロパティ](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-document)
+**Word** — 完全な [i18n & RTL サポート](docs/i18n.md)（スクリプト別フォントスロット、スクリプト別 BCP-47 言語タグ `lang.latin/ea/cs`、複雑スクリプトの太字/斜体/サイズ、段落/ラン/セクション/表/スタイル/ヘッダー/フッター/docDefaults をカスケードする `direction=rtl`、`rtlGutter` + `pgBorders` ショートハンド、ヒンディー語/アラビア語/タイ語/CJK のロケール対応ページ番号）、[段落](docs/reference/docx.md)、[ラン](docs/reference/docx.md)、[表](docs/reference/docx.md)、[スタイル](docs/reference/docx.md)、[ヘッダー/フッター](docs/reference/docx.md)、[画像](docs/reference/docx.md)（PNG/JPG/GIF/SVG）、[数式](docs/reference/docx.md)、[コメント](docs/reference/docx.md)、[脚注](docs/reference/docx.md)、[透かし](docs/reference/docx.md)、[ブックマーク](docs/reference/docx.md)、[目次](docs/reference/docx.md)、[チャート](docs/reference/docx.md)、[ハイパーリンク](docs/reference/docx.md)、[セクション](docs/reference/docx.md)、[フォームフィールド](docs/reference/docx.md)、[コンテンツコントロール (SDT)](docs/reference/docx.md)、[フィールド](docs/reference/docx.md)（22 種類のゼロ引数 + MERGEFIELD / REF / PAGEREF / SEQ / STYLEREF / DOCPROPERTY / IF）、[OLE オブジェクト](docs/reference/docx.md)、[文書プロパティ](docs/reference/docx.md)
 
-**Excel** — [セル](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-cell)（追加時にふりがな対応）、数式（150以上の組み込み関数を自動計算、動的配列関数に `_xlfn.` 自動プレフィックス）、[シート](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-sheet)（visible/hidden/veryHidden、印刷余白、printTitleRows/Cols、RTL `sheetView`、カスケード対応のシート名変更）、[テーブル](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-table)、[ソート](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-sort)（シート/範囲、マルチキー、サイドカー対応）、[条件付き書式](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-conditionalformatting)、[チャート](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-chart)（箱ひげ図、[パレート図](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-chart-add) 自動ソート + 累積%、対数軸を含む）、[ピボットテーブル](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-pivottable)（マルチフィールド、日付グループ化、showDataAs、ソート、総計、小計、コンパクト/アウトライン/表形式レイアウト、項目ラベル繰り返し、空白行、計算フィールド）、[スライサー](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-slicer)、[名前付き範囲](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-namedrange)、[データ入力規則](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-validation)、[画像](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-picture)（PNG/JPG/GIF/SVG、デュアル表現フォールバック）、[スパークライン](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-sparkline)、[コメント](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-comment)（RTL）、[オートフィルター](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-autofilter)、[図形](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-shape)、[OLE オブジェクト](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-ole)、CSV/TSV インポート、`$Sheet:A1` セルアドレッシング
+**Excel** — [セル](docs/reference/xlsx.md)（追加時にふりがな対応）、数式（150以上の組み込み関数を自動計算、動的配列関数に `_xlfn.` 自動プレフィックス）、[シート](docs/reference/xlsx.md)（visible/hidden/veryHidden、印刷余白、printTitleRows/Cols、RTL `sheetView`、カスケード対応のシート名変更）、[テーブル](docs/reference/xlsx.md)、[ソート](docs/reference/xlsx.md)（シート/範囲、マルチキー、サイドカー対応）、[条件付き書式](docs/reference/xlsx.md)、[チャート](docs/reference/xlsx.md)（箱ひげ図、[パレート図](docs/reference/xlsx.md) 自動ソート + 累積%、対数軸を含む）、[ピボットテーブル](docs/reference/xlsx.md)（マルチフィールド、日付グループ化、showDataAs、ソート、総計、小計、コンパクト/アウトライン/表形式レイアウト、項目ラベル繰り返し、空白行、計算フィールド）、[スライサー](docs/reference/xlsx.md)、[名前付き範囲](docs/reference/xlsx.md)、[データ入力規則](docs/reference/xlsx.md)、[画像](docs/reference/xlsx.md)（PNG/JPG/GIF/SVG、デュアル表現フォールバック）、[スパークライン](docs/reference/xlsx.md)、[コメント](docs/reference/xlsx.md)（RTL）、[オートフィルター](docs/reference/xlsx.md)、[図形](docs/reference/xlsx.md)、[OLE オブジェクト](docs/reference/xlsx.md)、CSV/TSV インポート、`$Sheet:A1` セルアドレッシング
 
-**PowerPoint** — [スライド](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-slide)（ヘッダー/フッター/日付/スライド番号トグル、非表示）、[図形](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-shape)（パターン塗りつぶし、ぼかし効果、ハイパーリンクツールチップ + スライドジャンプリンク）、[画像](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-picture)（PNG/JPG/GIF/SVG、塗りモード: stretch/contain/cover/tile、明るさ/コントラスト/光彩/影）、[表](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-table)、[チャート](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-chart)、[アニメーション](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-slide)、[モーフトランジション](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-morph-check)、[3D モデル (.glb)](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-3dmodel)、[スライドズーム](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-zoom)、[数式](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-equation)、[テーマ](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-theme)、[コネクタ](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-connector)、[ビデオ/オーディオ](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-video)、[グループ](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-group)、[ノート](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-notes)（RTL、lang）、[コメント](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-comment)（RTL）、[OLE オブジェクト](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-ole)、[プレースホルダー](https://github.com/karlmoriaty/OfficeCTRL/wiki/ppt-placeholder)（phType で追加/設定）
+**PowerPoint** — [スライド](docs/reference/pptx.md)（ヘッダー/フッター/日付/スライド番号トグル、非表示）、[図形](docs/reference/pptx.md)（パターン塗りつぶし、ぼかし効果、ハイパーリンクツールチップ + スライドジャンプリンク）、[画像](docs/reference/pptx.md)（PNG/JPG/GIF/SVG、塗りモード: stretch/contain/cover/tile、明るさ/コントラスト/光彩/影）、[表](docs/reference/pptx.md)、[チャート](docs/reference/pptx.md)、[アニメーション](docs/reference/pptx.md)、[モーフトランジション](docs/reference/pptx.md)、[3D モデル (.glb)](docs/reference/pptx.md)、[スライドズーム](docs/reference/pptx.md)、[数式](docs/reference/pptx.md)、[テーマ](docs/reference/pptx.md)、[コネクタ](docs/reference/pptx.md)、[ビデオ/オーディオ](docs/reference/pptx.md)、[グループ](docs/reference/pptx.md)、[ノート](docs/reference/pptx.md)（RTL、lang）、[コメント](docs/reference/pptx.md)（RTL）、[OLE オブジェクト](docs/reference/pptx.md)、[プレースホルダー](docs/reference/pptx.md)（phType で追加/設定）
 
 ## 使用シーン
 
@@ -498,28 +498,28 @@ officectrl get report.docx /body --depth 1 --json
 
 | コマンド | 説明 |
 |---------|------|
-| [`create`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-create) | 空白の .docx、.xlsx、.pptx を作成（拡張子からタイプを判定） |
-| [`view`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-view) | コンテンツを表示（モード：`outline`、`text`、`annotated`、`stats`、`issues`、`html`） |
-| [`get`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-get) | 要素と子要素を取得（`--depth N`、`--json`） |
-| [`query`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-query) | CSS スタイルのクエリ（`[attr=value]`、`:contains()`、`:has()` など） |
-| [`set`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-set) | 要素のプロパティを変更 |
-| [`add`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-add) | 要素を追加（または `--from <path>` でクローン） |
-| [`remove`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-remove) | 要素を削除 |
-| [`move`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-move) | 要素を移動（`--to <parent>`、`--index N`、`--after <path>`、`--before <path>`） |
-| [`swap`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-swap) | 2つの要素を交換 |
-| [`validate`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-validate) | OpenXML スキーマ検証 |
-| [`batch`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-batch) | 一度の open/save サイクルで複数操作を実行（stdin、`--input`、または `--commands`；デフォルトで最初のエラーで停止、`--force` で続行） |
-| [`merge`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-merge) | テンプレートマージ — `{{key}}` プレースホルダーを JSON データで置換 |
-| [`watch`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-watch) | ブラウザでライブ HTML プレビュー、自動更新 |
-| [`mcp`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-mcp) | AI ツール統合用の MCP サーバーを起動 |
-| [`raw`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-raw) | ドキュメントパートの生 XML を表示 |
-| [`raw-set`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-raw) | XPath で生 XML を変更 |
+| [`create`](docs/commands/create.md) | 空白の .docx、.xlsx、.pptx を作成（拡張子からタイプを判定） |
+| [`view`](docs/commands/view.md) | コンテンツを表示（モード：`outline`、`text`、`annotated`、`stats`、`issues`、`html`） |
+| [`get`](docs/commands/get.md) | 要素と子要素を取得（`--depth N`、`--json`） |
+| [`query`](docs/commands/query.md) | CSS スタイルのクエリ（`[attr=value]`、`:contains()`、`:has()` など） |
+| [`set`](docs/commands/set.md) | 要素のプロパティを変更 |
+| [`add`](docs/commands/add.md) | 要素を追加（または `--from <path>` でクローン） |
+| [`remove`](docs/commands/remove.md) | 要素を削除 |
+| [`move`](docs/commands/move.md) | 要素を移動（`--to <parent>`、`--index N`、`--after <path>`、`--before <path>`） |
+| [`swap`](docs/commands/swap.md) | 2つの要素を交換 |
+| [`validate`](docs/commands/validate.md) | OpenXML スキーマ検証 |
+| [`batch`](docs/commands/batch.md) | 一度の open/save サイクルで複数操作を実行（stdin、`--input`、または `--commands`；デフォルトで最初のエラーで停止、`--force` で続行） |
+| [`merge`](docs/commands/merge.md) | テンプレートマージ — `{{key}}` プレースホルダーを JSON データで置換 |
+| [`watch`](docs/commands/watch.md) | ブラウザでライブ HTML プレビュー、自動更新 |
+| [`mcp`](docs/commands/mcp.md) | AI ツール統合用の MCP サーバーを起動 |
+| [`raw`](docs/commands/raw.md) | ドキュメントパートの生 XML を表示 |
+| [`raw-set`](docs/commands/raw.md) | XPath で生 XML を変更 |
 | `add-part` | 新しいドキュメントパート（ヘッダー、チャートなど）を追加 |
-| [`open`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-open) | レジデントモードを開始（ドキュメントをメモリに保持） |
+| [`open`](docs/commands/open.md) | レジデントモードを開始（ドキュメントをメモリに保持） |
 | `close` | 保存してレジデントモードを終了 |
-| [`install`](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-install) | バイナリ + スキル + MCP をインストール（`all`、`claude`、`cursor` など） |
+| [`install`](docs/commands/install.md) | バイナリ + スキル + MCP をインストール（`all`、`claude`、`cursor` など） |
 | `config` | 設定の取得または変更 |
-| `help <format> <command>` | [組み込みヘルプ](https://github.com/karlmoriaty/OfficeCTRL/wiki/command-reference)（例：`officectrl help pptx set shape`） |
+| `help <format> <command>` | [組み込みヘルプ](docs/commands/README.md)（例：`officectrl help pptx set shape`） |
 
 ## エンドツーエンドワークフロー例
 
@@ -598,12 +598,12 @@ print(slide["attributes"]["text"])
 
 ## ドキュメント
 
-[Wiki](https://github.com/karlmoriaty/OfficeCTRL/wiki) に全コマンド、要素タイプ、プロパティの詳細ガイドがあります：
+[ドキュメント](docs/README.md) に全コマンド、要素タイプ、プロパティの詳細ガイドがあります：
 
-- **フォーマット別：**[Word](https://github.com/karlmoriaty/OfficeCTRL/wiki/word-reference) | [Excel](https://github.com/karlmoriaty/OfficeCTRL/wiki/excel-reference) | [PowerPoint](https://github.com/karlmoriaty/OfficeCTRL/wiki/powerpoint-reference)
-- **ワークフロー：**[エンドツーエンド例](https://github.com/karlmoriaty/OfficeCTRL/wiki/workflows) -- Word レポート、Excel ダッシュボード、PPT プレゼン、一括変更、レジデントモード
-- **トラブルシューティング：**[よくあるエラーと解決策](https://github.com/karlmoriaty/OfficeCTRL/wiki/troubleshooting)
-- **AI エージェントガイド：**[Wiki ナビゲーション決定木](https://github.com/karlmoriaty/OfficeCTRL/wiki/agent-guide)
+- **フォーマット別：**[Word](docs/reference/docx.md) | [Excel](docs/reference/xlsx.md) | [PowerPoint](docs/reference/pptx.md)
+- **ワークフロー：**[エンドツーエンド例](examples/README.md) -- Word レポート、Excel ダッシュボード、PPT プレゼン、一括変更、レジデントモード
+- **トラブルシューティング：**[よくあるエラーと解決策](docs/troubleshooting.md)
+- **AI エージェントガイド：**[ドキュメントのナビゲーション決定木](SKILL.md)
 
 ## ソースからビルド
 
