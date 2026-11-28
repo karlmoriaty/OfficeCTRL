@@ -324,15 +324,13 @@ public partial class ExcelHandler
             GetSheet(worksheet).Append(sheetData);
         }
 
-        // Did the cell exist before this Set? If not, FindOrCreateCell
-        // materializes it, and a mid-Set validation throw must remove it
-        // entirely — restoring an empty clone (below) would leave a ghost
-        // <c> stub behind on a failed create (exit 1 must mean no change).
-        var cellPreExisted = sheetData.Elements<Row>()
-            .SelectMany(r => r.Elements<Cell>())
-            .Any(c => string.Equals(c.CellReference?.Value, cellRef, StringComparison.OrdinalIgnoreCase));
-
-        var cell = FindOrCreateCell(sheetData, cellRef);
+        // Did the cell exist before this Set? FindOrCreateCell reports it — a
+        // full-sheet scan per write here was O(cells) per item, i.e. O(N²) over
+        // a batch (10k single-cell writes spent most of their time in it).
+        // A cell newly created by this Set must be removed entirely on a mid-Set
+        // validation throw; restoring an empty clone would leave a ghost <c>
+        // stub behind (exit 1 must mean no change).
+        var cell = FindOrCreateCell(sheetData, cellRef, out var cellCreated);
 
         // Clone cell for rollback on failure (atomic: no partial modifications)
         var cellBackup = cell.CloneNode(true);
@@ -343,7 +341,7 @@ public partial class ExcelHandler
         }
         catch
         {
-            if (cellPreExisted)
+            if (!cellCreated)
                 // Rollback: restore cell to pre-modification state.
                 OfficeCtrl.Core.ElementRollback.RestoreInPlace(cell, cellBackup);
             else

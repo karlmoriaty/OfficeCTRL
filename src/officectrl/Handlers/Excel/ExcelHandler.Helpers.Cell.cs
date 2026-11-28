@@ -563,6 +563,15 @@ public partial class ExcelHandler
     }
 
     private Cell FindOrCreateCell(SheetData sheetData, string cellRef)
+        => FindOrCreateCell(sheetData, cellRef, out _);
+
+    /// <summary>
+    /// Find-or-create that reports whether it CREATED the cell, so a caller
+    /// that needs an atomic rollback can distinguish "new cell, remove on
+    /// failure" from "existing cell, restore on failure" without scanning the
+    /// whole sheet first.
+    /// </summary>
+    private Cell FindOrCreateCell(SheetData sheetData, string cellRef, out bool created)
     {
         var (colName, rowIdx) = ParseCellReference(cellRef);
 
@@ -571,7 +580,8 @@ public partial class ExcelHandler
         // Cell lookup within row — O(m) where m = cols per row (typically small)
         var cell = row.Elements<Cell>().FirstOrDefault(c =>
             c.CellReference?.Value?.Equals(cellRef, StringComparison.OrdinalIgnoreCase) == true);
-        if (cell == null)
+        created = cell == null;
+        if (created)
         {
             cell = new Cell { CellReference = cellRef.ToUpperInvariant() };
             // Insert in column order
