@@ -1,7 +1,7 @@
 'use strict';
 
-// Shared installer logic for the @officectrl/officectrl (and @aionui/officectrl)
-// npm packages. The package itself ships no native code: on install it fetches
+// Shared installer logic for the @officectrl/officectrl npm package. The
+// package itself ships no native code: on install it fetches
 // the platform binary from the SAME release source install.sh uses — GitHub
 // Releases, pinned to the IMMUTABLE versioned path so a freshly-published
 // release never collides with a CDN-cached `latest`. Asset names and the
