@@ -362,13 +362,22 @@ public partial class ExcelHandler
                     // referenced sheet's data exists. Mirrors the import path.
                     if (!FormulaReferencesMissingSheet(value.TrimStart('=')))
                     {
-                        var evalSheetData = GetSheet(worksheet).GetFirstChild<SheetData>();
-                        var evaluator = new Core.FormulaEvaluator(evalSheetData!, _doc.WorkbookPart);
-                        var evalResult = evaluator.TryEvaluateFull(value.TrimStart('='));
-                        // Cache the freshly-evaluated result (or clear value+type when
-                        // unevaluable). Dispatch shared with the L1 cache-refresh path —
-                        // see ExcelHandler.FormulaCache.cs.
-                        WriteFormulaResultToCell(cell, evalResult);
+                        if (DeferFormulaEval && !string.IsNullOrEmpty(cellRef))
+                        {
+                            // Batch scope: evaluate once at batch end with a shared
+                            // session instead of rebuilding the sheet index per write.
+                            DeferFormulaCellEval(worksheet, cellRef);
+                        }
+                        else
+                        {
+                            var evalSheetData = GetSheet(worksheet).GetFirstChild<SheetData>();
+                            var evaluator = new Core.FormulaEvaluator(evalSheetData!, _doc.WorkbookPart);
+                            var evalResult = evaluator.TryEvaluateFull(value.TrimStart('='));
+                            // Cache the freshly-evaluated result (or clear value+type when
+                            // unevaluable). Dispatch shared with the L1 cache-refresh path —
+                            // see ExcelHandler.FormulaCache.cs.
+                            WriteFormulaResultToCell(cell, evalResult);
+                        }
                     }
                     else
                     {

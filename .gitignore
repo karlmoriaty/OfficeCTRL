@@ -12,6 +12,9 @@ node_modules/
 dist/
 vendor/
 
+# Benchmark scratch (binaries + result JSON)
+bench/out/
+
 # Local scratch / editor state
 .tmp/
 .workbuddy/

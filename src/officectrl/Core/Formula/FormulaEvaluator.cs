@@ -1634,7 +1634,7 @@ internal partial class FormulaEvaluator
         return extent;
     }
 
-    private Cell? FindCell(string cellRef)
+    internal Cell? FindCell(string cellRef)
     {
         if (_cellIndex == null)
         {

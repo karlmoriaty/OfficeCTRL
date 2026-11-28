@@ -571,10 +571,18 @@ public partial class ExcelHandler
                 // diverged from the replayed file (String vs Error).
                 EnsureFullCalcOnLoad();
                 {
-                    var addEvalSd = GetSheet(cellWorksheet).GetFirstChild<SheetData>();
-                    if (addEvalSd != null)
-                        WriteFormulaResultToCell(cell,
-                            new Core.FormulaEvaluator(addEvalSd, _doc.WorkbookPart).TryEvaluateFull(value.TrimStart('=')));
+                    if (DeferFormulaEval && cell.CellReference?.Value is { } addValueRef)
+                    {
+                        // Batch scope: see ExcelHandler.DeferredEval.cs.
+                        DeferFormulaCellEval(cellWorksheet, addValueRef);
+                    }
+                    else
+                    {
+                        var addEvalSd = GetSheet(cellWorksheet).GetFirstChild<SheetData>();
+                        if (addEvalSd != null)
+                            WriteFormulaResultToCell(cell,
+                                new Core.FormulaEvaluator(addEvalSd, _doc.WorkbookPart).TryEvaluateFull(value.TrimStart('=')));
+                    }
                 }
             }
             else
@@ -672,10 +680,18 @@ public partial class ExcelHandler
             cell.CellValue = null;
             EnsureFullCalcOnLoad(); // CONSISTENCY(cell-formula-calc): see value-branch note.
             {
-                var addEvalSd2 = GetSheet(cellWorksheet).GetFirstChild<SheetData>();
-                if (addEvalSd2 != null)
-                    WriteFormulaResultToCell(cell,
-                        new Core.FormulaEvaluator(addEvalSd2, _doc.WorkbookPart).TryEvaluateFull(fTrim));
+                if (DeferFormulaEval && cell.CellReference?.Value is { } addPropRef)
+                {
+                    // Batch scope: see ExcelHandler.DeferredEval.cs.
+                    DeferFormulaCellEval(cellWorksheet, addPropRef);
+                }
+                else
+                {
+                    var addEvalSd2 = GetSheet(cellWorksheet).GetFirstChild<SheetData>();
+                    if (addEvalSd2 != null)
+                        WriteFormulaResultToCell(cell,
+                            new Core.FormulaEvaluator(addEvalSd2, _doc.WorkbookPart).TryEvaluateFull(fTrim));
+                }
             }
         }
         // CE1: allow `runs=<json>` without an explicit `type=richtext`.

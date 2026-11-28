@@ -68,6 +68,13 @@ static partial class CommandBuilder
         ICollection<string>? unrecognizedLatex = null)
     {
         var results = new List<BatchResult>();
+        // Excel: defer per-write formula evaluation to a single batch-end pass
+        // (one shared session/index instead of a sheet rescan per formula — the
+        // O(N^2) behind a 10k-formula batch). No-op for other handlers, for
+        // batches that write no formulas, and for single commands, which never
+        // open this scope. Flushed by Dispose even when an item threw.
+        using var deferredFormulaEval =
+            (handler as OfficeCtrl.Handlers.ExcelHandler)?.BeginDeferredFormulaEval();
         // Cross-document numbering replay (issue #404): give source list
         // definitions whose ids the target already uses fresh ids, and
         // rewrite this batch's references to them. All batch transports
