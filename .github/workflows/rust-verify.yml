@@ -55,8 +55,10 @@ jobs:
           set -euo pipefail
           TAG=$(gh release view --repo karlmoriaty/OfficeCTRL --json tagName -q .tagName)
           echo "Checking $TAG"
-          gh release download "$TAG" --repo karlmoriaty/OfficeCTRL \
-            --pattern "${{ matrix.asset }}" --pattern SHA256SUMS --dir dist
+          # All assets: `checksums` demands every file listed in SHA256SUMS, so
+          # this doubles as a release-integrity check (a missing or truncated
+          # asset fails the run, not just a mismatched hash).
+          gh release download "$TAG" --repo karlmoriaty/OfficeCTRL --dir dist
           if [ "$RUNNER_OS" = "Linux" ]; then
             chmod +x "dist/${{ matrix.asset }}"
           fi
