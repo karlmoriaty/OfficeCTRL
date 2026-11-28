@@ -19,7 +19,7 @@
   <a href="https://github.com/karlmoriaty"><img src="https://img.shields.io/badge/author-karlmoriaty-181717?style=flat-square&logo=github&logoColor=white" alt="Author"></a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README_zh.md">中文</a> · <b>日本語</b> · <a href="README_ko.md">한국어</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="README_de.md">Deutsch</a> · <a href="README_fr.md">Français</a> · <a href="README_zh.md">中文</a> · <b>日本語</b> · <a href="README_ko.md">한국어</a></p>
 
 <p align="center"><sub>
 <a href="#loop">ループ</a> ·
