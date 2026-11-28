@@ -1,26 +1,24 @@
 #!/usr/bin/env node
-'use strict';
-
 // Launcher shim. npm links this as the `officectrl` command. It execs the native
 // binary fetched by postinstall, forwarding argv, stdio and the exit code. If
 // the binary is missing (postinstall was skipped or failed offline), it is
 // downloaded lazily on this first run.
 //
-// This lives at the package root, NOT under bin/, on purpose: the repo's root
-// .gitignore ignores `bin/`, which would silently drop a bin/ shim from the
-// published tarball.
+// The compiled output lives in dist/, NOT under bin/, on purpose: the repo's
+// root .gitignore ignores `bin/`, which would silently drop a bin/ shim from
+// the published tarball.
 
-const fs = require('fs');
-const { spawnSync } = require('child_process');
-const installer = require('./lib/install-binary');
+import * as fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { binaryPath, ensureBinary } from './install-binary';
 
-async function main() {
-  let bin = installer.binaryPath();
+async function main(): Promise<void> {
+  let bin = binaryPath();
   if (!fs.existsSync(bin)) {
     try {
-      bin = await installer.ensureBinary();
+      bin = await ensureBinary();
     } catch (err) {
-      process.stderr.write('[officectrl] ' + err.message + '\n');
+      process.stderr.write('[officectrl] ' + (err instanceof Error ? err.message : String(err)) + '\n');
       process.exit(1);
     }
   }
@@ -36,4 +34,4 @@ async function main() {
   process.exit(res.status === null ? 1 : res.status);
 }
 
-main();
+void main();

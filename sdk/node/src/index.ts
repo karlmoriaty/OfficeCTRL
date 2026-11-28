@@ -1,4 +1,3 @@
-'use strict';
 /*
  * officectrl — a thin Node.js shell over officectrl's resident pipe.
  *
@@ -36,12 +35,12 @@
  *   - response  : {"ExitCode","Stdout","Stderr"}
  */
 
-const os = require('os');
-const net = require('net');
-const path = require('path');
-const fs = require('fs');
-const crypto = require('crypto');
-const { spawnSync } = require('child_process');
+import * as os from 'node:os';
+import * as net from 'node:net';
+import * as path from 'node:path';
+import * as fs from 'node:fs';
+import * as crypto from 'node:crypto';
+import { spawnSync, type SpawnSyncOptionsWithStringEncoding, type SpawnSyncReturns } from 'node:child_process';
 
 const IS_WIN = process.platform === 'win32';
 const IS_MAC = process.platform === 'darwin';
@@ -74,21 +73,80 @@ const MISSING_CLI =
   '    # (npm i @officectrl/sdk already pulls @officectrl/officectrl, which bundles the binary)\n' +
   'Already installed elsewhere? pass { binary: "/path/to/officectrl" }.';
 
+/** A single command in officectrl's batch-item shape. */
+export interface BatchItem {
+  command?: string;
+  op?: string;
+  path?: string;
+  parent?: string;
+  type?: string;
+  index?: number | string;
+  after?: string;
+  before?: string;
+  to?: string;
+  selector?: string;
+  props?: Record<string, unknown>;
+  [key: string]: unknown;
+}
+
+/** Parsed result: the JSON envelope (object/array) for --json commands, or raw
+ * text for content commands (view/raw/dump). */
+export type Result = Record<string, unknown> | unknown[] | string;
+
+export interface OpenOptions {
+  /** CLI binary name or absolute path. Default "officectrl". */
+  binary?: string;
+  /** Command-delivery timeout in ms (connect + retries); the reply read blocks. Default 30000. */
+  timeoutMs?: number;
+  /** Actively install/download the CLI if missing (bundled binary, then install.sh). Default true. */
+  autoInstall?: boolean;
+}
+
+export interface BatchOptions {
+  force?: boolean;
+  stopOnError?: boolean;
+  timeoutMs?: number;
+}
+
+interface PipeRequest {
+  Command: string;
+  Args?: Record<string, string>;
+  Props?: Record<string, string>;
+  Json?: boolean;
+}
+
+interface PipeResponse {
+  ExitCode?: number | null;
+  Stdout?: string;
+  Stderr?: string;
+}
+
+interface InstallerPackage {
+  binaryPath(): string;
+  ensureBinary(): Promise<string>;
+}
+
 /**
  * Raised on transport/process failure (could not reach the resident). Business
  * outcomes are NOT exceptions — they live in the returned envelope's `success`
  * field, same as the CLI's exit code.
  */
-class OfficeCtrlError extends Error {
-  constructor(code, msg) {
+export class OfficeCtrlError extends Error {
+  code: number;
+
+  constructor(code: number, msg: string) {
     super(`[exit ${code}] ${msg}`);
     this.name = 'OfficeCtrlError';
     this.code = code;
   }
 }
 
+function errMessage(e: unknown): string {
+  return e instanceof Error ? e.message : String(e);
+}
+
 // ---------------------------------------------------------------- pipe address
-function dotnetTempDir() {
+function dotnetTempDir(): string {
   // Mirror .NET Path.GetTempPath() on Unix exactly: $TMPDIR else /tmp.
   return process.env.TMPDIR || '/tmp';
 }
@@ -105,16 +163,16 @@ function dotnetTempDir() {
 // both sides hash the same thing. Windows only — on Linux/macOS officectrl uses
 // GetFullPath (no symlink resolution), so realpath would diverge there
 // (e.g. /tmp → /private/tmp on macOS).
-function canonicalPath(filePath) {
+function canonicalPath(filePath: string): string {
   const resolved = path.resolve(filePath);
   if (IS_WIN) {
-    try { return fs.realpathSync.native(resolved); } catch (_) { /* not there yet */ }
+    try { return fs.realpathSync.native(resolved); } catch { /* not there yet */ }
   }
   return resolved;
 }
 
 /** [main, ping] pipe addresses for a document path. Exposed for debugging. */
-function pipePaths(filePath) {
+export function pipePaths(filePath: string): [string, string] {
   let full = canonicalPath(filePath);
   if (IS_MAC || IS_WIN) full = full.toUpperCase(); // Linux: case-sensitive, no upper
   const h = crypto.createHash('sha256').update(full, 'utf8').digest('hex').toUpperCase().slice(0, 16);
@@ -125,16 +183,16 @@ function pipePaths(filePath) {
 }
 
 // ---------------------------------------------------------------- transport
-function sleep(ms) {
+function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
 }
 
 // One attempt: bound the CONNECT, then block on the reply (no read timeout) —
 // exactly like officectrl's TrySend (Connect(timeout) + blocking PipeReadLine).
-function sendOnce(sockPath, line, connectTimeoutMs) {
+function sendOnce(sockPath: string, line: Buffer, connectTimeoutMs: number): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     let settled = false;
-    const chunks = [];
+    const chunks: Buffer[] = [];
     const socket = net.createConnection(sockPath);
     const connTimer = setTimeout(() => {
       if (settled) return;
@@ -142,7 +200,7 @@ function sendOnce(sockPath, line, connectTimeoutMs) {
       socket.destroy();
       reject(new Error(`connect timed out after ${connectTimeoutMs}ms`));
     }, connectTimeoutMs);
-    const fail = (err) => {
+    const fail = (err: Error) => {
       if (settled) return;
       settled = true;
       clearTimeout(connTimer);
@@ -153,7 +211,7 @@ function sendOnce(sockPath, line, connectTimeoutMs) {
       clearTimeout(connTimer); // connected: stop bounding; reply read blocks
       socket.write(line);
     });
-    socket.on('data', (d) => {
+    socket.on('data', (d: Buffer) => {
       chunks.push(d);
       // Line protocol: the reply is one '\n'-terminated line.
       if (d.length && d[d.length - 1] === 0x0a) {
@@ -174,7 +232,7 @@ function sendOnce(sockPath, line, connectTimeoutMs) {
   });
 }
 
-function decodeLine(raw) {
+function decodeLine(raw: Buffer): string {
   let text = raw.toString('utf8');
   if (text.charCodeAt(0) === 0xfeff) text = text.slice(1); // strip UTF-8 BOM (unix StreamWriter)
   if (text.charCodeAt(text.length - 1) === 0x0a) text = text.slice(0, -1); // drop the '\n' terminator
@@ -192,9 +250,14 @@ function decodeLine(raw) {
  * `maxRetries` overrides the busy-retry count. Liveness probes (serves) pass 0
  * so a missing/stale pipe fails FAST instead of sleeping through the backoff.
  */
-async function rpc(sockPath, req, connectTimeoutMs = BUSY_CONNECT_TIMEOUT_MS, maxRetries = BUSY_MAX_RETRIES) {
+async function rpc(
+  sockPath: string,
+  req: PipeRequest,
+  connectTimeoutMs = BUSY_CONNECT_TIMEOUT_MS,
+  maxRetries = BUSY_MAX_RETRIES
+): Promise<PipeResponse> {
   const line = Buffer.from(JSON.stringify(req) + '\n', 'utf8');
-  let raw = null;
+  let raw: Buffer | null = null;
   for (let attempt = 0; ; attempt++) {
     try {
       raw = await sendOnce(sockPath, line, connectTimeoutMs);
@@ -205,7 +268,7 @@ async function rpc(sockPath, req, connectTimeoutMs = BUSY_CONNECT_TIMEOUT_MS, ma
         throw new OfficeCtrlError(
           -1,
           'resident is running but the command could not be delivered ' +
-            `(pipe busy or unresponsive); retry, or close and reopen [${e.message}]`
+            `(pipe busy or unresponsive); retry, or close and reopen [${errMessage(e)}]`
         );
       }
       await sleep(50 * (attempt + 1)); // = TrySend's 50*(n+1)ms backoff
@@ -224,29 +287,29 @@ async function rpc(sockPath, req, connectTimeoutMs = BUSY_CONNECT_TIMEOUT_MS, ma
         '(it may have crashed mid-command); retry, or close and reopen'
     );
   }
-  return JSON.parse(text);
+  return JSON.parse(text) as PipeResponse;
 }
 
-function parseEnvelope(resp) {
+function parseEnvelope(resp: PipeResponse): Result {
   // Return the useful payload: the parsed JSON envelope (object/array) if Stdout
   // is JSON, otherwise the raw Stdout text ("" when empty). Accept ONLY
   // object/array — a bare JSON scalar ("42", "true", "null", a quoted string)
   // stays text, or the caller can't tell literal text "42" from the number 42.
-  const out = (resp && resp.Stdout) || '';
-  let v;
+  const out = resp.Stdout || '';
+  let v: unknown;
   try {
     v = JSON.parse(out);
-  } catch (_) {
+  } catch {
     return out;
   }
-  return v !== null && typeof v === 'object' ? v : out;
+  return typeof v === 'object' && v !== null ? (v as Record<string, unknown> | unknown[]) : out;
 }
 
-function strMap(o) {
+function strMap(o: Record<string, unknown>): Record<string, string> {
   // Drop null/undefined values (omit), and stringify the rest — the resident's
   // Args/Props are Dictionary<string,string>. A value set to null means "don't
   // send it", not "send empty string"; pass "" for an explicit empty value.
-  const r = {};
+  const r: Record<string, string> = {};
   for (const k of Object.keys(o)) {
     const v = o[k];
     if (v !== null && v !== undefined) r[k] = String(v);
@@ -254,26 +317,26 @@ function strMap(o) {
   return r;
 }
 
-async function serves(pingPath, fullPath, timeoutMs = 1000) {
+async function serves(pingPath: string, fullPath: string, timeoutMs = 1000): Promise<boolean> {
   // Is a resident alive on `pingPath` AND serving `fullPath`? Probes the
   // always-responsive `-ping` pipe (officectrl's TryConnect): it answers even
   // while the MAIN pipe is busy. Single-shot (maxRetries=0): a probe should fail
   // fast, not sit through the busy-retry backoff.
-  let resp;
+  let resp: PipeResponse;
   try {
     resp = await rpc(pingPath, { Command: '__ping__' }, timeoutMs, 0);
   } catch (e) {
     if (e instanceof OfficeCtrlError) return false;
     throw e;
   }
-  const served = ((resp && resp.Stdout) || '').trim(); // ping echoes the served path
+  const served = (resp.Stdout || '').trim(); // ping echoes the served path
   if (!served) return false;
   const a = path.resolve(served);
   return a === fullPath || ((IS_MAC || IS_WIN) && a.toLowerCase() === fullPath.toLowerCase());
 }
 
 // ---------------------------------------------------------------- binary resolution
-function installDirCandidate(name) {
+function installDirCandidate(name: string): string | null {
   // Where install.sh / install.ps1 drop the binary: ~/.local/bin on macOS/Linux,
   // %LOCALAPPDATA%\OfficeCTRL on Windows. PATH-miss fallback only.
   if (IS_WIN) {
@@ -285,7 +348,7 @@ function installDirCandidate(name) {
   return path.join(os.homedir(), '.local', 'bin', name);
 }
 
-function whichOnPath(name) {
+function whichOnPath(name: string): string | null {
   const dirs = (process.env.PATH || '').split(path.delimiter);
   const cands = IS_WIN ? [name, name + '.exe', name + '.cmd'] : [name];
   for (const dir of dirs) {
@@ -295,7 +358,7 @@ function whichOnPath(name) {
       try {
         fs.accessSync(p, fs.constants.X_OK);
         return p;
-      } catch (_) {
+      } catch {
         /* keep looking */
       }
     }
@@ -303,21 +366,30 @@ function whichOnPath(name) {
   return null;
 }
 
-function bundledBinary() {
+function loadInstaller(): InstallerPackage | null {
+  try {
+    return require('@officectrl/officectrl') as InstallerPackage;
+  } catch {
+    return null;
+  }
+}
+
+function bundledBinary(): string | null {
   // If the @officectrl/officectrl installer package is installed (it is a
   // dependency), prefer its vendored, auto-updating binary. Returns the path if
   // it is present on disk, else null. require is wrapped so the SDK still works
   // as a pure thin client when the dependency was omitted.
   try {
-    const cli = require('@officectrl/officectrl');
+    const cli = loadInstaller();
+    if (!cli) return null;
     const p = cli.binaryPath();
     return fs.existsSync(p) ? p : null;
-  } catch (_) {
+  } catch {
     return null;
   }
 }
 
-function resolveBinary(binary) {
+function resolveBinary(binary: string): string {
   // Order: explicit path (has a separator) is trusted as-is; then the bundled
   // installer-package binary; then PATH; then the official installer's known
   // location. Idempotent — an already-resolved absolute path passes through.
@@ -333,14 +405,14 @@ function resolveBinary(binary) {
     try {
       fs.accessSync(cand, fs.constants.X_OK);
       return cand;
-    } catch (_) {
+    } catch {
       /* fall through */
     }
   }
   return binary; // give up; runCli raises the helpful error
 }
 
-async function ensureCliBinary(binary, autoInstall) {
+async function ensureCliBinary(binary: string, autoInstall: boolean): Promise<string> {
   // Async binary resolution for the entry points (open/create), able to ACTIVELY
   // provision a missing CLI. Order: explicit path is trusted as-is; then the
   // bundled installer package (download its binary if not yet present — this is
@@ -355,12 +427,15 @@ async function ensureCliBinary(binary, autoInstall) {
   // installer's known location. Probing — not mere file existence — means a
   // present-but-broken binary is skipped, and a working officectrl is never
   // shadowed by a needless install.
-  const candidates = [];
+  const candidates: string[] = [];
   if (binary === 'officectrl') {
     try {
-      const p = require('@officectrl/officectrl').binaryPath();
-      if (fs.existsSync(p)) candidates.push(p);
-    } catch (_) { /* dependency absent */ }
+      const cli = loadInstaller();
+      if (cli) {
+        const p = cli.binaryPath();
+        if (fs.existsSync(p)) candidates.push(p);
+      }
+    } catch { /* dependency absent */ }
   }
   const onPath = whichOnPath(binary);
   if (onPath) candidates.push(onPath);
@@ -375,11 +450,13 @@ async function ensureCliBinary(binary, autoInstall) {
   if (autoInstall && binary === 'officectrl') {
     process.stderr.write('[officectrl] CLI not found — installing from GitHub …\n');
     try {
-      const cli = require('@officectrl/officectrl');
-      await cli.ensureBinary(); // bundled package's own signed download
-      const p = cli.binaryPath();
-      if (probeVersion(p)) return p;
-    } catch (_) { /* fall through to the official installer */ }
+      const cli = loadInstaller();
+      if (cli) {
+        await cli.ensureBinary(); // bundled package's own signed download
+        const p = cli.binaryPath();
+        if (probeVersion(p)) return p;
+      }
+    } catch { /* fall through to the official installer */ }
     install(); // install.sh (unix) / install.ps1 (Windows)
     const after = installDirCandidate('officectrl');
     if (after && probeVersion(after)) return after;
@@ -396,14 +473,18 @@ async function ensureCliBinary(binary, autoInstall) {
 // there is no command-line escape for %, a documented cmd.exe limitation). This
 // matters because the binary path / args may be untrusted when the SDK is driven
 // by a server. cmd /s strips the outer wrapper, leaving these per-token quotes.
-function quoteForCmd(s) {
+function quoteForCmd(s: string): string {
   return `"${String(s).replace(/"/g, '""')}"`;
 }
 
-function spawnCli(binary, argv, extraOpts) {
+function spawnCli(
+  binary: string,
+  argv: string[],
+  extraOpts: Omit<SpawnSyncOptionsWithStringEncoding, 'encoding'> = {}
+): SpawnSyncReturns<string> {
   let cmd = binary;
   let args = argv;
-  const opts = { encoding: 'utf8', ...extraOpts };
+  const opts: SpawnSyncOptionsWithStringEncoding = { encoding: 'utf8', ...extraOpts };
   if (IS_WIN && /\.(cmd|bat)$/i.test(binary)) {
     // Node refuses to spawn a .cmd/.bat directly without a shell since
     // CVE-2024-27980 (raises EINVAL). Run it through cmd.exe ourselves,
@@ -419,9 +500,9 @@ function spawnCli(binary, argv, extraOpts) {
   return spawnSync(cmd, args, opts);
 }
 
-function runCli(binary, argv) {
+function runCli(binary: string, argv: string[]): SpawnSyncReturns<string> {
   const r = spawnCli(binary, argv);
-  if (r.error && r.error.code === 'ENOENT') {
+  if (r.error && (r.error as NodeJS.ErrnoException).code === 'ENOENT') {
     throw new OfficeCtrlError(127, MISSING_CLI.replace('{bin}', JSON.stringify(binary)));
   }
   if (r.error) throw new OfficeCtrlError(-1, r.error.message);
@@ -433,14 +514,22 @@ function runCli(binary, argv) {
 // file (wrong arch, stale/again-renamed shim, corrupt download) must not be
 // used, and conversely a working officectrl on PATH must not be shadowed by a
 // needless auto-install. Output is discarded.
-function probeVersion(binPath) {
+function probeVersion(binPath: string): boolean {
   const r = spawnCli(binPath, ['--version'], { stdio: ['ignore', 'ignore', 'ignore'] });
   return !r.error && r.status === 0;
 }
 
 // ---------------------------------------------------------------- the shell
-class Document {
-  constructor(filePath, binary = 'officectrl', timeoutMs = 30000) {
+/** A live handle to a resident serving one document. */
+export class Document {
+  readonly path: string;
+  private bin: string;
+  private timeout: number;
+  private _main: string;
+  private _ping: string;
+  private _restarting: Promise<void> | null;
+
+  constructor(filePath: string, binary = 'officectrl', timeoutMs = 30000) {
     // Canonical (Windows 8.3-expanded) so the pipe name AND the serves() path
     // comparison both match what the resident reports.
     this.path = canonicalPath(filePath);
@@ -452,7 +541,8 @@ class Document {
     this._restarting = null; // in-flight dead-resident restart (serializes callers)
   }
 
-  async _start() {
+  /** @internal */
+  async _start(): Promise<void> {
     // Reuse a resident already serving this file (no spawn). serves() is a real
     // liveness probe (ping + path match), so a stale/dead socket falls through
     // to `officectrl open`, which replaces it via TryConnect.
@@ -461,8 +551,14 @@ class Document {
     if (r.status !== 0) throw new OfficeCtrlError(r.status == null ? -1 : r.status, r.stderr || r.stdout);
   }
 
-  async _cmd(command, args, props, asJson = true, timeoutMs) {
-    const req = { Command: command, Json: asJson };
+  private async _cmd(
+    command: string,
+    args: Record<string, unknown> | undefined,
+    props: Record<string, unknown> | undefined,
+    asJson = true,
+    timeoutMs?: number
+  ): Promise<PipeResponse> {
+    const req: PipeRequest = { Command: command, Json: asJson };
     if (args) req.Args = strMap(args);
     if (props !== null && props !== undefined) req.Props = strMap(props);
     const t = timeoutMs == null ? this.timeout : timeoutMs;
@@ -499,10 +595,10 @@ class Document {
    * every other key is forwarded verbatim as a command argument. asJson=false
    * requests plain-text output (view/raw/dump), mirroring the CLI's --json.
    */
-  async send(item, asJson = true, timeoutMs) {
+  async send(item: BatchItem, asJson = true, timeoutMs?: number): Promise<Result> {
     const command = item.command || item.op;
     if (!command) throw new OfficeCtrlError(-1, "send(item): item needs a 'command' (or 'op') key");
-    const args = {};
+    const args: Record<string, unknown> = {};
     for (const k of Object.keys(item)) {
       if (k !== 'command' && k !== 'op' && k !== 'props') args[k] = item[k];
     }
@@ -513,15 +609,16 @@ class Document {
    * Forward officectrl's `batch`: apply a LIST of the same item objects as send()
    * in ONE round-trip — the fast path for many writes.
    */
-  async batch(items, { force = true, stopOnError = false, timeoutMs } = {}) {
-    const args = { batchJson: JSON.stringify(items), force, stopOnError };
+  async batch(items: BatchItem[], { force = true, stopOnError = false, timeoutMs }: BatchOptions = {}): Promise<Result> {
+    const args: Record<string, unknown> = { batchJson: JSON.stringify(items), force, stopOnError };
     return parseEnvelope(await this._cmd('batch', args, undefined, true, timeoutMs));
   }
 
   // Best-effort idle-timeout upgrade over the always-responsive ping pipe.
   // Mirrors ResidentClient.SendSetIdleTimeout: a failure is non-fatal — the
   // resident keeps its original idle schedule. Single-shot (maxRetries=0).
-  async _setIdleTimeout(seconds) {
+  /** @internal */
+  async _setIdleTimeout(seconds: number): Promise<void> {
     try {
       await rpc(this._ping, { Command: '__set-idle-timeout__', Args: { seconds: String(seconds) } }, this.timeout, 0);
     } catch (e) {
@@ -530,7 +627,7 @@ class Document {
   }
 
   /** True iff a resident is alive AND serving this file (probes the -ping pipe). */
-  async alive(timeoutMs = 1000) {
+  async alive(timeoutMs = 1000): Promise<boolean> {
     return serves(this._ping, this.path, timeoutMs);
   }
 
@@ -540,7 +637,7 @@ class Document {
    * shutting down, so a missing/empty ack still means "closed"; a real shutdown
    * error is a non-empty response and surfaces through the return value.
    */
-  async close() {
+  async close(): Promise<Result> {
     try {
       return parseEnvelope(await rpc(this._ping, { Command: '__close__' }, this.timeout));
     } catch (e) {
@@ -553,7 +650,7 @@ class Document {
     }
   }
 
-  async [Symbol.asyncDispose]() {
+  async [Symbol.asyncDispose](): Promise<void> {
     await this.close();
   }
 }
@@ -567,7 +664,11 @@ class Document {
  * binds to THAT resident (no second spawn). Inherits officectrl's semantics —
  * file_locked (close it first) / file_exists (pass '--force').
  */
-async function create(filePath, args = [], { binary = 'officectrl', timeoutMs = 30000, autoInstall = true } = {}) {
+export async function create(
+  filePath: string,
+  args: string[] = [],
+  { binary = 'officectrl', timeoutMs = 30000, autoInstall = true }: OpenOptions = {}
+): Promise<Document> {
   const full = path.resolve(filePath);
   const bin = await ensureCliBinary(binary, autoInstall);
   const r = runCli(bin, ['create', full, ...args]);
@@ -588,7 +689,10 @@ async function create(filePath, args = [], { binary = 'officectrl', timeoutMs = 
  * the command retried once; an ALIVE-but-busy pipe raises OfficeCtrlError (retry,
  * or close() and reopen).
  */
-async function open(filePath, { binary = 'officectrl', timeoutMs = 30000, autoInstall = true } = {}) {
+export async function open(
+  filePath: string,
+  { binary = 'officectrl', timeoutMs = 30000, autoInstall = true }: OpenOptions = {}
+): Promise<Document> {
   const bin = await ensureCliBinary(binary, autoInstall);
   const doc = new Document(filePath, bin, timeoutMs);
   await doc._start();
@@ -608,7 +712,7 @@ async function open(filePath, { binary = 'officectrl', timeoutMs = 30000, autoIn
  * is only needed for a standalone (~/.local/bin or %LOCALAPPDATA%\OfficeCTRL)
  * install.
  */
-function install() {
+export function install(): void {
   if (IS_WIN) {
     process.stderr.write(`Installing officectrl via ${INSTALL_PS1_URL} ...\n`);
     // Fetch the script, then run it.
@@ -635,5 +739,3 @@ function install() {
     );
   }
 }
-
-module.exports = { open, create, install, Document, OfficeCtrlError, pipePaths };

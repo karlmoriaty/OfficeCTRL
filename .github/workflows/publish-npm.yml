@@ -50,6 +50,16 @@ jobs:
         # ("Cannot find module 'sigstore'" in libnpmpublish). Unpin once fixed.
         run: npm install -g npm@11
 
+      - name: Install deps and build
+        working-directory: npm
+        env:
+          # The wrapper's own postinstall downloads the binary; publishing only
+          # needs the compiled shim, so skip both the scripts and that download.
+          OFFICECTRL_SKIP_BINARY_DOWNLOAD: '1'
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+
       - name: Resolve version
         id: ver
         run: |

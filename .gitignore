@@ -9,6 +9,8 @@ publish/
 
 # Node
 node_modules/
+dist/
+vendor/
 
 # Local scratch / editor state
 .tmp/

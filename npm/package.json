@@ -24,19 +24,25 @@
     "cli"
   ],
   "bin": {
-    "officectrl": "officectrl.js"
+    "officectrl": "dist/officectrl.js"
   },
-  "main": "lib/install-binary.js",
+  "main": "dist/install-binary.js",
+  "types": "dist/install-binary.d.ts",
   "exports": {
-    ".": "./lib/install-binary.js"
+    ".": {
+      "types": "./dist/install-binary.d.ts",
+      "require": "./dist/install-binary.js",
+      "default": "./dist/install-binary.js"
+    }
   },
   "scripts": {
-    "postinstall": "node install.js"
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build",
+    "postinstall": "node dist/install.js"
   },
   "files": [
-    "officectrl.js",
-    "lib/install-binary.js",
-    "install.js",
+    "dist",
     "README.md"
   ],
   "os": [
@@ -49,5 +55,9 @@
   ],
   "engines": {
     "node": ">=14"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "typescript": "^5.9.0"
   }
 }

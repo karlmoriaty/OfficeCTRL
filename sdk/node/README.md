@@ -65,7 +65,7 @@ specific officectrl; `autoInstall: false` to disable provisioning a missing CLI.
 
 ## Errors vs business outcomes
 
-Transport/process failures throw `officectrlError`. Business outcomes are **not**
+Transport/process failures throw `OfficeCtrlError`. Business outcomes are **not**
 exceptions — they live in the returned envelope's `success` field, exactly like
 the CLI's exit code. Check `result.success` yourself.
 
@@ -82,7 +82,14 @@ await d.send(/* ... */); // no close()
 ```
 
 A dead resident is transparently restarted and the command retried once. An
-alive-but-busy pipe raises `officectrlError` (retry, or `close()` and reopen) —
+alive-but-busy pipe raises `OfficeCtrlError` (retry, or `close()` and reopen) —
 the SDK never bypasses a live resident, which would race its save.
+
+## Development
+
+Sources are TypeScript under `src/`; `npm run build` emits `dist/` (JS plus
+`.d.ts`), and `dist/` is what gets published. `npm run smoke` does an end-to-end
+round-trip (provisioning the CLI on first use), `npm run demo` walks through a
+small create/write/read session.
 
 Licensed under Apache-2.0.

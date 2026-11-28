@@ -51,6 +51,12 @@ jobs:
       - name: Upgrade npm (trusted publishing + provenance need >= 11.5.1)
         run: npm install -g npm@latest
 
+      - name: Install deps and build
+        working-directory: sdk/node
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+
       - name: Set package name and check if already published
         id: ver
         working-directory: sdk/node

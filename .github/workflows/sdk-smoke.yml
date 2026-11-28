@@ -1,10 +1,10 @@
 name: SDK smoke
 
 # End-to-end smoke for both SDKs on Unix and Windows. The runners have no officectrl
-# on PATH, so create() exercises the FULL auto-install path — install.sh on
+# on PATH, and `npm ci --ignore-scripts` keeps the bundled dependency's vendor/
+# empty, so create() exercises the FULL auto-install path — install.sh on
 # unix, install.ps1 (irm | iex via PowerShell) on Windows — then a real pipe
-# round-trip. This is the only place the Windows installer path is exercised, and
-# it runs against the SDK source directly (no bundled dependency installed), so
+# round-trip. This is the only place the Windows installer path is exercised, so
 # the install.sh/install.ps1 fallback is what gets tested.
 
 on:
@@ -43,8 +43,14 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Build Node SDK
+        working-directory: sdk/node
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+
       - name: Node SDK auto-install + round-trip
-        run: node sdk/node/smoke.js
+        run: node sdk/node/dist/smoke.js
 
       - name: Python SDK auto-install + round-trip
         run: python sdk/python/smoke.py

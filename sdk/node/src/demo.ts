@@ -1,11 +1,10 @@
-'use strict';
 // Minimal end-to-end demo: create a workbook, set + read a cell, close.
 //   node demo.js [path.xlsx]
-const os = require('os');
-const path = require('path');
-const oc = require('./index.js');
+import * as os from 'node:os';
+import * as path from 'node:path';
+import * as oc from './index';
 
-async function main() {
+async function main(): Promise<void> {
   const file = process.argv[2] || path.join(os.tmpdir(), `officectrl-demo-${process.pid}.xlsx`);
 
   // create() makes the file and binds to the resident it auto-starts.
@@ -32,7 +31,7 @@ async function main() {
   console.log('wrote', file);
 }
 
-main().catch((e) => {
+main().catch((e: unknown) => {
   console.error(e);
   process.exit(1);
 });

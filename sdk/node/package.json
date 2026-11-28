@@ -25,17 +25,35 @@
     "ooxml",
     "sdk"
   ],
-  "main": "index.js",
-  "types": "index.d.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
   "files": [
-    "index.js",
-    "index.d.ts",
+    "dist/index.js",
+    "dist/index.d.ts",
     "README.md"
   ],
   "engines": {
     "node": ">=18"
   },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build",
+    "smoke": "node dist/smoke.js",
+    "demo": "node dist/demo.js"
+  },
   "dependencies": {
     "@officectrl/officectrl": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "^5.9.0"
   }
 }
