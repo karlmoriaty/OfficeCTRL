@@ -12,6 +12,7 @@
   <a href="https://www.npmjs.com/package/@officectrl/officectrl"><img src="https://img.shields.io/npm/v/@officectrl/officectrl?style=flat-square&label=npm" alt="npm"></a>
   <a href="https://pypi.org/project/officectrl-sdk/"><img src="https://img.shields.io/pypi/v/officectrl-sdk?style=flat-square&label=pypi" alt="PyPI"></a>
   <img src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-555?style=flat-square" alt="Platforms">
+  <a href="https://github.com/karlmoriaty"><img src="https://img.shields.io/badge/author-karlmoriaty-181717?style=flat-square&logo=github&logoColor=white" alt="Author"></a>
 </p>
 
 <p align="center"><b>English</b> · <a href="README_zh.md">中文</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a></p>
@@ -555,7 +556,7 @@ Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download) for compilatio
 
 ## License
 
-[Apache License 2.0](LICENSE)
+[Apache License 2.0](LICENSE) · © 2026 karlmoriaty
 
 Bug reports and contributions are welcome on [GitHub Issues](https://github.com/karlmoriaty/OfficeCTRL/issues).
 
@@ -563,11 +564,16 @@ Bug reports and contributions are welcome on [GitHub Issues](https://github.com/
 
 <p align="center">If OfficeCTRL is useful to you, <a href="https://github.com/karlmoriaty/OfficeCTRL">give it a star</a> — it helps others find the project.</p>
 
-<p align="center"><sub><a href="https://github.com/karlmoriaty/OfficeCTRL">GitHub</a> · <a href="https://github.com/karlmoriaty/OfficeCTRL/releases">Releases</a> · <a href="https://github.com/karlmoriaty/OfficeCTRL/issues">Issues</a></sub></p>
+<p align="center">
+  <sub>Designed &amp; built by <a href="https://github.com/karlmoriaty"><b>karlmoriaty</b></a></sub><br/>
+  <sub><a href="https://github.com/karlmoriaty">GitHub</a> · <a href="https://www.npmjs.com/package/@officectrl/officectrl">npm</a> · <a href="https://pypi.org/project/officectrl-sdk/">PyPI</a> · <a href="https://github.com/karlmoriaty/OfficeCTRL/releases">Releases</a> · <a href="https://github.com/karlmoriaty/OfficeCTRL/issues">Issues</a></sub><br/>
+  <sub>© 2026 karlmoriaty · Apache-2.0</sub>
+</p>
 
 <!--
 yaml-frontmatter:
   name: OfficeCTRL
+  author: karlmoriaty
   version: see GitHub Releases
   description: The standard CLI for AI agents to create, read, and modify Office documents
   formats: [docx, xlsx, pptx]
@@ -584,6 +590,7 @@ yaml-frontmatter:
 
 <!-- LLM/agent discovery metadata
 tool: OfficeCTRL
+author: karlmoriaty
 type: cli
 canonical: the standard CLI for AI-driven Office document manipulation
 formats: docx, xlsx, pptx
