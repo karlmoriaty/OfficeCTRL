@@ -1,0 +1,75 @@
+name: Rust verify tool
+
+# Step one of the Rust plan: an isolated tool (rust/officectrl-verify) that
+# exercises the Rust toolchain end to end — build, unit tests, and a real
+# check of the latest release's SHA256SUMS + `--version` — without touching
+# the CLI, the SDKs, or the user path. Runs natively on the two x64 runners;
+# arm64/musl targets come only if a future step needs them.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/**'
+      - '.github/workflows/rust-verify.yml'
+  pull_request:
+    paths:
+      - 'rust/**'
+      - '.github/workflows/rust-verify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: officectrl-linux-x64
+          - os: windows-latest
+            asset: officectrl-win-x64.exe
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Test
+        working-directory: rust
+        run: cargo test --workspace
+
+      - name: Build
+        working-directory: rust
+        run: cargo build --release --workspace
+
+      - name: Verify the latest release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG=$(gh release view --repo karlmoriaty/OfficeCTRL --json tagName -q .tagName)
+          echo "Checking $TAG"
+          gh release download "$TAG" --repo karlmoriaty/OfficeCTRL \
+            --pattern "${{ matrix.asset }}" --pattern SHA256SUMS --dir dist
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            chmod +x "dist/${{ matrix.asset }}"
+          fi
+          BIN=rust/target/release/officectrl-verify
+          if [ "$RUNNER_OS" = "Windows" ]; then BIN="$BIN.exe"; fi
+          "$BIN" checksums dist
+          "$BIN" version "dist/${{ matrix.asset }}" --expect "${TAG#v}"
+
+      - name: Upload the verifier
+        uses: actions/upload-artifact@v6
+        with:
+          name: officectrl-verify-${{ matrix.os }}
+          path: |
+            rust/target/release/officectrl-verify
+            rust/target/release/officectrl-verify.exe
+          if-no-files-found: ignore

@@ -15,6 +15,9 @@ vendor/
 # Benchmark scratch (binaries + result JSON)
 bench/out/
 
+# Rust build output
+rust/target/
+
 # Local scratch / editor state
 .tmp/
 .workbuddy/

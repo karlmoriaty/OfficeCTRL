@@ -1,0 +1,8 @@
+[package]
+name = "officectrl-verify"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Checksum and version verifier for OfficeCTRL release assets"
+
+[dependencies]
