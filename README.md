@@ -2,8 +2,12 @@
 
 <p align="center">
   <b>The Office suite built for AI agents.</b><br/>
-  Create, read, and edit Word, Excel, and PowerPoint from one self-contained binary —
+  Create, read, and edit Word, Excel, and PowerPoint from one self-contained binary —<br/>
   deterministic JSON, a built-in renderer, and no Microsoft Office required.
+</p>
+
+<p align="center">
+  <b>1 binary</b> &nbsp;·&nbsp; <b>3 formats</b> &nbsp;·&nbsp; <b>350+ functions</b> &nbsp;·&nbsp; <b>0 dependencies</b> &nbsp;·&nbsp; <b>JSON everywhere</b>
 </p>
 
 <p align="center">
@@ -18,10 +22,12 @@
 <p align="center"><b>English</b> · <a href="README_zh.md">中文</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a></p>
 
 <p align="center"><sub>
+<a href="#the-loop">The loop</a> ·
 <a href="#quick-start">Quick start</a> ·
+<a href="#what-makes-it-different">Why it's different</a> ·
+<a href="#core-capabilities">Capabilities</a> ·
 <a href="#showcase">Showcase</a> ·
 <a href="#for-ai-agents">AI agents</a> ·
-<a href="#core-capabilities">Capabilities</a> ·
 <a href="#sdks">SDKs</a> ·
 <a href="#command-reference">Commands</a> ·
 <a href="#installation">Install</a>
@@ -31,7 +37,17 @@
 
 OfficeCTRL gives any AI agent full control of `.docx`, `.xlsx`, and `.pptx` — from a chat, a script, or another program. One open-source binary (Apache-2.0) that runs headless on Linux and Windows, needs no Microsoft Office, and answers every command with deterministic JSON.
 
-What sets it apart is that **the agent can see**. A built-in, high-fidelity rendering engine turns documents into HTML and PNG, so an agent can look at its own output, spot an overflowing title or an overlapping shape, and fix it — closing the *render → look → fix* loop without a human in between.
+> **What sets it apart is that the agent can see.** A built-in, high-fidelity rendering engine turns documents into HTML and PNG, so an agent can look at its own output, spot an overflowing title or an overlapping shape, and fix it — closing the *render → look → fix* loop without a human in between.
+
+## The loop
+
+```text
+agent ──writes JSON──▶ OfficeCTRL ──renders──▶ HTML / PNG
+  ▲                    (1 binary)                  │
+  └────────── sees the result, fixes, retries ─────┘
+```
+
+Every other Office library hands the agent a blind API. OfficeCTRL gives it eyes: `view html`, `view screenshot`, and `watch` render the real layout, so mistakes get caught by the agent itself — in CI, in Docker, on a server with no display.
 
 ## Quick start
 
@@ -55,147 +71,46 @@ officectrl add deck.pptx / --type slide --prop title="Hello, World!"
 
 That's the whole loop. Every `add`, `set`, or `remove` refreshes the preview in real time, so the browser becomes your feedback surface.
 
-## Showcase
-
-Every document below was created entirely by AI agents through OfficeCTRL — no templates, no manual editing.
-
-<p align="center"><strong>PowerPoint</strong></p>
+## What makes it different
 
 <table>
 <tr>
-<td width="33%"><img src="assets/designwhatmovesyou.gif" alt="OfficeCTRL design presentation (PowerPoint)"></td>
-<td width="33%"><img src="assets/horizon.gif" alt="OfficeCTRL business presentation (PowerPoint)"></td>
-<td width="33%"><img src="assets/efforless.gif" alt="OfficeCTRL tech presentation (PowerPoint)"></td>
+<td width="33%" valign="top">
+<br/>
+<b>It can see</b><br/><br/>
+A built-in HTML / PNG renderer lets the agent inspect its own output and fix overflowing titles or overlapping shapes — headless, anywhere.<br/><br/>
+</td>
+<td width="33%" valign="top">
+<br/>
+<b>Deterministic JSON</b><br/><br/>
+Every command speaks the same stable schema with structured error codes. No regex-scraped logs, no screen parsing.<br/><br/>
+</td>
+<td width="33%" valign="top">
+<br/>
+<b>Path-based addressing</b><br/><br/>
+Every element has a stable path like <code>/slide[1]/shape[2]</code>. Agents navigate documents like a DOM — no XML namespaces.<br/><br/>
+</td>
 </tr>
 <tr>
-<td width="33%"><img src="assets/blackhole.gif" alt="OfficeCTRL space presentation (PowerPoint)"></td>
-<td width="33%"><img src="assets/first-ppt-aionui.gif" alt="OfficeCTRL gaming presentation (PowerPoint)"></td>
-<td width="33%"><img src="assets/shiba.gif" alt="OfficeCTRL creative presentation (PowerPoint)"></td>
+<td width="33%" valign="top">
+<br/>
+<b>Formulas that evaluate</b><br/><br/>
+350+ Excel functions run on write and pivot tables are aggregated on disk. Read final values with no Office round-trip.<br/><br/>
+</td>
+<td width="33%" valign="top">
+<br/>
+<b>Design once, fill many</b><br/><br/>
+<code>merge</code> replaces <code>{{placeholders}}</code> from JSON, so production code fills N reports from one designed layout.<br/><br/>
+</td>
+<td width="33%" valign="top">
+<br/>
+<b>One self-contained binary</b><br/><br/>
+The .NET runtime is embedded. No Office, no Python, no COM — just download, run, and call it from any language.<br/><br/>
+</td>
 </tr>
 </table>
 
-<details>
-<summary><strong>More examples — Word documents and Excel spreadsheets</strong></summary>
-
-<br/>
-
-<p align="center"><strong>Word</strong></p>
-
-<table>
-<tr>
-<td width="33%"><img src="assets/showcase/word1.gif" alt="OfficeCTRL academic paper (Word)"></td>
-<td width="33%"><img src="assets/showcase/word2.gif" alt="OfficeCTRL project proposal (Word)"></td>
-<td width="33%"><img src="assets/showcase/word3.gif" alt="OfficeCTRL annual report (Word)"></td>
-</tr>
-</table>
-
-<p align="center"><strong>Excel</strong></p>
-
-<table>
-<tr>
-<td width="33%"><img src="assets/showcase/excel1.gif" alt="OfficeCTRL budget tracker (Excel)"></td>
-<td width="33%"><img src="assets/showcase/excel2.gif" alt="OfficeCTRL gradebook (Excel)"></td>
-<td width="33%"><img src="assets/showcase/excel3.gif" alt="OfficeCTRL sales dashboard (Excel)"></td>
-</tr>
-</table>
-
-</details>
-
-## For AI agents
-
-Three ways to wire OfficeCTRL into an agent:
-
-| Approach | How |
-|----------|-----|
-| **Auto-install everything** | `officectrl install` — puts the binary on `PATH`, installs `SKILL.md` into every detected agent (Claude Code, Cursor, Windsurf, GitHub Copilot, Codex, and more), and can register the MCP server |
-| **Feed the skill file** | `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.md` — paste it into any agent's context |
-| **MCP server** | `officectrl mcp claude` · `cursor` · `vscode` · `lmstudio` · `opencode` — all document operations exposed over JSON-RPC, no shell access needed. `officectrl mcp list` shows registrations |
-
-<details>
-<summary>Manual skill install (if auto-detection misses your setup)</summary>
-
-<br/>
-
-```bash
-# Drop the skill file into Claude Code's skills directory
-curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.md \
-  -o ~/.claude/skills/OfficeCTRL.md
-```
-
-For other agents, include the contents of `SKILL.md` in the system prompt or tool description.
-
-</details>
-
-### Why agents thrive on it
-
-| Design choice | Why it matters |
-|---------------|----------------|
-| **Deterministic JSON** | Every command supports `--json` with stable schemas — no regex scraping, no log parsing |
-| **Path-based addressing** | Every element has a stable path (`/slide[1]/shape[2]`); agents navigate without touching XML namespaces (1-based indexes, element local names — not XPath) |
-| **Progressive complexity** | Start with read-only views (L1), escalate to DOM operations (L2), fall back to raw XML (L3) only when needed |
-| **Self-healing errors** | `validate`, `view issues`, and structured error codes (`not_found`, `invalid_value`, `unsupported_property`, …) return suggestions and valid ranges so the agent corrects itself |
-| **Eyes** | `view html`, `view screenshot`, and `watch` render natively — the agent sees its output and fixes layout, even in CI, Docker, or a headless server |
-| **Computed values** | 350+ Excel functions evaluate on write; pivot tables are aggregated on disk — agents read final values with no Office round-trip |
-| **Design once, fill many** | `merge` replaces `{{key}}` placeholders from JSON, so production code fills N reports cheaply instead of regenerating layouts |
-| **Learn from samples** | `dump` turns any existing document into replayable batch JSON; agents imitate human-authored layouts from a structured spec |
-
-### JSON contract
-
-<details>
-<summary>Response shapes, error codes, and exit codes</summary>
-
-<br/>
-
-**Single element** (`get --json`):
-
-```json
-{"tag": "shape", "path": "/slide[1]/shape[1]", "attributes": {"name": "TextBox 1", "text": "Hello"}}
-```
-
-**List of elements** (`query --json`):
-
-```json
-[
-  {"tag": "paragraph", "path": "/body/p[1]", "attributes": {"style": "Heading1", "text": "Title"}},
-  {"tag": "paragraph", "path": "/body/p[5]", "attributes": {"style": "Heading1", "text": "Summary"}}
-]
-```
-
-**Errors** — non-zero exit with an actionable envelope:
-
-```json
-{
-  "success": false,
-  "error": {
-    "error": "Slide 50 not found (total: 8)",
-    "code": "not_found",
-    "suggestion": "Valid Slide index range: 1-8"
-  }
-}
-```
-
-Error codes: `not_found`, `invalid_value`, `unsupported_property`, `invalid_path`, `unsupported_type`, `missing_property`, `file_not_found`, `file_locked`, `invalid_selector`. Misspelled properties are auto-corrected with the closest match.
-
-**Mutations** (`set`, `add`, `remove`, `move`, `create` with `--json`):
-
-```json
-{"success": true, "path": "/slide[1]/shape[1]"}
-```
-
-| Exit code | Meaning |
-|-----------|---------|
-| `0` | The operation landed |
-| `1` | It did not — the envelope carries `error` |
-| `2` | It ran with caveats: some property was dropped or a warning was raised. `success` may be `true`; read `success` / `warnings[]`, not the exit code alone |
-
-**Recovery loop** — the agent inspects valid children and retries:
-
-```bash
-officectrl get report.docx /body/p[99] --json   # → not_found + suggestion
-officectrl get report.docx /body --depth 1 --json  # → available children
-```
-
-</details>
+Everything below is a detail of these six ideas.
 
 ## Core capabilities
 
@@ -344,6 +259,153 @@ Full [i18n & RTL support](docs/i18n.md) (per-script font slots, per-script BCP-4
 <br/>
 
 [Slides](docs/reference/pptx.md) (header/footer/date/slidenum toggles, hidden), [shapes](docs/reference/pptx.md) (pattern fill, blur effect, hyperlink tooltip + slide-jump links, **highlight color** on runs, `slideMaster`/`slideLayout` typed add/set/remove, arrow alias, effective.X + effective.X.src), [images](docs/reference/pptx.md) (PNG/JPG/GIF/SVG, fill modes: stretch/contain/cover/tile, brightness/contrast/glow/shadow, rotation, link + tooltip), [tables](docs/reference/pptx.md) (built-in PowerPoint style catalogue, virtual `/col[C]` get + swap/copyFrom, row/col Move/CopyFrom, fill/background alias), [charts](docs/reference/pptx.md) (pieOfPie, barOfPie, per-attr axisLine/gridline setters, series add/remove with theme palette, `anchor=x,y,w,h` shorthand), [animations](docs/reference/pptx.md) (15 emphasis + 16 exit template-backed presets, multi-effect chains, motion-path presets, repeat/restart/autoReverse, chart animations + `chartBuild`), [transitions](docs/reference/pptx.md) (morph + p14 + 12 p15 PowerPoint 2013+ presets), [3D models (.glb)](docs/reference/pptx.md) (combined `rotation=ax,ay,az`), [slide zoom](docs/reference/pptx.md), [equations](docs/reference/pptx.md) (LaTeX input), [diagrams](docs/diagram.md) (mermaid flowchart / sequence → native editable shapes, or any mermaid type as a full-fidelity PNG), [themes](docs/reference/pptx.md), [connectors](docs/reference/pptx.md) (`from`/`to` accept a full `/slide[N]/shape[@name=Foo]` path), [video/audio](docs/reference/pptx.md) (loop, autoStart), [groups](docs/reference/pptx.md) (link + tooltip; Get/Query/Add/Remove all descend into groups), [notes](docs/reference/pptx.md) (RTL, lang), [comments](docs/reference/pptx.md) (RTL, legacy + modern p188 threaded round-trip), SmartArt (round-trip via add-part + raw-set), [OLE objects](docs/reference/pptx.md), [placeholders](docs/reference/pptx.md) (add/set by phType).
+
+</details>
+
+---
+
+<a name="showcase"></a>
+
+<h2 align="center">Showcase</h2>
+
+<p align="center">Every document below was created entirely by AI agents through OfficeCTRL —<br/>
+no templates, no manual editing.</p>
+
+<p align="center"><b>PowerPoint</b></p>
+
+<table>
+<tr>
+<td width="33%"><img src="assets/designwhatmovesyou.gif" alt="OfficeCTRL design presentation (PowerPoint)"></td>
+<td width="33%"><img src="assets/horizon.gif" alt="OfficeCTRL business presentation (PowerPoint)"></td>
+<td width="33%"><img src="assets/efforless.gif" alt="OfficeCTRL tech presentation (PowerPoint)"></td>
+</tr>
+<tr>
+<td width="33%"><img src="assets/blackhole.gif" alt="OfficeCTRL space presentation (PowerPoint)"></td>
+<td width="33%"><img src="assets/first-ppt-aionui.gif" alt="OfficeCTRL gaming presentation (PowerPoint)"></td>
+<td width="33%"><img src="assets/shiba.gif" alt="OfficeCTRL creative presentation (PowerPoint)"></td>
+</tr>
+</table>
+
+<details>
+<summary><strong>More examples — Word documents and Excel spreadsheets</strong></summary>
+
+<br/>
+
+<p align="center"><strong>Word</strong></p>
+
+<table>
+<tr>
+<td width="33%"><img src="assets/showcase/word1.gif" alt="OfficeCTRL academic paper (Word)"></td>
+<td width="33%"><img src="assets/showcase/word2.gif" alt="OfficeCTRL project proposal (Word)"></td>
+<td width="33%"><img src="assets/showcase/word3.gif" alt="OfficeCTRL annual report (Word)"></td>
+</tr>
+</table>
+
+<p align="center"><strong>Excel</strong></p>
+
+<table>
+<tr>
+<td width="33%"><img src="assets/showcase/excel1.gif" alt="OfficeCTRL budget tracker (Excel)"></td>
+<td width="33%"><img src="assets/showcase/excel2.gif" alt="OfficeCTRL gradebook (Excel)"></td>
+<td width="33%"><img src="assets/showcase/excel3.gif" alt="OfficeCTRL sales dashboard (Excel)"></td>
+</tr>
+</table>
+
+</details>
+
+## For AI agents
+
+Three ways to wire OfficeCTRL into an agent:
+
+| Approach | How |
+|----------|-----|
+| **Auto-install everything** | `officectrl install` — puts the binary on `PATH`, installs `SKILL.md` into every detected agent (Claude Code, Cursor, Windsurf, GitHub Copilot, Codex, and more), and can register the MCP server |
+| **Feed the skill file** | `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.md` — paste it into any agent's context |
+| **MCP server** | `officectrl mcp claude` · `cursor` · `vscode` · `lmstudio` · `opencode` — all document operations exposed over JSON-RPC, no shell access needed. `officectrl mcp list` shows registrations |
+
+<details>
+<summary>Manual skill install (if auto-detection misses your setup)</summary>
+
+<br/>
+
+```bash
+# Drop the skill file into Claude Code's skills directory
+curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.md \
+  -o ~/.claude/skills/OfficeCTRL.md
+```
+
+For other agents, include the contents of `SKILL.md` in the system prompt or tool description.
+
+</details>
+
+### Why agents thrive on it
+
+| Design choice | Why it matters |
+|---------------|----------------|
+| **Deterministic JSON** | Every command supports `--json` with stable schemas — no regex scraping, no log parsing |
+| **Path-based addressing** | Every element has a stable path (`/slide[1]/shape[2]`); agents navigate without touching XML namespaces (1-based indexes, element local names — not XPath) |
+| **Progressive complexity** | Start with read-only views (L1), escalate to DOM operations (L2), fall back to raw XML (L3) only when needed |
+| **Self-healing errors** | `validate`, `view issues`, and structured error codes (`not_found`, `invalid_value`, `unsupported_property`, …) return suggestions and valid ranges so the agent corrects itself |
+| **Eyes** | `view html`, `view screenshot`, and `watch` render natively — the agent sees its output and fixes layout, even in CI, Docker, or a headless server |
+| **Computed values** | 350+ Excel functions evaluate on write; pivot tables are aggregated on disk — agents read final values with no Office round-trip |
+| **Design once, fill many** | `merge` replaces `{{key}}` placeholders from JSON, so production code fills N reports cheaply instead of regenerating layouts |
+| **Learn from samples** | `dump` turns any existing document into replayable batch JSON; agents imitate human-authored layouts from a structured spec |
+
+### JSON contract
+
+<details>
+<summary>Response shapes, error codes, and exit codes</summary>
+
+<br/>
+
+**Single element** (`get --json`):
+
+```json
+{"tag": "shape", "path": "/slide[1]/shape[1]", "attributes": {"name": "TextBox 1", "text": "Hello"}}
+```
+
+**List of elements** (`query --json`):
+
+```json
+[
+  {"tag": "paragraph", "path": "/body/p[1]", "attributes": {"style": "Heading1", "text": "Title"}},
+  {"tag": "paragraph", "path": "/body/p[5]", "attributes": {"style": "Heading1", "text": "Summary"}}
+]
+```
+
+**Errors** — non-zero exit with an actionable envelope:
+
+```json
+{
+  "success": false,
+  "error": {
+    "error": "Slide 50 not found (total: 8)",
+    "code": "not_found",
+    "suggestion": "Valid Slide index range: 1-8"
+  }
+}
+```
+
+Error codes: `not_found`, `invalid_value`, `unsupported_property`, `invalid_path`, `unsupported_type`, `missing_property`, `file_not_found`, `file_locked`, `invalid_selector`. Misspelled properties are auto-corrected with the closest match.
+
+**Mutations** (`set`, `add`, `remove`, `move`, `create` with `--json`):
+
+```json
+{"success": true, "path": "/slide[1]/shape[1]"}
+```
+
+| Exit code | Meaning |
+|-----------|---------|
+| `0` | The operation landed |
+| `1` | It did not — the envelope carries `error` |
+| `2` | It ran with caveats: some property was dropped or a warning was raised. `success` may be `true`; read `success` / `warnings[]`, not the exit code alone |
+
+**Recovery loop** — the agent inspects valid children and retries:
+
+```bash
+officectrl get report.docx /body/p[99] --json   # → not_found + suggestion
+officectrl get report.docx /body --depth 1 --json  # → available children
+```
 
 </details>
 
