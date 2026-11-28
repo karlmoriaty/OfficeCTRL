@@ -62,10 +62,7 @@ function isMusl() {
 function detectAsset() {
   const platform = process.platform;
   const arch = process.arch;
-  if (platform === 'darwin') {
-    if (arch === 'arm64') return 'officectrl-mac-arm64';
-    if (arch === 'x64') return 'officectrl-mac-x64';
-  } else if (platform === 'linux') {
+  if (platform === 'linux') {
     const musl = isMusl();
     if (arch === 'x64') return musl ? 'officectrl-linux-alpine-x64' : 'officectrl-linux-x64';
     if (arch === 'arm64') return musl ? 'officectrl-linux-alpine-arm64' : 'officectrl-linux-arm64';

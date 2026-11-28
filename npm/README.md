@@ -9,9 +9,9 @@ npm install -g @officectrl/officectrl
 npx @officectrl/officectrl --help
 ```
 
-On install, the native binary for your platform (macOS / Linux / Windows,
+On install, the native binary for your platform (Linux / Windows,
 x64 / arm64) is downloaded from GitHub Releases and verified against its
-published `SHA256SUMS`. macOS builds are Developer ID signed and notarized.
+published `SHA256SUMS`.
 
 ## Usage
 
@@ -24,8 +24,8 @@ officectrl --help
 
 ## Notes
 
-- Supported platforms: macOS (arm64/x64), Linux glibc & musl/Alpine
-  (arm64/x64), Windows (arm64/x64).
+- Supported platforms: Linux glibc & musl/Alpine (arm64/x64), Windows
+  (arm64/x64).
 - Set `officectrl_SKIP_BINARY_DOWNLOAD=1` to skip the download during
   `npm install` (the binary is then fetched on first run).
 - Source, issues and full docs:

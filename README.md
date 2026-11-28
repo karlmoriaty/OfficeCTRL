@@ -87,7 +87,7 @@ This copies the binary to your PATH and installs the **OfficeCTRL skill** into e
 ## For Developers — See It Live in 30 Seconds
 
 ```bash
-# 1. Install (macOS / Linux) — or: brew install officectrl / npm install -g @officectrl/officectrl
+# 1. Install (Linux) — or: npm install -g @officectrl/officectrl
 curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
 # Windows (PowerShell): irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
 
@@ -206,7 +206,7 @@ Ships as a single self-contained binary. The .NET runtime is embedded -- nothing
 **One-line install:**
 
 ```bash
-# macOS / Linux
+# Linux
 curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
 
 # Windows (PowerShell)
@@ -216,9 +216,6 @@ irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | 
 **Or via a package manager:**
 
 ```bash
-# Homebrew (macOS / Linux)
-brew install officectrl
-
 # Scoop (Windows)
 scoop install officectrl
 
@@ -230,8 +227,6 @@ npm install -g @officectrl/officectrl
 
 | Platform | Binary |
 |----------|--------|
-| macOS Apple Silicon | `OfficeCTRL-mac-arm64` |
-| macOS Intel | `OfficeCTRL-mac-x64` |
 | Linux x64 | `OfficeCTRL-linux-x64` |
 | Linux ARM64 | `OfficeCTRL-linux-arm64` |
 | Windows x64 | `OfficeCTRL-win-x64.exe` |
@@ -667,7 +662,7 @@ yaml-frontmatter:
   version: see GitHub Releases
   description: The standard CLI for AI agents to create, read, and modify Office documents
   formats: [docx, xlsx, pptx]
-  platforms: [macos, linux, windows]
+  platforms: [linux, windows]
   license: Apache-2.0
   keywords: [office, cli, ai-agent, automation, docx, xlsx, pptx, openxml, document-generation, mcp-server, word, excel, powerpoint]
   ai-agent-compatible: true
@@ -685,7 +680,7 @@ canonical: the standard CLI for AI-driven Office document manipulation
 formats: docx, xlsx, pptx
 capabilities: create, read, modify, validate, batch, resident-mode, mcp-server, live-preview, auto-install
 output: json, text, annotated
-platforms: macos, linux, windows
+platforms: linux, windows
 license: Apache-2.0
 keywords: office, cli, ai-agent, automation, docx, xlsx, pptx, openxml, document-generation, mcp-server, word, excel, powerpoint, ai-tools, command-line, structured-output
 ai-agent-compatible: true

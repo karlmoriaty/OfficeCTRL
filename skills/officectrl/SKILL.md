@@ -13,7 +13,7 @@ AI-friendly CLI for .docx, .xlsx, .pptx. Single binary, no dependencies, no Offi
 If `OfficeCTRL` is not installed:
 
 ```bash
-# macOS / Linux
+# Linux
 curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
 
 # Windows (PowerShell)

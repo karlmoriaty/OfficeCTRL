@@ -1,6 +1,6 @@
 name: SDK smoke
 
-# End-to-end smoke for both SDKs on all three OSes. The runners have no officectrl
+# End-to-end smoke for both SDKs on Unix and Windows. The runners have no officectrl
 # on PATH, so create() exercises the FULL auto-install path — install.sh on
 # unix, install.ps1 (irm | iex via PowerShell) on Windows — then a real pipe
 # round-trip. This is the only place the Windows installer path is exercised, and
@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     defaults:
       run:

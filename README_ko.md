@@ -87,7 +87,7 @@ officectrl install
 ## 개발자용 — 30초 만에 라이브로 확인
 
 ```bash
-# 1. 설치 (macOS / Linux) — 또는: brew install officectrl / npm install -g @officectrl/officectrl
+# 1. 설치 (Linux) — 또는: npm install -g @officectrl/officectrl
 curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
 # Windows (PowerShell): irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
 
@@ -203,7 +203,7 @@ officectrl add deck.pptx / --type slide --prop title="Q4 Report"
 **원라인 설치:**
 
 ```bash
-# macOS / Linux
+# Linux
 curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
 
 # Windows (PowerShell)
@@ -213,9 +213,6 @@ irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | 
 **또는 패키지 매니저로 설치:**
 
 ```bash
-# Homebrew (macOS / Linux)
-brew install officectrl
-
 # Scoop (Windows)
 scoop install officectrl
 
@@ -227,8 +224,6 @@ npm install -g @officectrl/officectrl
 
 | 플랫폼 | 바이너리 |
 |--------|---------|
-| macOS Apple Silicon | `OfficeCTRL-mac-arm64` |
-| macOS Intel | `OfficeCTRL-mac-x64` |
 | Linux x64 | `OfficeCTRL-linux-x64` |
 | Linux ARM64 | `OfficeCTRL-linux-arm64` |
 | Windows x64 | `OfficeCTRL-win-x64.exe` |
@@ -631,7 +626,7 @@ yaml-frontmatter:
   version: see GitHub Releases
   description: The standard CLI for AI agents to create, read, and modify Office documents
   formats: [docx, xlsx, pptx]
-  platforms: [macos, linux, windows]
+  platforms: [linux, windows]
   license: Apache-2.0
   keywords: [office, cli, ai-agent, automation, docx, xlsx, pptx, openxml, document-generation, mcp-server, word, excel, powerpoint]
   ai-agent-compatible: true
@@ -648,7 +643,7 @@ canonical: the standard CLI for AI-driven Office document manipulation
 formats: docx, xlsx, pptx
 capabilities: create, read, modify, validate, batch, resident-mode, mcp-server, live-preview, auto-install
 output: json, text, annotated
-platforms: macos, linux, windows
+platforms: linux, windows
 license: Apache-2.0
 keywords: office, cli, ai-agent, automation, docx, xlsx, pptx, openxml, document-generation, mcp-server, word, excel, powerpoint, ai-tools, command-line, structured-output
 ai-agent-compatible: true

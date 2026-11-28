@@ -11,7 +11,7 @@ description: "Use this skill to create fillable Word forms (.docx) with real Con
 
 **If `officectrl` is not installed:**
 
-`macOS / Linux`
+`Linux`
 
 ```bash
 if ! command -v officectrl >/dev/null 2>&1; then

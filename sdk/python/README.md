@@ -19,7 +19,7 @@ the day they ship without an SDK update.
 real work is done by the `officectrl` binary. You don't have to install it
 yourself — if `officectrl` isn't found on your `PATH` (or in the default install
 location), the SDK **provisions it on first use**: it runs officectrl's official
-installer (`install.sh` on macOS/Linux, `install.ps1` on Windows), fetched
+installer (`install.sh` on Linux, `install.ps1` on Windows), fetched
 straight from the repository. A one-line notice is
 printed before it installs — it never does so silently. Pass `auto_install=False`
 to `open()`/`create()` to disable this and require a pre-installed CLI instead.

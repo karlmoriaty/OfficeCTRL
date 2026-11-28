@@ -9,7 +9,7 @@ description: "Use this skill any time a .xlsx file is involved -- as input, outp
 
 If `officectrl` is missing:
 
-- **macOS / Linux**: `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash`
+- **Linux**: `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash`
 - **Windows (PowerShell)**: `irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex`
 
 Verify with `officectrl --version` (open a new terminal if PATH hasn't picked up). If install fails, download a binary from https://github.com/karlmoriaty/OfficeCTRL/releases.

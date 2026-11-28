@@ -38,13 +38,6 @@ OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 ARCH=$(uname -m)
 
 case "$OS" in
-    darwin)
-        case "$ARCH" in
-            arm64) ASSET="officectrl-mac-arm64" ;;
-            x86_64) ASSET="officectrl-mac-x64" ;;
-            *) echo "Unsupported architecture: $ARCH"; exit 1 ;;
-        esac
-        ;;
     linux)
         # Detect musl libc (Alpine, etc.)
         LIBC="gnu"
@@ -72,8 +65,8 @@ case "$OS" in
         esac
         ;;
     *)
-        echo "Unsupported OS: $OS"
-        echo "For Windows, download from: https://github.com/$REPO/releases"
+        echo "Unsupported OS: $OS (Linux only; Windows uses install.ps1)"
+        echo "Download manually from: https://github.com/$REPO/releases"
         exit 1
         ;;
 esac
@@ -167,25 +160,11 @@ else
 fi
 
 mkdir -p "$INSTALL_DIR"
-# Atomic replace: stage as .new alongside the target, sign there, then rename.
-# Overwriting the binary in place would trash the text segment of any
-# running officectrl process (macOS does not block ETXTBSY), leaving it
-# stuck in uninterruptible `UE` state on the next code page fault.
+# Atomic replace: stage as .new alongside the target, then rename.
+# Overwriting the binary in place fails with ETXTBSY while an officectrl
+# process is running; rename swaps the inode instead.
 cp "$SOURCE" "$INSTALL_DIR/$BINARY_NAME.new"
 chmod +x "$INSTALL_DIR/$BINARY_NAME.new"
-
-# macOS: clear the quarantine flag, then ensure the staged copy carries a
-# valid signature (Apple Silicon refuses to exec an unsigned Mach-O).
-# Release binaries are Developer ID signed + notarized by CI; a forced
-# ad-hoc re-sign would strip that signature and invalidate notarization,
-# so only ad-hoc sign as a fallback when no valid signature is present.
-# Done on the staged .new copy so the live binary is never mutated in place.
-if [ "$(uname -s)" = "Darwin" ]; then
-    xattr -d com.apple.quarantine "$INSTALL_DIR/$BINARY_NAME.new" 2>/dev/null || true
-    if ! codesign -v --strict "$INSTALL_DIR/$BINARY_NAME.new" 2>/dev/null; then
-        codesign -s - -f "$INSTALL_DIR/$BINARY_NAME.new" 2>/dev/null || true
-    fi
-fi
 
 mv -f "$INSTALL_DIR/$BINARY_NAME.new" "$INSTALL_DIR/$BINARY_NAME"
 
@@ -194,9 +173,7 @@ case ":$PATH:" in
     *":$INSTALL_DIR:"*) ;;
     *)
         PATH_LINE="export PATH=\"$INSTALL_DIR:\$PATH\""
-        if [ "$(uname -s)" = "Darwin" ]; then
-            SHELL_RC="$HOME/.zshrc"
-        elif [ -n "$ZSH_VERSION" ]; then
+        if [ -n "$ZSH_VERSION" ]; then
             SHELL_RC="$HOME/.zshrc"
         else
             SHELL_RC="$HOME/.bashrc"

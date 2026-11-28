@@ -9,7 +9,7 @@ description: "Use this skill any time a .pptx file is involved -- as input, outp
 
 If `officectrl` is missing:
 
-- **macOS / Linux**: `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash`
+- **Linux**: `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash`
 - **Windows (PowerShell)**: `irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex`
 
 Verify with `officectrl --version` (open a new terminal if PATH hasn't picked up). If install fails, download a binary from https://github.com/karlmoriaty/OfficeCTRL/releases.
@@ -515,7 +515,7 @@ Then 4 connectors (`Decide→YesBox`, `Decide→NoBox`, `YesBox→Done`, `NoBox�
 
 Gates 1–2b are text/schema-level (cannot see a rendered slide); Gate 3 is the only visual check. Done = every gate PASS **and** Gate 3 loop converged.
 
-Each gate is **run a command, judge its output** — the officectrl commands are identical on every OS (macOS / Linux / Windows), so no shell scripting is needed; the judging is yours.
+Each gate is **run a command, judge its output** — the officectrl commands are identical on Linux and Windows, so no shell scripting is needed; the judging is yours.
 
 - **Gate 1 — schema.** `officectrl validate "<file>"`. Any schema error → REJECT and fix.
 - **Gate 2 — overflow / format / structure.** `officectrl view "<file>" issues`. If it lists *any* issue (lines tagged `[O1]`, `[C1]`, `[S1]`, …) → REJECT, fix, re-run until clean.
