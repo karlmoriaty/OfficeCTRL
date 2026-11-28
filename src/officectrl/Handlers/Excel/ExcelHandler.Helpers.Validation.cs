@@ -176,10 +176,19 @@ public partial class ExcelHandler
     internal static void ValidateNoR1C1Reference(string formula)
     {
         if (string.IsNullOrEmpty(formula)) return;
-        var stripped = StripFormulaStringLiterals(formula.TrimStart('='));
+        ValidateNoR1C1ReferenceInStripped(StripFormulaStringLiterals(formula.TrimStart('=')));
+    }
+
+    // Callers that already stripped string literals (ValidateFormulaCellRefs
+    // scans the stripped text right after) share the same buffer instead of
+    // paying a second strip pass + allocation per formula.
+    private static void ValidateNoR1C1ReferenceInStripped(string stripped)
+    {
         // Only unambiguous forms are rejected: bracketed offsets, or
         // R<digits>C<digits> (never a legal A1 token or name). "RC1"/"RC"
         // stay accepted — RC is a real A1 column / legal name.
+        // Every match contains an 'R'/'r', so a formula without one cannot hit.
+        if (stripped.IndexOf('R') < 0 && stripped.IndexOf('r') < 0) return;
         if (System.Text.RegularExpressions.Regex.IsMatch(stripped,
                 @"(?<![A-Za-z0-9_$])(R\[-?\d+\]C(\[-?\d+\]|\d+)?|R\d*C\[-?\d+\]|R\d+C\d+)(?![A-Za-z0-9_])"))
             throw new ArgumentException(
@@ -190,6 +199,7 @@ public partial class ExcelHandler
     // don't trigger reference validation.
     private static string StripFormulaStringLiterals(string trimmed)
     {
+        if (trimmed.IndexOf('"') < 0) return trimmed;
         var sb = new System.Text.StringBuilder(trimmed.Length);
         bool inStr = false;
         for (int i = 0; i < trimmed.Length; i++)
@@ -219,6 +229,9 @@ public partial class ExcelHandler
     {
         if (string.IsNullOrEmpty(formula)) return;
         var f = formula.TrimStart('=');
+        // Arguments only exist inside a function call — without '(' nothing
+        // can exceed the limit, and the stack allocation is skipped.
+        if (f.IndexOf('(') < 0) return;
         var commaStack = new Stack<int>();
         bool inStr = false;
         int arrayDepth = 0;
@@ -269,12 +282,19 @@ public partial class ExcelHandler
     internal static void ValidateFormulaLength(string? formula, string context = "formula")
     {
         if (formula == null) return;
-        var content = formula.TrimStart('=');
-        if (content.Length > MaxFormulaLength)
+        int lead = 0;
+        while (lead < formula.Length && formula[lead] == '=') lead++;
+        var len = formula.Length - lead;
+        if (len > MaxFormulaLength)
             throw new ArgumentException(
-                $"{context} is {content.Length} characters; Excel's limit is {MaxFormulaLength} per formula. " +
+                $"{context} is {len} characters; Excel's limit is {MaxFormulaLength} per formula. " +
                 "A longer expression makes Excel refuse to open the file.");
     }
+
+    // A1 reference scan for formula validation — static so the pattern is
+    // parsed once per process instead of per validated formula.
+    private static readonly System.Text.RegularExpressions.Regex A1RefPattern =
+        new(@"(?<![A-Za-z_])\$?([A-Za-z]{1,3})\$?([0-9]{1,8})\b");
 
     internal static void ValidateFormulaCellRefs(string formula)
     {
@@ -287,7 +307,7 @@ public partial class ExcelHandler
         // 0x800A03EC after the fact.
         ValidateFormulaLength(formula);
         // R1C1-style references make real Excel refuse the file.
-        ValidateNoR1C1Reference(formula);
+        ValidateNoR1C1ReferenceInStripped(stripped);
         // Excel caps a function call at 255 arguments; a 256-arg call passes
         // schema validation but makes real Excel refuse the file (0x800A03EC).
         ValidateFormulaArgCount(formula);
@@ -297,9 +317,7 @@ public partial class ExcelHandler
         // "out-of-range" error rather than slipping through validation.)
         // Avoid matching inside an identifier (e.g. "FOO1") via a leading
         // boundary that requires either start-of-string or a non-letter.
-        var rx = new System.Text.RegularExpressions.Regex(
-            @"(?<![A-Za-z_])\$?([A-Za-z]{1,3})\$?([0-9]{1,8})\b");
-        foreach (System.Text.RegularExpressions.Match m in rx.Matches(stripped))
+        foreach (System.Text.RegularExpressions.Match m in A1RefPattern.Matches(stripped))
         {
             var col = m.Groups[1].Value.ToUpperInvariant();
             if (!long.TryParse(m.Groups[2].Value, out var row)) continue;
@@ -511,6 +529,10 @@ public partial class ExcelHandler
     private bool FormulaReferencesMissingSheet(string formula)
     {
         if (string.IsNullOrEmpty(formula)) return false;
+        // Fast path: a sheet-qualified reference needs '!' — a formula without
+        // one cannot name another sheet, so skip the workbook scan entirely
+        // (this is the common case: local refs over same-sheet data).
+        if (formula.IndexOf('!') < 0) return false;
         var wb = _doc.WorkbookPart?.Workbook;
         if (wb == null) return false;
         var names = new HashSet<string>(
@@ -523,15 +545,19 @@ public partial class ExcelHandler
         // contents as a sheet reference. OOXML escapes inner double quotes
         // by doubling (`""`), so the literal-content pattern matches either
         // `""` or any non-`"` character.
-        var scan = System.Text.RegularExpressions.Regex.Replace(
-            formula, @"""(""""|[^""])*""", "\"\"");
+        var scan = formula.IndexOf('"') >= 0
+            ? System.Text.RegularExpressions.Regex.Replace(formula, @"""(""""|[^""])*""", "\"\"")
+            : formula;
 
         // Quoted form: '...'! — inner single quotes escaped as ''
-        foreach (System.Text.RegularExpressions.Match m in
-                 System.Text.RegularExpressions.Regex.Matches(scan, @"'((?:[^']|'')+)'!"))
+        if (scan.IndexOf('\'') >= 0)
         {
-            var name = m.Groups[1].Value.Replace("''", "'");
-            if (!names.Contains(name)) return true;
+            foreach (System.Text.RegularExpressions.Match m in
+                     System.Text.RegularExpressions.Regex.Matches(scan, @"'((?:[^']|'')+)'!"))
+            {
+                var name = m.Groups[1].Value.Replace("''", "'");
+                if (!names.Contains(name)) return true;
+            }
         }
         // Bare form: Name! — letters/digits/underscore/period (Excel allows these
         // unquoted). '#' in the lookbehind excludes the #REF! ERROR literal
