@@ -14,7 +14,7 @@ Open-source. Single binary. No Office installation. No dependencies. Works every
 **English** | [中文](README_zh.md) | [日本語](README_ja.md) | [한국어](README_ko.md)
 
 <p align="center">
-  <strong>🌐 GitHub:</strong> <a href="https://github.com/karlmoriaty/OfficeCTRL" target="_blank">karlmoriaty/OfficeCTRL</a> &nbsp;|&nbsp; <strong>💬 Community:</strong> <a href="https://discord.gg/2QAwJn7Egx" target="_blank">Discord</a>
+  <strong>🌐 GitHub:</strong> <a href="https://github.com/karlmoriaty/OfficeCTRL" target="_blank">karlmoriaty/OfficeCTRL</a>
 </p>
 
 <p align="center">
