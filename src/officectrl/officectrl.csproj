@@ -5,7 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>OfficeCtrl</RootNamespace>
     <AssemblyName>officectrl</AssemblyName>
-    <Version>1.2.4</Version>
+    <Version>1.2.5</Version>
     <Authors>karlmoriaty</Authors>
     <Company>OfficeCTRL</Company>
     <Copyright>Copyright © 2026 OfficeCTRL (https://github.com/karlmoriaty/OfficeCTRL)</Copyright>
