@@ -17,20 +17,11 @@ Open-source. Single binary. No Office installation. No dependencies. Works every
   <strong>🌐 GitHub:</strong> <a href="https://github.com/karlmoriaty/OfficeCTRL" target="_blank">karlmoriaty/OfficeCTRL</a>
 </p>
 
-<p align="center">
-  <img src="assets/ppt-process.webp" alt="OfficeCTRL creating a PowerPoint presentation on AionUi" width="100%">
-</p>
-
 <p align="center"><em>PPT creation process using OfficeCTRL</em></p>
 
 <p align="center"><strong>PowerPoint Presentations</strong></p>
 
 <table>
-<tr>
-<td width="33%"><img src="assets/designwhatmovesyou.gif" alt="OfficeCTRL design presentation (PowerPoint)"></td>
-<td width="33%"><img src="assets/horizon.gif" alt="OfficeCTRL business presentation (PowerPoint)"></td>
-<td width="33%"><img src="assets/efforless.gif" alt="OfficeCTRL tech presentation (PowerPoint)"></td>
-</tr>
 <tr>
 <td width="33%"><img src="assets/blackhole.gif" alt="OfficeCTRL space presentation (PowerPoint)"></td>
 <td width="33%"><img src="assets/first-ppt-aionui.gif" alt="OfficeCTRL gaming presentation (PowerPoint)"></td>
