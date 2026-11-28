@@ -99,6 +99,38 @@ officectrl query test.docx picture
 > officectrl watch demo.docx
 > ```
 
+## Release versioning
+
+Every published artifact — the CLI release, the npm wrapper
+(`@officectrl/officectrl`), the Node SDK (`@officectrl/sdk`,
+`@officectrl/officectrl-sdk`), and the Python SDK (`officectrl-sdk`) — uses
+the same version number and the same rule:
+
+- **Format:** `n.n.n`, where every field is a **single digit 0-9**. Version
+  fields never grow to two digits.
+- **Every release** increments the last field by one: `1.2.4` → `1.2.5`.
+- **Rollover** carries into the next field: `1.2.9` → `1.3.0`, `1.9.9` →
+  `2.0.0`.
+- **Tag:** the GitHub release tag is `v` + the version, e.g. `v1.2.4`.
+- A pre-release test build may carry a suffix (`1.2.5-test`); the published
+  release never does.
+
+To cut a release:
+
+1. Bump `<Version>` in `src/officectrl/officectrl.csproj`,
+   `npm/package.json` (+ its lock), `sdk/node/package.json` (+ its lock),
+   and `sdk/python/pyproject.toml` to the next version.
+2. Update the `vX.Y.Z` stamp in `docs/` if the help pages were regenerated.
+3. Commit, push to `main`, then tag that commit `vX.Y.Z` and push the tag.
+4. `build.yml` validates that the tag matches `<Version>` exactly and starts
+   the six-platform build; its draft Release is published to trigger
+   `publish-npm.yml`.
+5. SDK versions publish from their own push to `main` (see
+   `publish-sdk.yml` / `publish-pypi.yml`).
+
+All three publish workflows and the build workflow reject a version that
+does not match `^[0-9]\.[0-9]\.[0-9]$`.
+
 ## If you don't follow these rules
 
 The maintainer reserves two options.

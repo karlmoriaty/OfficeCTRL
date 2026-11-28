@@ -40,6 +40,11 @@ jobs:
         run: |
           NAME=$(python -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['name'])")
           VERSION=$(python -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          # Release policy: n.n.n, each field a single digit 0-9.
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]\.[0-9]\.[0-9]$'; then
+            echo "Invalid version '$VERSION': must be n.n.n with single-digit fields 0-9."
+            exit 1
+          fi
           echo "Publishing candidate: $NAME==$VERSION"
           CODE=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/$NAME/$VERSION/json")
           if [ "$CODE" = "200" ]; then

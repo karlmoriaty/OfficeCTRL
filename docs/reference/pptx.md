@@ -1,6 +1,6 @@
 # PowerPoint (.pptx) reference
 
-Index of every element the schema exposes for `.pptx` documents. Generated from `officectrl help pptx` (v1.0.163) - regenerate after CLI changes.
+Index of every element the schema exposes for `.pptx` documents. Generated from `officectrl help pptx` (v1.2.4) - regenerate after CLI changes.
 
 ## Usage
 

@@ -1,6 +1,6 @@
 # officectrl move
 
-> Generated from `officectrl help move` (v1.0.163). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `officectrl help move` (v1.2.4). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:

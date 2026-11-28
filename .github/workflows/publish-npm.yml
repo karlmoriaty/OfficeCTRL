@@ -69,8 +69,11 @@ jobs:
             V="${{ github.event.inputs.version }}"
           fi
           V="${V#v}"
-          if ! printf '%s' "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([.-].*)?$'; then
-            echo "Invalid or missing version: '$V'"
+          # Release policy: n.n.n, each field a single digit 0-9 (1.2.9 rolls
+          # over to 1.3.0). A pre-release suffix (X.Y.Z-pre) is the only
+          # permitted extension.
+          if ! printf '%s' "$V" | grep -Eq '^[0-9]\.[0-9]\.[0-9]([.-].*)?$'; then
+            echo "Invalid version '$V': must be n.n.n with single-digit fields 0-9."
             exit 1
           fi
           echo "version=$V" >> "$GITHUB_OUTPUT"

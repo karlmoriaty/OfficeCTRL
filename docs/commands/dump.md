@@ -1,6 +1,6 @@
 # officectrl dump
 
-> Generated from `officectrl help dump` (v1.0.163). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `officectrl help dump` (v1.2.4). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:

@@ -94,6 +94,33 @@ officectrl query test.docx picture
 > officectrl watch demo.docx
 > ```
 
+## 版本号与发布规则
+
+所有发布产物——CLI 正式版、npm 包装器(`@officectrl/officectrl`)、Node SDK
+(`@officectrl/sdk`、`@officectrl/officectrl-sdk`)、Python SDK
+(`officectrl-sdk`)——共用同一个版本号，遵循同一条规则：
+
+- **格式:** `n.n.n`，每一段都是 **0-9 的单个数字**，永远不允许出现两位数。
+- **每次发布**末位加一: `1.2.4` → `1.2.5`。
+- **满十进一**: `1.2.9` → `1.3.0`，`1.9.9` → `2.0.0`。
+- **Tag:** GitHub Release 的 tag 为 `v` + 版本号，如 `v1.2.4`。
+- 预发布测试构建可以带后缀(如 `1.2.5-test`)，正式发布不带。
+
+发布流程:
+
+1. 把 `src/officectrl/officectrl.csproj`、`npm/package.json`(含 lock)、
+   `sdk/node/package.json`(含 lock)、`sdk/python/pyproject.toml` 的版本
+   改到下一个版本号。
+2. 如果重新生成了 help 文档，同步 `docs/` 里的 `vX.Y.Z` 标注。
+3. 提交并推送到 `main`，然后给该提交打 `vX.Y.Z` tag 并推送 tag。
+4. `build.yml` 会校验 tag 与 `<Version>` 完全一致，然后启动六平台构建；
+   其生成的 draft Release 发布后触发 `publish-npm.yml`。
+5. SDK 版本随各自路径的 push 自动发布(见 `publish-sdk.yml` /
+   `publish-pypi.yml`)。
+
+三个发布 workflow 和构建 workflow 都会拒绝不符合
+`^[0-9]\.[0-9]\.[0-9]$` 的版本号。
+
 ## 如果你不遵守这两条规则
 
 维护者保留以下两种处理方式。
