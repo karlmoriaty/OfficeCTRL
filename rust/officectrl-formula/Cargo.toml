@@ -1,0 +1,14 @@
+[package]
+name = "officectrl-formula"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/karlmoriaty/OfficeCTRL"
+description = "Dependency-free Excel formula evaluator and conformance oracle for OfficeCTRL"
+
+[[bin]]
+name = "officectrl-formula"
+path = "src/main.rs"
+
+[dependencies]

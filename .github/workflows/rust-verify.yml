@@ -1,9 +1,9 @@
 name: Rust verify tool
 
-# Step one of the Rust plan: an isolated tool (rust/officectrl-verify) that
-# exercises the Rust toolchain end to end — build, unit tests, and a real
-# check of the latest release's SHA256SUMS + `--version` — without touching
-# the CLI, the SDKs, or the user path. Runs natively on the two x64 runners;
+# Release gate for the Rust workspace (rust/officectrl-verify and
+# rust/officectrl-formula) — build, unit tests, a real check of the latest
+# release's SHA256SUMS + `--version`, and the formula conformance corpus run
+# through the shipped CLI itself. Runs natively on the two x64 runners;
 # arm64/musl targets come only if a future step needs them.
 
 on:
@@ -66,6 +66,12 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then BIN="$BIN.exe"; fi
           "$BIN" checksums dist
           "$BIN" version "dist/${{ matrix.asset }}" --expect "${TAG#v}"
+
+      - name: Formula conformance on the released CLI
+        run: |
+          set -euo pipefail
+          cargo run --release --manifest-path rust/Cargo.toml -p officectrl-formula -- \
+            conformance "dist/${{ matrix.asset }}" --verbose
 
       - name: Upload the verifier
         uses: actions/upload-artifact@v6
