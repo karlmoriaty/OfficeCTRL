@@ -1,0 +1,14 @@
+[package]
+name = "officectrl-ooxml"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/karlmoriaty/OfficeCTRL"
+description = "Dependency-free OOXML package inspector: reads .docx/.xlsx/.pptx without Office or external crates"
+
+[[bin]]
+name = "officectrl-ooxml"
+path = "src/main.rs"
+
+[dependencies]

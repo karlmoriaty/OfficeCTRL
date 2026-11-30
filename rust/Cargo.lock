@@ -7,5 +7,9 @@ name = "officectrl-formula"
 version = "0.1.0"
 
 [[package]]
+name = "officectrl-ooxml"
+version = "0.1.0"
+
+[[package]]
 name = "officectrl-verify"
 version = "0.1.0"

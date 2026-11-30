@@ -1,0 +1,37 @@
+{
+  "name": "excel read-back",
+  "description": "Reads cells from the committed cell-formatting workbook and checks that get --json returns the documented envelope and canonical cell keys.",
+  "file": "examples/excel/cell-formatting.xlsx",
+  "steps": [
+    {
+      "name": "read the first cell",
+      "args": ["get", "{file}", "/Sheet1/A1", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data.results[0].path", "equals": "/Sheet1/A1" },
+        { "path": "data.results[0].text", "equals": "Cell font properties" },
+        { "path": "data.results[0].format", "exists": true },
+        { "path": "data.results[0].format.type", "equals": "String" }
+      ]
+    },
+    {
+      "name": "read a formatted number",
+      "args": ["get", "{file}", "/Numbers/B6", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data.results[0].path", "equals": "/Numbers/B6" },
+        { "path": "data.results[0].format.numberformat", "equals": "$#,##0.00" }
+      ]
+    },
+    {
+      "name": "a missing sheet is a clean failure",
+      "args": ["get", "{file}", "/NoSuchSheet/A1", "--json"],
+      "expectExit": 1,
+      "assert": [
+        { "path": "success", "equals": false },
+        { "path": "error.code", "equals": "not_found" },
+        { "path": "error.error", "matches": "Sheet not found" }
+      ]
+    }
+  ]
+}

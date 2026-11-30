@@ -1,0 +1,90 @@
+name: Envelope conformance
+
+# Black-box check of the published `--json` contract. The unit job runs the
+# scenario parser and assertion engine against a scripted CLI; the release job
+# downloads the latest release asset and drives the real binary through
+# `scenarios/` on both x64 runners, so a regression in the envelope shape is
+# caught without building the CLI here.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/envelope-check/**'
+      - '.github/workflows/envelope-check.yml'
+  pull_request:
+    paths:
+      - 'tools/envelope-check/**'
+      - '.github/workflows/envelope-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tools/envelope-check/package-lock.json
+
+      - name: Install
+        working-directory: tools/envelope-check
+        run: npm ci --ignore-scripts
+
+      - name: Test
+        working-directory: tools/envelope-check
+        run: npm test
+
+  release:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: officectrl-linux-x64
+          - os: windows-latest
+            asset: officectrl-win-x64.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tools/envelope-check/package-lock.json
+
+      - name: Install and build
+        working-directory: tools/envelope-check
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+
+      - name: Fetch the latest release CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG=$(gh release view --repo karlmoriaty/OfficeCTRL --json tagName -q .tagName)
+          echo "Checking $TAG"
+          mkdir -p dist
+          gh release download "$TAG" --repo karlmoriaty/OfficeCTRL \
+            --pattern '${{ matrix.asset }}' --dir dist
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            chmod +x "dist/${{ matrix.asset }}"
+          fi
+
+      - name: Run scenarios
+        run: |
+          node tools/envelope-check/dist/src/cli.js run tools/envelope-check/scenarios \
+            --cli "dist/${{ matrix.asset }}" --json

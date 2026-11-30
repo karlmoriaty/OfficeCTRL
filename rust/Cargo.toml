@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["officectrl-verify", "officectrl-formula"]
+members = ["officectrl-verify", "officectrl-formula", "officectrl-ooxml"]
 
 [workspace.package]
 edition = "2021"

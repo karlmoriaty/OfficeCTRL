@@ -1,0 +1,16 @@
+{
+  "name": "cli version banner",
+  "description": "Every published binary must answer --version with a clean semantic version on the first word.",
+  "steps": [
+    {
+      "name": "version",
+      "args": ["--version"],
+      "envelope": "ignore",
+      "expectExit": 0,
+      "assert": [
+        { "path": "$stdout", "matches": "^\\d+\\.\\d+\\.\\d+\\s*$" },
+        { "path": "$stderr", "equals": "" }
+      ]
+    }
+  ]
+}

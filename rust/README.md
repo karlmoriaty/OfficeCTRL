@@ -24,10 +24,7 @@ running its `--version` — so the tool is exercised on genuine published
 output, not fixtures.
 
 Why this is step one: it validates the Rust toolchain, the CI job shape, and
-the release-asset flow at low risk. Larger candidates (a formula-evaluation
-kernel behind a C ABI, an SVG chart renderer) are only worth prototying if
-they move `bench/bench.js` numbers by ≥20% over the current C# path with all
-correctness checks unchanged.
+the release-asset flow at low risk.
 
 ## Step 2 — `officectrl-formula`
 
@@ -66,3 +63,38 @@ other formula still breaks the build, and the known list stays visible:
 `rust-verify.yml` runs `cargo test --workspace` and then the conformance
 harness against the **latest published release** on Linux and Windows x64, so
 the Rust code is checked against the product binary users actually download.
+
+## Step 3 — `officectrl-ooxml`
+
+A zero-dependency (std only) reader for Office Open XML packages: it
+implements DEFLATE (RFC 1951), the ZIP container, CRC-32 and a tolerant XML
+scanner itself, then answers the questions you actually ask of a generated
+file without launching Office or the CLI:
+
+```bash
+# structure: format, main part, macros, signatures, media, largest parts
+officectrl-ooxml inspect examples/word/tables.docx
+officectrl-ooxml inspect examples/excel/cell-formatting.xlsx --json
+
+# readable text: paragraphs (docx), rendered cells (xlsx), slides (pptx)
+officectrl-ooxml text examples/Alien_Guide.pptx
+officectrl-ooxml text examples/excel/cell-formatting.xlsx --json
+
+# structural gate: required parts, duplicate names, CRC of every entry,
+# dangling relationship targets, decompression bombs
+officectrl-ooxml verify examples/Alien_Guide.pptx
+```
+
+Exit codes are `0` (ok), `1` (verification problems) and `2` (bad usage or
+unreadable input). `--json` prints one envelope-shaped object per command, so
+`verify` can gate a release in CI and `text` can be diffed between builds.
+Encrypted and legacy compound-file documents are rejected with an explicit
+message instead of being misparsed as ZIP.
+
+`tests/examples.rs` runs all three commands over the documents committed under
+`examples/`, and `cargo test --workspace` (already wired into
+`rust-verify.yml`) covers the DEFLATE/ZIP/XML units.
+
+Next candidates (a formula kernel behind a C ABI, an SVG chart renderer) are
+only worth prototyping if they move `bench/bench.js` numbers by ≥20% over the
+current C# path with every correctness check unchanged.

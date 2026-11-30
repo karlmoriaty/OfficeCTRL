@@ -1,0 +1,57 @@
+name: Capability catalog
+
+# Guards the published `schemas/help` contract: the catalog generator must
+# audit the schema set without errors, and the committed `src/generated/
+# catalog.ts` must match a fresh run byte for byte, so the typed surface can
+# never drift from the schemas it describes.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/capability-index/**'
+      - 'schemas/help/**'
+      - '.github/workflows/capability-index.yml'
+  pull_request:
+    paths:
+      - 'tools/capability-index/**'
+      - 'schemas/help/**'
+      - '.github/workflows/capability-index.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tools/capability-index/package-lock.json
+
+      - name: Install
+        working-directory: tools/capability-index
+        run: npm ci --ignore-scripts
+
+      - name: Test
+        working-directory: tools/capability-index
+        run: npm test
+
+      - name: Audit the schema set
+        working-directory: tools/capability-index
+        run: node dist/src/cli.js audit --verbose
+
+      - name: Catalog is up to date
+        working-directory: tools/capability-index
+        run: |
+          npm run generate
+          git diff --exit-code -- src/generated/catalog.ts
