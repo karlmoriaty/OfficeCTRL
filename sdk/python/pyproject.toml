@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 # Distribution (pip) name. NOT the import name — the module stays `officectrl`
 # (`import officectrl`), like `pip install pillow` → `import PIL`.
 name = "officectrl-sdk"
-version = "1.2.7"
+version = "1.2.8"
 description = "Thin Python SDK for the officectrl resident pipe — forwards officectrl commands to a running resident, no per-command process spawn."
 readme = "README.md"
 requires-python = ">=3.8"
