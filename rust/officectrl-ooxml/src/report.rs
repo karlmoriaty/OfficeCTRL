@@ -5,6 +5,7 @@
 // same bytes can be piped into jq or consumed by an agent; this module owns
 // the small writer and the conversions from inspection/extraction structs.
 
+use crate::diff::{Change, Diff, SectionKind};
 use crate::office::{Inspection, Problem};
 use crate::text::Extraction;
 
@@ -232,6 +233,59 @@ pub fn problems_json(problems: &[Problem], file: &str) -> Json {
     ])
 }
 
+pub fn diff_json(diff: &Diff, old_file: &str, new_file: &str) -> Json {
+    Json::obj(vec![
+        ("old", Json::str(old_file)),
+        ("new", Json::str(new_file)),
+        ("format", Json::str(diff.format.name())),
+        ("identical", Json::Bool(diff.identical())),
+        ("added", Json::UInt(diff.added() as u64)),
+        ("removed", Json::UInt(diff.removed() as u64)),
+        ("changedSections", Json::UInt(diff.changed_sections() as u64)),
+        (
+            "sections",
+            Json::Arr(
+                diff.sections
+                    .iter()
+                    .map(|section| {
+                        let kind = match section.kind {
+                            SectionKind::Matched => "matched",
+                            SectionKind::OnlyOld => "removed",
+                            SectionKind::OnlyNew => "added",
+                        };
+                        Json::obj(vec![
+                            ("name", Json::str(&section.name)),
+                            ("kind", Json::str(kind)),
+                            ("identical", Json::Bool(section.identical())),
+                            ("added", Json::UInt(section.added as u64)),
+                            ("removed", Json::UInt(section.removed as u64)),
+                            (
+                                "changes",
+                                Json::Arr(
+                                    section
+                                        .changes
+                                        .iter()
+                                        .map(|change| {
+                                            let (op, line) = match change {
+                                                Change::Removed(line) => ('-', line),
+                                                Change::Added(line) => ('+', line),
+                                            };
+                                            Json::obj(vec![
+                                                ("op", Json::str(op.to_string())),
+                                                ("line", Json::str(line)),
+                                            ])
+                                        })
+                                        .collect(),
+                                ),
+                            ),
+                        ])
+                    })
+                    .collect(),
+            ),
+        ),
+    ])
+}
+
 pub fn format_bytes(bytes: u64) -> String {
     const KIB: f64 = 1024.0;
     let value = bytes as f64;
@@ -264,6 +318,32 @@ mod tests {
             value.stringify(),
             r#"{"name":"a\"b\\c\nd","count":3,"ratio":0.5,"flag":true,"none":null,"list":[1,"x"]}"#
         );
+    }
+
+    #[test]
+    fn diff_json_reports_sections_and_changes() {
+        use crate::diff;
+        use crate::office::Format;
+        use crate::text::Section;
+        let old = Extraction {
+            format: Format::Docx,
+            sections: vec![Section {
+                name: "document".into(),
+                lines: vec!["a".into(), "b".into()],
+            }],
+        };
+        let new = Extraction {
+            format: Format::Docx,
+            sections: vec![Section {
+                name: "document".into(),
+                lines: vec!["a".into(), "c".into()],
+            }],
+        };
+        let diff = diff::between(&old, &new).expect("diff");
+        let json = diff_json(&diff, "old.docx", "new.docx").stringify();
+        assert!(json.contains(r#""identical":false"#));
+        assert!(json.contains(r#""op":"-","line":"b""#));
+        assert!(json.contains(r#""op":"+","line":"c""#));
     }
 
     #[test]

@@ -10,6 +10,7 @@
 // library, and it gives the repository an independent way to look *inside* a
 // document the CLI produced.
 
+pub mod diff;
 pub mod inflate;
 pub mod office;
 pub mod report;

@@ -83,15 +83,25 @@ officectrl-ooxml text examples/excel/cell-formatting.xlsx --json
 # structural gate: required parts, duplicate names, CRC of every entry,
 # dangling relationship targets, decompression bombs
 officectrl-ooxml verify examples/Alien_Guide.pptx
+
+# line-level comparison: sections align by name (document name, sheet names,
+# slide numbers), so inserted sheets/slides are reported structurally
+officectrl-ooxml diff old.docx new.docx
+officectrl-ooxml diff a.xlsx b.xlsx --json
 ```
 
-Exit codes are `0` (ok), `1` (verification problems) and `2` (bad usage or
-unreadable input). `--json` prints one envelope-shaped object per command, so
-`verify` can gate a release in CI and `text` can be diffed between builds.
-Encrypted and legacy compound-file documents are rejected with an explicit
-message instead of being misparsed as ZIP.
+`diff` prints removed lines with `-` and added lines with `+`, and exits `1`
+when the documents differ, so it can gate "did the edit land?" checks without
+re-reading both files. Formats must match; comparing a docx with an xlsx is a
+clean error.
 
-`tests/examples.rs` runs all three commands over the documents committed under
+Exit codes are `0` (ok), `1` (verification problems or differences) and `2`
+(bad usage or unreadable input). `--json` prints one envelope-shaped object per
+command, so `verify` can gate a release in CI and `text` can be diffed between
+builds. Encrypted and legacy compound-file documents are rejected with an
+explicit message instead of being misparsed as ZIP.
+
+`tests/examples.rs` runs all four commands over the documents committed under
 `examples/`, and `cargo test --workspace` (already wired into
 `rust-verify.yml`) covers the DEFLATE/ZIP/XML units.
 

@@ -6,14 +6,17 @@
 // usage:
 //   officectrl-ooxml inspect <file> [--json]
 //   officectrl-ooxml text    <file> [--json]
+//   officectrl-ooxml diff    <old> <new> [--json]
 //   officectrl-ooxml verify  <file> [--json]
 //   officectrl-ooxml version
 //
-// exit codes: 0 ok, 1 verification problems, 2 usage or I/O error.
+// exit codes: 0 ok (diff: identical), 1 verification problems (diff: changes),
+// 2 usage or I/O error.
 
+use officectrl_ooxml::diff::{self, Change};
 use officectrl_ooxml::office::{self, Format};
 use officectrl_ooxml::report::{self, format_bytes, ratio_percent};
-use officectrl_ooxml::text;
+use officectrl_ooxml::text::{self, Extraction};
 use officectrl_ooxml::zip::Archive;
 use std::path::Path;
 use std::process::ExitCode;
@@ -22,6 +25,7 @@ fn usage() -> ExitCode {
     eprintln!("usage:");
     eprintln!("  officectrl-ooxml inspect <file> [--json]");
     eprintln!("  officectrl-ooxml text    <file> [--json]");
+    eprintln!("  officectrl-ooxml diff    <old> <new> [--json]");
     eprintln!("  officectrl-ooxml verify  <file> [--json]");
     eprintln!("  officectrl-ooxml version");
     ExitCode::from(2)
@@ -64,6 +68,38 @@ fn main() -> ExitCode {
                 _ => run_verify(&archive, file, json),
             }
         }
+        "diff" => {
+            let files: Vec<&str> = rest
+                .iter()
+                .filter(|a| !a.starts_with("--"))
+                .map(String::as_str)
+                .collect();
+            if files.len() != 2 {
+                return usage();
+            }
+            let (old_file, new_file) = (files[0], files[1]);
+            let old = match load_extraction(old_file) {
+                Ok(e) => e,
+                Err(message) => {
+                    eprintln!("error: {old_file}: {message}");
+                    return ExitCode::from(2);
+                }
+            };
+            let new = match load_extraction(new_file) {
+                Ok(e) => e,
+                Err(message) => {
+                    eprintln!("error: {new_file}: {message}");
+                    return ExitCode::from(2);
+                }
+            };
+            match diff::between(&old, &new) {
+                Ok(diff) => run_diff(&diff, old_file, new_file, json),
+                Err(e) => {
+                    eprintln!("error: {}", e.message);
+                    ExitCode::from(2)
+                }
+            }
+        }
         "version" | "--version" | "-V" => {
             println!("officectrl-ooxml {}", officectrl_ooxml::VERSION);
             ExitCode::SUCCESS
@@ -83,6 +119,51 @@ fn read_package(file: &str) -> Result<Vec<u8>, String> {
         );
     }
     Ok(bytes)
+}
+
+fn load_extraction(file: &str) -> Result<Extraction, String> {
+    let bytes = read_package(file)?;
+    let archive = Archive::open(&bytes).map_err(|e| e.message)?;
+    text::extract(&archive).map_err(|e| e.message)
+}
+
+fn run_diff(diff: &diff::Diff, old_file: &str, new_file: &str, json: bool) -> ExitCode {
+    if json {
+        println!("{}", report::diff_json(diff, old_file, new_file).stringify());
+    } else if diff.identical() {
+        println!("ok    {old_file} and {new_file} are identical");
+    } else {
+        println!("format   {}", diff.format.name());
+        for section in &diff.sections {
+            if section.identical() {
+                continue;
+            }
+            let note = match section.kind {
+                diff::SectionKind::Matched => "",
+                diff::SectionKind::OnlyOld => " (removed)",
+                diff::SectionKind::OnlyNew => " (added)",
+            };
+            println!("== {} =={note}", section.name);
+            for change in &section.changes {
+                match change {
+                    Change::Removed(line) => println!("- {line}"),
+                    Change::Added(line) => println!("+ {line}"),
+                }
+            }
+        }
+        println!(
+            "\n{} section(s): {} changed; {} line(s) added, {} removed",
+            diff.sections.len(),
+            diff.changed_sections(),
+            diff.added(),
+            diff.removed()
+        );
+    }
+    if diff.identical() {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::FAILURE
+    }
 }
 
 fn run_inspect(archive: &Archive, file: &str, json: bool) -> ExitCode {
