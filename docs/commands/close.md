@@ -1,6 +1,6 @@
 # officectrl close
 
-> Generated from `officectrl help close` (v1.2.6). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `officectrl help close` (v1.2.7). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
