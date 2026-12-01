@@ -1,0 +1,43 @@
+{
+  "name": "batch read-back",
+  "description": "Runs read-only batch items against the committed cell-formatting workbook and checks both the success summary and the failure shape (per-item errors inside data, no envelope-level error object).",
+  "file": "examples/excel/cell-formatting.xlsx",
+  "steps": [
+    {
+      "name": "two get items in one pass",
+      "args": [
+        "batch",
+        "{file}",
+        "--commands",
+        "[{\"command\":\"get\",\"path\":\"/Sheet1/A1\"},{\"command\":\"get\",\"path\":\"/Numbers/B6\"}]",
+        "--json"
+      ],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data.summary.total", "equals": 2 },
+        { "path": "data.summary.succeeded", "equals": 2 },
+        { "path": "data.summary.failed", "equals": 0 },
+        { "path": "data.results[0].output.results[0].text", "equals": "Cell font properties" },
+        { "path": "data.results[1].output.results[0].format.numberformat", "equals": "$#,##0.00" }
+      ]
+    },
+    {
+      "name": "an unknown verb fails the batch atomically",
+      "args": [
+        "batch",
+        "{file}",
+        "--commands",
+        "[{\"command\":\"get\",\"path\":\"/Sheet1/A1\"},{\"command\":\"frobnicate\"}]",
+        "--json"
+      ],
+      "expectExit": 1,
+      "assert": [
+        { "path": "success", "equals": false },
+        { "path": "data.summary.failed", "equals": 1 },
+        { "path": "data.summary.atomicRolledBack", "equals": true },
+        { "path": "data.results[1].code", "equals": "invalid_value" },
+        { "path": "data.results[1].error", "matches": "Unknown command" }
+      ]
+    }
+  ]
+}

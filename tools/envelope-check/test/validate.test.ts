@@ -28,9 +28,18 @@ test("rejects shapes that are not envelopes", () => {
 
 test("rejects malformed failures", () => {
   assert.equal(validateEnvelope({ success: false }).length, 1);
+  assert.equal(validateEnvelope({ success: false, data: { summary: {} } }).length, 1);
   assert.equal(validateEnvelope({ success: false, error: "boom" }).length, 1);
   assert.equal(validateEnvelope({ success: false, error: { code: 7, message: "" } }).length, 2);
   assert.equal(validateEnvelope({ success: false, error: { message: 3 } }).length, 1);
+});
+
+test("accepts a batch failure that reports items in data", () => {
+  const problems = validateEnvelope({
+    success: false,
+    data: { results: [{ index: 0, success: true }, { index: 1, success: false, code: "invalid_value" }] },
+  });
+  assert.deepEqual(problems, []);
 });
 
 test("a success carrying an error is a contract violation", () => {

@@ -1,0 +1,21 @@
+{
+  "name": "docx read-back",
+  "description": "Reads the first paragraph of the committed paragraph-formatting document and checks the get --json envelope, canonical keys and child runs.",
+  "file": "examples/word/paragraph-formatting.docx",
+  "steps": [
+    {
+      "name": "read the first paragraph",
+      "args": ["get", "{file}", "/body/p[1]", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data.results[0].type", "equals": "paragraph" },
+        { "path": "data.results[0].text", "equals": "Paragraph Formatting Showcase" },
+        { "path": "data.results[0].path", "matches": "^/body/p\\[@paraId=" },
+        { "path": "data.results[0].format.bold", "equals": true },
+        { "path": "data.results[0].format.align", "equals": "center" },
+        { "path": "data.results[0].children[0].type", "equals": "run" },
+        { "path": "data.results[0].children[0].text", "equals": "Paragraph Formatting Showcase" }
+      ]
+    }
+  ]
+}

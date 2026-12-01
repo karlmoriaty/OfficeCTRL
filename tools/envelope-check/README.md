@@ -29,15 +29,19 @@ Every `--json` command prints one object:
 ```
 
 OfficeCTRL puts the human-readable failure text in `error.error`;
-a generic `error.message` is accepted too. `schema` checks this contract on
-every step (`success` boolean, failed envelopes carry a non-empty failure
-text, successful ones never carry an error). `resilience` is deliberate: a warning banner printed before the JSON is
+a generic `error.message` is accepted too. `batch` is the one documented
+exception: a failed batch reports per-item outcomes in `data.results` and
+carries no envelope-level `error`, so that shape is accepted as well.
+`schema` checks this contract on every step (`success` boolean, failed
+envelopes carry a non-empty failure text, successful ones never carry an
+error). `resilience` is deliberate: a warning banner printed before the JSON is
 tolerated by locating the outermost JSON object, while a truncated or
 non-JSON result fails the step.
 
 ## Scenarios
 
-`scenarios/*.json` are the checked-in suite. A scenario names the document it
+`scenarios/*.json` are the checked-in suite: Word/Excel/PowerPoint read-back,
+batch success and failure, and the version banner. A scenario names the document it
 needs and a list of steps:
 
 ```json

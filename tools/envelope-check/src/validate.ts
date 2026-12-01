@@ -28,7 +28,15 @@ export function validateEnvelope(value: JsonValue): EnvelopeProblem[] {
   if (object.success === false) {
     const error = object.error;
     if (error === undefined) {
-      problems.push({ path: "error", detail: "a failed envelope must include an error object" });
+      // `batch` reports per-item failures inside `data.results` and omits the
+      // envelope-level error object; such a payload is still a valid failure.
+      const data = object.data;
+      if (!(isJsonObject(data) && Array.isArray(data.results))) {
+        problems.push({
+          path: "error",
+          detail: "a failed envelope must include an error object (or batch-style data.results)",
+        });
+      }
       return problems;
     }
     if (typeof error === "string") {

@@ -1,0 +1,19 @@
+{
+  "name": "pptx read-back",
+  "description": "Reads the first slide of the committed Alien_Guide deck and checks the slide shape tree in the get --json envelope.",
+  "file": "examples/Alien_Guide.pptx",
+  "steps": [
+    {
+      "name": "read the first slide",
+      "args": ["get", "{file}", "/slide[1]", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data.results[0].type", "equals": "slide" },
+        { "path": "data.results[0].format.layout", "equals": "Blank" },
+        { "path": "data.results[0].childCount", "equals": 10 },
+        { "path": "data.results[0].children[0].format.name", "equals": "!!bg-circ" },
+        { "path": "data.results[0].children[*].path", "exists": true }
+      ]
+    }
+  ]
+}
