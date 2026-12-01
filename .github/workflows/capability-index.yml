@@ -11,11 +11,13 @@ on:
     paths:
       - 'tools/capability-index/**'
       - 'schemas/help/**'
+      - 'docs/reference/**'
       - '.github/workflows/capability-index.yml'
   pull_request:
     paths:
       - 'tools/capability-index/**'
       - 'schemas/help/**'
+      - 'docs/reference/**'
       - '.github/workflows/capability-index.yml'
   workflow_dispatch:
 
@@ -55,3 +57,7 @@ jobs:
         run: |
           npm run generate
           git diff --exit-code -- src/generated/catalog.ts
+
+      - name: Reference pages agree with the schemas
+        working-directory: tools/capability-index
+        run: node dist/src/cli.js docs

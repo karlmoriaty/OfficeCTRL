@@ -620,7 +620,7 @@ Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download) for compilatio
 
 - **Rust workspace** ([rust/README.md](rust/README.md)) — zero-dependency release checks (SHA256SUMS, CLI `--version` gate, formula conformance corpus) plus `officectrl-ooxml`, a package inspector that answers `inspect`, `text`, `verify` and `diff` straight from the OOXML zip without a rendering engine.
 - **[tools/envelope-check](tools/envelope-check/README.md)** — scenario-driven black-box runner for the `--json` envelope contract; CI drives the latest release asset through it on Linux and Windows.
-- **[tools/capability-index](tools/capability-index/README.md)** — typed catalog generated from `schemas/help` with a consistency audit; CI fails if the committed catalog drifts from the schemas.
+- **[tools/capability-index](tools/capability-index/README.md)** — typed catalog generated from `schemas/help` with a consistency audit and a reference-page drift check (`docs`); CI fails if the committed catalog or `docs/reference` drifts from the schemas.
 
 ## License
 

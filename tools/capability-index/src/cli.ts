@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { find, search, summarize, byFormat } from "./capability.js";
 import { formatAudit, audit } from "./audit.js";
 import { emitCatalog } from "./codegen.js";
 import { loadSchemas, type LoadedSchemas } from "./load.js";
+import { REFERENCE_FORMATS, checkReferenceDocs, defaultRepoRoot, formatDrift } from "./reference-docs.js";
 import type { Capability, Format } from "./schema.js";
 
 const VERSION = "0.1.0";
@@ -14,6 +15,7 @@ const USAGE = `capability-index — typed catalog for the officectrl capability 
 usage:
   capability-index generate [--root <schemas/help>] [--out <file>]
   capability-index audit    [--root <schemas/help>] [--json]
+  capability-index docs     [--root <repo>] [--json]
   capability-index list     [--format docx|xlsx|pptx]
   capability-index show     <format> <element>
   capability-index search   <term>
@@ -99,6 +101,21 @@ function main(argv: string[]): number {
         );
       }
       return result.errors.length === 0 && loaded.issues.length === 0 ? 0 : 1;
+    }
+    if (command === "docs") {
+      const repo = flag("--root") ?? defaultRepoRoot();
+      const loaded = loadOk(join(repo, "schemas", "help"));
+      const docs = REFERENCE_FORMATS.map((format) => ({
+        format,
+        markdown: readFileSync(join(repo, "docs", "reference", `${format}.md`), "utf8"),
+      }));
+      const report = checkReferenceDocs(loaded.capabilities, docs);
+      if (json) {
+        process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+      } else {
+        process.stdout.write(`${formatDrift(report)}\n`);
+      }
+      return report.ok ? 0 : 1;
     }
     if (command === "list") {
       const loaded = loadSchemas(defaultRoot());

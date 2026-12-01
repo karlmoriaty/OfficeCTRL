@@ -22,7 +22,8 @@
     "build": "tsc -p tsconfig.json",
     "generate": "npm run build && node dist/src/cli.js generate",
     "test": "npm run build && node scripts/test.mjs",
-    "audit": "npm run build && node dist/src/cli.js audit"
+    "audit": "npm run build && node dist/src/cli.js audit",
+    "docs": "npm run build && node dist/src/cli.js docs"
   },
   "devDependencies": {
     "@types/node": "^20.19.0",

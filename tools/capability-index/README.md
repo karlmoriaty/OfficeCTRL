@@ -10,6 +10,7 @@ audit that keeps the schemas internally consistent.
 npm ci
 npm run generate     # rebuild src/generated/catalog.ts from schemas/help
 npm run audit        # cross-file consistency check
+npm run docs         # reference pages vs schemas drift check
 npm run test
 ```
 
@@ -51,6 +52,22 @@ Warnings are summarised; `--verbose` prints all of them. The summary also
 counts property types and enabled operations, which is a quick way to see how
 the schema surface is growing.
 
+## Reference-page drift
+
+The pages under [`docs/reference`](../../docs/reference) each embed the element
+tree that `officectrl help <format>` prints. `npm run docs` parses those trees
+and compares every documented element with the live schemas:
+
+- error: a documented element has no schema entry (the page promises something
+  the CLI cannot do)
+- warning: a schema element is missing from the docs tree (the page is stale)
+
+Names are compared case-insensitively after dropping a leading `table-`, the
+one systematic difference between the help spelling (`table-row`, `fieldChar`)
+and the schema name (`row`, `fieldChar`). CI runs the check on every change to
+the tool, the schemas or the reference pages, so neither side can drift
+silently.
+
 ## Layout
 
 | file | role |
@@ -60,8 +77,9 @@ the schema surface is growing.
 | `src/audit.ts` | cross-file checks and the textual summary |
 | `src/codegen.ts` | deterministic catalog emitter |
 | `src/capability.ts` | lookup helpers over a catalog array |
+| `src/reference-docs.ts` | element-tree parser and docs-vs-schemas drift check |
 | `src/generated/catalog.ts` | committed output (`npm run generate`) |
-| `src/cli.ts` | `generate`, `audit`, `list`, `show`, `search` |
+| `src/cli.ts` | `generate`, `audit`, `docs`, `list`, `show`, `search` |
 
 `show` prints one element as a table, which is handy when writing a scenario
 for [`../envelope-check`](../envelope-check):
