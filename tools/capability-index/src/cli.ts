@@ -7,6 +7,7 @@ import { formatAudit, audit } from "./audit.js";
 import { emitCatalog } from "./codegen.js";
 import { loadSchemas, type LoadedSchemas } from "./load.js";
 import { REFERENCE_FORMATS, checkReferenceDocs, defaultRepoRoot, formatDrift } from "./reference-docs.js";
+import { checkPropertyDocs, formatPropertyDocs, loadPropertyGuides } from "./property-docs.js";
 import type { Capability, Format } from "./schema.js";
 
 const VERSION = "0.1.0";
@@ -110,12 +111,15 @@ function main(argv: string[]): number {
         markdown: readFileSync(join(repo, "docs", "reference", `${format}.md`), "utf8"),
       }));
       const report = checkReferenceDocs(loaded.capabilities, docs);
+      const properties = checkPropertyDocs(loaded.capabilities, loadPropertyGuides(repo));
+      const ok = report.ok && properties.ok;
       if (json) {
-        process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+        process.stdout.write(`${JSON.stringify({ ...report, ok, properties }, null, 2)}\n`);
       } else {
         process.stdout.write(`${formatDrift(report)}\n`);
+        process.stdout.write(`${formatPropertyDocs(properties)}\n`);
       }
-      return report.ok ? 0 : 1;
+      return ok ? 0 : 1;
     }
     if (command === "list") {
       const loaded = loadSchemas(defaultRoot());

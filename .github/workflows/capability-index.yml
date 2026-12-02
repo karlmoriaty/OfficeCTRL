@@ -12,12 +12,16 @@ on:
       - 'tools/capability-index/**'
       - 'schemas/help/**'
       - 'docs/reference/**'
+      - 'README.md'
+      - 'SKILL.md'
       - '.github/workflows/capability-index.yml'
   pull_request:
     paths:
       - 'tools/capability-index/**'
       - 'schemas/help/**'
       - 'docs/reference/**'
+      - 'README.md'
+      - 'SKILL.md'
       - '.github/workflows/capability-index.yml'
   workflow_dispatch:
 

@@ -68,6 +68,21 @@ and the schema name (`row`, `fieldChar`). CI runs the check on every change to
 the tool, the schemas or the reference pages, so neither side can drift
 silently.
 
+`npm run docs` also checks property usage. The root `README.md` and `SKILL.md`
+show real commands such as `officectrl set report.docx /body/p[1] --prop
+bold=true`, and those `--prop` keys are hand-written. The check harvests every
+key from a concrete `.docx`/`.xlsx`/`.pptx` example — joining `\`-continued
+lines first — and fails when no element of that format declares the key:
+
+- error: `--prop front.size=14pt` in a docx example, while only `font.size`
+  exists (renames and typos are caught)
+- modifier keys (`find`, `replace`, `regex`, `note`, `tofix`, `revision.*`,
+  `trackChange.*`) are not schema properties and are ignored
+- a dotted key is accepted when its head is declared (`font.color`,
+  `docDefaults.font`); the head must still exist, so `fontt.size` fails
+- usage lines that name no concrete file (`officectrl set <file> ...`) are
+  skipped and counted
+
 ## Layout
 
 | file | role |
@@ -78,6 +93,7 @@ silently.
 | `src/codegen.ts` | deterministic catalog emitter |
 | `src/capability.ts` | lookup helpers over a catalog array |
 | `src/reference-docs.ts` | element-tree parser and docs-vs-schemas drift check |
+| `src/property-docs.ts` | `--prop` usage harvester for README.md and SKILL.md |
 | `src/generated/catalog.ts` | committed output (`npm run generate`) |
 | `src/cli.ts` | `generate`, `audit`, `docs`, `list`, `show`, `search` |
 
