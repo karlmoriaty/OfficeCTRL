@@ -1,6 +1,6 @@
 # officectrl plugins
 
-> Generated from `officectrl help plugins` (v1.2.8). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `officectrl help plugins` (v1.2.9). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
