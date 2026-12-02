@@ -32,7 +32,10 @@ generic client config in the root README.
 
 `server.json` at the repository root already carries the npm package and the
 `mcp` positional argument, and `npm/package.json` has the matching `mcpName`,
-which is how the registry verifies package ownership.
+which is how the registry verifies package ownership. The registry caps
+`description` at 100 characters, so keep it short; `mcp-publisher validate`
+checks the file against the live registry and is expected to print
+`✅ server.json is valid`.
 
 ```bash
 # from anywhere; prebuilt binaries at github.com/modelcontextprotocol/registry/releases
