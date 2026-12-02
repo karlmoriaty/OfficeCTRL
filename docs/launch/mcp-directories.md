@@ -21,7 +21,7 @@ generic client config in the root README.
 
 | Platform | Mechanism | State |
 |---|---|---|
-| Official MCP Registry | `server.json` + `mcp-publisher` | Prepared; publish after npm shows 1.3.1 |
+| Official MCP Registry | `server.json` + `mcp-publisher` | Published 1.3.1 as `io.github.karlmoriaty/officectrl` |
 | Glama | crawl/claim at glama.ai | Needs the owner to claim (login) |
 | mcp.so | submit form | Needs the owner to submit (login); the submit page now quotes a $39 paid listing |
 | PulseMCP | submit form | Needs the owner to submit (login) |

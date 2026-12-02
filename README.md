@@ -329,7 +329,8 @@ Three ways to wire OfficeCTRL into an agent:
 <br/>
 
 If your client is not in the auto-register list, start the server with
-`officectrl mcp` and paste this into its MCP configuration:
+`officectrl mcp` and paste this into its MCP configuration. OfficeCTRL is also
+listed in the official MCP registry as `io.github.karlmoriaty/officectrl`.
 
 ```json
 {
