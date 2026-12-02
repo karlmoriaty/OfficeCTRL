@@ -22,9 +22,9 @@ generic client config in the root README.
 | Platform | Mechanism | State |
 |---|---|---|
 | Official MCP Registry | `server.json` + `mcp-publisher` | Published 1.3.1 as `io.github.karlmoriaty/officectrl` |
-| Glama | crawl/claim at glama.ai | Needs the owner to claim (login) |
-| mcp.so | submit form | Needs the owner to submit (login); the submit page now quotes a $39 paid listing |
-| PulseMCP | submit form | Needs the owner to submit (login) |
+| Glama | submit + claim from a GitHub repository | Submit at glama.ai/mcp/servers, then claim the `/admin` page |
+| mcp.so | submit form | Skipped — the submit page only offers a $39 paid listing |
+| PulseMCP | submit form | Paused by PulseMCP since 2026-09-03; they pick up the official registry automatically when they reopen |
 | awesome-mcp-servers | PR to `punkpeye/awesome-mcp-servers` | Blocked until the Glama listing exists (backlink required) |
 | Smithery | publish URL or `.mcpb` | Not applicable yet — stdio-only, no hosted endpoint |
 
@@ -49,32 +49,90 @@ staged publishing can take about an hour after the release workflow succeeds.
 
 ## Glama
 
-1. Open <https://glama.ai/mcp/servers> and submit/claim
-   `https://github.com/karlmoriaty/OfficeCTRL`.
-2. Copy the resulting listing URL (`https://glama.ai/mcp/servers/@karlmoriaty/OfficeCTRL`).
-3. Add a short section to the root `README.md` linking that listing — the
-   awesome-mcp-servers PR is rejected without this backlink.
+Glama ingests the official MCP registry, so the listing may appear on its own.
+Check <https://glama.ai/mcp/servers/karlmoriaty/OfficeCTRL> first.
 
-## mcp.so / PulseMCP
+1. Submit (skip if the page above already exists): open
+   <https://glama.ai/mcp/servers>, click **Add MCP Server**, and fill in the
+   GitHub repository URL, display name `OfficeCTRL`, and the canonical
+   one-liner. Indexing runs license detection, a security scan, and a health
+   test; most submissions pass within minutes.
+2. Claim: sign in at <https://glama.ai/sign-in> with the `karlmoriaty` GitHub
+   account, then open
+   <https://glama.ai/mcp/servers/karlmoriaty/OfficeCTRL/admin>. Repo ownership
+   grants access immediately; the admin page can edit the display name,
+   description, categories, and listing README.
+3. `glama.json` is only for organization-owned repositories, so this personal
+   repo does not need one. Use **Sync Server** on the admin page after future
+   releases.
 
-- <https://mcp.so/submit> — paste the repository URL; use the canonical
-  description above; installation is `npx -y @officectrl/officectrl mcp`.
-  As of writing the page only offers a $39 one-time paid listing, so decide
-  whether that placement is worth it before signing in.
-- <https://www.pulsemcp.com/submit> — same fields; select "Local (stdio)" and
-  Node/npm as the package source.
+## mcp.so
+
+Skipped by decision: the submit page at <https://mcp.so/submit> only offers a
+$39 one-time paid listing.
+
+## PulseMCP
+
+Submissions have been paused since 2026-09-03. <https://www.pulsemcp.com/submit>
+currently reads "submissions and changes are temporarily paused" and tells
+publishers to use the Official MCP Registry, which they pick up automatically
+once the directory reopens. No action: just re-check later.
 
 ## awesome-mcp-servers
 
-Only after the Glama listing exists and is linked from the root README. Add one
-line under the Office/Productivity category, keeping alphabetical order, and
-re-check the legend at the top of the target README before pushing — the emoji
-set below follows the legend as of late 2025 (#️⃣ language, 🏠 local, 🐧 Linux,
-🪟 Windows):
+From `CONTRIBUTING.md` in `punkpeye/awesome-mcp-servers`:
 
-```markdown
-- [karlmoriaty/OfficeCTRL](https://github.com/karlmoriaty/OfficeCTRL) #️⃣ 🏠 🐧 🪟 - The Office suite built for AI agents: create, read, and edit Word, Excel, and PowerPoint from one self-contained binary with deterministic JSON.
-```
+- the server needs a public GitHub repository (satisfied);
+- the PR must include a backlink to the Glama listing — either from the project
+  website or a badge in the project `README.md` — noted in the PR description;
+  backlinks are checked before merging;
+- one server per line, alphabetical within the category, matching the existing
+  format.
 
-PR title: `Add OfficeCTRL (Office documents for AI agents)`.
-PR body must mention the Glama backlink URL and where it lives.
+Only after the Glama listing is live:
+
+1. Add a Glama section to the root `README.md` (the backlink the reviewers
+   check):
+
+   ```markdown
+   ## Listed on Glama
+
+   [![OfficeCTRL MCP server](https://glama.ai/mcp/servers/karlmoriaty/OfficeCTRL/badges/score.svg)](https://glama.ai/mcp/servers/karlmoriaty/OfficeCTRL)
+
+   Browse the server's tools and quality score, or test it online with the
+   [MCP Inspector](https://glama.ai/mcp/inspector).
+   ```
+
+2. Fork and branch:
+
+   ```bash
+   gh repo fork punkpeye/awesome-mcp-servers --clone --remote
+   cd awesome-mcp-servers
+   git checkout -b add-officectrl
+   ```
+
+3. In `README.md`, under `### 🏢 Workplace & Productivity` (after the
+   `kadalcc/deck` line), insert:
+
+   ```markdown
+   - [karlmoriaty/OfficeCTRL](https://github.com/karlmoriaty/OfficeCTRL) [![karlmoriaty/OfficeCTRL MCP server](https://glama.ai/mcp/servers/karlmoriaty/OfficeCTRL/badges/score.svg)](https://glama.ai/mcp/servers/karlmoriaty/OfficeCTRL) #️⃣ 🏠 🪟 🐧 - Create, read, and edit Word, Excel, and PowerPoint from one self-contained binary with deterministic JSON, stable document DOM paths, built-in HTML/PNG rendering and formula evaluation.
+   ```
+
+   Legend, as of this writing: `#️⃣` C# codebase, `🏠` local service, `🪟`
+   Windows, `🐧` Linux. Change the emoji set if the legend changes.
+
+4. Commit and push:
+
+   ```bash
+   git add README.md
+   git commit -m "Add OfficeCTRL (Office documents for AI agents)"
+   git push -u origin add-officectrl
+   ```
+
+5. Open the PR:
+   <https://github.com/punkpeye/awesome-mcp-servers/compare/main...karlmoriaty:add-officectrl?expand=1>
+
+   - Title: `Add OfficeCTRL (Office documents for AI agents)`
+   - Body: one paragraph on what the server does, the install line
+     `npx -y @officectrl/officectrl mcp`, and the Glama backlink URL with a note
+     that it lives in the project README.
