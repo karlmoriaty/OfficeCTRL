@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { basename, join } from "node:path";
 import test from "node:test";
 import { result, ScriptedInvoker } from "../src/client.js";
 import { runScenario } from "../src/runner.js";
@@ -114,4 +117,42 @@ test("results keep duration and exit code for the report", async () => {
   );
   assert.equal(report.steps[0]?.exitCode, 0);
   assert.ok((report.steps[0]?.durationMs ?? 0) >= 0);
+});
+
+test("scratch copies the file and keeps the original untouched", async () => {
+  const source = join(tmpdir(), "envelope-check-source.xlsx");
+  await writeFile(source, "original");
+  const calls: string[][] = [];
+  try {
+    const invoker = {
+      async run(args: string[]) {
+        calls.push(args);
+        assert.notEqual(args[1], source);
+        assert.equal(basename(args[1] ?? ""), "envelope-check-source.xlsx");
+        await writeFile(args[1] ?? "", "mutated");
+        return result('{"success":true,"data":"Updated"}', 0);
+      },
+    };
+    const report = await runScenario(
+      parseScenario({
+        name: "write round-trip",
+        file: source,
+        scratch: true,
+        steps: [
+          {
+            name: "set",
+            args: ["set", "{file}", "/Sheet1/A1", "--prop", "value=1", "--json"],
+            assert: [{ path: "success", equals: true }],
+          },
+        ],
+      }),
+      invoker,
+    );
+    assert.equal(report.ok, true);
+    assert.equal(calls.length, 1);
+    assert.equal(await readFile(source, "utf8"), "original");
+    await assert.rejects(readFile(calls[0]?.[1] ?? "", "utf8"));
+  } finally {
+    await rm(source, { force: true });
+  }
 });

@@ -1,0 +1,53 @@
+{
+  "name": "excel write round-trip",
+  "description": "Copies cell-formatting.xlsx to a scratch directory, sets a cell and a new sheet, and reads both back through get/query so write commands are held to the same envelope contract as reads.",
+  "file": "examples/excel/cell-formatting.xlsx",
+  "scratch": true,
+  "steps": [
+    {
+      "name": "set a cell value and bold",
+      "args": ["set", "{file}", "/Sheet1/A1", "--prop", "value=Scratch Write", "--prop", "bold=true", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data", "matches": "^Updated /Sheet1/A1: " }
+      ]
+    },
+    {
+      "name": "query reads the written cell back",
+      "args": ["query", "{file}", "cell[value=\"Scratch Write\"]", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data.matches", "equals": 1 },
+        { "path": "data.results[0].path", "equals": "/Sheet1/A1" },
+        { "path": "data.results[0].text", "equals": "Scratch Write" },
+        { "path": "data.results[0].format[\"font.bold\"]", "equals": true }
+      ]
+    },
+    {
+      "name": "add a sheet",
+      "args": ["add", "{file}", "/", "--type", "sheet", "--prop", "name=Scratch Sheet", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data", "matches": "^Added sheet at /Scratch Sheet$" }
+      ]
+    },
+    {
+      "name": "write into the new sheet",
+      "args": ["set", "{file}", "/Scratch Sheet/A1", "--prop", "value=42", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data", "matches": "^Updated /Scratch Sheet/A1: " }
+      ]
+    },
+    {
+      "name": "get reads the new sheet back",
+      "args": ["get", "{file}", "/Scratch Sheet/A1", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data.results[0].path", "equals": "/Scratch Sheet/A1" },
+        { "path": "data.results[0].text", "equals": "42" },
+        { "path": "data.results[0].format.type", "equals": "Number" }
+      ]
+    }
+  ]
+}

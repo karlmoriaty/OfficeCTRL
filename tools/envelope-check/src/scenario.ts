@@ -35,6 +35,12 @@ export interface Scenario {
   name: string;
   description?: string;
   file?: string;
+  /**
+   * Copy `file` into a fresh temporary directory before the run and point
+   * `{file}` at the copy. Lets a scenario exercise `add`/`set` against a
+   * committed example without mutating the repository checkout.
+   */
+  scratch?: boolean;
   cwd?: string;
   env?: Record<string, string>;
   steps: ScenarioStep[];
@@ -68,6 +74,10 @@ export function parseScenario(raw: unknown, source = "scenario"): Scenario {
   const cwd = raw.cwd;
   if (cwd !== undefined && typeof cwd !== "string") {
     issues.push("'cwd' must be a string when present");
+  }
+  const scratch = raw.scratch;
+  if (scratch !== undefined && typeof scratch !== "boolean") {
+    issues.push("'scratch' must be a boolean when present");
   }
   const env = raw.env;
   if (env !== undefined) {
@@ -155,6 +165,7 @@ export function parseScenario(raw: unknown, source = "scenario"): Scenario {
     name: name as string,
     description: typeof raw.description === "string" ? raw.description : undefined,
     file: file as string | undefined,
+    scratch: scratch === true,
     cwd: cwd as string | undefined,
     env: env as Record<string, string> | undefined,
     steps: parsedSteps,

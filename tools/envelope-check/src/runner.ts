@@ -1,3 +1,6 @@
+import { copyFile, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { basename, join, resolve } from "node:path";
 import type { AssertionFailure, CliInvoker, EnvelopeProblem, JsonObject, JsonValue } from "./types.js";
 import { isJsonObject } from "./types.js";
 import { applyAssertion } from "./assert.js";
@@ -35,6 +38,57 @@ export async function runScenario(
   scenario: Scenario,
   invoker: CliInvoker,
   options: RunOptions = {},
+): Promise<ScenarioResult> {
+  if (scenario.scratch === true) {
+    return runScratchScenario(scenario, invoker, options);
+  }
+  return runSteps(scenario, invoker, options);
+}
+
+/**
+ * `scratch: true` copies the scenario file into a throwaway directory so the
+ * write steps never touch the committed example. The copy keeps the original
+ * name, so output paths and messages stay readable.
+ */
+async function runScratchScenario(
+  scenario: Scenario,
+  invoker: CliInvoker,
+  options: RunOptions,
+): Promise<ScenarioResult> {
+  const directory = await mkdtemp(join(tmpdir(), "envelope-check-"));
+  try {
+    let file: string | undefined;
+    if (scenario.file !== undefined) {
+      const source = resolve(options.cwd ?? process.cwd(), scenario.file);
+      file = join(directory, basename(scenario.file));
+      await copyFile(source, file);
+    }
+    return await runSteps({ ...scenario, file }, invoker, options);
+  } finally {
+    await removeScratch(directory);
+  }
+}
+
+/**
+ * Windows occasionally keeps a just-written file locked for a few dozen
+ * milliseconds (indexer, antivirus); retry briefly and never fail the run
+ * because temporary cleanup lost a race.
+ */
+async function removeScratch(directory: string): Promise<void> {
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    try {
+      await rm(directory, { recursive: true, force: true });
+      return;
+    } catch {
+      await new Promise((resolveDelay) => setTimeout(resolveDelay, 100));
+    }
+  }
+}
+
+async function runSteps(
+  scenario: Scenario,
+  invoker: CliInvoker,
+  options: RunOptions,
 ): Promise<ScenarioResult> {
   const steps: StepResult[] = [];
   for (const step of scenario.steps) {

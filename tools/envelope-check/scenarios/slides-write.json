@@ -1,0 +1,44 @@
+{
+  "name": "slides write round-trip",
+  "description": "Copies Alien_Guide.pptx to a scratch directory, adds a text box and rewrites an existing shape, then reads both back through query.",
+  "file": "examples/Alien_Guide.pptx",
+  "scratch": true,
+  "steps": [
+    {
+      "name": "add a text box",
+      "args": ["add", "{file}", "/slide[1]", "--type", "shape", "--prop", "text=Scratch shape", "--prop", "x=2cm", "--prop", "y=8cm", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data", "matches": "^Added shape at /slide\\[1\\]/shape\\[" }
+      ]
+    },
+    {
+      "name": "query finds the new shape",
+      "args": ["query", "{file}", "shape:contains(Scratch shape)", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data.matches", "equals": 1 },
+        { "path": "data.results[0].text", "equals": "Scratch shape" },
+        { "path": "data.results[0].format.x", "equals": "2cm" },
+        { "path": "data.results[0].format.y", "equals": "8cm" }
+      ]
+    },
+    {
+      "name": "rewrite an existing shape",
+      "args": ["set", "{file}", "/slide[1]/shape[1]", "--prop", "text=Scratch fill", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data", "matches": "^Updated /slide\\[1\\]/shape\\[1\\]: " }
+      ]
+    },
+    {
+      "name": "query reads the rewritten shape",
+      "args": ["query", "{file}", "shape:contains(Scratch fill)", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data.matches", "equals": 1 },
+        { "path": "data.results[0].format.name", "equals": "!!bg-circ" }
+      ]
+    }
+  ]
+}

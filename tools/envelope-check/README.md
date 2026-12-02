@@ -41,8 +41,8 @@ non-JSON result fails the step.
 ## Scenarios
 
 `scenarios/*.json` are the checked-in suite: Word/Excel/PowerPoint read-back,
-batch success and failure, and the version banner. A scenario names the document it
-needs and a list of steps:
+the write round-trips (set/add then get/query), batch success and failure, and
+the version banner. A scenario names the document it needs and a list of steps:
 
 ```json
 {
@@ -73,6 +73,15 @@ needs and a list of steps:
 `{file}` expands to `file`. `expectExit` defaults to `0`. `envelope` defaults
 to `"strict"`; set it to `"ignore"` for commands that do not print JSON
 (`--version`, `help`). `timeoutMs` overrides the 120 s default per step.
+
+### Write scenarios
+
+Write commands mutate their target, so a scenario that runs `add`, `set` or a
+`remove` declares `"scratch": true`. The runner copies `file` into a fresh
+temporary directory, points `{file}` at the copy for every step, and deletes
+the directory afterwards — the committed example is never modified. Scenario
+files without `scratch` still operate on the example in place and are meant for
+read-only commands.
 
 ### Paths
 

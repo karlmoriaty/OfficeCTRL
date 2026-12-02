@@ -1,0 +1,45 @@
+{
+  "name": "word write round-trip",
+  "description": "Copies paragraph-formatting.docx to a scratch directory, adds a paragraph and rewrites a run, then reads both back through query/get.",
+  "file": "examples/word/paragraph-formatting.docx",
+  "scratch": true,
+  "steps": [
+    {
+      "name": "add a paragraph",
+      "args": ["add", "{file}", "/body", "--type", "paragraph", "--prop", "text=Scratch paragraph", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data", "matches": "^Added paragraph at /body/p\\[" }
+      ]
+    },
+    {
+      "name": "query finds the new paragraph",
+      "args": ["query", "{file}", "paragraph:contains(Scratch paragraph)", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data.matches", "equals": 1 },
+        { "path": "data.results[0].type", "equals": "paragraph" },
+        { "path": "data.results[0].text", "equals": "Scratch paragraph" },
+        { "path": "data.results[0].children[0].type", "equals": "run" }
+      ]
+    },
+    {
+      "name": "rewrite the first run",
+      "args": ["set", "{file}", "/body/p[1]/r[1]", "--prop", "text=Scratch heading", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data", "matches": "^Updated /body/p\\[1\\]/r\\[1\\]: " }
+      ]
+    },
+    {
+      "name": "get reads the rewritten paragraph",
+      "args": ["get", "{file}", "/body/p[1]", "--json"],
+      "assert": [
+        { "path": "success", "equals": true },
+        { "path": "data.results[0].text", "equals": "Scratch heading" },
+        { "path": "data.results[0].format.align", "equals": "center" },
+        { "path": "data.results[0].format.bold", "equals": true }
+      ]
+    }
+  ]
+}
