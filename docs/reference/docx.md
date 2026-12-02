@@ -1,6 +1,6 @@
 # Word (.docx) reference
 
-Index of every element the schema exposes for `.docx` documents. Generated from `officectrl help docx` (v1.3.0) - regenerate after CLI changes.
+Index of every element the schema exposes for `.docx` documents. Generated from `officectrl help docx` (v1.3.1) - regenerate after CLI changes.
 
 ## Usage
 

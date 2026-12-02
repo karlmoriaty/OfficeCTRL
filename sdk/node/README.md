@@ -85,6 +85,30 @@ A dead resident is transparently restarted and the command retried once. An
 alive-but-busy pipe raises `OfficeCtrlError` (retry, or `close()` and reopen) —
 the SDK never bypasses a live resident, which would race its save.
 
+## Use it as an MCP server
+
+The CLI bundled with this SDK is also an MCP stdio server, so the same install
+also gives Claude Code, Cursor, VS Code, LM Studio, or opencode direct document
+tools:
+
+```bash
+npx @officectrl/officectrl mcp claude    # also: cursor, vscode, lmstudio, opencode
+npx @officectrl/officectrl mcp list
+```
+
+Any other client can point at the stdio server:
+
+```json
+{
+  "mcpServers": {
+    "officectrl": {
+      "command": "npx",
+      "args": ["-y", "@officectrl/officectrl", "mcp"]
+    }
+  }
+}
+```
+
 ## Development
 
 Sources are TypeScript under `src/`; `npm run build` emits `dist/` (JS plus

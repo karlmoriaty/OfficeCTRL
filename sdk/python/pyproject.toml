@@ -6,14 +6,14 @@ build-backend = "setuptools.build_meta"
 # Distribution (pip) name. NOT the import name — the module stays `officectrl`
 # (`import officectrl`), like `pip install pillow` → `import PIL`.
 name = "officectrl-sdk"
-version = "1.3.0"
-description = "Thin Python SDK for the officectrl resident pipe — forwards officectrl commands to a running resident, no per-command process spawn."
+version = "1.3.1"
+description = "Thin Python SDK for the officectrl resident pipe — forwards officectrl commands to a running resident, no per-command process spawn. The same CLI is an MCP server for AI agents."
 readme = "README.md"
 requires-python = ">=3.8"
 license = "Apache-2.0"   # PEP 639 SPDX expression (do NOT also add a License:: classifier — PyPI rejects the combo)
 authors = [{ name = "karlmoriaty" }]
 maintainers = [{ name = "karlmoriaty" }]
-keywords = ["officectrl", "office", "docx", "xlsx", "pptx", "ooxml"]
+keywords = ["officectrl", "office", "docx", "xlsx", "pptx", "ooxml", "mcp", "ai-agents", "office-automation"]
 dependencies = []  # standard library only
 classifiers = [
     "Programming Language :: Python :: 3",

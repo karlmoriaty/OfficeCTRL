@@ -1,6 +1,6 @@
 # officectrl query
 
-> Generated from `officectrl help query` (v1.3.0). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `officectrl help query` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:

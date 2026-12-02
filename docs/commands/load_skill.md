@@ -1,6 +1,6 @@
 # officectrl load_skill
 
-> Generated from `officectrl help load_skill` (v1.3.0). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `officectrl help load_skill` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Usage:

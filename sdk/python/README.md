@@ -111,6 +111,30 @@ own — run `officectrl help` (or see the batch docs) for the full reference.
   transparently restart it and retry once. If it's alive but the pipe is
   unresponsive (busy), they raise rather than risk racing the live resident.
 
+## Use it as an MCP server
+
+The officectrl binary that this SDK provisions is also an MCP stdio server, so
+you can give Claude Code, Cursor, VS Code, LM Studio, or opencode direct
+document tools without a separate package:
+
+```bash
+officectrl mcp claude       # also: cursor, vscode, lmstudio, opencode
+officectrl mcp list
+```
+
+The generic configuration for any MCP client:
+
+```json
+{
+  "mcpServers": {
+    "officectrl": {
+      "command": "officectrl",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
 ## Versioning
 
 This client derives the resident's pipe address from the document path the same

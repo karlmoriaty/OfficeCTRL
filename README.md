@@ -324,6 +324,40 @@ Three ways to wire OfficeCTRL into an agent:
 | **MCP server** | `officectrl mcp claude` · `cursor` · `vscode` · `lmstudio` · `opencode` — all document operations exposed over JSON-RPC, no shell access needed. `officectrl mcp list` shows registrations |
 
 <details>
+<summary>Use any MCP client (generic stdio config)</summary>
+
+<br/>
+
+If your client is not in the auto-register list, start the server with
+`officectrl mcp` and paste this into its MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "officectrl": {
+      "command": "officectrl",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+No binary installed? Point the client at the npm package instead:
+
+```json
+{
+  "mcpServers": {
+    "officectrl": {
+      "command": "npx",
+      "args": ["-y", "@officectrl/officectrl", "mcp"]
+    }
+  }
+}
+```
+
+</details>
+
+<details>
 <summary>Manual skill install (if auto-detection misses your setup)</summary>
 
 <br/>
