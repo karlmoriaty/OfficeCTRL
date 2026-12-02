@@ -1,6 +1,6 @@
 # officectrl get
 
-> Generated from `officectrl help get` (v1.2.9). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `officectrl help get` (v1.3.0). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:

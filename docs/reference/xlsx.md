@@ -1,6 +1,6 @@
 # Excel (.xlsx) reference
 
-Index of every element the schema exposes for `.xlsx` documents. Generated from `officectrl help xlsx` (v1.2.9) - regenerate after CLI changes.
+Index of every element the schema exposes for `.xlsx` documents. Generated from `officectrl help xlsx` (v1.3.0) - regenerate after CLI changes.
 
 ## Usage
 

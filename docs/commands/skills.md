@@ -1,6 +1,6 @@
 # officectrl skills
 
-> Generated from `officectrl help skills` (v1.2.9). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `officectrl help skills` (v1.3.0). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Usage:
