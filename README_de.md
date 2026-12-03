@@ -291,7 +291,7 @@ keine Vorlagen, keine manuelle Bearbeitung.</p>
 </tr>
 <tr>
 <td width="33%"><img src="assets/blackhole.gif" alt="cmd_op Weltraum-Präsentation (PowerPoint)"></td>
-<td width="33%"><img src="assets/first-ppt-aionui.gif" alt="cmd_op Gaming-Präsentation (PowerPoint)"></td>
+<td width="33%"><img src="assets/first-ppt-gaming.gif" alt="cmd_op Gaming-Präsentation (PowerPoint)"></td>
 <td width="33%"><img src="assets/shiba.gif" alt="cmd_op Kreativ-Präsentation (PowerPoint)"></td>
 </tr>
 </table>
@@ -613,8 +613,6 @@ Mit `cmd_op --version` prüfen.
 cmd_op install
 cmd_op
 ```
-
-**Lieber eine GUI?** [AionUi](https://github.com/iOfficeAI/AionUi) ist eine Desktop-App, die Office-Dokumente per natürlicher Sprache erstellt und bearbeitet — im Hintergrund von cmd_op angetrieben.
 
 **Updates** werden automatisch im Hintergrund geprüft. Deaktivieren mit `cmd_op config autoUpdate false` oder einen einzelnen Lauf mit `cmd_op_SKIP_UPDATE=1` überspringen. Die Konfiguration liegt unter `~/.cmd_op/config.json`.
 

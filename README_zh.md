@@ -291,7 +291,7 @@ cmd_op raw-set report.docx document \
 </tr>
 <tr>
 <td width="33%"><img src="assets/blackhole.gif" alt="cmd_op 太空演示 (PowerPoint)"></td>
-<td width="33%"><img src="assets/first-ppt-aionui.gif" alt="cmd_op 游戏演示 (PowerPoint)"></td>
+<td width="33%"><img src="assets/first-ppt-gaming.gif" alt="cmd_op 游戏演示 (PowerPoint)"></td>
 <td width="33%"><img src="assets/shiba.gif" alt="cmd_op 创意演示 (PowerPoint)"></td>
 </tr>
 </table>
@@ -613,8 +613,6 @@ scoop install cmd_op                # Windows
 cmd_op install
 cmd_op
 ```
-
-**更习惯图形界面？** [AionUi](https://github.com/iOfficeAI/AionUi) 是一款用自然语言创建和编辑 Office 文档的桌面应用，底层由 cmd_op 驱动。
 
 **更新**会在后台自动检查。用 `cmd_op config autoUpdate false` 关闭，或用 `cmd_op_SKIP_UPDATE=1` 跳过单次检查。配置文件位于 `~/.cmd_op/config.json`。
 

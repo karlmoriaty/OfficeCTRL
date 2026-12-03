@@ -2168,7 +2168,7 @@ public partial class PowerPointHandler
                     // (no Run children). Designers use a runless paragraph
                     // with a small endParaRPr font size as a vertical spacer
                     // between visible runs in the same shape — e.g. four
-                    // cards on aionui.pptx slide 7 carry an
+                    // cards on one slide carry an
                     // `<a:p><a:endParaRPr sz="400"/></a:p>` (4pt spacer)
                     // between the heading and body. The dump path treats an
                     // empty paragraph as `text=""` and replay reseeds a

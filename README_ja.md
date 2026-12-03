@@ -291,7 +291,7 @@ cmd_op raw-set report.docx document \
 </tr>
 <tr>
 <td width="33%"><img src="assets/blackhole.gif" alt="cmd_op 宇宙プレゼン (PowerPoint)"></td>
-<td width="33%"><img src="assets/first-ppt-aionui.gif" alt="cmd_op ゲームプレゼン (PowerPoint)"></td>
+<td width="33%"><img src="assets/first-ppt-gaming.gif" alt="cmd_op ゲームプレゼン (PowerPoint)"></td>
 <td width="33%"><img src="assets/shiba.gif" alt="cmd_op クリエイティブプレゼン (PowerPoint)"></td>
 </tr>
 </table>
@@ -613,8 +613,6 @@ scoop install cmd_op                # Windows
 cmd_op install
 cmd_op
 ```
-
-**GUI が好みの方?** [AionUi](https://github.com/iOfficeAI/AionUi) は自然言語で Office 文書を作成・編集できるデスクトップアプリで、内部で cmd_op が動いています。
 
 **更新**はバックグラウンドで自動チェックされます。`cmd_op config autoUpdate false` で無効化、または `cmd_op_SKIP_UPDATE=1` で単回スキップ。設定は `~/.cmd_op/config.json` にあります。
 

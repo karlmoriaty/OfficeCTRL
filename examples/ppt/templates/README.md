@@ -25,7 +25,6 @@ All templates include working build scripts and pre-generated `.pptx` files read
 |-----------|------------|-------------|----------|
 | brand--aura-coffee | Aura Coffee (Light) | Minimal brand showcase for coffee | aura_coffee.pptx |
 | brand--aura-coffee-dark | Aura Coffee (Dark) | Luxury minimal dark theme for coffee brand | AURA_COFFEE.pptx |
-| product--aionui-promo | AionUI Promo | Product promotion for AionUI | AionUI-推广.pptx |
 | product--geminicli-timetravel | GeminiCLI Time Travel | Tech product showcase with time travel theme | GeminiCLI-TimeTravel.pptx |
 
 ---
@@ -87,7 +86,7 @@ bash build.sh
 
 | Use Case | Recommended Styles |
 |----------|-------------------|
-| **Tech / AI / SaaS** | product--aionui-promo, product--geminicli-timetravel |
+| **Tech / AI / SaaS** | product--geminicli-timetravel |
 | **Science / Space** | science--time-travel, science--space-exploration, science--mars-settlement |
 | **Brand / Coffee** | brand--aura-coffee, brand--aura-coffee-dark |
 | **Lifestyle / Pets** | lifestyle--cat-philosophy, lifestyle--cat-secret-life, lifestyle--feline-report |
