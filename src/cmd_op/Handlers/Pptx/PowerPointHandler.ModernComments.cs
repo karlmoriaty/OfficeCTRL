@@ -1,4 +1,4 @@
-// Copyright 2026 cmd_op (https://github.com/karlmoriaty/office-command-operate)
+// Copyright 2026 karlmoriaty (https://github.com/karlmoriaty)
 // SPDX-License-Identifier: Apache-2.0
 
 using DocumentFormat.OpenXml;
@@ -246,7 +246,7 @@ public partial class PowerPointHandler
 
         var text = properties.GetValueOrDefault("text") ?? "";
         XmlTextValidator.ValidateOrThrow(text, "text");
-        var author = properties.GetValueOrDefault("author", "CmdOp");
+        var author = properties.GetValueOrDefault("author", "cmd_op");
         XmlTextValidator.ValidateOrThrow(author, "author");
         var initials = properties.GetValueOrDefault("initials", DeriveInitials(author));
         XmlTextValidator.ValidateOrThrow(initials, "initials");

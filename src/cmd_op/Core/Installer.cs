@@ -1,4 +1,4 @@
-// Copyright 2026 cmd_op (https://github.com/karlmoriaty/office-command-operate)
+// Copyright 2026 karlmoriaty (https://github.com/karlmoriaty)
 // SPDX-License-Identifier: Apache-2.0
 
 using System.Diagnostics;
@@ -13,14 +13,14 @@ namespace CmdOp.Core;
 internal static class Installer
 {
     private static readonly string BinDir = OperatingSystem.IsWindows()
-        ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CmdOp")
+        ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "cmd_op")
         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "bin");
 
     private static readonly string TargetPath = Path.Combine(BinDir,
         OperatingSystem.IsWindows() ? "cmd_op.exe" : "cmd_op");
 
     /// <summary>Canonical install location of the cmd_op binary
-    /// (<c>~/.local/bin/cmd_op</c> on Unix, <c>%LOCALAPPDATA%\CmdOp</c>
+    /// (<c>~/.local/bin/cmd_op</c> on Unix, <c>%LOCALAPPDATA%\cmd_op</c>
     /// on Windows). External registrations (MCP, etc.) should record this path
     /// rather than <see cref="Environment.ProcessPath"/> so the command survives
     /// upgrades — self-install overwrites this file in place.</summary>

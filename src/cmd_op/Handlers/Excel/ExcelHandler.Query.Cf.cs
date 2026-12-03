@@ -1,4 +1,4 @@
-// Copyright 2025 CmdOp (https://github.com/karlmoriaty/office-command-operate)
+// Copyright 2025 karlmoriaty (https://github.com/karlmoriaty)
 // SPDX-License-Identifier: Apache-2.0
 
 using System.Collections.Generic;

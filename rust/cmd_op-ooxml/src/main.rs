@@ -1,4 +1,4 @@
-// Copyright 2026 cmd_op (https://github.com/karlmoriaty/office-command-operate)
+// Copyright 2026 karlmoriaty (https://github.com/karlmoriaty)
 // SPDX-License-Identifier: Apache-2.0
 //
 // cmd_op-ooxml — offline inspection of Office Open XML packages.

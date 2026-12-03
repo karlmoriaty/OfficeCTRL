@@ -1,4 +1,4 @@
-// Copyright 2026 cmd_op (https://github.com/karlmoriaty/office-command-operate)
+// Copyright 2026 karlmoriaty (https://github.com/karlmoriaty)
 // SPDX-License-Identifier: Apache-2.0
 //
 // Tree-walking evaluator. Values come from a `SheetAccess` snapshot, never from
