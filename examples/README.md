@@ -353,4 +353,4 @@ Verbs: `add`, `set`, `get`, `query`, `remove`.
 
 **Happy automating! 🚀**
 
-For questions or issues, visit [GitHub Issues](https://github.com/karlmoriaty/cmd_op/issues).
+For questions or issues, visit [GitHub Issues](https://github.com/karlmoriaty/office-command-operate/issues).

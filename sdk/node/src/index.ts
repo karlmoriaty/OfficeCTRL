@@ -70,7 +70,7 @@ const MISSING_CLI =
   'forwards commands to the cmd_op binary, which must be installed separately. Install it:\n' +
   '    node -e "require(\'cmd-op-sdk\').install()"   # runs the official installer\n' +
   '    # or: curl -fsSL ' + INSTALL_SH_URL + ' | bash\n' +
-  '    # (npm i cmd-op-sdk already pulls cmd_op, which bundles the binary)\n' +
+  '    # or install the npm wrapper: npm i -g cmd_op\n' +
   'Already installed elsewhere? pass { binary: "/path/to/cmd_op" }.';
 
 /** A single command in cmd_op's batch-item shape. */

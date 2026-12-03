@@ -1,6 +1,6 @@
 # cmd-op-sdk
 
-A thin **async** Node.js client over [cmd_op](https://github.com/karlmoriaty/cmd_op)'s
+A thin **async** Node.js client over [cmd_op](https://github.com/karlmoriaty/office-command-operate)'s
 resident pipe. It does one thing: forward a command to the running resident and
 hand back the response. There is no second vocabulary to learn — a command is the
 same object you'd put in a cmd_op `batch` list.
@@ -9,10 +9,9 @@ same object you'd put in a cmd_op `batch` list.
 npm install cmd-op-sdk
 ```
 
-Installing the SDK pulls `cmd_op`, which bundles an auto-updating
-native binary — so the CLI comes with it and you don't manage it separately. If
-the binary is ever missing, the SDK provisions it on first use (downloads the
-bundled signed binary, or falls back to the official installer).
+The CLI is installed separately — the one-line installer, or the npm wrapper
+(`npm i -g cmd_op`) — and the SDK provisions it on first use if it is missing
+(downloads the signed release binary, or falls back to the official installer).
 
 ## Usage
 
@@ -87,9 +86,8 @@ the SDK never bypasses a live resident, which would race its save.
 
 ## Use it as an MCP server
 
-The CLI bundled with this SDK is also an MCP stdio server, so the same install
-also gives Claude Code, Cursor, VS Code, LM Studio, or opencode direct document
-tools:
+The cmd_op CLI is also an MCP stdio server, so the same install also gives
+Claude Code, Cursor, VS Code, LM Studio, or opencode direct document tools:
 
 ```bash
 npx cmd_op mcp claude    # also: cursor, vscode, lmstudio, opencode

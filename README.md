@@ -332,7 +332,7 @@ Three ways to wire cmd_op into an agent:
 
 If your client is not in the auto-register list, start the server with
 `cmd_op mcp` and paste this into its MCP configuration. cmd_op is also
-listed in the official MCP registry as `io.github.karlmoriaty/cmd_op`.
+published to the official MCP registry.
 
 ```json
 {

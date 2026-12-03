@@ -69,7 +69,18 @@ if ($version) {
 # Step 1: Download the release asset + its checksum
 $tempFile = "$env:TEMP\$binary"
 Write-Host "Downloading cmd_op..."
-if (Fetch "$assetBase/$asset" $tempFile) {
+$downloaded = Fetch "$assetBase/$asset" $tempFile
+if (-not $downloaded) {
+    # Transition: releases published before the rename carry officectrl-*
+    # asset names. Try the legacy name once so installs keep working.
+    $legacyAsset = $asset -replace '^cmd_op-', 'officectrl-'
+    if ($legacyAsset -ne $asset) {
+        Write-Host "Asset $asset not found; trying legacy asset $legacyAsset..."
+        $asset = $legacyAsset
+        $downloaded = Fetch "$assetBase/$asset" $tempFile
+    }
+}
+if ($downloaded -and (Test-Path $tempFile)) {
     # Verify checksum if available
     $checksumOk = $false
     $checksumFile = "$env:TEMP\cmd_op-SHA256SUMS"

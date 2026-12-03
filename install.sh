@@ -91,7 +91,15 @@ fi
 
 # Step 1: Download the release asset + its checksum
 echo "Downloading cmd_op ($ASSET)..."
-if fetch "$ASSET_BASE/$ASSET" "/tmp/$BINARY_NAME"; then
+if ! fetch "$ASSET_BASE/$ASSET" "/tmp/$BINARY_NAME"; then
+    # Transition: releases published before the rename carry officectrl-*
+    # asset names. Try the legacy name once so installs keep working.
+    LEGACY_ASSET="${ASSET/cmd_op-/officectrl-}"
+    echo "Asset $ASSET not found; trying legacy asset $LEGACY_ASSET..."
+    ASSET="$LEGACY_ASSET"
+    fetch "$ASSET_BASE/$ASSET" "/tmp/$BINARY_NAME" || true
+fi
+if [ -s "/tmp/$BINARY_NAME" ]; then
     # Verify checksum if available
     CHECKSUM_OK=false
     if fetch "$ASSET_BASE/SHA256SUMS" "/tmp/cmd_op-SHA256SUMS"; then
