@@ -2,7 +2,7 @@
 # Bar (Horizontal) Charts Showcase — generates charts-bar.xlsx exercising the
 # full xlsx bar/barStacked/barPercentStacked/bar3d chart family.
 #
-# CLI twin of charts-bar.py (officectrl Python SDK). Both produce an equivalent
+# CLI twin of charts-bar.py (cmd_op Python SDK). Both produce an equivalent
 # charts-bar.xlsx.
 #
 # 8 sheets (Sheet1 data + 7 chart sheets), 28 charts total.
@@ -15,76 +15,76 @@ rm -f "$FILE"
 # Forward-compat tolerance: this showcase deliberately exercises a few props the
 # chart handler doesn't consume yet (e.g. point{N}.color → exit 2
 # unsupported_property) and a few values it rejects on some chart types (e.g.
-# axisposition=nextTo). officectrl warns but still creates the element; we log the
+# axisposition=nextTo). cmd_op warns but still creates the element; we log the
 # warning and press on rather than aborting, so the whole 28-chart showcase
 # runs — matching the SDK twin, whose doc.batch() doesn't abort on these either.
-officectrl() {
-  command officectrl "$@" || echo "  (officectrl exit $? — continuing; prop unsupported on this chart type)"
+cmd_op() {
+  command cmd_op "$@" || echo "  (cmd_op exit $? — continuing; prop unsupported on this chart type)"
 }
 
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # ==========================================================================
 # Source data — shared across all charts
 # ==========================================================================
 echo "--- Populating source data ---"
-officectrl set "$FILE" /Sheet1/A1 --prop text=Department --prop bold=true
-officectrl set "$FILE" /Sheet1/B1 --prop text=Q1 --prop bold=true
-officectrl set "$FILE" /Sheet1/C1 --prop text=Q2 --prop bold=true
-officectrl set "$FILE" /Sheet1/D1 --prop text=Q3 --prop bold=true
-officectrl set "$FILE" /Sheet1/E1 --prop text=Q4 --prop bold=true
+cmd_op set "$FILE" /Sheet1/A1 --prop text=Department --prop bold=true
+cmd_op set "$FILE" /Sheet1/B1 --prop text=Q1 --prop bold=true
+cmd_op set "$FILE" /Sheet1/C1 --prop text=Q2 --prop bold=true
+cmd_op set "$FILE" /Sheet1/D1 --prop text=Q3 --prop bold=true
+cmd_op set "$FILE" /Sheet1/E1 --prop text=Q4 --prop bold=true
 
-officectrl set "$FILE" /Sheet1/A2 --prop text=Engineering
-officectrl set "$FILE" /Sheet1/B2 --prop text=185
-officectrl set "$FILE" /Sheet1/C2 --prop text=195
-officectrl set "$FILE" /Sheet1/D2 --prop text=210
-officectrl set "$FILE" /Sheet1/E2 --prop text=228
-officectrl set "$FILE" /Sheet1/A3 --prop text=Marketing
-officectrl set "$FILE" /Sheet1/B3 --prop text=120
-officectrl set "$FILE" /Sheet1/C3 --prop text=135
-officectrl set "$FILE" /Sheet1/D3 --prop text=142
-officectrl set "$FILE" /Sheet1/E3 --prop text=158
-officectrl set "$FILE" /Sheet1/A4 --prop text=Sales
-officectrl set "$FILE" /Sheet1/B4 --prop text=210
-officectrl set "$FILE" /Sheet1/C4 --prop text=225
-officectrl set "$FILE" /Sheet1/D4 --prop text=240
-officectrl set "$FILE" /Sheet1/E4 --prop text=260
-officectrl set "$FILE" /Sheet1/A5 --prop text=Support
-officectrl set "$FILE" /Sheet1/B5 --prop text=95
-officectrl set "$FILE" /Sheet1/C5 --prop text=105
-officectrl set "$FILE" /Sheet1/D5 --prop text=112
-officectrl set "$FILE" /Sheet1/E5 --prop text=118
-officectrl set "$FILE" /Sheet1/A6 --prop text=Finance
-officectrl set "$FILE" /Sheet1/B6 --prop text=78
-officectrl set "$FILE" /Sheet1/C6 --prop text=82
-officectrl set "$FILE" /Sheet1/D6 --prop text=88
-officectrl set "$FILE" /Sheet1/E6 --prop text=92
-officectrl set "$FILE" /Sheet1/A7 --prop text=HR
-officectrl set "$FILE" /Sheet1/B7 --prop text=62
-officectrl set "$FILE" /Sheet1/C7 --prop text=68
-officectrl set "$FILE" /Sheet1/D7 --prop text=72
-officectrl set "$FILE" /Sheet1/E7 --prop text=78
-officectrl set "$FILE" /Sheet1/A8 --prop text=Legal
-officectrl set "$FILE" /Sheet1/B8 --prop text=55
-officectrl set "$FILE" /Sheet1/C8 --prop text=58
-officectrl set "$FILE" /Sheet1/D8 --prop text=62
-officectrl set "$FILE" /Sheet1/E8 --prop text=68
-officectrl set "$FILE" /Sheet1/A9 --prop text=Operations
-officectrl set "$FILE" /Sheet1/B9 --prop text=140
-officectrl set "$FILE" /Sheet1/C9 --prop text=152
-officectrl set "$FILE" /Sheet1/D9 --prop text=165
-officectrl set "$FILE" /Sheet1/E9 --prop text=178
+cmd_op set "$FILE" /Sheet1/A2 --prop text=Engineering
+cmd_op set "$FILE" /Sheet1/B2 --prop text=185
+cmd_op set "$FILE" /Sheet1/C2 --prop text=195
+cmd_op set "$FILE" /Sheet1/D2 --prop text=210
+cmd_op set "$FILE" /Sheet1/E2 --prop text=228
+cmd_op set "$FILE" /Sheet1/A3 --prop text=Marketing
+cmd_op set "$FILE" /Sheet1/B3 --prop text=120
+cmd_op set "$FILE" /Sheet1/C3 --prop text=135
+cmd_op set "$FILE" /Sheet1/D3 --prop text=142
+cmd_op set "$FILE" /Sheet1/E3 --prop text=158
+cmd_op set "$FILE" /Sheet1/A4 --prop text=Sales
+cmd_op set "$FILE" /Sheet1/B4 --prop text=210
+cmd_op set "$FILE" /Sheet1/C4 --prop text=225
+cmd_op set "$FILE" /Sheet1/D4 --prop text=240
+cmd_op set "$FILE" /Sheet1/E4 --prop text=260
+cmd_op set "$FILE" /Sheet1/A5 --prop text=Support
+cmd_op set "$FILE" /Sheet1/B5 --prop text=95
+cmd_op set "$FILE" /Sheet1/C5 --prop text=105
+cmd_op set "$FILE" /Sheet1/D5 --prop text=112
+cmd_op set "$FILE" /Sheet1/E5 --prop text=118
+cmd_op set "$FILE" /Sheet1/A6 --prop text=Finance
+cmd_op set "$FILE" /Sheet1/B6 --prop text=78
+cmd_op set "$FILE" /Sheet1/C6 --prop text=82
+cmd_op set "$FILE" /Sheet1/D6 --prop text=88
+cmd_op set "$FILE" /Sheet1/E6 --prop text=92
+cmd_op set "$FILE" /Sheet1/A7 --prop text=HR
+cmd_op set "$FILE" /Sheet1/B7 --prop text=62
+cmd_op set "$FILE" /Sheet1/C7 --prop text=68
+cmd_op set "$FILE" /Sheet1/D7 --prop text=72
+cmd_op set "$FILE" /Sheet1/E7 --prop text=78
+cmd_op set "$FILE" /Sheet1/A8 --prop text=Legal
+cmd_op set "$FILE" /Sheet1/B8 --prop text=55
+cmd_op set "$FILE" /Sheet1/C8 --prop text=58
+cmd_op set "$FILE" /Sheet1/D8 --prop text=62
+cmd_op set "$FILE" /Sheet1/E8 --prop text=68
+cmd_op set "$FILE" /Sheet1/A9 --prop text=Operations
+cmd_op set "$FILE" /Sheet1/B9 --prop text=140
+cmd_op set "$FILE" /Sheet1/C9 --prop text=152
+cmd_op set "$FILE" /Sheet1/D9 --prop text=165
+cmd_op set "$FILE" /Sheet1/E9 --prop text=178
 
 # ==========================================================================
 # Sheet: 1-Bar Fundamentals
 # ==========================================================================
 echo "--- 1-Bar Fundamentals ---"
-officectrl add "$FILE" / --type sheet --prop name="1-Bar Fundamentals"
+cmd_op add "$FILE" / --type sheet --prop name="1-Bar Fundamentals"
 
 # Chart 1: Basic bar chart with dataRange, axis titles, and gridlines
 # Features: chartType=bar, dataRange, catTitle, axisTitle, axisfont, gridlines
-officectrl add "$FILE" "/1-Bar Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Bar Fundamentals" --type chart \
   --prop chartType=bar \
   --prop title="Department Performance — Q1" \
   --prop dataRange=Sheet1!A1:B9 \
@@ -95,7 +95,7 @@ officectrl add "$FILE" "/1-Bar Fundamentals" --type chart \
 
 # Chart 2: Inline series with custom colors, gap width, and data labels
 # Features: inline series, colors per category, gapwidth, dataLabels=outsideEnd
-officectrl add "$FILE" "/1-Bar Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Bar Fundamentals" --type chart \
   --prop chartType=bar \
   --prop title="Survey Results" \
   --prop series1=Satisfaction:85,72,91,68,78 \
@@ -107,7 +107,7 @@ officectrl add "$FILE" "/1-Bar Fundamentals" --type chart \
 
 # Chart 3: Stacked bar with overlap and series outline
 # Features: barStacked, overlap=0, series.outline (white separator)
-officectrl add "$FILE" "/1-Bar Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Bar Fundamentals" --type chart \
   --prop chartType=barStacked \
   --prop title="Quarterly Headcount by Dept" \
   --prop series1=Q1:30,18,25,12 \
@@ -121,7 +121,7 @@ officectrl add "$FILE" "/1-Bar Fundamentals" --type chart \
 
 # Chart 4: data= shorthand with legend=bottom
 # Features: data= shorthand (inline multi-series), legend=bottom
-officectrl add "$FILE" "/1-Bar Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Bar Fundamentals" --type chart \
   --prop chartType=bar \
   --prop title="Training Hours by Team" \
   --prop "data=Technical:45,38,52;Soft Skills:20,28,18;Compliance:12,15,10" \
@@ -134,11 +134,11 @@ officectrl add "$FILE" "/1-Bar Fundamentals" --type chart \
 # Sheet: 2-Bar Variants
 # ==========================================================================
 echo "--- 2-Bar Variants ---"
-officectrl add "$FILE" / --type sheet --prop name="2-Bar Variants"
+cmd_op add "$FILE" / --type sheet --prop name="2-Bar Variants"
 
 # Chart 1: barStacked with tight gap width
 # Features: barStacked, gapwidth=50 (tight bars)
-officectrl add "$FILE" "/2-Bar Variants" --type chart \
+cmd_op add "$FILE" "/2-Bar Variants" --type chart \
   --prop chartType=barStacked \
   --prop title="Budget Allocation" \
   --prop series1=Salaries:120,80,95,60 \
@@ -152,7 +152,7 @@ officectrl add "$FILE" "/2-Bar Variants" --type chart \
 
 # Chart 2: barPercentStacked with axis number format and reference line
 # Features: barPercentStacked, axisNumFmt=0%, referenceLine with label and dash
-officectrl add "$FILE" "/2-Bar Variants" --type chart \
+cmd_op add "$FILE" "/2-Bar Variants" --type chart \
   --prop chartType=barPercentStacked \
   --prop title="Task Completion Ratio" \
   --prop series1=Done:75,60,90,45,80 \
@@ -167,7 +167,7 @@ officectrl add "$FILE" "/2-Bar Variants" --type chart \
 
 # Chart 3: bar3d with perspective and style
 # Features: bar3d, view3d (rotX,rotY,perspective), style=3
-officectrl add "$FILE" "/2-Bar Variants" --type chart \
+cmd_op add "$FILE" "/2-Bar Variants" --type chart \
   --prop chartType=bar3d \
   --prop title="3D Revenue by Region" \
   --prop series1=Revenue:340,280,310,195 \
@@ -180,7 +180,7 @@ officectrl add "$FILE" "/2-Bar Variants" --type chart \
 
 # Chart 4: bar3d with cylinder shape
 # Features: bar3d shape=cylinder, multi-series 3D bars
-officectrl add "$FILE" "/2-Bar Variants" --type chart \
+cmd_op add "$FILE" "/2-Bar Variants" --type chart \
   --prop chartType=bar3d \
   --prop title="Cylinder — Project Milestones" \
   --prop series1=Completed:8,12,6,10,15 \
@@ -196,11 +196,11 @@ officectrl add "$FILE" "/2-Bar Variants" --type chart \
 # Sheet: 3-Bar Styling
 # ==========================================================================
 echo "--- 3-Bar Styling ---"
-officectrl add "$FILE" / --type sheet --prop name="3-Bar Styling"
+cmd_op add "$FILE" / --type sheet --prop name="3-Bar Styling"
 
 # Chart 1: Title styling (font, size, color, bold)
 # Features: title.font, title.size, title.color, title.bold
-officectrl add "$FILE" "/3-Bar Styling" --type chart \
+cmd_op add "$FILE" "/3-Bar Styling" --type chart \
   --prop chartType=bar \
   --prop title="Styled Title Demo" \
   --prop series1=Score:88,76,92,65,84 \
@@ -213,7 +213,7 @@ officectrl add "$FILE" "/3-Bar Styling" --type chart \
 
 # Chart 2: Series shadow and outline effects
 # Features: series.shadow (color-blur-angle-dist-opacity), series.outline
-officectrl add "$FILE" "/3-Bar Styling" --type chart \
+cmd_op add "$FILE" "/3-Bar Styling" --type chart \
   --prop chartType=bar \
   --prop title="Shadow & Outline" \
   --prop series1=2024:165,142,180,128 \
@@ -227,7 +227,7 @@ officectrl add "$FILE" "/3-Bar Styling" --type chart \
 
 # Chart 3: Per-series gradients
 # Features: gradients (per-bar gradient fills, angle=0 for horizontal), labelFont (size:color:bold)
-officectrl add "$FILE" "/3-Bar Styling" --type chart \
+cmd_op add "$FILE" "/3-Bar Styling" --type chart \
   --prop chartType=bar \
   --prop title="Gradient Bars" \
   --prop series1=Revenue:320,275,410,190,245 \
@@ -239,7 +239,7 @@ officectrl add "$FILE" "/3-Bar Styling" --type chart \
 
 # Chart 4: Plot fill gradient, chart fill, transparency, rounded corners
 # Features: plotFill gradient, chartFill, transparency, roundedCorners
-officectrl add "$FILE" "/3-Bar Styling" --type chart \
+cmd_op add "$FILE" "/3-Bar Styling" --type chart \
   --prop chartType=bar \
   --prop title="Styled Background" \
   --prop dataRange=Sheet1!A1:C9 \
@@ -255,11 +255,11 @@ officectrl add "$FILE" "/3-Bar Styling" --type chart \
 # Sheet: 4-Axis & Labels
 # ==========================================================================
 echo "--- 4-Axis & Labels ---"
-officectrl add "$FILE" / --type sheet --prop name="4-Axis & Labels"
+cmd_op add "$FILE" / --type sheet --prop name="4-Axis & Labels"
 
 # Chart 1: Custom axis min/max, majorUnit, and gridlines styling
 # Features: axisMin, axisMax, majorUnit, gridlines styling, minorGridlines, axisLine, catAxisLine
-officectrl add "$FILE" "/4-Axis & Labels" --type chart \
+cmd_op add "$FILE" "/4-Axis & Labels" --type chart \
   --prop chartType=bar \
   --prop title="Axis Scale (50–250)" \
   --prop dataRange=Sheet1!A1:B9 \
@@ -272,7 +272,7 @@ officectrl add "$FILE" "/4-Axis & Labels" --type chart \
 
 # Chart 2: Log scale, axis reverse, and display units
 # Features: logBase=10, axisReverse=true, dispUnits=thousands
-officectrl add "$FILE" "/4-Axis & Labels" --type chart \
+cmd_op add "$FILE" "/4-Axis & Labels" --type chart \
   --prop chartType=bar \
   --prop title="Log Scale & Reverse" \
   --prop "series1=Users:10,100,1000,5000,25000,100000" \
@@ -286,7 +286,7 @@ officectrl add "$FILE" "/4-Axis & Labels" --type chart \
 
 # Chart 3: Data labels with labelFont, numFmt, separator
 # Features: dataLabels, labelFont, dataLabels.numFmt, dataLabels.separator
-officectrl add "$FILE" "/4-Axis & Labels" --type chart \
+cmd_op add "$FILE" "/4-Axis & Labels" --type chart \
   --prop chartType=bar \
   --prop title="Labeled Metrics" \
   --prop series1=FY2025:148,92,215,178,125 \
@@ -300,7 +300,7 @@ officectrl add "$FILE" "/4-Axis & Labels" --type chart \
 
 # Chart 4: Per-point label delete/text and per-point color
 # Features: dataLabel{N}.delete, dataLabel{N}.text, point{N}.color
-officectrl add "$FILE" "/4-Axis & Labels" --type chart \
+cmd_op add "$FILE" "/4-Axis & Labels" --type chart \
   --prop chartType=bar \
   --prop title="Highlight Winner" \
   --prop series1=Score:72,85,68,95,78 \
@@ -319,11 +319,11 @@ officectrl add "$FILE" "/4-Axis & Labels" --type chart \
 # Sheet: 5-Legend & Layout
 # ==========================================================================
 echo "--- 5-Legend & Layout ---"
-officectrl add "$FILE" / --type sheet --prop name="5-Legend & Layout"
+cmd_op add "$FILE" / --type sheet --prop name="5-Legend & Layout"
 
 # Chart 1: Legend positions (right)
 # Features: legend=right (4-series bar with legend on right)
-officectrl add "$FILE" "/5-Legend & Layout" --type chart \
+cmd_op add "$FILE" "/5-Legend & Layout" --type chart \
   --prop chartType=bar \
   --prop title="Legend: Right" \
   --prop dataRange=Sheet1!A1:E9 \
@@ -333,7 +333,7 @@ officectrl add "$FILE" "/5-Legend & Layout" --type chart \
 
 # Chart 2: Legend font styling and overlay
 # Features: legendfont (size:color:fontname), legend.overlay=true
-officectrl add "$FILE" "/5-Legend & Layout" --type chart \
+cmd_op add "$FILE" "/5-Legend & Layout" --type chart \
   --prop chartType=bar \
   --prop title="Legend: Font & Overlay" \
   --prop dataRange=Sheet1!A1:E9 \
@@ -345,7 +345,7 @@ officectrl add "$FILE" "/5-Legend & Layout" --type chart \
 
 # Chart 3: Manual layout — plotArea.x/y/w/h, title.x/y, legend.x/y/w/h
 # Features: plotArea.x/y/w/h, title.x/y, legend.x/y/w/h (manual layout)
-officectrl add "$FILE" "/5-Legend & Layout" --type chart \
+cmd_op add "$FILE" "/5-Legend & Layout" --type chart \
   --prop chartType=bar \
   --prop title="Manual Layout" \
   --prop dataRange=Sheet1!A1:C9 \
@@ -361,7 +361,7 @@ officectrl add "$FILE" "/5-Legend & Layout" --type chart \
 
 # Chart 4: Secondary axis with chart/plot area borders
 # Features: secondaryAxis=2, chartArea.border, plotArea.border
-officectrl add "$FILE" "/5-Legend & Layout" --type chart \
+cmd_op add "$FILE" "/5-Legend & Layout" --type chart \
   --prop chartType=bar \
   --prop title="Dual Axis: Revenue vs Margin" \
   --prop "series1=Revenue:340,280,410,195,310" \
@@ -378,11 +378,11 @@ officectrl add "$FILE" "/5-Legend & Layout" --type chart \
 # Sheet: 6-Advanced
 # ==========================================================================
 echo "--- 6-Advanced ---"
-officectrl add "$FILE" / --type sheet --prop name="6-Advanced"
+cmd_op add "$FILE" / --type sheet --prop name="6-Advanced"
 
 # Chart 1: Reference line with label
 # Features: referenceLine (value:color:label:dash style)
-officectrl add "$FILE" "/6-Advanced" --type chart \
+cmd_op add "$FILE" "/6-Advanced" --type chart \
   --prop chartType=bar \
   --prop title="vs Company Average" \
   --prop series1=Score:82,74,91,68,87,72 \
@@ -395,7 +395,7 @@ officectrl add "$FILE" "/6-Advanced" --type chart \
 
 # Chart 2: Conditional coloring (colorRule)
 # Features: colorRule (threshold:belowColor:aboveColor), referenceLine=0 (zero baseline)
-officectrl add "$FILE" "/6-Advanced" --type chart \
+cmd_op add "$FILE" "/6-Advanced" --type chart \
   --prop chartType=bar \
   --prop title="Profit/Loss by Division" \
   --prop "series1=P&L:120,85,-45,160,-80,95,-20,140" \
@@ -409,7 +409,7 @@ officectrl add "$FILE" "/6-Advanced" --type chart \
 
 # Chart 3: Title glow, title shadow, series shadow
 # Features: title.glow (color-radius-opacity), title.shadow, series.shadow on bar charts
-officectrl add "$FILE" "/6-Advanced" --type chart \
+cmd_op add "$FILE" "/6-Advanced" --type chart \
   --prop chartType=bar \
   --prop title="Glow & Shadow Effects" \
   --prop series1=East:185,195,210,228 \
@@ -427,7 +427,7 @@ officectrl add "$FILE" "/6-Advanced" --type chart \
 
 # Chart 4: Error bars and data table
 # Features: errBars=percent:10, dataTable=true, legend=none
-officectrl add "$FILE" "/6-Advanced" --type chart \
+cmd_op add "$FILE" "/6-Advanced" --type chart \
   --prop chartType=bar \
   --prop title="With Error Bars & Data Table" \
   --prop dataRange=Sheet1!A1:E9 \
@@ -442,11 +442,11 @@ officectrl add "$FILE" "/6-Advanced" --type chart \
 # Sheet: 7-Axis Controls
 # ==========================================================================
 echo "--- 7-Axis Controls ---"
-officectrl add "$FILE" / --type sheet --prop name="7-Axis Controls"
+cmd_op add "$FILE" / --type sheet --prop name="7-Axis Controls"
 
 # Chart 1: crosses, crossBetween, valAxisVisible
 # Features: crosses=autoZero, crossBetween=between, valAxisVisible=true/false
-officectrl add "$FILE" "/7-Axis Controls" --type chart \
+cmd_op add "$FILE" "/7-Axis Controls" --type chart \
   --prop chartType=bar \
   --prop title="Axis Cross Controls" \
   --prop series1=Sales:120,80,-30,150 \
@@ -458,7 +458,7 @@ officectrl add "$FILE" "/7-Axis Controls" --type chart \
 
 # Chart 2: labelrotation, labeloffset, ticklabelskip
 # Features: labelrotation=45, labeloffset=100, ticklabelskip=2
-officectrl add "$FILE" "/7-Axis Controls" --type chart \
+cmd_op add "$FILE" "/7-Axis Controls" --type chart \
   --prop chartType=column \
   --prop title="Tick-label Rotation, Offset & Skip" \
   --prop series1=Units:45,30,20,55,40,25,60 \
@@ -470,7 +470,7 @@ officectrl add "$FILE" "/7-Axis Controls" --type chart \
 
 # Chart 3: axisposition, serlines (stacked bar)
 # Features: axisposition=nextTo (alias for tickLabelPos), serlines=true
-officectrl add "$FILE" "/7-Axis Controls" --type chart \
+cmd_op add "$FILE" "/7-Axis Controls" --type chart \
   --prop chartType=barStacked \
   --prop title="Stacked — axisposition + serlines" \
   --prop series1=Online:55,48,60,70 \
@@ -483,7 +483,7 @@ officectrl add "$FILE" "/7-Axis Controls" --type chart \
 
 # Chart 4: markercolor on line/scatter (chart-level fanout)
 # Features: markercolor=FF0000 (chart-level fan-out to every series marker)
-officectrl add "$FILE" "/7-Axis Controls" --type chart \
+cmd_op add "$FILE" "/7-Axis Controls" --type chart \
   --prop chartType=line \
   --prop title="Line — markercolor" \
   --prop series1=Sales:120,145,132,160 \
@@ -495,6 +495,6 @@ officectrl add "$FILE" "/7-Axis Controls" --type chart \
   --prop markercolor=FF0000 \
   --prop lineWidth=2
 
-officectrl close "$FILE"
-officectrl validate "$FILE"
+cmd_op close "$FILE"
+cmd_op validate "$FILE"
 echo "Generated: $FILE"

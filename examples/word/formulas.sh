@@ -1,8 +1,8 @@
 #!/bin/bash
 # Generate complex math/chemistry/physics formula test document
-# Usage: ./gen_formulas.sh [officectrl path]
+# Usage: ./gen_formulas.sh [cmd_op path]
 
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 OUT="$(dirname "$0")/formulas.docx"
 
 rm -f "$OUT"

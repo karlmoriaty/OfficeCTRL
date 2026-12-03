@@ -1,13 +1,13 @@
-# officectrl merge
+# cmd_op merge
 
-> Generated from `officectrl help merge` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help merge` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Merge template with JSON data, replacing {{key}} placeholders
 
 Usage:
-  officectrl merge <template> <output> [options]
+  cmd_op merge <template> <output> [options]
 
 Arguments:
   <template>  Template file path (.docx, .xlsx, .pptx) with {{key}} placeholders

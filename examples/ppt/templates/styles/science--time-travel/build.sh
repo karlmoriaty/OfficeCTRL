@@ -12,10 +12,10 @@ file_name = "Time_Travel.pptx"
 def run_batch(name, batch_data):
     with open(f"{name}.json", "w", encoding="utf-8") as f:
         json.dump(batch_data, f)
-    subprocess.run(f"cat {name}.json | officectrl batch {file_name}", shell=True, check=True)
+    subprocess.run(f"cat {name}.json | cmd_op batch {file_name}", shell=True, check=True)
 
-subprocess.run(["officectrl", "create", file_name], check=True)
-subprocess.run(["officectrl", "add", file_name, "/", "--type", "slide", "--prop", "layout=blank", "--prop", "background=050510"], check=True)
+subprocess.run(["cmd_op", "create", file_name], check=True)
+subprocess.run(["cmd_op", "add", file_name, "/", "--type", "slide", "--prop", "layout=blank", "--prop", "background=050510"], check=True)
 
 slide1 = [
   {"command":"add","parent":"/slide[1]","type":"shape","props":{"name":"!!bg-glow1","preset":"ellipse","fill":"8A2BE2","opacity":"0.15","x":"0cm","y":"0cm","width":"15cm","height":"15cm"}},
@@ -126,7 +126,7 @@ slide5 = [
 ]
 run_batch("slide5", slide5)
 
-subprocess.run(["officectrl", "close", file_name], check=True)
+subprocess.run(["cmd_op", "close", file_name], check=True)
 PYEOF
 
 python3 build_internal.py

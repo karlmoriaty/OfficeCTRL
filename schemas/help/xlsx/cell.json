@@ -537,7 +537,7 @@
     },
     "computedValue": {
       "type": "string",
-      "description": "OfficeCtrl evaluator's prediction of the formula result. Surfaces only on Get/Query for formula cells when the evaluator could compute a value. Compare against cachedValue to detect stale caches (see view issues subtype formula_cache_stale).",
+      "description": "CmdOp evaluator's prediction of the formula result. Surfaces only on Get/Query for formula cells when the evaluator could compute a value. Compare against cachedValue to detect stale caches (see view issues subtype formula_cache_stale).",
       "add": false,
       "set": false,
       "get": true,

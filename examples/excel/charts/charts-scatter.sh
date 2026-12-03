@@ -1,6 +1,6 @@
 #!/bin/bash
 # Scatter Charts Showcase — scatter with all marker, trendline, error bar, and
-# styling variations. CLI twin of charts-scatter.py (officectrl Python SDK).
+# styling variations. CLI twin of charts-scatter.py (cmd_op Python SDK).
 # Both produce an equivalent charts-scatter.xlsx.
 #
 # 6 sheets, 24 charts total:
@@ -11,11 +11,11 @@
 #   5-Styling                title/shadow, gradients, axis/grid, borders
 #   6-Advanced               secondary axis, reference line, log scale, color rule
 #
-# Usage: ./charts-scatter.sh [officectrl path]
+# Usage: ./charts-scatter.sh [cmd_op path]
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/charts-scatter.xlsx"
 
 rm -f "$FILE"

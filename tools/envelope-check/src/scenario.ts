@@ -9,7 +9,7 @@ import { isJsonObject } from "./types.js";
  *   {
  *     "name": "excel read-back",
  *     "file": "examples/excel/cell-formatting.xlsx",
- *     "env": { "OFFICECTRL_NO_UPDATE": "1" },
+ *     "env": { "CMD_OP_NO_UPDATE": "1" },
  *     "steps": [
  *       {
  *         "name": "read A1",

@@ -4,10 +4,10 @@ Sparklines Showcase — generates sparklines.xlsx exercising the full xlsx
 `sparkline` element (in-cell mini charts, schemas/help/xlsx/sparkline.json).
 
 Unlike the other excel/*.py (which shell out per command), this one drives the
-**officectrl Python SDK** (`pip install officectrl-sdk`): one resident is started,
+**cmd_op Python SDK** (`pip install cmd-op-sdk`): one resident is started,
 every write goes over the named pipe, and the whole dashboard is applied in a
 single `doc.batch(...)` round-trip. Same `{"command","parent","type","props"}`
-dict shape you'd put in an `officectrl batch` list.
+dict shape you'd put in an `cmd_op batch` list.
 
 One dashboard sheet: a label column + 12 months of trend data per row, with a
 sparkline in the cell adjacent to each data row. Demonstrates all three kinds:
@@ -18,7 +18,7 @@ sparkline in the cell adjacent to each data row. Demonstrates all three kinds:
 Closes with a Get round-trip proving the canonical keys read back.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 sparklines.py
 """
 
@@ -26,13 +26,13 @@ import os
 import sys
 import subprocess
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sparklines.xlsx")
 
@@ -63,7 +63,7 @@ print("\n==========================================")
 print(f"Generating sparklines showcase: {FILE}")
 print("==========================================")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     items = []
 
@@ -134,7 +134,7 @@ with officectrl.create(FILE, "--force") as doc:
 # sparkline group lives in the worksheet's x14 extension list, so validate from
 # disk to confirm the extension serialized cleanly.
 print("\n--- Validate (fresh process, from disk) ---")
-r = subprocess.run(["officectrl", "validate", FILE], capture_output=True, text=True)
+r = subprocess.run(["cmd_op", "validate", FILE], capture_output=True, text=True)
 print(" ", (r.stdout or r.stderr).strip().split("\n")[0])
 
 print(f"\nCreated: {FILE}")

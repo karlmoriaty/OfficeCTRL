@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-column.py** — Python script that calls `officectrl` commands to generate the deck. Each chart command is shown as a copyable shell command below.
+- **charts-column.py** — Python script that calls `cmd_op` commands to generate the deck. Each chart command is shown as a copyable shell command below.
 - **charts-column.pptx** — The generated 8-slide deck (4 charts per slide, 32 charts total).
 - **charts-column.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -22,28 +22,28 @@ Four column chart type variants covering the basic options.
 
 ```bash
 # Standard clustered column
-officectrl add charts-column.pptx /slide[1] --type chart \
+cmd_op add charts-column.pptx /slide[1] --type chart \
   --prop chartType=column --prop title="column" --prop legend=bottom \
   --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="East:120,135,148,162;West:95,108,115,128" \
   --prop x=0.3in --prop y=1.05in --prop width=6.1in --prop height=3in
 
 # Stacked column — values accumulate per category
-officectrl add charts-column.pptx /slide[1] --type chart \
+cmd_op add charts-column.pptx /slide[1] --type chart \
   --prop chartType=stackedColumn --prop title="stackedColumn" --prop legend=bottom \
   --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="East:120,135,148,162;South:95,108,115,128;West:80,90,98,110" \
   --prop x=6.95in --prop y=1.05in --prop width=6.1in --prop height=3in
 
 # 100% stacked column — proportional
-officectrl add charts-column.pptx /slide[1] --type chart \
+cmd_op add charts-column.pptx /slide[1] --type chart \
   --prop chartType=percentStackedColumn --prop title="percentStackedColumn" \
   --prop legend=bottom --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="East:120,135,148,162;South:95,108,115,128;West:80,90,98,110" \
   --prop x=0.3in --prop y=4.25in --prop width=6.1in --prop height=3in
 
 # 3D column with perspective and depth
-officectrl add charts-column.pptx /slide[1] --type chart \
+cmd_op add charts-column.pptx /slide[1] --type chart \
   --prop chartType=column3d --prop view3d="15,20,30" --prop gapdepth=150 \
   --prop title="column3d (view3d=15,20,30)" --prop legend=bottom \
   --prop categories="Q1,Q2,Q3,Q4" \
@@ -57,7 +57,7 @@ officectrl add charts-column.pptx /slide[1] --type chart \
 
 ```bash
 # Styled chart title
-officectrl add charts-column.pptx /slide[2] --type chart \
+cmd_op add charts-column.pptx /slide[2] --type chart \
   --prop chartType=column --prop title="Styled title" \
   --prop title.font=Georgia --prop title.size=20 \
   --prop title.color=4472C4 --prop title.bold=true \
@@ -65,21 +65,21 @@ officectrl add charts-column.pptx /slide[2] --type chart \
   --prop data="East:120,135,148,162;West:95,108,115,128"
 
 # Legend at top with custom font
-officectrl add charts-column.pptx /slide[2] --type chart \
+cmd_op add charts-column.pptx /slide[2] --type chart \
   --prop chartType=column --prop title="legend=top + legendFont" \
   --prop legend=top --prop legendFont="10:333333:Calibri" \
   --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="East:120,135,148,162;West:95,108,115,128"
 
 # Legend overlay (drawn over chart area, not reserving space)
-officectrl add charts-column.pptx /slide[2] --type chart \
+cmd_op add charts-column.pptx /slide[2] --type chart \
   --prop chartType=column --prop title="legend=topRight overlay" \
   --prop legend=topRight --prop legend.overlay=true \
   --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="East:120,135,148,162;West:95,108,115,128"
 
 # No title, no legend
-officectrl add charts-column.pptx /slide[2] --type chart \
+cmd_op add charts-column.pptx /slide[2] --type chart \
   --prop chartType=column --prop autotitledeleted=true --prop legend=none \
   --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="East:120,135,148,162;West:95,108,115,128"
@@ -91,21 +91,21 @@ officectrl add charts-column.pptx /slide[2] --type chart \
 
 ```bash
 # Value labels above bars (outsideEnd)
-officectrl add charts-column.pptx /slide[3] --type chart \
+cmd_op add charts-column.pptx /slide[3] --type chart \
   --prop chartType=column --prop title="value @ outsideEnd" \
   --prop dataLabels=value --prop labelPos=outsideEnd \
   --prop labelfont="10:333333:Calibri" --prop legend=none \
   --prop categories="Q1,Q2,Q3,Q4" --prop data="A:60,90,140,180"
 
 # Value + category labels inside top of bars
-officectrl add charts-column.pptx /slide[3] --type chart \
+cmd_op add charts-column.pptx /slide[3] --type chart \
   --prop chartType=column --prop title="value,category @ insideEnd" \
   --prop dataLabels="value,category" --prop labelPos=insideEnd \
   --prop labelfont="9:FFFFFF:Calibri" --prop legend=none \
   --prop categories="Q1,Q2,Q3,Q4" --prop data="A:60,90,140,180"
 
 # Stacked column with center labels
-officectrl add charts-column.pptx /slide[3] --type chart \
+cmd_op add charts-column.pptx /slide[3] --type chart \
   --prop chartType=stackedColumn --prop title="stacked + center labels" \
   --prop dataLabels=value --prop labelPos=center \
   --prop labelfont="9:FFFFFF:Calibri" --prop legend=bottom \
@@ -113,7 +113,7 @@ officectrl add charts-column.pptx /slide[3] --type chart \
   --prop data="East:120,135,148,162;South:95,108,115,128;West:80,90,98,110"
 
 # Suppress labels
-officectrl add charts-column.pptx /slide[3] --type chart \
+cmd_op add charts-column.pptx /slide[3] --type chart \
   --prop chartType=column --prop title="dataLabels=none" \
   --prop dataLabels=none --prop legend=none \
   --prop categories="Q1,Q2,Q3,Q4" --prop data="A:60,90,140,180"
@@ -125,7 +125,7 @@ officectrl add charts-column.pptx /slide[3] --type chart \
 
 ```bash
 # Axis scaling, titles, number format, axis line
-officectrl add charts-column.pptx /slide[4] --type chart \
+cmd_op add charts-column.pptx /slide[4] --type chart \
   --prop chartType=column --prop title="axis min/max + titles + numfmt" \
   --prop legend=none \
   --prop axismin=0 --prop axismax=200 --prop majorunit=50 --prop minorunit=10 \
@@ -135,7 +135,7 @@ officectrl add charts-column.pptx /slide[4] --type chart \
   --prop categories="Q1,Q2,Q3,Q4" --prop data="Rev:60,90,140,180"
 
 # Gridlines and tick marks
-officectrl add charts-column.pptx /slide[4] --type chart \
+cmd_op add charts-column.pptx /slide[4] --type chart \
   --prop chartType=column --prop title="gridlines + minorGridlines + ticks" \
   --prop legend=none \
   --prop gridlines="E0E0E0:0.3" --prop minorGridlines="F0F0F0:0.25" \
@@ -145,21 +145,21 @@ officectrl add charts-column.pptx /slide[4] --type chart \
   --prop data="A:60,90,140,180"
 
 # Display units (thousands)
-officectrl add charts-column.pptx /slide[4] --type chart \
+cmd_op add charts-column.pptx /slide[4] --type chart \
   --prop chartType=column --prop title="dispunits=thousands" --prop legend=none \
   --prop dispunits=thousands \
   --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="Rev:120000,135000,148000,162000"
 
 # Secondary axis (combo: column + line on right axis)
-officectrl add charts-column.pptx /slide[4] --type chart \
+cmd_op add charts-column.pptx /slide[4] --type chart \
   --prop chartType=combo --prop combotypes="column,line" --prop secondaryaxis=2 \
   --prop title="secondaryaxis=2 (line on right)" --prop legend=bottom \
   --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="Sales:120,135,148,162;Growth %:5,12,18,22"
 
 # chart-axis Set: modify axis properties after chart creation
-officectrl set charts-column.pptx "/slide[4]/chart[1]/axis[@role=value]" \
+cmd_op set charts-column.pptx "/slide[4]/chart[1]/axis[@role=value]" \
   --prop title="Revenue (USD)" --prop format='$#,##0' \
   --prop majorGridlines=true --prop minorGridlines=false \
   --prop max=200 --prop min=0 --prop majorUnit=50
@@ -171,20 +171,20 @@ officectrl set charts-column.pptx "/slide[4]/chart[1]/axis[@role=value]" \
 
 ```bash
 # Explicit palette + series outline
-officectrl add charts-column.pptx /slide[5] --type chart \
+cmd_op add charts-column.pptx /slide[5] --type chart \
   --prop chartType=column --prop title="colors + seriesoutline" --prop legend=bottom \
   --prop colors="4472C4,ED7D31,A5A5A5" --prop seriesoutline="000000:0.5" \
   --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="East:120,135,148,162;South:95,108,115,128;West:80,90,98,110"
 
 # Gradient fill + drop shadow on series
-officectrl add charts-column.pptx /slide[5] --type chart \
+cmd_op add charts-column.pptx /slide[5] --type chart \
   --prop chartType=column --prop title="gradient + seriesshadow" --prop legend=bottom \
   --prop gradient="FF6600-FFCC00:90" --prop seriesshadow="000000-5-45-3-50" \
   --prop categories="Q1,Q2,Q3,Q4" --prop data="A:60,90,140,180"
 
 # Per-series gradients + transparency
-officectrl add charts-column.pptx /slide[5] --type chart \
+cmd_op add charts-column.pptx /slide[5] --type chart \
   --prop chartType=column --prop title="per-series gradients + transparency=30" \
   --prop legend=bottom \
   --prop gradients="FF0000-0000FF;00FF00-FFFF00" --prop transparency=30 \
@@ -192,14 +192,14 @@ officectrl add charts-column.pptx /slide[5] --type chart \
   --prop data="A:60,90,140,180;B:40,70,100,130"
 
 # Invert negative bars + conditional color rule
-officectrl add charts-column.pptx /slide[5] --type chart \
+cmd_op add charts-column.pptx /slide[5] --type chart \
   --prop chartType=column --prop title="invertifneg + colorrule" --prop legend=none \
   --prop invertifneg=true --prop colorrule="0:FF0000:00AA00" \
   --prop categories="Q1,Q2,Q3,Q4,Q5" \
   --prop data="Net:60,-30,40,-50,80"
 
 # chart-series Set: recolor series 1 after creation
-officectrl set charts-column.pptx "/slide[5]/chart[1]/series[1]" \
+cmd_op set charts-column.pptx "/slide[5]/chart[1]/series[1]" \
   --prop color=2E75B6
 ```
 
@@ -209,26 +209,26 @@ officectrl set charts-column.pptx "/slide[5]/chart[1]/series[1]" \
 
 ```bash
 # Gap width + overlap (clustered spacing)
-officectrl add charts-column.pptx /slide[6] --type chart \
+cmd_op add charts-column.pptx /slide[6] --type chart \
   --prop chartType=column --prop title="gapwidth=50 + overlap=20" \
   --prop legend=bottom --prop gapwidth=50 --prop overlap=20 \
   --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="A:60,90,140,180;B:50,75,110,150"
 
 # Reference line (horizontal threshold marker)
-officectrl add charts-column.pptx /slide[6] --type chart \
+cmd_op add charts-column.pptx /slide[6] --type chart \
   --prop chartType=column --prop title="referenceline=100" --prop legend=none \
   --prop referenceline="100:FF0000:Target" \
   --prop categories="Q1,Q2,Q3,Q4" --prop data="A:60,90,140,180"
 
 # Error bars
-officectrl add charts-column.pptx /slide[6] --type chart \
+cmd_op add charts-column.pptx /slide[6] --type chart \
   --prop chartType=column --prop title="errbars=percentage:10" --prop legend=none \
   --prop errbars="percentage:10" \
   --prop categories="Q1,Q2,Q3,Q4" --prop data="A:60,90,140,180"
 
 # Data table + trend line
-officectrl add charts-column.pptx /slide[6] --type chart \
+cmd_op add charts-column.pptx /slide[6] --type chart \
   --prop chartType=column --prop title="dataTable=true + trendline=linear" \
   --prop legend=bottom --prop dataTable=true --prop trendline=linear \
   --prop categories="Q1,Q2,Q3,Q4" --prop data="A:60,90,140,180"
@@ -240,7 +240,7 @@ officectrl add charts-column.pptx /slide[6] --type chart \
 
 ```bash
 # Chart area + plot area fills with borders
-officectrl add charts-column.pptx /slide[7] --type chart \
+cmd_op add charts-column.pptx /slide[7] --type chart \
   --prop chartType=column --prop title="chartareafill + plotFill + borders" \
   --prop legend=bottom \
   --prop chartareafill=FFF8E7 --prop plotFill=FAFAFA \
@@ -248,20 +248,20 @@ officectrl add charts-column.pptx /slide[7] --type chart \
   --prop categories="Q1,Q2,Q3,Q4" --prop data="A:60,90,140,180"
 
 # Rounded corners on chart area
-officectrl add charts-column.pptx /slide[7] --type chart \
+cmd_op add charts-column.pptx /slide[7] --type chart \
   --prop chartType=column --prop title="roundedcorners=true" \
   --prop legend=bottom --prop roundedcorners=true \
   --prop chartborder="4472C4:2" \
   --prop categories="Q1,Q2,Q3,Q4" --prop data="A:60,90,140,180"
 
 # Transparent plot area, no gridlines
-officectrl add charts-column.pptx /slide[7] --type chart \
+cmd_op add charts-column.pptx /slide[7] --type chart \
   --prop chartType=column --prop title="plotFill=none, gridlines=none" \
   --prop legend=none --prop plotFill=none --prop gridlines=none \
   --prop categories="Q1,Q2,Q3,Q4" --prop data="A:60,90,140,180"
 
 # Per-bar color variation (varyColors)
-officectrl add charts-column.pptx /slide[7] --type chart \
+cmd_op add charts-column.pptx /slide[7] --type chart \
   --prop chartType=column --prop title="varyColors=true (single series)" \
   --prop legend=none --prop varyColors=true \
   --prop categories="Q1,Q2,Q3,Q4" --prop data="A:60,90,140,180"
@@ -273,23 +273,23 @@ officectrl add charts-column.pptx /slide[7] --type chart \
 
 ```bash
 # Built-in preset bundles
-officectrl add charts-column.pptx /slide[8] --type chart \
+cmd_op add charts-column.pptx /slide[8] --type chart \
   --prop chartType=column --prop preset=minimal --prop title="preset=minimal" \
   --prop legend=bottom --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="A:60,90,140,180;B:50,75,110,150"
 
-officectrl add charts-column.pptx /slide[8] --type chart \
+cmd_op add charts-column.pptx /slide[8] --type chart \
   --prop chartType=column --prop preset=corporate --prop title="preset=corporate" \
   --prop legend=bottom --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="A:60,90,140,180;B:50,75,110,150"
 
-officectrl add charts-column.pptx /slide[8] --type chart \
+cmd_op add charts-column.pptx /slide[8] --type chart \
   --prop chartType=column --prop preset=dark --prop title="preset=dark" \
   --prop legend=bottom --prop categories="Q1,Q2,Q3,Q4" \
   --prop data="A:60,90,140,180;B:50,75,110,150"
 
 # Per-series control via seriesN.* compound properties
-officectrl add charts-column.pptx /slide[8] --type chart \
+cmd_op add charts-column.pptx /slide[8] --type chart \
   --prop chartType=column --prop title="seriesN.* Add + chart-series Set" \
   --prop legend=bottom --prop categories="Q1,Q2,Q3,Q4" \
   --prop series1.name="Product A" --prop series1.values="60,90,140,180" \
@@ -300,7 +300,7 @@ officectrl add charts-column.pptx /slide[8] --type chart \
   --prop series3.color=70AD47
 
 # chart-series Set: rename + recolor after creation
-officectrl set charts-column.pptx "/slide[8]/chart[4]/series[1]" \
+cmd_op set charts-column.pptx "/slide[8]/chart[4]/series[1]" \
   --prop name="Renamed Alpha" --prop color=C00000
 ```
 
@@ -347,8 +347,8 @@ officectrl set charts-column.pptx "/slide[8]/chart[4]/series[1]" \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-column.pptx chart
-officectrl get charts-column.pptx "/slide[1]/chart[1]"
-officectrl get charts-column.pptx "/slide[5]/chart[1]/series[1]"
-officectrl get charts-column.pptx "/slide[4]/chart[1]/axis[@role=value]"
+cmd_op query charts-column.pptx chart
+cmd_op get charts-column.pptx "/slide[1]/chart[1]"
+cmd_op get charts-column.pptx "/slide[5]/chart[1]/series[1]"
+cmd_op get charts-column.pptx "/slide[4]/chart[1]/axis[@role=value]"
 ```

@@ -18,12 +18,12 @@ Source props are interchangeable — mermaid= (canonical), text=, dsl=, or src= 
 preserved, centred). poster= is deck-wide (pptx has one slide size) so it is
 documented at the end, not baked into this multi-slide file.
 
-This one drives the officectrl Python SDK (`pip install officectrl-sdk`): one
+This one drives the cmd_op Python SDK (`pip install cmd-op-sdk`): one
 resident is started and every command is shipped over the named pipe. render=image
 launches a browser per slide — the SDK client retries a busy connect, so it is safe.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 diagram.py
 """
 
@@ -31,11 +31,11 @@ import os
 import sys
 
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, "diagram.pptx")
@@ -130,7 +130,7 @@ with open(MMD, "w") as f:
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     def add(parent, type_, **props):
         return doc.send({"command": "add", "parent": parent, "type": type_,

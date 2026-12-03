@@ -4,12 +4,12 @@ Advanced Charts Showcase — generates charts-advanced.xlsx exercising the
 xlsx `chart` element's advanced chart types: scatter, bubble, combo, radar,
 and stock (OHLC). 12 charts across 3 sheets.
 
-SDK twin of charts-advanced.sh (officectrl CLI). Both produce an equivalent
-charts-advanced.xlsx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every sheet and
+SDK twin of charts-advanced.sh (cmd_op CLI). Both produce an equivalent
+charts-advanced.xlsx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every sheet and
 chart is shipped over the named pipe in `doc.batch(...)` round-trips. Each
 item is the same `{"command","parent","type","props"}` dict you'd put in an
-`officectrl batch` list.
+`cmd_op batch` list.
 
 3 sheets, by chart family:
   1-Scatter & Bubble — scatter(markers/line, smooth+trendline, per-series
@@ -20,20 +20,20 @@ item is the same `{"command","parent","type","props"}` dict you'd put in an
                        bubble(single series)
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-advanced.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-advanced.xlsx")
 
@@ -50,7 +50,7 @@ def chart(sheet, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ======================================================================
     # Sheet: 1-Scatter & Bubble

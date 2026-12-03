@@ -24,9 +24,9 @@
     { "name": "/<zip-uri>.xml", "desc": "Any path ending in .xml is resolved as a literal zip-internal URI (e.g. /word/footnotes.xml, /word/endnotes.xml, /word/glossary/document.xml, /customXml/item1.xml). Use for parts not covered by the semantic shortnames." }
   ],
   "examples": [
-    "officectrl raw report.docx /document",
-    "officectrl raw report.docx /styles",
-    "officectrl raw report.docx /word/footnotes.xml",
-    "officectrl raw-set report.docx /document --xpath \"//w:p[1]\" --action remove"
+    "cmd_op raw report.docx /document",
+    "cmd_op raw report.docx /styles",
+    "cmd_op raw report.docx /word/footnotes.xml",
+    "cmd_op raw-set report.docx /document --xpath \"//w:p[1]\" --action remove"
   ]
 }

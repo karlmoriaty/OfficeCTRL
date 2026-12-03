@@ -1,6 +1,6 @@
 #!/bin/bash
 # sections.sh — exercise the docx `section` property surface
-# (schemas/help/docx/section.json) using the officectrl CLI directly.
+# (schemas/help/docx/section.json) using the cmd_op CLI directly.
 #
 # A section is a run of content that shares one page layout: page size &
 # orientation, margins, columns, header/footer refs, line numbering,
@@ -15,23 +15,23 @@
 # addressed /section[N] (query/get/set/remove); the final trailing section is
 # addressed / (and Set rejects a break `type` there — it has no break).
 #
-# CLI twin of sections.py (officectrl SDK); both produce an equivalent
+# CLI twin of sections.py (cmd_op SDK); both produce an equivalent
 # sections.docx demonstrating three sections with different layouts:
 #   1. two-column, page-bottom footnotes (lowerRoman, restart each page)
 #   2. single-column landscape, vertically centered, line numbering
 #   3. two-column continuous with endnotes collected at document end
 #
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/sections.docx"
 echo "Building $FILE ..."
 rm -f "$FILE"
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
-body() { officectrl add "$FILE" /body --type paragraph --prop "text=$1"; }
-head1() { officectrl add "$FILE" /body --type paragraph --prop "text=$1" --prop style=Heading1; }
+body() { cmd_op add "$FILE" /body --type paragraph --prop "text=$1"; }
+head1() { cmd_op add "$FILE" /body --type paragraph --prop "text=$1" --prop style=Heading1; }
 
 # =====================================================================
 # SECTION 1 content — two-column newsletter body with footnotes
@@ -50,14 +50,14 @@ body "With that, the first section has enough material to spill from column one 
 
 # Footnotes attach to a body paragraph (/body/p[N]); they render at the foot
 # of the page per this section's footnotePr.pos.
-officectrl add "$FILE" '/body/p[4]' --type footnote --prop text="Column width = (page width - margins - column spacing) / column count."
-officectrl add "$FILE" '/body/p[8]' --type footnote --prop text="Balanced columns keep the two measures visually equal on the final page."
+cmd_op add "$FILE" '/body/p[4]' --type footnote --prop text="Column width = (page width - margins - column spacing) / column count."
+cmd_op add "$FILE" '/body/p[8]' --type footnote --prop text="Balanced columns keep the two measures visually equal on the final page."
 
 # --- Section 1 settings: 2 columns, footnotes, A4 portrait ---
 # Features: type=nextPage break; columns=2 + columnSpace gutter;
 #           footnotePr.* number format / per-page restart / start / position;
 #           titlePage distinct first-page header/footer; per-section page size.
-officectrl add "$FILE" / --type section \
+cmd_op add "$FILE" / --type section \
   --prop type=nextPage \
   --prop pageWidth=21cm --prop pageHeight=29.7cm --prop orientation=portrait \
   --prop marginTop=2.54cm --prop marginBottom=2.54cm \
@@ -84,7 +84,7 @@ body "A single-column section does not wrap, so it needs no extra copy to demons
 #           columns=1 (single column); vAlign=center vertical alignment;
 #           lineNumbers=continuous + lineNumberCountBy interval + distance;
 #           pageNumFmt page-number format + pageStart starting number.
-officectrl add "$FILE" / --type section \
+cmd_op add "$FILE" / --type section \
   --prop type=nextPage \
   --prop orientation=landscape \
   --prop pageWidth=29.7cm --prop pageHeight=21cm \
@@ -113,13 +113,13 @@ body "Continuous sections are also how a document mixes column counts on a singl
 body "This closing paragraph rounds out the section with enough text that the two continuous columns fill and balance, completing the demonstration of a continuous multi-column layout with document-end endnotes."
 
 # Endnotes attach to a body paragraph (/body/p[N]), same as footnotes.
-officectrl add "$FILE" '/body/p[18]' --type endnote --prop text="Endnotes are collected per endnotePr.pos; here they gather at the document end."
-officectrl add "$FILE" '/body/p[22]' --type endnote --prop text="Upper-Roman numbering restarts each section under endnotePr.numRestart=eachSect."
+cmd_op add "$FILE" '/body/p[18]' --type endnote --prop text="Endnotes are collected per endnotePr.pos; here they gather at the document end."
+cmd_op add "$FILE" '/body/p[22]' --type endnote --prop text="Upper-Roman numbering restarts each section under endnotePr.numRestart=eachSect."
 
 # --- Section 3 settings: continuous, 2 columns, endnotes ---
 # Features: type=continuous break (no page eject); columns=2 + columnSpace;
 #           endnotePr.* number format / per-section restart / start / docEnd position.
-officectrl add "$FILE" / --type section \
+cmd_op add "$FILE" / --type section \
   --prop type=continuous \
   --prop orientation=portrait \
   --prop pageWidth=21cm --prop pageHeight=29.7cm \
@@ -134,18 +134,18 @@ officectrl add "$FILE" / --type section \
 # Set page setup on it so the tail of the document has a defined layout.
 # =====================================================================
 # Features: body-level sectPr at path / ; vAlign top; single column.
-officectrl set "$FILE" / \
+cmd_op set "$FILE" / \
   --prop orientation=portrait \
   --prop pageWidth=21cm --prop pageHeight=29.7cm \
   --prop marginTop=2.54cm --prop marginBottom=2.54cm \
   --prop columns=1 --prop vAlign=top
 
-officectrl close "$FILE"
+cmd_op close "$FILE"
 
 echo ""
 echo "--- Sections in the finished document ---"
-officectrl query "$FILE" section
+cmd_op query "$FILE" section
 
 echo ""
-officectrl validate "$FILE"
+cmd_op validate "$FILE"
 echo "Created: $FILE"

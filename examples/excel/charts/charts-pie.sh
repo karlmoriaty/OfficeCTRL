@@ -2,25 +2,25 @@
 # Pie & Doughnut Charts Showcase — pie, pie3d, and doughnut with all variations.
 # Generates: charts-pie.xlsx  (3 chart sheets, 12 charts total)
 #
-# CLI twin of charts-pie.py (officectrl Python SDK). Both produce an
+# CLI twin of charts-pie.py (cmd_op Python SDK). Both produce an
 # equivalent charts-pie.xlsx.
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/charts-pie.xlsx"
 rm -f "$FILE"
 
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # ==========================================================================
 # Sheet: 1-Pie Charts
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="1-Pie Charts"
+cmd_op add "$FILE" / --type sheet --prop name="1-Pie Charts"
 
 # Chart 1: Basic pie chart with inline data and custom colors
 # Features: chartType=pie, inline series, categories, colors, dataLabels
-officectrl add "$FILE" "/1-Pie Charts" --type chart \
+cmd_op add "$FILE" "/1-Pie Charts" --type chart \
   --prop chartType=pie \
   --prop title="Market Share" \
   --prop series1=Share:40,25,20,15 \
@@ -32,7 +32,7 @@ officectrl add "$FILE" "/1-Pie Charts" --type chart \
 # Chart 2: Pie with exploded slice and per-point colors
 # Features: explosion (slice separation %), point{N}.color,
 #   labelPos=bestFit, dataLabels=percent
-officectrl add "$FILE" "/1-Pie Charts" --type chart \
+cmd_op add "$FILE" "/1-Pie Charts" --type chart \
   --prop chartType=pie \
   --prop title="Revenue by Region" \
   --prop series1=Revenue:35,28,22,15 \
@@ -46,7 +46,7 @@ officectrl add "$FILE" "/1-Pie Charts" --type chart \
 # Chart 3: 3D pie with perspective and title styling
 # Features: pie3d, view3d on pie (tilt angle), title.font/size/color/bold,
 #   labelFont (size:color:bold)
-officectrl add "$FILE" "/1-Pie Charts" --type chart \
+cmd_op add "$FILE" "/1-Pie Charts" --type chart \
   --prop chartType=pie3d \
   --prop title="3D Category Split" \
   --prop series1=Sales:45,30,25 \
@@ -62,7 +62,7 @@ officectrl add "$FILE" "/1-Pie Charts" --type chart \
 # Chart 4: Pie with gradient fills, leader lines, and legend positioning
 # Features: gradients (per-slice), legend=right, legendfont,
 #   dataLabels.showLeaderLines, chartFill, roundedCorners
-officectrl add "$FILE" "/1-Pie Charts" --type chart \
+cmd_op add "$FILE" "/1-Pie Charts" --type chart \
   --prop chartType=pie \
   --prop title="Q4 Distribution" \
   --prop series1=Q4:198,158,142,180 \
@@ -77,11 +77,11 @@ officectrl add "$FILE" "/1-Pie Charts" --type chart \
 # ==========================================================================
 # Sheet: 2-Doughnut Charts
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="2-Doughnut Charts"
+cmd_op add "$FILE" / --type sheet --prop name="2-Doughnut Charts"
 
 # Chart 1: Basic doughnut chart
 # Features: chartType=doughnut, center labels
-officectrl add "$FILE" "/2-Doughnut Charts" --type chart \
+cmd_op add "$FILE" "/2-Doughnut Charts" --type chart \
   --prop chartType=doughnut \
   --prop title="Channel Mix" \
   --prop series1=Channel:55,45 \
@@ -94,7 +94,7 @@ officectrl add "$FILE" "/2-Doughnut Charts" --type chart \
 # Chart 2: Multi-ring doughnut (multiple series)
 # Features: multi-ring doughnut (multiple series = concentric rings),
 #   series.outline (white separator between slices)
-officectrl add "$FILE" "/2-Doughnut Charts" --type chart \
+cmd_op add "$FILE" "/2-Doughnut Charts" --type chart \
   --prop chartType=doughnut \
   --prop title="Year-over-Year Comparison" \
   --prop series1=2024:40,35,25 \
@@ -107,7 +107,7 @@ officectrl add "$FILE" "/2-Doughnut Charts" --type chart \
 
 # Chart 3: Styled doughnut with shadow and custom data labels
 # Features: series.shadow on doughnut, title.shadow, plotFill
-officectrl add "$FILE" "/2-Doughnut Charts" --type chart \
+cmd_op add "$FILE" "/2-Doughnut Charts" --type chart \
   --prop chartType=doughnut \
   --prop title="Priority Breakdown" \
   --prop series1=Priority:50,30,20 \
@@ -122,7 +122,7 @@ officectrl add "$FILE" "/2-Doughnut Charts" --type chart \
 
 # Chart 4: Doughnut with per-slice gradient and explosion
 # Features: explosion on doughnut, 5-slice gradients
-officectrl add "$FILE" "/2-Doughnut Charts" --type chart \
+cmd_op add "$FILE" "/2-Doughnut Charts" --type chart \
   --prop chartType=doughnut \
   --prop title="Product Revenue" \
   --prop series1=Revenue:35,25,20,12,8 \
@@ -136,12 +136,12 @@ officectrl add "$FILE" "/2-Doughnut Charts" --type chart \
 # ==========================================================================
 # Sheet: 3-Pie Advanced
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="3-Pie Advanced"
+cmd_op add "$FILE" / --type sheet --prop name="3-Pie Advanced"
 
 # Chart 1: varyColors=true + firstSliceAngle on pie
 # Features: varyColors=true (each slice gets a distinct color automatically),
 #   firstSliceAngle=45 (rotates the first slice start angle, 0-360 degrees)
-officectrl add "$FILE" "/3-Pie Advanced" --type chart \
+cmd_op add "$FILE" "/3-Pie Advanced" --type chart \
   --prop chartType=pie \
   --prop title="Pie — varyColors + firstSliceAngle" \
   --prop series1=Share:40,30,20,10 \
@@ -154,7 +154,7 @@ officectrl add "$FILE" "/3-Pie Advanced" --type chart \
 # Chart 2: holeSize + leaderlines on doughnut
 # Features: holeSize=65 (% of total radius — larger value = thinner ring),
 #   leaderlines=true (connecting lines from labels to slices, pie/doughnut)
-officectrl add "$FILE" "/3-Pie Advanced" --type chart \
+cmd_op add "$FILE" "/3-Pie Advanced" --type chart \
   --prop chartType=doughnut \
   --prop title="Doughnut — holeSize + leaderlines" \
   --prop series1=Revenue:35,28,22,15 \
@@ -168,7 +168,7 @@ officectrl add "$FILE" "/3-Pie Advanced" --type chart \
 # Chart 3: title.overlay on pie (title floats over plot area)
 # Features: title.overlay=true (title overlays the plot area, maximizing
 #   chart area — contrast with default where title reserves space above)
-officectrl add "$FILE" "/3-Pie Advanced" --type chart \
+cmd_op add "$FILE" "/3-Pie Advanced" --type chart \
   --prop chartType=pie \
   --prop title="Overlaid Title" \
   --prop title.overlay=true \
@@ -182,7 +182,7 @@ officectrl add "$FILE" "/3-Pie Advanced" --type chart \
 # Chart 4: Doughnut — holeSize + firstSliceAngle + title.overlay combined
 # Features: three doughnut-specific props together —
 #   holeSize, varyColors, title.overlay
-officectrl add "$FILE" "/3-Pie Advanced" --type chart \
+cmd_op add "$FILE" "/3-Pie Advanced" --type chart \
   --prop chartType=doughnut \
   --prop title="Doughnut — Combined" \
   --prop title.overlay=true \
@@ -196,8 +196,8 @@ officectrl add "$FILE" "/3-Pie Advanced" --type chart \
   --prop labelFont=12:FFFFFF:true
 
 # Remove blank default Sheet1 (all data is inline)
-officectrl remove "$FILE" /Sheet1
+cmd_op remove "$FILE" /Sheet1
 
-officectrl close "$FILE"
-officectrl validate "$FILE"
+cmd_op close "$FILE"
+cmd_op validate "$FILE"
 echo "Generated: $FILE"

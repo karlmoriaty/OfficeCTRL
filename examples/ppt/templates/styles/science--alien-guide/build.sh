@@ -5,7 +5,7 @@ set -e
 F="Alien_Guide.pptx"
 echo "Building $F..."
 rm -f "$F"
-officectrl create "$F"
+cmd_op create "$F"
 
 BG="0B0C10"
 CYAN="66FCF1"
@@ -14,8 +14,8 @@ WHITE="FFFFFF"
 GRAY="C5C6C7"
 DARK="1F2833"
 
-a() { officectrl add "$F" "$1" --type shape "${@:2}"; }
-sl() { officectrl add "$F" / --type slide "$@"; }
+a() { cmd_op add "$F" "$1" --type shape "${@:2}"; }
+sl() { cmd_op add "$F" / --type slide "$@"; }
 
 # Helper for scene actors to maintain consistency across slides for Morph animation
 scene_actors() {
@@ -108,5 +108,5 @@ a '/slide[5]' --prop text="切记收好你的触角，保持双足行走，并�
 a '/slide[5]' --prop preset=roundRect --prop x=12.5cm --prop y=14cm --prop width=9cm --prop height=1.5cm --prop fill=$CYAN --prop line=none
 a '/slide[5]' --prop text="启动伪装程序 [ ENGAGE ]" --prop x=12.5cm --prop y=14cm --prop width=9cm --prop height=1.5cm --prop size=14 --prop bold=true --prop color=$DARK --prop fill=none --prop line=none --prop align=center --prop valign=center
 
-officectrl close "$F"
+cmd_op close "$F"
 echo "Done!"

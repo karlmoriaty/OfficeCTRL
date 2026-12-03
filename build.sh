@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
 
-PROJECT="src/officectrl/officectrl.csproj"
-ALL_TARGETS="osx-arm64:officectrl-mac-arm64 osx-x64:officectrl-mac-x64 linux-x64:officectrl-linux-x64 linux-arm64:officectrl-linux-arm64 linux-musl-x64:officectrl-linux-alpine-x64 linux-musl-arm64:officectrl-linux-alpine-arm64 win-x64:officectrl-win-x64.exe win-arm64:officectrl-win-arm64.exe"
+PROJECT="src/cmd_op/cmd_op.csproj"
+ALL_TARGETS="osx-arm64:cmd_op-mac-arm64 osx-x64:cmd_op-mac-x64 linux-x64:cmd_op-linux-x64 linux-arm64:cmd_op-linux-arm64 linux-musl-x64:cmd_op-linux-alpine-x64 linux-musl-arm64:cmd_op-linux-alpine-arm64 win-x64:cmd_op-win-x64.exe win-arm64:cmd_op-win-arm64.exe"
 
 # Detect current platform RID
 detect_local_rid() {
@@ -61,13 +61,13 @@ build_config() {
 
         # Atomic replace: stage as .new alongside the target, sign there, then rename.
         # Overwriting the binary in place would trash the text segment of any
-        # running officectrl process that happens to be mmap'd on this path
+        # running cmd_op process that happens to be mmap'd on this path
         # (macOS does not block ETXTBSY), leaving it stuck in uninterruptible
         # `UE` state on the next code page fault.
-        if [ -f "$TMPDIR/officectrl.exe" ]; then
-            cp "$TMPDIR/officectrl.exe" "$OUTPUT/$NAME.new"
+        if [ -f "$TMPDIR/cmd_op.exe" ]; then
+            cp "$TMPDIR/cmd_op.exe" "$OUTPUT/$NAME.new"
         else
-            cp "$TMPDIR/officectrl" "$OUTPUT/$NAME.new"
+            cp "$TMPDIR/cmd_op" "$OUTPUT/$NAME.new"
         fi
 
         # Ad-hoc codesign on macOS (required by AppleSystemPolicy).
@@ -77,12 +77,12 @@ build_config() {
         fi
 
         mv -f "$OUTPUT/$NAME.new" "$OUTPUT/$NAME"
-        cp "$TMPDIR/officectrl.pdb" "$OUTPUT/${NAME%.*}.pdb"
+        cp "$TMPDIR/cmd_op.pdb" "$OUTPUT/${NAME%.*}.pdb"
 
         rm -rf "$TMPDIR"
     done
 
-    rm -rf src/officectrl/bin src/officectrl/obj
+    rm -rf src/cmd_op/bin src/cmd_op/obj
 
     echo ""
     echo "$CONFIG build complete:"

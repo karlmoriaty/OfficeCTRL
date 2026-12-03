@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-scatter.py** — Python script that calls `officectrl` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
+- **charts-scatter.py** — Python script that calls `cmd_op` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
 - **charts-scatter.xlsx** — The generated workbook with 7 sheets (1 default + 6 chart sheets, 24 charts total).
 - **charts-scatter.md** — This file. Maps each sheet to the features it demonstrates.
 
@@ -22,7 +22,7 @@ Four scatter variants covering markers+lines, marker-only, smooth curves, and li
 
 ```bash
 # Basic scatter with circle markers and connecting lines
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop series1="Male:62,68,72,78,82,88,95" \
   --prop categories=160,165,170,175,180,185,190 \
@@ -30,17 +30,17 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop catTitle=Height (cm) --prop axisTitle=Weight (kg)
 
 # Scatter marker-only (no connecting lines)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter --prop scatterStyle=marker \
   --prop markerSize=8 --prop gridlines=D9D9D9:0.5:dot
 
 # Scatter smooth curve (Bezier interpolation)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter --prop scatterStyle=smooth \
   --prop smooth=true --prop marker=diamond --prop lineWidth=2
 
 # Scatter line-only (no markers)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter --prop scatterStyle=line \
   --prop showMarker=false --prop lineWidth=2.5 --prop lineDash=dash
 ```
@@ -53,25 +53,25 @@ Four charts demonstrating all marker shapes and per-series marker control.
 
 ```bash
 # Per-series markers: circle, diamond, square
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop series1.marker=circle --prop series2.marker=diamond \
   --prop series3.marker=square --prop markerSize=8
 
 # Per-series markers: triangle, star, x
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop series1.marker=triangle --prop series2.marker=star \
   --prop series3.marker=x --prop markerSize=9
 
 # Large markers with plus and dash shapes
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter --prop scatterStyle=marker \
   --prop series1.marker=circle --prop series2.marker=plus \
   --prop series3.marker=dash --prop markerSize=10
 
 # showMarker=false with lineDash=dashDot
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter --prop scatterStyle=lineMarker \
   --prop showMarker=false --prop lineDash=dashDot
 ```
@@ -84,25 +84,25 @@ Four charts covering all trendline types and sub-properties.
 
 ```bash
 # Linear trendline with equation display
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter --prop scatterStyle=marker \
   --prop trendline=linear \
   --prop series1.trendline.equation=true
 
 # Polynomial (order 3) with R-squared display
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter --prop scatterStyle=marker \
   --prop trendline=poly:3 \
   --prop series1.trendline.rsquared=true
 
 # Exponential with forward/backward extrapolation
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter --prop scatterStyle=marker \
   --prop trendline=exp:2:1 \
   --prop series1.trendline.name=Exponential Fit
 
 # Per-series trendlines: linear vs logarithmic
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter --prop scatterStyle=marker \
   --prop series1.trendline=linear --prop series2.trendline=log \
   --prop series1.trendline.equation=true \
@@ -117,22 +117,22 @@ Four charts covering all error bar types on scatter series.
 
 ```bash
 # Fixed error bars (+/-5)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop errBars=fixed:5
 
 # Percentage error bars (10%)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop errBars=percent:10
 
 # Standard deviation error bars
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop errBars=stddev
 
 # Standard error with series shadow
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop errBars=stderr \
   --prop series.shadow=000000-4-315-2-30
@@ -146,7 +146,7 @@ Four charts covering title styling, fills, gradients, borders, and axis formatti
 
 ```bash
 # Title styling with series shadow and outline
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop title.font=Georgia --prop title.size=16 \
   --prop title.color=1F4E79 --prop title.bold=true \
@@ -155,14 +155,14 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop series.outline=333333-1.5
 
 # Gradients, transparency, plotFill, chartFill
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop 'gradients=4472C4-BDD7EE:90;ED7D31-FBE5D6:90' \
   --prop transparency=20 \
   --prop plotFill=F5F5F5 --prop chartFill=FAFAFA
 
 # Axis font, gridlines, minor gridlines, axis line
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop axisfont=9:C00000:Arial \
   --prop gridlines=BFBFBF:0.75:solid \
@@ -170,7 +170,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop axisLine=333333:1
 
 # Chart/plot borders and rounded corners
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop chartArea.border=333333-1.5 \
   --prop plotArea.border=999999-0.75 \
@@ -185,23 +185,23 @@ Four charts covering secondary axis, reference lines, log scale, and conditional
 
 ```bash
 # Secondary Y-axis for dual-unit scatter
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop secondaryAxis=2
 
 # Reference line (horizontal target)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop referenceLine=75:FF0000:Target:dash
 
 # Logarithmic axis with min/max bounds
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter \
   --prop logBase=10 \
   --prop axisMin=1 --prop axisMax=10000
 
 # Data labels with conditional color rule
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=scatter --prop scatterStyle=marker \
   --prop dataLabels=true --prop labelPos=top \
   --prop colorRule=60:C00000:00AA00
@@ -212,6 +212,6 @@ officectrl add data.xlsx /Sheet --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-scatter.xlsx chart
-officectrl get charts-scatter.xlsx "/1-Scatter Fundamentals/chart[1]"
+cmd_op query charts-scatter.xlsx chart
+cmd_op get charts-scatter.xlsx "/1-Scatter Fundamentals/chart[1]"
 ```

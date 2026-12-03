@@ -3,31 +3,31 @@
 # xlsx `chart` element's advanced chart types: scatter, bubble, combo, radar,
 # and stock (OHLC). 12 charts across 3 sheets.
 #
-# CLI twin of charts-advanced.py (officectrl Python SDK). Both produce an
+# CLI twin of charts-advanced.py (cmd_op Python SDK). Both produce an
 # equivalent charts-advanced.xlsx.
 #
 # Usage:
 #   ./charts-advanced.sh
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/charts-advanced.xlsx"
 rm -f "$FILE"
 
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # ==========================================================================
 # Sheet: 1-Scatter & Bubble
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="1-Scatter & Bubble"
+cmd_op add "$FILE" / --type sheet --prop name="1-Scatter & Bubble"
 
 # --------------------------------------------------------------------------
 # Chart 1: Scatter with markers — circle markers, line connecting points
 # Features: chartType=scatter, categories as X values, marker=circle,
 #   markerSize, lineWidth, legend=bottom
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/1-Scatter & Bubble" --type chart \
+cmd_op add "$FILE" "/1-Scatter & Bubble" --type chart \
   --prop chartType=scatter \
   --prop title="Scatter: Markers & Line" \
   --prop categories=1,2,3,4,5,6 \
@@ -44,7 +44,7 @@ officectrl add "$FILE" "/1-Scatter & Bubble" --type chart \
 # Features: smooth=true (smooth curve), marker=diamond,
 #   referenceLine (trendline overlay), axisTitle, catTitle
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/1-Scatter & Bubble" --type chart \
+cmd_op add "$FILE" "/1-Scatter & Bubble" --type chart \
   --prop chartType=scatter \
   --prop title="Scatter: Smooth + Trendline" \
   --prop categories=1,2,3,4,5,6,7,8 \
@@ -60,7 +60,7 @@ officectrl add "$FILE" "/1-Scatter & Bubble" --type chart \
 # Chart 3: Scatter with varied marker styles per series
 # Features: per-series marker style (series{N}.marker), gridlines styling
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/1-Scatter & Bubble" --type chart \
+cmd_op add "$FILE" "/1-Scatter & Bubble" --type chart \
   --prop chartType=scatter \
   --prop title="Scatter: Marker Styles" \
   --prop categories=10,20,30,40,50 \
@@ -81,7 +81,7 @@ officectrl add "$FILE" "/1-Scatter & Bubble" --type chart \
 # Features: chartType=bubble, categories as X, series as Y values,
 #   bubble sizes default to Y values, bubbleScale to control sizing
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/1-Scatter & Bubble" --type chart \
+cmd_op add "$FILE" "/1-Scatter & Bubble" --type chart \
   --prop chartType=bubble \
   --prop title="Bubble: Market Size" \
   --prop categories=10,25,40,60,80 \
@@ -95,14 +95,14 @@ officectrl add "$FILE" "/1-Scatter & Bubble" --type chart \
 # ==========================================================================
 # Sheet: 2-Combo & Radar
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="2-Combo & Radar"
+cmd_op add "$FILE" / --type sheet --prop name="2-Combo & Radar"
 
 # --------------------------------------------------------------------------
 # Chart 1: Combo chart — bar+line with comboSplit
 # Features: chartType=combo, comboSplit=2 (first 2 series as bars,
 #   remaining as lines), categories as X labels
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/2-Combo & Radar" --type chart \
+cmd_op add "$FILE" "/2-Combo & Radar" --type chart \
   --prop chartType=combo \
   --prop title="Combo: Sales (Bar) + Growth % (Line)" \
   --prop categories=Jan,Feb,Mar,Apr,May,Jun \
@@ -119,7 +119,7 @@ officectrl add "$FILE" "/2-Combo & Radar" --type chart \
 # Chart 2: Combo with secondary axis
 # Features: comboSplit=1, secondaryAxis=2 (series 2 on right Y-axis)
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/2-Combo & Radar" --type chart \
+cmd_op add "$FILE" "/2-Combo & Radar" --type chart \
   --prop chartType=combo \
   --prop title="Combo: Volume (Bar) + Price (Line, 2nd Axis)" \
   --prop categories=Q1,Q2,Q3,Q4 \
@@ -135,7 +135,7 @@ officectrl add "$FILE" "/2-Combo & Radar" --type chart \
 # Chart 3: Combo with combotypes — per-series type control
 # Features: combotypes (per-series type: column, column, line, area)
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/2-Combo & Radar" --type chart \
+cmd_op add "$FILE" "/2-Combo & Radar" --type chart \
   --prop chartType=combo \
   --prop title="Combo: Mixed Types (combotypes)" \
   --prop categories=A,B,C,D,E \
@@ -153,7 +153,7 @@ officectrl add "$FILE" "/2-Combo & Radar" --type chart \
 # Features: chartType=radar, categories as spoke labels,
 #   multiple series, radarStyle=marker
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/2-Combo & Radar" --type chart \
+cmd_op add "$FILE" "/2-Combo & Radar" --type chart \
   --prop chartType=radar \
   --prop title="Radar: Skills Comparison" \
   --prop categories=Speed,Strength,Stamina,Agility,Accuracy \
@@ -168,14 +168,14 @@ officectrl add "$FILE" "/2-Combo & Radar" --type chart \
 # ==========================================================================
 # Sheet: 3-Stock & Radar
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="3-Stock & Radar"
+cmd_op add "$FILE" / --type sheet --prop name="3-Stock & Radar"
 
 # --------------------------------------------------------------------------
 # Chart 1: Stock (OHLC) chart — Open-High-Low-Close
 # Features: chartType=stock, 4 series (Open/High/Low/Close),
 #   categories as date labels, catTitle, axisTitle
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/3-Stock & Radar" --type chart \
+cmd_op add "$FILE" "/3-Stock & Radar" --type chart \
   --prop chartType=stock \
   --prop title="Stock: OHLC Daily Prices" \
   --prop categories=Mon,Tue,Wed,Thu,Fri \
@@ -191,7 +191,7 @@ officectrl add "$FILE" "/3-Stock & Radar" --type chart \
 # Chart 2: Stock chart — weekly OHLC with date categories
 # Features: stock chart with 6 weeks of OHLC, gridlines styling
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/3-Stock & Radar" --type chart \
+cmd_op add "$FILE" "/3-Stock & Radar" --type chart \
   --prop chartType=stock \
   --prop title="Stock: Weekly OHLC (6 Weeks)" \
   --prop categories=W1,W2,W3,W4,W5,W6 \
@@ -207,7 +207,7 @@ officectrl add "$FILE" "/3-Stock & Radar" --type chart \
 # Chart 3: Radar — filled style (spider web)
 # Features: radarStyle=filled, transparency (fill alpha), multiple series
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/3-Stock & Radar" --type chart \
+cmd_op add "$FILE" "/3-Stock & Radar" --type chart \
   --prop chartType=radar \
   --prop title="Radar: Product Ratings (Filled)" \
   --prop categories=Quality,Price,Design,Support,Delivery \
@@ -224,7 +224,7 @@ officectrl add "$FILE" "/3-Stock & Radar" --type chart \
 # Features: bubble with single series, bubbleScale=100, legend=none,
 #   axisTitle and catTitle labels
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/3-Stock & Radar" --type chart \
+cmd_op add "$FILE" "/3-Stock & Radar" --type chart \
   --prop chartType=bubble \
   --prop title="Bubble: Regional Opportunity" \
   --prop categories=5,15,30,50,70,90 \
@@ -235,7 +235,7 @@ officectrl add "$FILE" "/3-Stock & Radar" --type chart \
   --prop legend=none \
   --prop axisTitle=Revenue --prop catTitle="Market Size"
 
-officectrl close "$FILE"
+cmd_op close "$FILE"
 
-officectrl validate "$FILE"
+cmd_op validate "$FILE"
 echo "Generated: $FILE"

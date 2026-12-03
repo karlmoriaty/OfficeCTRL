@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 r"""
 Complex Textbox Showcase — generates textbox.docx exercising 10 advanced
-textbox (WPS drawing / w:txbxContent) scenarios for testing officectrl
+textbox (WPS drawing / w:txbxContent) scenarios for testing cmd_op
 compatibility: basic border+fill, multi-paragraph rich text, a nested table,
 45-degree rotation + gradient, vertical text, rounded rectangle + shadow,
 side-by-side metric cards, a borderless transparent box, fixed-height overflow,
@@ -18,31 +18,31 @@ Only scenarios 2 and 3 stay on `raw-set` with pre-authored DrawingML — they ex
 surface the high-level command does not expose (per-run mixed formatting inside one
 paragraph, and a nested table). See textbox.md for the breakdown.
 
-SDK twin of textbox.sh (officectrl CLI). Both produce an equivalent
-textbox.docx. This twin drives the **officectrl Python SDK** (`pip install
-officectrl-sdk`): one resident is started and every item is shipped over the named
+SDK twin of textbox.sh (cmd_op CLI). Both produce an equivalent
+textbox.docx. This twin drives the **cmd_op Python SDK** (`pip install
+cmd-op-sdk`): one resident is started and every item is shipped over the named
 pipe in a single `doc.batch(...)` round-trip. Each item is the same
-`{"command", ...}` dict you'd put in an `officectrl batch` list — `add` items
+`{"command", ...}` dict you'd put in an `cmd_op batch` list — `add` items
 carry `parent`/`type`/`props`, `set` items carry `path`/`props`, and `raw-set`
 items carry `part`/`xpath`/`action`/`xml`. Because a batch runs in order and each
 textbox is appended to the body, the textbox indices are deterministic:
 S1=1, S2=2, S3=3, S4=4, S5=5, S6=6, S7=7/8/9, S8=10, S9=11, S10=12/13.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 textbox.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "textbox.docx")
 
@@ -55,7 +55,7 @@ def para(text, **props):
 
 def textbox(xml):
     """One `raw-set` item that injects a textbox paragraph before the body
-    sectPr — the exact `officectrl raw-set /document --xpath //w:body/w:sectPr
+    sectPr — the exact `cmd_op raw-set /document --xpath //w:body/w:sectPr
     --action insertbefore --xml ...` the .sh runs."""
     return {"command": "raw-set", "part": "/document",
             "xpath": "//w:body/w:sectPr", "action": "insertbefore", "xml": xml}
@@ -220,7 +220,7 @@ SCENARIO_3 = r'''
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     items = [
         # ==================== Intro ====================
         para("Complex Textbox Examples", style="Heading1", align="center"),

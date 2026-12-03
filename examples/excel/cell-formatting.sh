@@ -2,7 +2,7 @@
 # Cell Formatting Showcase — generates cell-formatting.xlsx exercising the full
 # xlsx `cell` property surface (schemas/help/xlsx/cell.json).
 #
-# CLI twin of cell-formatting.py (officectrl Python SDK). Both produce an
+# CLI twin of cell-formatting.py (cmd_op Python SDK). Both produce an
 # equivalent cell-formatting.xlsx.
 #
 # 6 sheets, one property group each:
@@ -15,11 +15,11 @@
 #
 # `set` auto-creates the target cell, so no explicit `add` is needed per cell.
 #
-# Usage: ./cell-formatting.sh [officectrl path]
+# Usage: ./cell-formatting.sh [cmd_op path]
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/cell-formatting.xlsx"
 
 rm -f "$FILE"
@@ -155,7 +155,7 @@ $CLI set "$FILE" /Data/B5 --prop formula="B3*B4" --prop numberformat='$#,##0.00'
 $CLI set "$FILE" /Data/A7 --prop value="type=string on a numeric value" --prop type=string
 $CLI set "$FILE" /Data/B7 --prop value=007 --prop type=string
 
-$CLI set "$FILE" /Data/A9 --prop value="OfficeCTRL on GitHub" --prop link="https://github.com/karlmoriaty/OfficeCTRL" --prop tooltip="Open the repo" --prop underline=single --prop font.color=0563C1
+$CLI set "$FILE" /Data/A9 --prop value="cmd_op on GitHub" --prop link="https://github.com/karlmoriaty/office-command-operate" --prop tooltip="Open the repo" --prop underline=single --prop font.color=0563C1
 
 $CLI set "$FILE" /Data/A11 --prop value="locked cell (effective when sheet is protected)" --prop locked=true
 

@@ -12,66 +12,66 @@
 # this skill: see examples/product_launch_morph.pptx in the repo root.
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 DIR="$(dirname "$0")"
 PPTX="$DIR/transitions-morph.pptx"
 
 rm -f "$PPTX"
-officectrl create "$PPTX"
-officectrl open "$PPTX"
+cmd_op create "$PPTX"
+cmd_op open "$PPTX"
 
 # Slide 1: starting state (no transition — this is the entry point).
-officectrl add "$PPTX" / --type slide
-officectrl add "$PPTX" '/slide[1]' --type shape \
+cmd_op add "$PPTX" / --type slide
+cmd_op add "$PPTX" '/slide[1]' --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm --prop fill=1F3864
-officectrl add "$PPTX" '/slide[1]' --type shape \
+cmd_op add "$PPTX" '/slide[1]' --type shape \
     --prop text="Morph" --prop size=72 --prop bold=true --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
 # A named circle that will tween across slides 2/3/4.
-officectrl add "$PPTX" '/slide[1]' --type shape \
+cmd_op add "$PPTX" '/slide[1]' --type shape \
     --prop shape=ellipse --prop fill=FFC000 --prop name=morphBall \
     --prop x=2cm --prop y=14cm --prop width=3cm --prop height=3cm
 
 # Slide 2: morph-byobject — same-named ball moves right and grows.
-officectrl add "$PPTX" / --type slide
-officectrl set "$PPTX" '/slide[2]' --prop transition=morph
-officectrl add "$PPTX" '/slide[2]' --type shape \
+cmd_op add "$PPTX" / --type slide
+cmd_op set "$PPTX" '/slide[2]' --prop transition=morph
+cmd_op add "$PPTX" '/slide[2]' --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm --prop fill=2E5C8A
-officectrl add "$PPTX" '/slide[2]' --type shape \
+cmd_op add "$PPTX" '/slide[2]' --type shape \
     --prop text="morph (byobject — default)" --prop size=44 --prop bold=true \
     --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=2cm --prop width=29.87cm --prop height=3cm
-officectrl add "$PPTX" '/slide[2]' --type shape \
+cmd_op add "$PPTX" '/slide[2]' --type shape \
     --prop shape=ellipse --prop fill=FFC000 --prop name=morphBall \
     --prop x=15cm --prop y=10cm --prop width=6cm --prop height=6cm
 
 # Slide 3: morph-byword — title text recomposes word-by-word.
-officectrl add "$PPTX" / --type slide
-officectrl set "$PPTX" '/slide[3]' --prop transition=morph-byword
-officectrl add "$PPTX" '/slide[3]' --type shape \
+cmd_op add "$PPTX" / --type slide
+cmd_op set "$PPTX" '/slide[3]' --prop transition=morph-byword
+cmd_op add "$PPTX" '/slide[3]' --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm --prop fill=4F7C3A
-officectrl add "$PPTX" '/slide[3]' --type shape \
+cmd_op add "$PPTX" '/slide[3]' --type shape \
     --prop text="morph byword tweens words" --prop size=44 --prop bold=true \
     --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=2cm --prop width=29.87cm --prop height=3cm
-officectrl add "$PPTX" '/slide[3]' --type shape \
+cmd_op add "$PPTX" '/slide[3]' --type shape \
     --prop shape=ellipse --prop fill=FFC000 --prop name=morphBall \
     --prop x=27cm --prop y=14cm --prop width=3cm --prop height=3cm
 
 # Slide 4: morph-bychar — recomposes letter-by-letter.
-officectrl add "$PPTX" / --type slide
-officectrl set "$PPTX" '/slide[4]' --prop transition=morph-bychar
-officectrl add "$PPTX" '/slide[4]' --type shape \
+cmd_op add "$PPTX" / --type slide
+cmd_op set "$PPTX" '/slide[4]' --prop transition=morph-bychar
+cmd_op add "$PPTX" '/slide[4]' --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm --prop fill=8A5A2B
-officectrl add "$PPTX" '/slide[4]' --type shape \
+cmd_op add "$PPTX" '/slide[4]' --type shape \
     --prop text="bychar tweens letters" --prop size=44 --prop bold=true \
     --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=2cm --prop width=29.87cm --prop height=3cm
-officectrl add "$PPTX" '/slide[4]' --type shape \
+cmd_op add "$PPTX" '/slide[4]' --type shape \
     --prop shape=ellipse --prop fill=FFC000 --prop name=morphBall \
     --prop x=14cm --prop y=14cm --prop width=4cm --prop height=4cm
 
-officectrl close "$PPTX"
-officectrl validate "$PPTX"
+cmd_op close "$PPTX"
+cmd_op validate "$PPTX"
 echo "Created: $PPTX"

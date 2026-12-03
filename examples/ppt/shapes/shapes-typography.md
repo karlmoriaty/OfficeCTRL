@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **shapes-typography.sh** — Shell script that calls `officectrl` commands to generate the deck.
+- **shapes-typography.sh** — Shell script that calls `cmd_op` commands to generate the deck.
 - **shapes-typography.pptx** — The generated 5-slide deck (paragraph spacing, character spacing/kerning/caps, RTL/complex-script, bare font + BCP-47 lang, decorations + valign + list + lineOpacity + animation).
 - **shapes-typography.md** — This file. Covers typography properties not touched by textboxes-basic.
 
@@ -21,38 +21,38 @@ bash shapes/shapes-typography.sh
 Three textboxes with identical Latin text and three paragraphs each, demonstrating the three paragraph-spacing props.
 
 ```bash
-officectrl create shapes-typography.pptx
-officectrl open shapes-typography.pptx
-officectrl add shapes-typography.pptx / --type slide
+cmd_op create shapes-typography.pptx
+cmd_op open shapes-typography.pptx
+cmd_op add shapes-typography.pptx / --type slide
 
 LOREM='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.'
 
 # Reference — no spacing props set (tight default)
-officectrl add shapes-typography.pptx '/slide[1]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[1]' --type textbox \
   --prop x=0.5in --prop y=1.2in --prop width=4in --prop height=3.5in \
   --prop fill=F1FAEE --prop size=14 --prop text="$LOREM"
-officectrl add shapes-typography.pptx '/slide[1]/shape[2]' --type paragraph --prop text="$LOREM"
-officectrl add shapes-typography.pptx '/slide[1]/shape[2]' --type paragraph --prop text="$LOREM"
+cmd_op add shapes-typography.pptx '/slide[1]/shape[2]' --type paragraph --prop text="$LOREM"
+cmd_op add shapes-typography.pptx '/slide[1]/shape[2]' --type paragraph --prop text="$LOREM"
 
 # lineSpacing=1.5x — line height multiplier applied to every paragraph
 # Also accepts: 150% / 18pt (fixed) / bare number (hundredths of a point)
-officectrl add shapes-typography.pptx '/slide[1]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[1]' --type textbox \
   --prop x=5in --prop y=1.2in --prop width=4in --prop height=3.5in \
   --prop fill=A8DADC --prop size=14 --prop text="$LOREM" --prop lineSpacing=1.5x
-officectrl add shapes-typography.pptx '/slide[1]/shape[4]' --type paragraph \
+cmd_op add shapes-typography.pptx '/slide[1]/shape[4]' --type paragraph \
   --prop text="$LOREM" --prop lineSpacing=1.5x
-officectrl add shapes-typography.pptx '/slide[1]/shape[4]' --type paragraph \
+cmd_op add shapes-typography.pptx '/slide[1]/shape[4]' --type paragraph \
   --prop text="$LOREM" --prop lineSpacing=1.5x
 
 # spaceBefore + spaceAfter — gap above/below each paragraph
 # Accepts pt-suffixed values, cm, in, or bare numbers (hundredths of a point)
-officectrl add shapes-typography.pptx '/slide[1]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[1]' --type textbox \
   --prop x=9.5in --prop y=1.2in --prop width=4in --prop height=3.5in \
   --prop fill=F4A261 --prop size=14 --prop text="$LOREM" \
   --prop spaceBefore=12pt --prop spaceAfter=12pt
-officectrl add shapes-typography.pptx '/slide[1]/shape[6]' --type paragraph \
+cmd_op add shapes-typography.pptx '/slide[1]/shape[6]' --type paragraph \
   --prop text="$LOREM" --prop spaceBefore=12pt --prop spaceAfter=12pt
-officectrl add shapes-typography.pptx '/slide[1]/shape[6]' --type paragraph \
+cmd_op add shapes-typography.pptx '/slide[1]/shape[6]' --type paragraph \
   --prop text="$LOREM" --prop spaceBefore=12pt --prop spaceAfter=12pt
 ```
 
@@ -65,52 +65,52 @@ officectrl add shapes-typography.pptx '/slide[1]/shape[6]' --type paragraph \
 Four textboxes demonstrating `spacing=`, two `kern=` comparisons, and three `cap=` modes.
 
 ```bash
-officectrl add shapes-typography.pptx / --type slide
+cmd_op add shapes-typography.pptx / --type slide
 
 SAMPLE='Tight Loose Spacing TYPOGRAPHY'
 
 # spacing — character spacing in 1/100 pt; positive = looser, negative = tighter
-officectrl add shapes-typography.pptx '/slide[2]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[2]' --type textbox \
   --prop x=0.5in --prop y=1.5in --prop width=13in --prop height=0.8in \
   --prop size=22 --prop bold=true --prop text="$SAMPLE  (default)"
 
-officectrl add shapes-typography.pptx '/slide[2]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[2]' --type textbox \
   --prop x=0.5in --prop y=2.3in --prop width=13in --prop height=0.8in \
   --prop size=22 --prop bold=true --prop text="$SAMPLE  (spacing=-50)" \
   --prop spacing=-50
 
-officectrl add shapes-typography.pptx '/slide[2]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[2]' --type textbox \
   --prop x=0.5in --prop y=3.1in --prop width=13in --prop height=0.8in \
   --prop size=22 --prop bold=true --prop text="$SAMPLE  (spacing=200)" \
   --prop spacing=200
 
-officectrl add shapes-typography.pptx '/slide[2]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[2]' --type textbox \
   --prop x=0.5in --prop y=3.9in --prop width=13in --prop height=0.8in \
   --prop size=22 --prop bold=true --prop text="$SAMPLE  (spacing=500)" \
   --prop spacing=500
 
 # kern — minimum font size (in 1/100 pt) at which auto-kerning activates
 # kern=1 = kern from 0.01pt upward (always on); kern=0 = completely off
-officectrl add shapes-typography.pptx '/slide[2]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[2]' --type textbox \
   --prop x=0.5in --prop y=5in --prop width=6in --prop height=0.8in \
   --prop size=18 --prop text="AVATAR  Yawning  (kern=1)  — kern on from 0.01pt" \
   --prop kern=1
 
-officectrl add shapes-typography.pptx '/slide[2]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[2]' --type textbox \
   --prop x=7in --prop y=5in --prop width=6in --prop height=0.8in \
   --prop size=18 --prop text="AVATAR  Yawning  (kern=0)  — kern OFF" \
   --prop kern=0
 
 # cap — text case rendering (does not change stored characters)
-officectrl add shapes-typography.pptx '/slide[2]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[2]' --type textbox \
   --prop x=0.5in --prop y=6in --prop width=4in --prop height=0.8in \
   --prop size=18 --prop text="cap=none — Default case" --prop cap=none
 
-officectrl add shapes-typography.pptx '/slide[2]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[2]' --type textbox \
   --prop x=4.7in --prop y=6in --prop width=4in --prop height=0.8in \
   --prop size=18 --prop text="cap=small — Small caps" --prop cap=small
 
-officectrl add shapes-typography.pptx '/slide[2]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[2]' --type textbox \
   --prop x=8.9in --prop y=6in --prop width=4in --prop height=0.8in \
   --prop size=18 --prop text="cap=all — All caps" --prop cap=all
 ```
@@ -124,24 +124,24 @@ officectrl add shapes-typography.pptx '/slide[2]' --type textbox \
 Demonstrates RTL paragraph direction with the complex-script font slot for Arabic and Hebrew text.
 
 ```bash
-officectrl add shapes-typography.pptx / --type slide
+cmd_op add shapes-typography.pptx / --type slide
 
 # LTR with Arabic text + complex-script font (default direction; digits flow LTR)
-officectrl add shapes-typography.pptx '/slide[3]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[3]' --type textbox \
   --prop x=0.5in --prop y=1.5in --prop width=6in --prop height=1.2in \
   --prop fill=F1FAEE --prop size=24 --prop bold=true \
   --prop text="مرحبا بالعالم — 2026" \
   --prop font.cs="Arabic Typesetting"
 
 # RTL Arabic — paragraph flows right-to-left; align=right for correct visual placement
-officectrl add shapes-typography.pptx '/slide[3]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[3]' --type textbox \
   --prop x=7in --prop y=1.5in --prop width=6in --prop height=1.2in \
   --prop fill=A8DADC --prop size=24 --prop bold=true \
   --prop text="مرحبا بالعالم — 2026" \
   --prop direction=rtl --prop font.cs="Arabic Typesetting" --prop align=right
 
 # Hebrew RTL with appropriate complex-script font
-officectrl add shapes-typography.pptx '/slide[3]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[3]' --type textbox \
   --prop x=0.5in --prop y=3.7in --prop width=12.5in --prop height=1.5in \
   --prop fill=F4A261 --prop size=24 --prop bold=true \
   --prop text="שלום עולם — Hebrew demo" \
@@ -157,32 +157,32 @@ officectrl add shapes-typography.pptx '/slide[3]' --type textbox \
 Bare `font=` targets both the Latin and EastAsian slots at once. Per-script `font.latin` / `font.ea` give finer control. `lang=` drives spellcheck, hyphenation, and font fallback.
 
 ```bash
-officectrl add shapes-typography.pptx / --type slide
+cmd_op add shapes-typography.pptx / --type slide
 
 # Bare font= — sets a:latin AND a:ea simultaneously in one prop
-officectrl add shapes-typography.pptx '/slide[4]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[4]' --type textbox \
   --prop x=0.5in --prop y=1.5in --prop width=6in --prop height=1.5in \
   --prop fill=F1FAEE --prop size=22 \
   --prop text="Bare font sets Latin + EastAsian" \
   --prop font="Times New Roman"
 
 # Per-script slots — finer control over mixed Latin + East Asian text
-officectrl add shapes-typography.pptx '/slide[4]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[4]' --type textbox \
   --prop x=7in --prop y=1.5in --prop width=6in --prop height=1.5in \
   --prop fill=A8DADC --prop size=22 \
   --prop text="Per-script gives finer control" \
   --prop font.latin="Georgia" --prop font.ea="Yu Mincho"
 
 # BCP-47 language tags — drives spellcheck, hyphenation, font fallback per locale
-officectrl add shapes-typography.pptx '/slide[4]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[4]' --type textbox \
   --prop x=0.5in --prop y=3.8in --prop width=4in --prop height=1in \
   --prop fill=F4A261 --prop size=18 --prop text="Color or colour?" --prop lang=en-GB
 
-officectrl add shapes-typography.pptx '/slide[4]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[4]' --type textbox \
   --prop x=4.7in --prop y=3.8in --prop width=4in --prop height=1in \
   --prop fill=F4A261 --prop size=18 --prop text="Couleur en français" --prop lang=fr-FR
 
-officectrl add shapes-typography.pptx '/slide[4]' --type textbox \
+cmd_op add shapes-typography.pptx '/slide[4]' --type textbox \
   --prop x=8.9in --prop y=3.8in --prop width=4in --prop height=1in \
   --prop fill=F4A261 --prop size=18 --prop text="日本語のテスト" --prop lang=ja-JP \
   --prop font.ea="Yu Mincho"
@@ -197,35 +197,35 @@ officectrl add shapes-typography.pptx '/slide[4]' --type textbox \
 Miscellaneous shape-level properties that complete the typography surface.
 
 ```bash
-officectrl add shapes-typography.pptx / --type slide
+cmd_op add shapes-typography.pptx / --type slide
 
 # strike + underline — decoration applied to all runs in the shape
-officectrl add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=roundRect \
   --prop x=0.5in --prop y=1.2in --prop width=3.5in --prop height=1.2in \
   --prop fill=F4A261 --prop color=000000 --prop size=18 \
   --prop text="strike=single" \
   --prop strike=single
 
-officectrl add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=roundRect \
   --prop x=4.3in --prop y=1.2in --prop width=3.5in --prop height=1.2in \
   --prop fill=A8DADC --prop color=000000 --prop size=18 \
   --prop text="underline=single" \
   --prop underline=single
 
 # valign — vertical text position within the shape bounding box
-officectrl add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=0.5in --prop y=2.6in --prop width=3.5in --prop height=2in \
   --prop fill=DEEAF6 --prop lineColor=4472C4 --prop lineWidth=2pt \
   --prop text="valign=top" --prop size=16 --prop bold=true \
   --prop valign=top
 
-officectrl add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=4.3in --prop y=2.6in --prop width=3.5in --prop height=2in \
   --prop fill=DEEAF6 --prop lineColor=4472C4 --prop lineWidth=2pt \
   --prop text="valign=middle" --prop size=16 --prop bold=true \
   --prop valign=middle
 
-officectrl add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=8.1in --prop y=2.6in --prop width=3.5in --prop height=2in \
   --prop fill=DEEAF6 --prop lineColor=4472C4 --prop lineWidth=2pt \
   --prop text="valign=bottom" --prop size=16 --prop bold=true \
@@ -233,7 +233,7 @@ officectrl add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=r
 
 # margin — uniform inner text padding
 # Also accepts per-edge: marginLeft, marginRight, marginTop, marginBottom
-officectrl add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=roundRect \
   --prop x=0.5in --prop y=4.9in --prop width=5in --prop height=1.4in \
   --prop fill=F1FAEE --prop lineColor=2A9D8F --prop lineWidth=2pt \
   --prop text="margin=0.4in  — large inner padding" --prop size=16 \
@@ -242,7 +242,7 @@ officectrl add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=r
 # list=bullet — shape-level bullet applied to all paragraphs. Pass every item
 # as ONE multiline text block so the list style covers all paragraphs;
 # paragraphs added after creation do NOT inherit the shape's list style.
-officectrl add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=5in --prop y=4.8in --prop width=4.2in --prop height=1.5in \
   --prop fill=F4A261 --prop color=000000 --prop size=14 \
   --prop list=bullet \
@@ -251,21 +251,21 @@ Second item
 Third item"
 
 # lineOpacity — outline transparency (0=opaque, 1=invisible); requires a non-none line
-officectrl add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=0.5in --prop y=6.4in --prop width=4in --prop height=0.95in \
   --prop fill=4472C4 --prop lineColor=E63946 --prop lineWidth=6pt \
   --prop lineOpacity=0.35 \
   --prop text="lineOpacity=0.35" --prop color=FFFFFF --prop size=14
 
 # animation — entrance animation preset applied at shape add time
-officectrl add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-typography.pptx '/slide[5]' --type shape --prop geometry=roundRect \
   --prop x=4.3in --prop y=6.5in --prop width=3.5in --prop height=1in \
   --prop fill=E63946 --prop color=FFFFFF --prop size=14 --prop bold=true \
   --prop text="animation=fadeIn" \
   --prop animation=fadeIn
 
-officectrl close shapes-typography.pptx
-officectrl validate shapes-typography.pptx
+cmd_op close shapes-typography.pptx
+cmd_op validate shapes-typography.pptx
 ```
 
 **Features:** `strike` (single, double), `underline` (single, double, heavy, dotted, dash, …), `valign` (top, middle, bottom), `margin` (uniform; also `marginLeft`, `marginRight`, `marginTop`, `marginBottom` per-edge), `list` (bullet, numbered), `lineOpacity` (0.0–1.0; requires a non-none line), `animation` (entrance preset: fadeIn, flyIn, appear, …)
@@ -299,21 +299,21 @@ officectrl validate shapes-typography.pptx
 
 ```bash
 # Check paragraph spacing on slide 1 textboxes
-officectrl get shapes-typography.pptx '/slide[1]/shape[2]'
-officectrl get shapes-typography.pptx '/slide[1]/shape[4]'
+cmd_op get shapes-typography.pptx '/slide[1]/shape[2]'
+cmd_op get shapes-typography.pptx '/slide[1]/shape[4]'
 
 # Inspect character spacing and cap on slide 2
-officectrl get shapes-typography.pptx '/slide[2]/shape[2]'
-officectrl get shapes-typography.pptx '/slide[2]/shape[7]'
+cmd_op get shapes-typography.pptx '/slide[2]/shape[2]'
+cmd_op get shapes-typography.pptx '/slide[2]/shape[7]'
 
 # Check direction + font.cs on slide 3
-officectrl get shapes-typography.pptx '/slide[3]/shape[2]'
+cmd_op get shapes-typography.pptx '/slide[3]/shape[2]'
 
 # Read back font.latin / font.ea / lang on slide 4
-officectrl get shapes-typography.pptx '/slide[4]/shape[2]'
-officectrl get shapes-typography.pptx '/slide[4]/shape[4]'
+cmd_op get shapes-typography.pptx '/slide[4]/shape[2]'
+cmd_op get shapes-typography.pptx '/slide[4]/shape[4]'
 
 # Verify valign, list, lineOpacity on slide 5
-officectrl get shapes-typography.pptx '/slide[5]/shape[4]'
-officectrl get shapes-typography.pptx '/slide[5]/shape[8]'
+cmd_op get shapes-typography.pptx '/slide[5]/shape[4]'
+cmd_op get shapes-typography.pptx '/slide[5]/shape[8]'
 ```

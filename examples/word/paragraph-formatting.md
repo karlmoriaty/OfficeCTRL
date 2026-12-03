@@ -2,7 +2,7 @@
 
 Exercises the docx **paragraph** property surface. Three files:
 
-- **paragraph-formatting.sh** — builds the document with `officectrl` (155 lines, ~55 commands).
+- **paragraph-formatting.sh** — builds the document with `cmd_op` (155 lines, ~55 commands).
 - **paragraph-formatting.docx** — generated output, one paragraph per property group.
 - **paragraph-formatting.md** — this file.
 
@@ -19,13 +19,13 @@ bash paragraph-formatting.sh
 The four standard paragraph alignment values.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Left aligned (default)" --prop align=left
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Center aligned" --prop align=center
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Right aligned" --prop align=right
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Justified text stretched edge to edge..." --prop align=both
 ```
 
@@ -36,14 +36,14 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Left, right, first-line, and hanging indent — all accepting twips, cm, or in.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Left indent 1cm" --prop indent=1cm
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Right indent 2cm..." --prop rightIndent=2cm
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=First-line indent — only the first line is pushed in." \
   --prop firstLineIndent=1cm
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Hanging indent — first line hangs left." \
   --prop indent=1cm --prop hangingIndent=1cm
 ```
@@ -55,10 +55,10 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Space before/after in points, and line spacing as a multiplier or fixed value.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Space before 18pt, after 6pt" \
   --prop spaceBefore=18pt --prop spaceAfter=6pt
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Line spacing 1.5x across a longer paragraph..." \
   --prop lineSpacing=1.5x
 ```
@@ -70,13 +70,13 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Control how Word breaks pages around this paragraph.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=keepNext — stays with the following paragraph" \
   --prop keepNext=true
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=keepLines — lines stay together, never split across pages" \
   --prop keepLines=true
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=widowControl on" --prop widowControl=true
 ```
 
@@ -87,10 +87,10 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Properties set at the paragraph level apply to **every run** in the paragraph (equivalent to selecting all and formatting).
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Whole paragraph bold + red + 13pt" \
   --prop bold=true --prop color=C00000 --prop size=13
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Whole paragraph italic + highlighted" \
   --prop italic=true --prop highlight=yellow
 ```
@@ -102,9 +102,9 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Paragraph background fill color, with optional pattern.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Light gray paragraph shading" --prop shading.fill=D9D9D9
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Pale blue shading" --prop shading.fill=DDEBF7
 ```
 
@@ -115,12 +115,12 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 The paragraph mark (¶ pilcrow) has its own run properties, distinct from the paragraph's run defaults. This controls what formatting a newly typed run at the end of the paragraph inherits.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=The mark glyph is bold+red (distinct from run text)" \
   --prop markRPr.bold=true --prop markRPr.color=C00000
 
 # Full markRPr set
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=mark: italic/strike/underline/size/highlight/fonts" \
   --prop markRPr.italic=true --prop markRPr.strike=true \
   --prop markRPr.underline=single --prop markRPr.size=14pt \
@@ -138,7 +138,7 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Assign a paragraph to the document outline (affects navigation pane, table of contents, heading styles).
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Outline level 1 (shows in document map)" --prop outlineLvl=1
 ```
 
@@ -149,9 +149,9 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Strike-through and underline can also be applied at the paragraph level (to all runs).
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Whole paragraph struck out" --prop strike=true
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Underlined paragraph (red wave)" \
   --prop underline=wave --prop underline.color=#FF0000
 ```
@@ -163,7 +163,7 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Separate formatting for complex-script (bidirectional, Arabic, Hebrew) glyph runs.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=cs bold/italic/14pt + RTL" \
   --prop bold.cs=true --prop italic.cs=true \
   --prop size.cs=14pt --prop direction=rtl
@@ -176,15 +176,15 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Additional spacing and pagination controls beyond the basic set.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=contextualSpacing (collapse between same-style paras)" \
   --prop contextualSpacing=true
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=lineSpacing 14pt, lineRule=atLeast" \
   --prop lineSpacing=14pt --prop lineRule=atLeast
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=pageBreakBefore" --prop pageBreakBefore=true
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=wordWrap off (break long URLs anywhere)" --prop wordWrap=false
 ```
 
@@ -195,7 +195,7 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 CJK-friendly indentation in 1/100-character units (avoids relying on absolute twip values).
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=first-line 200 chars, hanging 100 chars" \
   --prop firstLineChars=200 --prop hangingChars=100
 ```
@@ -208,17 +208,17 @@ Per-script font families and theme font slots.
 
 ```bash
 # Shorthand — sets all scripts
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=font shorthand Times New Roman" \
   --prop font="Times New Roman"
 
 # Explicit per-script
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=per-script latin/ea/cs" \
   --prop font.latin=Calibri --prop font.ea=SimSun --prop font.cs=Arial
 
 # Theme references
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=theme fonts" \
   --prop font.asciiTheme=minorHAnsi --prop font.hAnsiTheme=minorHAnsi \
   --prop font.eaTheme=minorEastAsia --prop font.csTheme=minorBidi
@@ -231,9 +231,9 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Apply a named paragraph style or a character style to all runs.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Paragraph style Heading1" --prop style=Heading1
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Character style on the run" --prop rStyle=Emphasis
 ```
 
@@ -245,11 +245,11 @@ Different ways to express paragraph background shading.
 
 ```bash
 # Shorthand alias
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=shd shorthand (yellow)" --prop shd=FFFF00
 
 # Decomposed: pattern + fill color + pattern foreground color
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=pct15 pattern, blue fill, red pattern color" \
   --prop shading.val=pct15 --prop shading.fill=DDEBF7 --prop shading.color=C00000
 ```
@@ -261,7 +261,7 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Declare tab stop positions in twips.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Tabs at 720 and 1440 twips" --prop tabs=720,1440
 ```
 
@@ -272,7 +272,7 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 A framed paragraph floats in its own positioned box, with body text optionally wrapping around it. Dimensions use twips.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Framed paragraph — floats in a 3-inch box with text wrapping." \
   --prop framePr.w=4320 --prop framePr.h=720 --prop framePr.wrap=around \
   --prop framePr.hAnchor=margin --prop framePr.vAnchor=text \
@@ -286,12 +286,12 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Whole-box shorthand (`border=`) sets all four sides at once, accepting `style`, `style;size;color`, or `style;size;color;space`. Per-side keys (`border.top`, `border.bottom`, `border.left`, `border.right`) take the same value and can be mixed for a partial box (e.g. a rule above and below only).
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Box border, all sides (single)" --prop border=single
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Red 1pt box (style;size;color)" \
   --prop "border=single;8;FF0000"
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Per-side: top + bottom only (rule above and below)" \
   --prop "border.top=single;8;0070C0" --prop "border.bottom=single;8;0070C0"
 ```
@@ -303,10 +303,10 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Control how glyphs align vertically within the line box (distinct from cell vertical alignment).
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=textAlignment=center (glyphs centered on the line box)" \
   --prop textAlignment=center
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=textAlignment=top" --prop textAlignment=top
 ```
 
@@ -317,13 +317,13 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 CJK line-breaking and spacing rules.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=kinsoku off — permit breaks at forbidden CJK chars" \
   --prop kinsoku=false
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=autoSpace off — no auto gap between CJK and Latin/digits" \
   --prop autoSpaceDE=false --prop autoSpaceDN=false
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=overflowPunct + topLinePunct on" \
   --prop overflowPunct=true --prop topLinePunct=true
 ```
@@ -335,10 +335,10 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Miscellaneous line-number, hyphenation, and indent behaviour toggles.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=suppressLineNumbers + suppressAutoHyphens" \
   --prop suppressLineNumbers=true --prop suppressAutoHyphens=true
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=mirrorIndents on, adjustRightInd off, snapToGrid off" \
   --prop mirrorIndents=true --prop adjustRightInd=false --prop snapToGrid=false
 ```
@@ -350,7 +350,7 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 Layout hints for web view and textbox flow.
 
 ```bash
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=divId (web division id) + textboxTightWrap=allLines" \
   --prop divId=123456 --prop textboxTightWrap=allLines
 ```
@@ -363,14 +363,14 @@ Attach a paragraph to a list via a high-level style shorthand or direct numPr re
 
 ```bash
 # High-level shorthand
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Bulleted item" --prop listStyle=bullet
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Ordered item starting at 5" \
   --prop listStyle=ordered --prop start=5
 
 # Direct numPr reference
-officectrl add paragraph-formatting.docx /body --type paragraph \
+cmd_op add paragraph-formatting.docx /body --type paragraph \
   --prop "text=Explicit numId=1 level 0" --prop numId=1 --prop numLevel=0
 ```
 
@@ -408,14 +408,14 @@ officectrl add paragraph-formatting.docx /body --type paragraph \
 
 ```bash
 # List every paragraph path
-officectrl query paragraph-formatting.docx paragraph
+cmd_op query paragraph-formatting.docx paragraph
 
 # Inspect a paragraph's full property set
-officectrl get paragraph-formatting.docx "/body/p[5]"
+cmd_op get paragraph-formatting.docx "/body/p[5]"
 
 # Check the paragraph-mark formatting of a specific paragraph
-officectrl get paragraph-formatting.docx "/body/p[20]"
+cmd_op get paragraph-formatting.docx "/body/p[20]"
 
 # Find all paragraphs with a shading fill set
-officectrl query paragraph-formatting.docx paragraph --find shading.fill
+cmd_op query paragraph-formatting.docx paragraph --find shading.fill
 ```

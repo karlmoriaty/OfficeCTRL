@@ -1,19 +1,19 @@
 #!/bin/bash
 # Video Showcase — generates video.pptx with an embedded MP4 (poster, sizing,
 # volume, autoplay, loop, trim) across four slides.
-# CLI twin of video.py (officectrl Python SDK). Both produce an equivalent video.pptx.
+# CLI twin of video.py (cmd_op Python SDK). Both produce an equivalent video.pptx.
 #
 # Requirements (for the generated media): pip install imageio imageio-ffmpeg numpy
-# Usage: ./video.sh [officectrl path]
+# Usage: ./video.sh [cmd_op path]
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 DIR="$(dirname "$0")"
 FILE="$DIR/video.pptx"
 
 # --- Generate the demo video + poster into a temp dir (mirrors video.py) ------
-TMP="$(mktemp -d "${TMPDIR:-/tmp}/officectrl_video_XXXXXX")"
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/cmd_op_video_XXXXXX")"
 VIDEO="$TMP/demo.mp4"
 COVER="$TMP/cover.png"
 trap 'rm -rf "$TMP"' EXIT
@@ -65,7 +65,7 @@ $CLI open "$FILE"
 $CLI add "$FILE" / --type slide --prop layout=title
 $CLI set "$FILE" /slide[1] --prop background=radial:1B2838-4472C4-bl
 $CLI set "$FILE" /slide[1]/placeholder[ctrTitle] --prop text="Video Demo" --prop color=FFFFFF --prop size=44
-$CLI set "$FILE" /slide[1]/placeholder[subTitle] --prop text="Embedded video with officectrl" --prop color=B4C7E7 --prop size=20
+$CLI set "$FILE" /slide[1]/placeholder[subTitle] --prop text="Embedded video with cmd_op" --prop color=B4C7E7 --prop size=20
 
 # ---- Slide 2: Video slide ----
 $CLI add "$FILE" / --type slide --prop title="Animated Video"

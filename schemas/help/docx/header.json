@@ -18,12 +18,12 @@
   },
   "note": "Headers are stored in HeaderParts and referenced by the last sectPr. Duplicate type rejected at Add. 'first' type auto-enables TitlePage. Field insertion uses complex fldChar (begin/instr/separate/result/end). A single Add supports at most one text + one field pair; composite headers like 'Page X of Y' must be built in steps by adding additional runs/fields to the header's paragraph (/header[N]/p[1]) after creation — see examples.",
   "examples": [
-    "Simple page-number header: officectrl add file.docx / --type header --prop field=page --prop align=right",
+    "Simple page-number header: cmd_op add file.docx / --type header --prop field=page --prop align=right",
     "'Page X of Y' — build in steps after creating the header:",
-    "  1) officectrl add file.docx / --type header --prop text=\"Page \" --prop align=right",
-    "  2) officectrl add file.docx \"/header[1]/p[1]\" --type field --prop fieldType=page",
-    "  3) officectrl add file.docx \"/header[1]/p[1]\" --type run --prop text=\" of \"",
-    "  4) officectrl add file.docx \"/header[1]/p[1]\" --type field --prop fieldType=numpages"
+    "  1) cmd_op add file.docx / --type header --prop text=\"Page \" --prop align=right",
+    "  2) cmd_op add file.docx \"/header[1]/p[1]\" --type field --prop fieldType=page",
+    "  3) cmd_op add file.docx \"/header[1]/p[1]\" --type run --prop text=\" of \"",
+    "  4) cmd_op add file.docx \"/header[1]/p[1]\" --type field --prop fieldType=numpages"
   ],
   "properties": {
     "type": {

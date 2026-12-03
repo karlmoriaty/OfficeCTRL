@@ -4,21 +4,21 @@ Exercises the full xlsx `sparkline` element — the in-cell mini charts (line,
 column, win/loss) that render a trend inside a single cell. Three files work
 together:
 
-- **sparklines.py** — builds the workbook via the **officectrl Python SDK**.
+- **sparklines.py** — builds the workbook via the **cmd_op Python SDK**.
 - **sparklines.xlsx** — the generated dashboard workbook.
 - **sparklines.md** — this file.
 
 ## Built on the SDK (not subprocess)
 
 Like `conditional-formatting.py`, this script drives the
-[`officectrl-sdk`](../../sdk/python) Python client rather than shelling out per
+[`cmd-op-sdk`](../../sdk/python) Python client rather than shelling out per
 command. One resident process is started; the whole dashboard — data cells and
 sparklines — ships over the named pipe in a single `doc.batch(...)` round-trip:
 
 ```python
-import officectrl                      # pip install officectrl-sdk
+import cmd_op                      # pip install cmd-op-sdk
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     doc.batch([
         {"command": "set", "path": "/Sheet1/B2", "props": {"value": "45"}},
         {"command": "add", "parent": "/Sheet1", "type": "sparkline",
@@ -27,15 +27,15 @@ with officectrl.create(FILE, "--force") as doc:
     ])
 ```
 
-The dict shape is identical to an `officectrl batch` list item — `command`,
+The dict shape is identical to an `cmd_op batch` list item — `command`,
 `path`/`parent`/`type`, and `props`. The script falls back to the in-repo SDK
-copy if `officectrl-sdk` isn't pip-installed, so it runs straight from a checkout.
+copy if `cmd-op-sdk` isn't pip-installed, so it runs straight from a checkout.
 
 ## Regenerate
 
 ```bash
 cd examples/excel
-pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
 python3 sparklines.py              # → sparklines.xlsx
 # or the CLI twin:
 bash sparklines.sh
@@ -48,7 +48,7 @@ Each sparkline is one `add` against the sheet. `type=` picks the kind,
 draws in (place it next to the data row for a dashboard look):
 
 ```bash
-officectrl add file.xlsx /Sheet1 --type sparkline \
+cmd_op add file.xlsx /Sheet1 --type sparkline \
   --prop type=line --prop dataRange=B2:M2 --prop location=N2 \
   --prop color=#4472C4 --prop lineWeight=1.5
 ```
@@ -78,9 +78,9 @@ sparkline in column N of the same row.
 both map to OOXML stacked and **read back as `winLoss`**.
 
 ```bash
-officectrl add file.xlsx /Sheet1 --type sparkline --prop type=line    --prop dataRange=B2:M2 --prop location=N2
-officectrl add file.xlsx /Sheet1 --type sparkline --prop type=column  --prop dataRange=B4:M4 --prop location=N4
-officectrl add file.xlsx /Sheet1 --type sparkline --prop type=winLoss --prop dataRange=B7:M7 --prop location=N7
+cmd_op add file.xlsx /Sheet1 --type sparkline --prop type=line    --prop dataRange=B2:M2 --prop location=N2
+cmd_op add file.xlsx /Sheet1 --type sparkline --prop type=column  --prop dataRange=B4:M4 --prop location=N4
+cmd_op add file.xlsx /Sheet1 --type sparkline --prop type=winLoss --prop dataRange=B7:M7 --prop location=N7
 ```
 
 ## Point highlights & markers
@@ -89,7 +89,7 @@ Toggle any of the "special point" highlights; each has an **add-only** marker
 colour. `markers=true` shows a marker at every point (line sparklines only).
 
 ```bash
-officectrl add file.xlsx /Sheet1 --type sparkline --prop type=line --prop dataRange=B3:M3 --prop location=N3 \
+cmd_op add file.xlsx /Sheet1 --type sparkline --prop type=line --prop dataRange=B3:M3 --prop location=N3 \
   --prop markers=true \
   --prop highPoint=true  --prop highMarkerColor=#00B050 \
   --prop lowPoint=true   --prop lowMarkerColor=#FF0000 \
@@ -105,7 +105,7 @@ officectrl add file.xlsx /Sheet1 --type sparkline --prop type=line --prop dataRa
 behaviour of a win/loss sparkline, but usable on line/column too.
 
 ```bash
-officectrl add file.xlsx /Sheet1 --type sparkline --prop type=winLoss --prop dataRange=B7:M7 --prop location=N7 \
+cmd_op add file.xlsx /Sheet1 --type sparkline --prop type=winLoss --prop dataRange=B7:M7 --prop location=N7 \
   --prop negative=true --prop negativeColor=#C00000
 ```
 
@@ -125,14 +125,14 @@ officectrl add file.xlsx /Sheet1 --type sparkline --prop type=winLoss --prop dat
 > and not echoed by `get` (they live inline on the group's point definitions).
 > The five point-highlight flags and `negativeColor` do round-trip.
 
-Full property list: `officectrl help xlsx sparkline` (or
+Full property list: `cmd_op help xlsx sparkline` (or
 `schemas/help/xlsx/sparkline.json`).
 
 ## Read a sparkline back
 
 ```bash
-officectrl query sparklines.xlsx sparkline
-officectrl get sparklines.xlsx "/Sheet1/sparkline[1]" --json
+cmd_op query sparklines.xlsx sparkline
+cmd_op get sparklines.xlsx "/Sheet1/sparkline[1]" --json
 ```
 
 `get` normalizes on read: colours gain a `#` prefix (`#4472C4`), `type` comes
@@ -145,5 +145,5 @@ A sparkline group lives in the worksheet's x14 extension list, so validate the
 **saved** file from a fresh process:
 
 ```bash
-officectrl validate sparklines.xlsx
+cmd_op validate sparklines.xlsx
 ```

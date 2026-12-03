@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-combo.py** — Python script that calls `officectrl` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
+- **charts-combo.py** — Python script that calls `cmd_op` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
 - **charts-combo.xlsx** — The generated workbook with 5 sheets (1 default + 4 chart sheets, 16 charts total).
 - **charts-combo.md** — This file. Maps each sheet to the features it demonstrates.
 
@@ -22,7 +22,7 @@ Four combo charts covering comboSplit, secondaryAxis, combotypes, and combined u
 
 ```bash
 # Basic combo: 2 bar series + 1 line via comboSplit
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop series1="Revenue:120,145,160,180,195" \
   --prop series2="Expenses:90,100,110,115,125" \
@@ -30,18 +30,18 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop comboSplit=2 --prop legend=bottom
 
 # Combo with secondary Y-axis for line series
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop comboSplit=1 --prop secondaryAxis=2 \
   --prop catTitle=Year --prop axisTitle=Sales ($K)
 
 # Per-series type control via combotypes
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop combotypes=column,column,line,area
 
 # combotypes + secondaryAxis together
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop combotypes=column,column,line \
   --prop secondaryAxis=3
@@ -55,26 +55,26 @@ Four styled combo charts with title fonts, gradients, data labels, and chart fil
 
 ```bash
 # Title, legend, axis font styling
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop title.font=Georgia --prop title.size=16 \
   --prop title.color=1F4E79 --prop title.bold=true \
   --prop legendfont=10:333333:Calibri --prop axisfont=9:666666
 
 # Series shadow and gradients
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop 'gradients=1F4E79-5B9BD5:90;C55A11-F4B183:90' \
   --prop series.shadow=000000-4-315-2-30
 
 # Data labels on combo series
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop dataLabels=true --prop labelPos=top \
   --prop labelFont=9:333333:true
 
 # Chart area styling
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop plotFill=F0F4F8 --prop chartFill=FAFAFA \
   --prop roundedCorners=true
@@ -88,24 +88,24 @@ Four advanced combo charts with reference lines, axis scaling, layout, and marke
 
 ```bash
 # Reference line and gridlines
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop referenceLine=110:Target:C00000 \
   --prop gridlines=D9D9D9:0.5
 
 # Axis scaling and display units
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop axisMin=1000000 --prop axisMax=2000000 \
   --prop dispUnits=thousands
 
 # Manual plot layout
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop plotLayout=0.1,0.15,0.85,0.75
 
 # Multiple line series with markers
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop comboSplit=1 --prop secondaryAxis=2,3,4 \
   --prop markers=circle-6
@@ -119,24 +119,24 @@ Four effect-heavy combo charts with glow, borders, color rules, and complex mult
 
 ```bash
 # Title glow and shadow effects
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop title.glow=4472C4-6 \
   --prop title.shadow=000000-3-315-2-30
 
 # Chart and plot area borders
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop chartArea.border=333333-1.5 \
   --prop plotArea.border=999999-0.75
 
 # Color rule (conditional bar coloring)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop colorRule=80:C00000:70AD47
 
 # 5-series dashboard with mixed combotypes
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=combo \
   --prop combotypes=column,column,column,area,line \
   --prop secondaryAxis=5
@@ -147,6 +147,6 @@ officectrl add data.xlsx /Sheet --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-combo.xlsx chart
-officectrl get charts-combo.xlsx "/1-Combo Fundamentals/chart[1]"
+cmd_op query charts-combo.xlsx chart
+cmd_op get charts-combo.xlsx "/1-Combo Fundamentals/chart[1]"
 ```

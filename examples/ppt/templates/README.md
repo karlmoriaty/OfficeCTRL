@@ -1,6 +1,6 @@
 # PowerPoint Style Templates
 
-Professional presentation style templates for OfficeCTRL. Each style includes a pre-generated `.pptx` file and reference build script.
+Professional presentation style templates for cmd_op. Each style includes a pre-generated `.pptx` file and reference build script.
 
 ## ✅ Available Templates (14)
 
@@ -125,7 +125,7 @@ The build scripts demonstrate:
 ## 📚 More Resources
 
 - **[PowerPoint examples](../)** - Basic PPT examples
-- **[Complete documentation](../../../SKILL.md)** - Full OfficeCTRL reference
+- **[Complete documentation](../../../SKILL.md)** - Full cmd_op reference
 - **[All examples](../../)** - Word, Excel, PowerPoint examples
 
 ---

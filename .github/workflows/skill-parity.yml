@@ -1,15 +1,15 @@
 name: Skill parity
 
 # Root SKILL.md is the file the public URL serves
-# (https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.md, raw GitHub URL) and is what
-# `curl ... | bash` consumers fetch. skills/officectrl/SKILL.md is a real
+# (https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/SKILL.md, raw GitHub URL) and is what
+# `curl ... | bash` consumers fetch. skills/cmd_op/SKILL.md is a real
 # copy of it — the spec-conforming location that `gh skill install` and
 # `npx skills add` discover, and what the binary embeds.
 #
 # Two real files can drift, and this diff is what stops them. Keeping them
 # in sync with a symlink instead (80458d5e) looked stronger and was not:
 # raw.githubusercontent.com serves a symlink's BLOB, i.e. the 14-byte
-# target path, so every HTTP consumer of skills/officectrl/SKILL.md got
+# target path, so every HTTP consumer of skills/cmd_op/SKILL.md got
 # "../../SKILL.md" instead of the skill — on every platform. Git also
 # checks symlinks out as that same plain text file wherever
 # core.symlinks=false, which is the Git for Windows default (issue #358).
@@ -25,7 +25,7 @@ on:
   pull_request:
     paths:
       - 'SKILL.md'
-      - 'skills/officectrl/SKILL.md'
+      - 'skills/cmd_op/SKILL.md'
       - '.github/workflows/skill-parity.yml'
 
 permissions:
@@ -36,13 +36,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Diff root SKILL.md vs skills/officectrl/SKILL.md
+      - name: Diff root SKILL.md vs skills/cmd_op/SKILL.md
         run: |
-          if ! diff -q SKILL.md skills/officectrl/SKILL.md; then
-            echo "::error::SKILL.md and skills/officectrl/SKILL.md are out of sync."
-            echo "The two files must be byte-identical. The binary embeds skills/officectrl/SKILL.md;"
+          if ! diff -q SKILL.md skills/cmd_op/SKILL.md; then
+            echo "::error::SKILL.md and skills/cmd_op/SKILL.md are out of sync."
+            echo "The two files must be byte-identical. The binary embeds skills/cmd_op/SKILL.md;"
             echo "the public URL (raw GitHub) serves the root copy."
-            echo "Fix: cp SKILL.md skills/officectrl/SKILL.md (or the reverse) and commit."
+            echo "Fix: cp SKILL.md skills/cmd_op/SKILL.md (or the reverse) and commit."
             exit 1
           fi
-          echo "OK: SKILL.md == skills/officectrl/SKILL.md"
+          echo "OK: SKILL.md == skills/cmd_op/SKILL.md"

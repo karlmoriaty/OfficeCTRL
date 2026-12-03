@@ -1,7 +1,7 @@
 #!/bin/bash
 # Column Charts Showcase — column, stackedColumn, percentStackedColumn, column3d.
 # Generates charts-column.pptx exercising every column-applicable chart property.
-# CLI twin of charts-column.py (officectrl Python SDK). Both produce an
+# CLI twin of charts-column.py (cmd_op Python SDK). Both produce an
 # equivalent charts-column.pptx.
 #
 #   Slide 1  Basic variants     column / stackedColumn / percentStackedColumn / column3d
@@ -13,11 +13,11 @@
 #   Slide 7  Backgrounds        chartareafill, plotFill, borders, roundedcorners
 #   Slide 8  Presets & per-ser  preset bundles + seriesN.* + chart-series Set
 #
-# Usage: ./charts-column.sh [officectrl path]
+# Usage: ./charts-column.sh [cmd_op path]
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/charts-column.pptx"
 
 rm -f "$FILE"

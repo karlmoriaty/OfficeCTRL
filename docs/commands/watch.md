@@ -1,13 +1,13 @@
-# officectrl watch
+# cmd_op watch
 
-> Generated from `officectrl help watch` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help watch` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
-  Start a live preview server that refreshes when officectrl modifies the document (external edits are not detected). Subcommands (mark/unmark/marks/goto) operate on the running preview.
+  Start a live preview server that refreshes when cmd_op modifies the document (external edits are not detected). Subcommands (mark/unmark/marks/goto) operate on the running preview.
 
 Usage:
-  officectrl watch <file> [command] [options]
+  cmd_op watch <file> [command] [options]
 
 Arguments:
   <file>  Office document path (.pptx, .xlsx, .docx)

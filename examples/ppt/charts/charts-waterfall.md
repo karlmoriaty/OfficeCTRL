@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-waterfall.py** — Python script that calls `officectrl` commands to generate the deck.
+- **charts-waterfall.py** — Python script that calls `cmd_op` commands to generate the deck.
 - **charts-waterfall.pptx** — The generated 8-slide deck (4 charts per slide, with one hero full-slide chart on slide 7).
 - **charts-waterfall.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -24,24 +24,24 @@ In a waterfall chart, positive values are "increase" bars, negative values are "
 CATS="Start,Q1,Q2,Q3,Q4,End"
 D="Cashflow:100,30,-15,40,-10,145"
 
-officectrl add charts-waterfall.pptx /slide[1] --type chart \
+cmd_op add charts-waterfall.pptx /slide[1] --type chart \
   --prop chartType=waterfall --prop title="Default colors" --prop legend=none \
   --prop categories="$CATS" --prop data="$D" \
   --prop x=0.3in --prop y=1.05in --prop width=6.1in --prop height=3in
 
-officectrl add charts-waterfall.pptx /slide[1] --type chart \
+cmd_op add charts-waterfall.pptx /slide[1] --type chart \
   --prop chartType=waterfall --prop title="Default + dataTable" \
   --prop dataTable=true --prop legend=none \
   --prop categories="$CATS" --prop data="$D" \
   --prop x=6.95in --prop y=1.05in --prop width=6.1in --prop height=3in
 
-officectrl add charts-waterfall.pptx /slide[1] --type chart \
+cmd_op add charts-waterfall.pptx /slide[1] --type chart \
   --prop chartType=waterfall --prop title="With legend" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D" \
   --prop x=0.3in --prop y=4.25in --prop width=6.1in --prop height=3in
 
 # 7-step P&L walk
-officectrl add charts-waterfall.pptx /slide[1] --type chart \
+cmd_op add charts-waterfall.pptx /slide[1] --type chart \
   --prop chartType=waterfall --prop title="7-step P&L" --prop legend=none \
   --prop categories="Open,Revenue,COGS,Opex,R&D,Tax,Net" \
   --prop data="P&L:100,80,-30,-25,-15,-10,100" \
@@ -54,28 +54,28 @@ officectrl add charts-waterfall.pptx /slide[1] --type chart \
 
 ```bash
 # green/red/blue (standard traffic-light colors)
-officectrl add charts-waterfall.pptx /slide[2] --type chart \
+cmd_op add charts-waterfall.pptx /slide[2] --type chart \
   --prop chartType=waterfall --prop title="green/red/blue (default-ish)" \
   --prop increaseColor=00AA00 --prop decreaseColor=FF0000 \
   --prop totalColor=4472C4 --prop legend=none \
   --prop categories="$CATS" --prop data="$D"
 
 # Corporate teal/orange/navy
-officectrl add charts-waterfall.pptx /slide[2] --type chart \
+cmd_op add charts-waterfall.pptx /slide[2] --type chart \
   --prop chartType=waterfall --prop title="corporate (teal/orange/navy)" \
   --prop increaseColor=008080 --prop decreaseColor=D86600 \
   --prop totalColor=1F3864 --prop legend=none \
   --prop categories="$CATS" --prop data="$D"
 
 # Monochrome grey scale
-officectrl add charts-waterfall.pptx /slide[2] --type chart \
+cmd_op add charts-waterfall.pptx /slide[2] --type chart \
   --prop chartType=waterfall --prop title="monochrome" \
   --prop increaseColor=606060 --prop decreaseColor=A0A0A0 \
   --prop totalColor=303030 --prop legend=none \
   --prop categories="$CATS" --prop data="$D"
 
 # Vivid green/red/blue
-officectrl add charts-waterfall.pptx /slide[2] --type chart \
+cmd_op add charts-waterfall.pptx /slide[2] --type chart \
   --prop chartType=waterfall --prop title="vivid" \
   --prop increaseColor=00C853 --prop decreaseColor=D50000 \
   --prop totalColor=2962FF --prop legend=none \
@@ -87,23 +87,23 @@ officectrl add charts-waterfall.pptx /slide[2] --type chart \
 ### Slide 3 — Title and Legend
 
 ```bash
-officectrl add charts-waterfall.pptx /slide[3] --type chart \
+cmd_op add charts-waterfall.pptx /slide[3] --type chart \
   --prop chartType=waterfall --prop title="Styled title" \
   --prop title.font=Georgia --prop title.size=20 \
   --prop title.color=4472C4 --prop title.bold=true \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D"
 
-officectrl add charts-waterfall.pptx /slide[3] --type chart \
+cmd_op add charts-waterfall.pptx /slide[3] --type chart \
   --prop chartType=waterfall --prop title="legend=top + legendFont" \
   --prop legend=top --prop legendFont="10:333333:Calibri" \
   --prop categories="$CATS" --prop data="$D"
 
-officectrl add charts-waterfall.pptx /slide[3] --type chart \
+cmd_op add charts-waterfall.pptx /slide[3] --type chart \
   --prop chartType=waterfall --prop title="legend.overlay=true" \
   --prop legend=topRight --prop legend.overlay=true \
   --prop categories="$CATS" --prop data="$D"
 
-officectrl add charts-waterfall.pptx /slide[3] --type chart \
+cmd_op add charts-waterfall.pptx /slide[3] --type chart \
   --prop chartType=waterfall --prop autotitledeleted=true --prop legend=none \
   --prop categories="$CATS" --prop data="$D"
 ```
@@ -113,22 +113,22 @@ officectrl add charts-waterfall.pptx /slide[3] --type chart \
 ### Slide 4 — Data Labels
 
 ```bash
-officectrl add charts-waterfall.pptx /slide[4] --type chart \
+cmd_op add charts-waterfall.pptx /slide[4] --type chart \
   --prop chartType=waterfall --prop title="value" \
   --prop dataLabels=value --prop labelfont="10:333333:Calibri" --prop legend=none \
   --prop categories="$CATS" --prop data="$D"
 
-officectrl add charts-waterfall.pptx /slide[4] --type chart \
+cmd_op add charts-waterfall.pptx /slide[4] --type chart \
   --prop chartType=waterfall --prop title="value,category" \
   --prop dataLabels="value,category" --prop legend=none \
   --prop categories="$CATS" --prop data="$D"
 
-officectrl add charts-waterfall.pptx /slide[4] --type chart \
+cmd_op add charts-waterfall.pptx /slide[4] --type chart \
   --prop chartType=waterfall --prop title="value @ outsideEnd" \
   --prop dataLabels=value --prop labelPos=outsideEnd --prop legend=none \
   --prop categories="$CATS" --prop data="$D"
 
-officectrl add charts-waterfall.pptx /slide[4] --type chart \
+cmd_op add charts-waterfall.pptx /slide[4] --type chart \
   --prop chartType=waterfall --prop title="dataLabels=none" \
   --prop dataLabels=none --prop legend=none \
   --prop categories="$CATS" --prop data="$D"
@@ -139,24 +139,24 @@ officectrl add charts-waterfall.pptx /slide[4] --type chart \
 ### Slide 5 — Axes
 
 ```bash
-officectrl add charts-waterfall.pptx /slide[5] --type chart \
+cmd_op add charts-waterfall.pptx /slide[5] --type chart \
   --prop chartType=waterfall --prop title="min/max + titles" \
   --prop axismin=0 --prop axismax=200 --prop majorunit=50 \
   --prop axistitle="USD" --prop cattitle="Phase" \
   --prop axisfont="10:333333:Calibri" --prop axisnumfmt='$#,##0' \
   --prop legend=none --prop categories="$CATS" --prop data="$D"
 
-officectrl add charts-waterfall.pptx /slide[5] --type chart \
+cmd_op add charts-waterfall.pptx /slide[5] --type chart \
   --prop chartType=waterfall --prop title="gridlines + minorGridlines" \
   --prop gridlines="E0E0E0:0.3" --prop minorGridlines="F0F0F0:0.25" \
   --prop legend=none --prop categories="$CATS" --prop data="$D"
 
-officectrl add charts-waterfall.pptx /slide[5] --type chart \
+cmd_op add charts-waterfall.pptx /slide[5] --type chart \
   --prop chartType=waterfall --prop title="labelrotation=-30" \
   --prop labelrotation=-30 --prop legend=none \
   --prop categories="$CATS" --prop data="$D"
 
-officectrl add charts-waterfall.pptx /slide[5] --type chart \
+cmd_op add charts-waterfall.pptx /slide[5] --type chart \
   --prop chartType=waterfall --prop title="dispunits=thousands" \
   --prop dispunits=thousands --prop legend=none \
   --prop categories="$CATS" \
@@ -168,23 +168,23 @@ officectrl add charts-waterfall.pptx /slide[5] --type chart \
 ### Slide 6 — Backgrounds
 
 ```bash
-officectrl add charts-waterfall.pptx /slide[6] --type chart \
+cmd_op add charts-waterfall.pptx /slide[6] --type chart \
   --prop chartType=waterfall --prop title="chartareafill + chartborder" \
   --prop chartareafill=FFF8E7 --prop chartborder="000000:1" \
   --prop plotFill=FAFAFA --prop plotborder="CCCCCC:0.5" \
   --prop legend=none --prop categories="$CATS" --prop data="$D"
 
-officectrl add charts-waterfall.pptx /slide[6] --type chart \
+cmd_op add charts-waterfall.pptx /slide[6] --type chart \
   --prop chartType=waterfall --prop title="roundedcorners=true" \
   --prop roundedcorners=true --prop chartborder="4472C4:2" \
   --prop legend=none --prop categories="$CATS" --prop data="$D"
 
-officectrl add charts-waterfall.pptx /slide[6] --type chart \
+cmd_op add charts-waterfall.pptx /slide[6] --type chart \
   --prop chartType=waterfall --prop title="plotFill=none" \
   --prop plotFill=none --prop gridlines=none \
   --prop legend=none --prop categories="$CATS" --prop data="$D"
 
-officectrl add charts-waterfall.pptx /slide[6] --type chart \
+cmd_op add charts-waterfall.pptx /slide[6] --type chart \
   --prop chartType=waterfall --prop title="chartareafill=none" \
   --prop chartareafill=none --prop legend=none \
   --prop categories="$CATS" --prop data="$D"
@@ -197,7 +197,7 @@ officectrl add charts-waterfall.pptx /slide[6] --type chart \
 A real-world FY24 P&L walk on a full-slide canvas with styled title, custom colors, and labeled data points.
 
 ```bash
-officectrl add charts-waterfall.pptx /slide[7] --type chart \
+cmd_op add charts-waterfall.pptx /slide[7] --type chart \
   --prop chartType=waterfall --prop title="FY24 P&L Walk" \
   --prop title.font=Helvetica --prop title.size=22 \
   --prop title.bold=true --prop title.color=1F3864 \
@@ -218,7 +218,7 @@ officectrl add charts-waterfall.pptx /slide[7] --type chart \
 
 ```bash
 for p in minimal dark corporate colorful; do
-  officectrl add charts-waterfall.pptx /slide[8] --type chart \
+  cmd_op add charts-waterfall.pptx /slide[8] --type chart \
     --prop chartType=waterfall --prop preset=$p --prop title="preset=$p" \
     --prop legend=none --prop categories="$CATS" --prop data="$D"
 done
@@ -251,8 +251,8 @@ done
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-waterfall.pptx chart
-officectrl get charts-waterfall.pptx "/slide[1]/chart[1]"
-officectrl get charts-waterfall.pptx "/slide[2]/chart[1]"
-officectrl get charts-waterfall.pptx "/slide[7]/chart[1]"
+cmd_op query charts-waterfall.pptx chart
+cmd_op get charts-waterfall.pptx "/slide[1]/chart[1]"
+cmd_op get charts-waterfall.pptx "/slide[2]/chart[1]"
+cmd_op get charts-waterfall.pptx "/slide[7]/chart[1]"
 ```

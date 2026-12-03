@@ -2,15 +2,15 @@
 """
 PowerPoint OLE embedded objects — embed .xlsx / .docx binary payloads in a deck.
 
-SDK twin of ole-embed.sh (officectrl CLI). Both produce an equivalent
-ole-embed.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): a resident is started per file and every element
+SDK twin of ole-embed.sh (cmd_op CLI). Both produce an equivalent
+ole-embed.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): a resident is started per file and every element
 is shipped over the named pipe. Each item is the same
-`{"command","parent","type","props"}` dict you'd put in an `officectrl batch`
+`{"command","parent","type","props"}` dict you'd put in an `cmd_op batch`
 list; `doc.send(...)` ships one and returns its envelope.
 
 This script:
-  1. Builds two source payloads with officectrl: a tiny .xlsx and a .docx
+  1. Builds two source payloads with cmd_op: a tiny .xlsx and a .docx
   2. Synthesizes two distinct preview thumbnail PNGs (Pillow)
   3. Builds a 2-slide PPTX demoing OLE embedding:
      - slide 1: embed the .xlsx (Excel.Sheet.12) and the .docx (Word.Document.12),
@@ -18,7 +18,7 @@ This script:
      - slide 2: WITH preview= vs WITHOUT — a deliberate teaching contrast
   4. Reads back contentType / fileSize / progId / relId via `get`
 
-IMPORTANT: officectrl does NOT auto-generate the Office live-preview image for an
+IMPORTANT: cmd_op does NOT auto-generate the Office live-preview image for an
 embedded OLE object. Without preview=, the object embeds and validates fine, but
 real PowerPoint renders it as a BLANK rectangle in static/print view — it only
 becomes visible after the user double-clicks to activate it. Supply preview= for
@@ -29,7 +29,7 @@ this example dir alongside the deck — they are the meaningful inputs the embed
 step consumes.
 
 Requirements:
-  pip install Pillow officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install Pillow cmd-op-sdk          # plus the `cmd_op` binary on PATH
 
 Usage:
   python3 ole-embed.py
@@ -44,13 +44,13 @@ except ImportError:
     print("ERROR: Pillow not installed. Run: pip install Pillow")
     sys.exit(1)
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -88,7 +88,7 @@ def build_xlsx(path):
     """A tiny spreadsheet payload."""
     if os.path.exists(path):
         os.remove(path)
-    with officectrl.create(path, "--force") as x:
+    with cmd_op.create(path, "--force") as x:
         x.send({"command": "set", "path": "/sheet[1]/A1", "props": {"value": "Q1 Revenue"}})
         x.send({"command": "set", "path": "/sheet[1]/A2", "props": {"value": "North"}})
         x.send({"command": "set", "path": "/sheet[1]/B2", "props": {"value": "1200"}})
@@ -101,7 +101,7 @@ def build_docx(path):
     """A tiny Word memo payload."""
     if os.path.exists(path):
         os.remove(path)
-    with officectrl.create(path, "--force") as w:
+    with cmd_op.create(path, "--force") as w:
         add(w, "/body", "paragraph", text="Quarterly Memo", bold="true", size="16")
         add(w, "/body", "paragraph", text="Revenue is up 12% quarter over quarter.")
         w.send({"command": "save"})
@@ -117,7 +117,7 @@ def main():
 
     print(f"Building {FILE} ...")
 
-    with officectrl.create(FILE, "--force") as doc:
+    with cmd_op.create(FILE, "--force") as doc:
 
         # ── Slide 1: embed an .xlsx and a .docx, each with a preview= ─────────
         add(doc, "/", "slide")
@@ -128,7 +128,7 @@ def main():
 
         # Embed the spreadsheet. Double-clicking the object opens it in-place.
         # progId=Excel.Sheet.12 marks it as a modern .xlsx package.
-        # preview= gives it a visible face in static view (officectrl won't bake one).
+        # preview= gives it a visible face in static view (cmd_op won't bake one).
         add(doc, "/slide[1]", "ole",
             src=XLSX,
             progId="Excel.Sheet.12",
@@ -140,7 +140,7 @@ def main():
             x="1.5in", y="4.4in", width="5in", height="0.4in")
 
         # Embed the Word memo. progId=Word.Document.12 marks it as a modern .docx.
-        # preview= gives it a visible face in static view (officectrl won't bake one).
+        # preview= gives it a visible face in static view (cmd_op won't bake one).
         add(doc, "/slide[1]", "ole",
             src=DOCX,
             progId="Word.Document.12",
@@ -172,7 +172,7 @@ def main():
 
         # WITHOUT preview= — embeds and validates fine, but real PowerPoint
         # renders a BLANK rectangle in static view; it only appears once
-        # double-clicked/activated. officectrl does NOT bake the live preview.
+        # double-clicked/activated. cmd_op does NOT bake the live preview.
         add(doc, "/slide[2]", "ole",
             src=XLSX,
             progId="Excel.Sheet.12",

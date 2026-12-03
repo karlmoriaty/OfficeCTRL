@@ -30,7 +30,7 @@
       "add": false,
       "set": false,
       "get": true,
-      "examples": ["officectrl get deck.pptx \"/slide[1]/chart[1]/series[1]\"  # → x: 1,2,3"],
+      "examples": ["cmd_op get deck.pptx \"/slide[1]/chart[1]/series[1]\"  # → x: 1,2,3"],
       "readback": "comma-separated numeric X values",
       "enforcement": "report"
     },

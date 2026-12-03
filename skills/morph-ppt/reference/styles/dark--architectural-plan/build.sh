@@ -27,13 +27,13 @@ FOOT="DAE9F0"          # footer line
 # LEFT  image:  x=0.5,   y=2.5, w=15, h=14.1  (extends 2.5cm right of panel)
 # ──────────────────────────────────────────────────────────
 
-a() { officectrl add "$F" "$1" --type shape  "${@:2}"; }
-c() { officectrl add "$F" "$1" --type connector "${@:2}"; }
-sl(){ officectrl add "$F" /    --type slide   "${@}"; }
+a() { cmd_op add "$F" "$1" --type shape  "${@:2}"; }
+c() { cmd_op add "$F" "$1" --type connector "${@:2}"; }
+sl(){ cmd_op add "$F" /    --type slide   "${@}"; }
 
 echo "Building $F..."
 rm -f "$F"
-officectrl create "$F"
+cmd_op create "$F"
 
 # ── Reusable dot helper (nav dots, current=active) ─────────
 dots() {
@@ -535,7 +535,7 @@ dots '/slide[6]' 6
 # ============================================================
 echo "  Applying morph transitions..."
 for i in 2 3 4 5 6; do
-  officectrl set "$F" "/slide[$i]" --prop transition=morph 2>&1
+  cmd_op set "$F" "/slide[$i]" --prop transition=morph 2>&1
 done
 
 echo ""

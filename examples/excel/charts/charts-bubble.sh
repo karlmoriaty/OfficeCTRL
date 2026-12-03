@@ -2,27 +2,27 @@
 # Bubble Charts Showcase — bubble scale, size representation, and styling.
 # Generates charts-bubble.xlsx (4 chart sheets, 14 charts total).
 #
-# CLI twin of charts-bubble.py (officectrl Python SDK). Both produce an
+# CLI twin of charts-bubble.py (cmd_op Python SDK). Both produce an
 # equivalent charts-bubble.xlsx.
 #
 # Usage: ./charts-bubble.sh
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/charts-bubble.xlsx"
 rm -f "$FILE"
 
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # ==========================================================================
 # Sheet: 1-Bubble Fundamentals
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="1-Bubble Fundamentals"
+cmd_op add "$FILE" / --type sheet --prop name="1-Bubble Fundamentals"
 
 # Chart 1: Basic bubble chart with 2 series
 # Features: chartType=bubble, X;Y;Size triplets, catTitle, axisTitle
-officectrl add "$FILE" "/1-Bubble Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Bubble Fundamentals" --type chart \
   --prop chartType=bubble \
   --prop title="Market Analysis" \
   --prop series1=Enterprise:80,45,60 \
@@ -34,7 +34,7 @@ officectrl add "$FILE" "/1-Bubble Fundamentals" --type chart \
 
 # Chart 2: bubbleScale=100 with dataLabels
 # Features: bubbleScale=100, dataLabels with center positioning
-officectrl add "$FILE" "/1-Bubble Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Bubble Fundamentals" --type chart \
   --prop chartType=bubble \
   --prop title="Product Portfolio" \
   --prop series1=Products:90,50,70,40 \
@@ -47,7 +47,7 @@ officectrl add "$FILE" "/1-Bubble Fundamentals" --type chart \
 
 # Chart 3: bubbleScale=50 (smaller bubbles)
 # Features: bubbleScale=50
-officectrl add "$FILE" "/1-Bubble Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Bubble Fundamentals" --type chart \
   --prop chartType=bubble \
   --prop title="Small Bubbles (Scale 50)" \
   --prop series1=Tech:60,80,45 \
@@ -59,7 +59,7 @@ officectrl add "$FILE" "/1-Bubble Fundamentals" --type chart \
 
 # Chart 4: sizeRepresents=width
 # Features: sizeRepresents=width (bubble diameter proportional to value)
-officectrl add "$FILE" "/1-Bubble Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Bubble Fundamentals" --type chart \
   --prop chartType=bubble \
   --prop title="Size by Width" \
   --prop series1=Regions:70,40,55,85 \
@@ -72,11 +72,11 @@ officectrl add "$FILE" "/1-Bubble Fundamentals" --type chart \
 # ==========================================================================
 # Sheet: 2-Bubble Styling
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="2-Bubble Styling"
+cmd_op add "$FILE" / --type sheet --prop name="2-Bubble Styling"
 
 # Chart 1: Title styling, legend positioning
 # Features: title.font/size/color/bold, legend=right, legendfont
-officectrl add "$FILE" "/2-Bubble Styling" --type chart \
+cmd_op add "$FILE" "/2-Bubble Styling" --type chart \
   --prop chartType=bubble \
   --prop title="Styled Bubble Chart" \
   --prop series1=SegmentA:65,50,80 \
@@ -89,7 +89,7 @@ officectrl add "$FILE" "/2-Bubble Styling" --type chart \
 
 # Chart 2: Series colors, transparency
 # Features: ARGB colors with alpha (80=50% transparency)
-officectrl add "$FILE" "/2-Bubble Styling" --type chart \
+cmd_op add "$FILE" "/2-Bubble Styling" --type chart \
   --prop chartType=bubble \
   --prop title="Transparent Overlapping Bubbles" \
   --prop series1=GroupX:75,60,90,50 \
@@ -101,7 +101,7 @@ officectrl add "$FILE" "/2-Bubble Styling" --type chart \
 
 # Chart 3: gridlines, axisfont, axisLine
 # Features: gridlines, axisfont, axisLine
-officectrl add "$FILE" "/2-Bubble Styling" --type chart \
+cmd_op add "$FILE" "/2-Bubble Styling" --type chart \
   --prop chartType=bubble \
   --prop title="Grid & Axis Styling" \
   --prop series1=Div1:55,70,45 \
@@ -115,7 +115,7 @@ officectrl add "$FILE" "/2-Bubble Styling" --type chart \
 
 # Chart 4: plotFill, chartFill, series.shadow
 # Features: plotFill, chartFill, series.shadow
-officectrl add "$FILE" "/2-Bubble Styling" --type chart \
+cmd_op add "$FILE" "/2-Bubble Styling" --type chart \
   --prop chartType=bubble \
   --prop title="Shadow & Fill Effects" \
   --prop series1=Portfolio:80,55,65,45 \
@@ -128,11 +128,11 @@ officectrl add "$FILE" "/2-Bubble Styling" --type chart \
 # ==========================================================================
 # Sheet: 3-Bubble Advanced
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="3-Bubble Advanced"
+cmd_op add "$FILE" / --type sheet --prop name="3-Bubble Advanced"
 
 # Chart 1: secondaryAxis
 # Features: secondaryAxis on bubble chart
-officectrl add "$FILE" "/3-Bubble Advanced" --type chart \
+cmd_op add "$FILE" "/3-Bubble Advanced" --type chart \
   --prop chartType=bubble \
   --prop title="Dual-Axis Bubble" \
   --prop series1=Domestic:70,85,60,90 \
@@ -145,7 +145,7 @@ officectrl add "$FILE" "/3-Bubble Advanced" --type chart \
 
 # Chart 2: referenceLine
 # Features: referenceLine on bubble chart
-officectrl add "$FILE" "/3-Bubble Advanced" --type chart \
+cmd_op add "$FILE" "/3-Bubble Advanced" --type chart \
   --prop chartType=bubble \
   --prop title="Growth Threshold" \
   --prop series1=Products:60,80,45,55 \
@@ -158,7 +158,7 @@ officectrl add "$FILE" "/3-Bubble Advanced" --type chart \
 
 # Chart 3: axisMin/Max, logBase
 # Features: axisMin/Max, logBase=10 (logarithmic scale)
-officectrl add "$FILE" "/3-Bubble Advanced" --type chart \
+cmd_op add "$FILE" "/3-Bubble Advanced" --type chart \
   --prop chartType=bubble \
   --prop title="Log Scale Analysis" \
   --prop series1=Markets:5,15,50,120 \
@@ -172,7 +172,7 @@ officectrl add "$FILE" "/3-Bubble Advanced" --type chart \
 
 # Chart 4: chartArea.border, plotArea.border, trendline
 # Features: chartArea.border, plotArea.border, trendline=linear
-officectrl add "$FILE" "/3-Bubble Advanced" --type chart \
+cmd_op add "$FILE" "/3-Bubble Advanced" --type chart \
   --prop chartType=bubble \
   --prop title="Trend & Borders" \
   --prop series1=Investments:20,55,95,140,180 \
@@ -187,11 +187,11 @@ officectrl add "$FILE" "/3-Bubble Advanced" --type chart \
 # ==========================================================================
 # Sheet: 4-Bubble Series Data
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="4-Bubble Series Data"
+cmd_op add "$FILE" / --type sheet --prop name="4-Bubble Series Data"
 
 # Chart 1: shownegbubbles — render bubbles for negative size values
 # Features: shownegbubbles=true (Excel hides negative-size bubbles by default)
-officectrl add "$FILE" "/4-Bubble Series Data" --type chart \
+cmd_op add "$FILE" "/4-Bubble Series Data" --type chart \
   --prop chartType=bubble \
   --prop title="shownegbubbles — negative sizes visible" \
   --prop series1=Data:60,30,90 \
@@ -204,10 +204,10 @@ officectrl add "$FILE" "/4-Bubble Series Data" --type chart \
 
 # Chart 2: series1.bubbleSize (range ref) — sizes from worksheet cells
 # Populate size data first, then reference it (bubbleSize + bubbleSizeRef round-trip).
-officectrl add "$FILE" "/4-Bubble Series Data" --type cell --prop ref=A1 --prop value=10
-officectrl add "$FILE" "/4-Bubble Series Data" --type cell --prop ref=A2 --prop value=25
-officectrl add "$FILE" "/4-Bubble Series Data" --type cell --prop ref=A3 --prop value=40
-officectrl add "$FILE" "/4-Bubble Series Data" --type chart \
+cmd_op add "$FILE" "/4-Bubble Series Data" --type cell --prop ref=A1 --prop value=10
+cmd_op add "$FILE" "/4-Bubble Series Data" --type cell --prop ref=A2 --prop value=25
+cmd_op add "$FILE" "/4-Bubble Series Data" --type cell --prop ref=A3 --prop value=40
+cmd_op add "$FILE" "/4-Bubble Series Data" --type chart \
   --prop chartType=bubble \
   --prop title="series1.bubbleSize — range ref" \
   --prop series1=Sizes:80,45,60 \
@@ -217,9 +217,9 @@ officectrl add "$FILE" "/4-Bubble Series Data" --type chart \
   --prop bubbleScale=100 --prop legend=bottom
 
 # Remove blank default Sheet1 (all data is inline)
-officectrl remove "$FILE" /Sheet1
+cmd_op remove "$FILE" /Sheet1
 
-officectrl close "$FILE"
+cmd_op close "$FILE"
 
-officectrl validate "$FILE"
+cmd_op validate "$FILE"
 echo "Generated: $FILE"

@@ -2,7 +2,7 @@
 
 End-to-end demo of the docx revision (track-changes) API, covering every revision element the handler supports. Three files:
 
-- **revisions.sh** — builds the document with `officectrl` (482 lines, 8 sections + accept/reject demo).
+- **revisions.sh** — builds the document with `cmd_op` (482 lines, 8 sections + accept/reject demo).
 - **revisions.docx** — generated output; open in Word to inspect all markers in the review pane.
 - **revisions.md** — this file.
 
@@ -20,34 +20,34 @@ Four run-scope revision types: insertion, deletion, implicit format change (any 
 
 ```bash
 # 1a. w:ins — mark a run as an insertion
-officectrl set revisions.docx '/body/p[4]/r[1]' \
+cmd_op set revisions.docx '/body/p[4]/r[1]' \
   --prop revision.type=ins \
   --prop revision.author=Alice \
   --prop revision.date=2026-05-25T10:00:00Z
 
 # 1b. w:del — mark a run as a deletion (text becomes w:delText)
-officectrl set revisions.docx '/body/p[5]/r[1]' \
+cmd_op set revisions.docx '/body/p[5]/r[1]' \
   --prop revision.type=del \
   --prop revision.author=Bob \
   --prop revision.date=2026-05-25T10:05:00Z
 
 # 1c. w:rPrChange (implicit) — any font.*/bold change + revision.author captures
 #     the previous rPr snapshot inside w:rPrChange
-officectrl set revisions.docx '/body/p[6]/r[1]' \
+cmd_op set revisions.docx '/body/p[6]/r[1]' \
   --prop font.color=C00000 \
   --prop bold=true \
   --prop revision.author=Carol \
   --prop revision.date=2026-05-25T10:10:00Z
 
 # 1d. w:rPrChange (explicit) — same path but revision.type=format is stated
-officectrl set revisions.docx '/body/p[7]/r[1]' \
+cmd_op set revisions.docx '/body/p[7]/r[1]' \
   --prop revision.type=format \
   --prop italic=true \
   --prop revision.author=Carol \
   --prop revision.date=2026-05-25T10:11:00Z
 ```
 
-**Features:** `revision.type` (ins/del/format), `revision.author` (any string; `""` falls back to `"OfficeCTRL"`), `revision.date` (ISO-8601; omitted → UTC now), implicit format change (property change + `revision.author` without explicit `revision.type`)
+**Features:** `revision.type` (ins/del/format), `revision.author` (any string; `""` falls back to `"cmd_op"`), `revision.date` (ISO-8601; omitted → UTC now), implicit format change (property change + `revision.author` without explicit `revision.type`)
 
 ## Section 2: Paragraph-Level Edits
 
@@ -55,20 +55,20 @@ Whole-paragraph insertion, tracked deletion (`remove` + `revision.author`), and 
 
 ```bash
 # 2a. w:ins + paragraphMarkInsertion — entire paragraph tracked as inserted
-officectrl add revisions.docx /body --type paragraph \
+cmd_op add revisions.docx /body --type paragraph \
   --prop text="This whole paragraph was inserted by Alice as a tracked change." \
   --prop revision.author=Alice \
   --prop revision.date=2026-05-25T10:15:00Z
 
 # 2b. w:del + paragraphMarkDeletion — remove keeps the element (wraps it in w:del)
-officectrl add revisions.docx /body --type paragraph \
+cmd_op add revisions.docx /body --type paragraph \
   --prop text="This whole paragraph will be tracked-deleted by Bob."
-officectrl remove revisions.docx '/body/p[10]' \
+cmd_op remove revisions.docx '/body/p[10]' \
   --prop revision.author=Bob \
   --prop revision.date=2026-05-25T10:20:00Z
 
 # 2c. w:pPrChange — set a paragraph-level property + revision.author
-officectrl set revisions.docx '/body/p[11]' \
+cmd_op set revisions.docx '/body/p[11]' \
   --prop align=center \
   --prop revision.author=Carol \
   --prop revision.date=2026-05-25T10:21:00Z
@@ -82,13 +82,13 @@ A move pair is two `set` calls on different runs sharing the same `revision.id`.
 
 ```bash
 # Both halves must share the same revision.id
-officectrl set revisions.docx '/body/p[13]/r[1]' \
+cmd_op set revisions.docx '/body/p[13]/r[1]' \
   --prop revision.type=moveFrom \
   --prop revision.author=Alice \
   --prop revision.date=2026-05-25T10:25:00Z \
   --prop revision.id=500
 
-officectrl set revisions.docx '/body/p[14]/r[1]' \
+cmd_op set revisions.docx '/body/p[14]/r[1]' \
   --prop revision.type=moveTo \
   --prop revision.author=Alice \
   --prop revision.date=2026-05-25T10:25:00Z \
@@ -103,37 +103,37 @@ All five table revision element types — table, row, cell property changes, plu
 
 ```bash
 # 4a. w:tblPrChange — table-level property change
-officectrl set revisions.docx '/body/tbl[1]' \
+cmd_op set revisions.docx '/body/tbl[1]' \
   --prop style=TableGrid \
   --prop revision.author=Dan \
   --prop revision.date=2026-05-25T10:30:00Z
 
 # 4b. w:trPrChange — row-level property change (row height)
-officectrl set revisions.docx '/body/tbl[1]/tr[1]' \
+cmd_op set revisions.docx '/body/tbl[1]/tr[1]' \
   --prop height=600 \
   --prop revision.author=Dan \
   --prop revision.date=2026-05-25T10:31:00Z
 
 # 4c. w:tcPrChange — cell-level property change (shading)
 #     Automatically cascades w:tblPrExChange + w:tblGridChange when grid mutates
-officectrl set revisions.docx '/body/tbl[1]/tr[2]/tc[2]' \
+cmd_op set revisions.docx '/body/tbl[1]/tr[2]/tc[2]' \
   --prop shd=FFE699 \
   --prop revision.author=Dan \
   --prop revision.date=2026-05-25T10:32:00Z
 
 # 4d. w:tcPr/w:cellIns — add a cell to an existing row as tracked insertion
-officectrl add revisions.docx '/body/tbl[1]/tr[2]' --type cell \
+cmd_op add revisions.docx '/body/tbl[1]/tr[2]' --type cell \
   --prop text="row2 d (inserted)" \
   --prop revision.author=Eve \
   --prop revision.date=2026-05-25T10:33:00Z
 
 # 4e. w:tcPr/w:cellDel — tracked cell deletion (cell stays in DOM)
-officectrl remove revisions.docx '/body/tbl[1]/tr[3]/tc[1]' \
+cmd_op remove revisions.docx '/body/tbl[1]/tr[3]/tc[1]' \
   --prop revision.author=Eve \
   --prop revision.date=2026-05-25T10:34:00Z
 
 # 4f. w:trPr/w:ins — append a row with tracked row-insertion marker
-officectrl add revisions.docx '/body/tbl[1]' --type row \
+cmd_op add revisions.docx '/body/tbl[1]' --type row \
   --prop revision.author=Eve \
   --prop revision.date=2026-05-25T10:35:00Z
 ```
@@ -146,7 +146,7 @@ Track a change to the body's section properties (page width, margins, orientatio
 
 ```bash
 # The body's sectPr path is /body/sectPr[N] — NOT /section[N]
-officectrl set revisions.docx '/body/sectPr[1]' \
+cmd_op set revisions.docx '/body/sectPr[1]' \
   --prop pageWidth=11906 \
   --prop revision.author=Frank \
   --prop revision.date=2026-05-25T10:40:00Z
@@ -161,15 +161,15 @@ officectrl set revisions.docx '/body/sectPr[1]' \
 Demonstrate the empty-author fallback and a deterministic `revision.id`.
 
 ```bash
-# 6a. Empty author on 'set' path falls back to "OfficeCTRL"
+# 6a. Empty author on 'set' path falls back to "cmd_op"
 #     (on 'add', empty author means "do not track"; use 'set' for fallback)
-officectrl set revisions.docx '/body/p[19]/r[1]' \
+cmd_op set revisions.docx '/body/p[19]/r[1]' \
   --prop revision.type=ins \
   --prop revision.author="" \
   --prop revision.date=2026-05-25T10:44:00Z
 
 # 6b. Explicit revision.id outside a move pair (deterministic; useful for post-processing)
-officectrl add revisions.docx /body \
+cmd_op add revisions.docx /body \
   --type paragraph \
   --prop text="This paragraph carries an explicit revision.id=9001." \
   --prop revision.author=Grace \
@@ -177,7 +177,7 @@ officectrl add revisions.docx /body \
   --prop revision.id=9001
 ```
 
-**Features:** `revision.author=""` (on `set`: fallback to `"OfficeCTRL"`; on `add`: no tracking), `revision.id` (explicit integer; auto-allocated from the paraId pool when omitted)
+**Features:** `revision.author=""` (on `set`: fallback to `"cmd_op"`; on `add`: no tracking), `revision.id` (explicit integer; auto-allocated from the paraId pool when omitted)
 
 ## Section 7: Find + Revision (Tracked Find & Replace)
 
@@ -185,7 +185,7 @@ Combine `--find` / `--replace` with `revision.*` props — equivalent to Word's 
 
 ```bash
 # 7a. Regex find + replace tracked on first match only
-officectrl set revisions.docx "$P7A" \
+cmd_op set revisions.docx "$P7A" \
   --find '(?<!fox.*)fox' \
   --prop regex=true \
   --replace cat \
@@ -193,14 +193,14 @@ officectrl set revisions.docx "$P7A" \
   --prop revision.date=2026-05-25T10:50:00Z
 
 # 7b. Find + format (rPrChange per match — text unchanged)
-officectrl set revisions.docx "$P7B" \
+cmd_op set revisions.docx "$P7B" \
   --find red \
   --prop bold=true \
   --prop revision.author=Jack \
   --prop revision.date=2026-05-25T10:51:00Z
 
 # 7c. Find + replace + format (replacement run gets new formatting layered on)
-officectrl set revisions.docx "$P7C" \
+cmd_op set revisions.docx "$P7C" \
   --find bar \
   --replace BAZ \
   --prop bold=true \
@@ -209,7 +209,7 @@ officectrl set revisions.docx "$P7C" \
   --prop revision.date=2026-05-25T10:52:00Z
 
 # 7d. Regex with multiple matches — each match gets its own marker
-officectrl set revisions.docx "$P7D" \
+cmd_op set revisions.docx "$P7D" \
   --find '\$\d+' \
   --prop regex=true \
   --prop bold=true \
@@ -225,14 +225,14 @@ Pure tracked deletion via `replace=""`, and paragraph-scope `pPrChange` via find
 
 ```bash
 # 8a. Tracked deletion only (no replacement insertion)
-officectrl set revisions.docx "$P8A" \
+cmd_op set revisions.docx "$P8A" \
   --find OBSOLETE \
   --replace "" \
   --prop revision.author=Mira \
   --prop revision.date=2026-05-25T10:54:00Z
 
 # 8b. Paragraph property change tracked for matching paragraphs
-officectrl set revisions.docx "$P8B" \
+cmd_op set revisions.docx "$P8B" \
   --find MARK \
   --prop align=center \
   --prop revision.author=Nora \
@@ -247,22 +247,22 @@ All addressing forms demonstrated in the script's temp-copy demo:
 
 ```bash
 # By scope — all markers
-officectrl set revisions.docx /revision --prop revision.action=accept
-officectrl set revisions.docx /revision --prop revision.action=reject
+cmd_op set revisions.docx /revision --prop revision.action=accept
+cmd_op set revisions.docx /revision --prop revision.action=reject
 
 # By author / type
-officectrl set revisions.docx '/revision[@author=Alice]' --prop revision.action=accept
-officectrl set revisions.docx '/revision[@type=del]'     --prop revision.action=reject
+cmd_op set revisions.docx '/revision[@author=Alice]' --prop revision.action=accept
+cmd_op set revisions.docx '/revision[@type=del]'     --prop revision.action=reject
 
 # By stable id (preferred over positional; ids survive accept/reject)
-officectrl set revisions.docx '/revision[@id=42]'                --prop revision.action=accept
+cmd_op set revisions.docx '/revision[@id=42]'                --prop revision.action=accept
 
 # Single-end of a move pair (only affects one half)
-officectrl set revisions.docx '/revision[@id=500][@type=moveTo]' --prop revision.action=reject
+cmd_op set revisions.docx '/revision[@id=500][@type=moveTo]' --prop revision.action=reject
 
 # Via native DOM path (from Format["revision.nativePath"] in query output)
-officectrl set revisions.docx '/body/p[2]/ins[1]'         --prop revision.action=accept
-officectrl set revisions.docx '/body/tbl[1]/tr[2]/tc[2]'  --prop revision.action=accept
+cmd_op set revisions.docx '/body/p[2]/ins[1]'         --prop revision.action=accept
+cmd_op set revisions.docx '/body/tbl[1]/tr[2]/tc[2]'  --prop revision.action=accept
 ```
 
 **Features:** `revision.action` (accept/reject), `/revision` selector (all), `[@author=]`, `[@type=]`, `[@id=]`, `[@id=][@type=]` (single-end move), native DOM path as target
@@ -287,7 +287,7 @@ officectrl set revisions.docx '/body/tbl[1]/tr[2]/tc[2]'  --prop revision.action
 | Cell deletion | `w:cellDel` | 4e |
 | Row insertion | `w:trPr/w:ins` | 4f |
 | Section property change | `w:sectPrChange` | 5 |
-| Default author fallback | `revision.author=""` → `"OfficeCTRL"` | 6a |
+| Default author fallback | `revision.author=""` → `"cmd_op"` | 6a |
 | Explicit revision.id | deterministic `w:id` attribute | 6b |
 | Tracked find + replace | `w:del` + `w:ins` per match | 7 |
 | Tracked find + format | `w:rPrChange` per match | 7b, 7d |
@@ -298,14 +298,14 @@ officectrl set revisions.docx '/body/tbl[1]/tr[2]/tc[2]'  --prop revision.action
 
 ```bash
 # List every revision marker in the document
-officectrl query revisions.docx revision
+cmd_op query revisions.docx revision
 
 # Get all revisions as structured JSON (agent-friendly)
-officectrl query revisions.docx revision --json
+cmd_op query revisions.docx revision --json
 
 # Inspect a specific revision by stable id
-officectrl get revisions.docx '/revision[@id=500]'
+cmd_op get revisions.docx '/revision[@id=500]'
 
 # Check what revisions exist by a particular author
-officectrl query revisions.docx '/revision[@author=Alice]'
+cmd_op query revisions.docx '/revision[@author=Alice]'
 ```

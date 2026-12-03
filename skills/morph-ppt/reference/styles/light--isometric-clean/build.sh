@@ -14,12 +14,12 @@ DECK="$SCRIPT_DIR/light__isometric_clean.pptx"
 
 # Clean & create
 rm -f "$DECK"
-officectrl create "$DECK"
+cmd_op create "$DECK"
 
 # ===================== SLIDE 1: hero =====================
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=F0F4F8
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=F0F4F8
 
-cat <<'BATCH' | officectrl batch "$DECK"
+cat <<'BATCH' | cmd_op batch "$DECK"
 [
   {"command":"add","parent":"/slide[1]","type":"shape","props":{
     "preset":"diamond","fill":"E8ECF1","opacity":"0.50",
@@ -61,9 +61,9 @@ cat <<'BATCH' | officectrl batch "$DECK"
 BATCH
 
 # ===================== SLIDE 2: statement =====================
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=F0F4F8 --prop transition=morph
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=F0F4F8 --prop transition=morph
 
-cat <<'BATCH' | officectrl batch "$DECK"
+cat <<'BATCH' | cmd_op batch "$DECK"
 [
   {"command":"add","parent":"/slide[2]","type":"shape","props":{
     "preset":"diamond","fill":"E8ECF1","opacity":"0.50",
@@ -105,9 +105,9 @@ cat <<'BATCH' | officectrl batch "$DECK"
 BATCH
 
 # ===================== SLIDE 3: pillars =====================
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=F0F4F8 --prop transition=morph
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=F0F4F8 --prop transition=morph
 
-cat <<'BATCH' | officectrl batch "$DECK"
+cat <<'BATCH' | cmd_op batch "$DECK"
 [
   {"command":"add","parent":"/slide[3]","type":"shape","props":{
     "preset":"diamond","fill":"E8ECF1","opacity":"0.50",
@@ -184,9 +184,9 @@ cat <<'BATCH' | officectrl batch "$DECK"
 BATCH
 
 # ===================== SLIDE 4: evidence =====================
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=F0F4F8 --prop transition=morph
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=F0F4F8 --prop transition=morph
 
-cat <<'BATCH' | officectrl batch "$DECK"
+cat <<'BATCH' | cmd_op batch "$DECK"
 [
   {"command":"add","parent":"/slide[4]","type":"shape","props":{
     "preset":"diamond","fill":"4A90D9","opacity":"0.45",
@@ -251,9 +251,9 @@ cat <<'BATCH' | officectrl batch "$DECK"
 BATCH
 
 # ===================== SLIDE 5: cta =====================
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=F0F4F8 --prop transition=morph
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=F0F4F8 --prop transition=morph
 
-cat <<'BATCH' | officectrl batch "$DECK"
+cat <<'BATCH' | cmd_op batch "$DECK"
 [
   {"command":"add","parent":"/slide[5]","type":"shape","props":{
     "preset":"diamond","fill":"E8ECF1","opacity":"0.50",
@@ -295,5 +295,5 @@ cat <<'BATCH' | officectrl batch "$DECK"
 BATCH
 
 # ===================== VALIDATE =====================
-officectrl validate "$DECK"
-officectrl view "$DECK" outline
+cmd_op validate "$DECK"
+cmd_op view "$DECK" outline

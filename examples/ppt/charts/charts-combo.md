@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-combo.py** — Python script that calls `officectrl` commands to generate the deck.
+- **charts-combo.py** — Python script that calls `cmd_op` commands to generate the deck.
 - **charts-combo.pptx** — The generated 8-slide deck (4 charts per slide, 32 charts total).
 - **charts-combo.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -23,28 +23,28 @@ CATS="Q1,Q2,Q3,Q4"
 D2="Sales:120,135,148,162;Growth %:5,12,18,22"
 
 # Column bars + line overlay
-officectrl add charts-combo.pptx /slide[1] --type chart \
+cmd_op add charts-combo.pptx /slide[1] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="column + line" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D2" \
   --prop x=0.3in --prop y=1.05in --prop width=6.1in --prop height=3in
 
 # Column bars + area fill
-officectrl add charts-combo.pptx /slide[1] --type chart \
+cmd_op add charts-combo.pptx /slide[1] --type chart \
   --prop chartType=combo --prop combotypes="column,area" \
   --prop title="column + area" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D2" \
   --prop x=6.95in --prop y=1.05in --prop width=6.1in --prop height=3in
 
 # Line + area
-officectrl add charts-combo.pptx /slide[1] --type chart \
+cmd_op add charts-combo.pptx /slide[1] --type chart \
   --prop chartType=combo --prop combotypes="line,area" \
   --prop title="line + area" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D2" \
   --prop x=0.3in --prop y=4.25in --prop width=6.1in --prop height=3in
 
 # Horizontal bar + line (bar direction)
-officectrl add charts-combo.pptx /slide[1] --type chart \
+cmd_op add charts-combo.pptx /slide[1] --type chart \
   --prop chartType=combo --prop combotypes="bar,line" \
   --prop title="bar + line" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D2" \
@@ -59,25 +59,25 @@ officectrl add charts-combo.pptx /slide[1] --type chart \
 D3="Sales:120,135,148,162;Cost:80,90,95,105;Growth %:5,12,18,22"
 
 # combosplit=2: first 2 series use primary type (column), rest use secondary type (line)
-officectrl add charts-combo.pptx /slide[2] --type chart \
+cmd_op add charts-combo.pptx /slide[2] --type chart \
   --prop chartType=combo --prop combotypes="column,column,line" \
   --prop combosplit=2 --prop title="combosplit=2 (2 columns + 1 line)" \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D3"
 
 # combosplit=1: first 1 series uses primary type (column), rest use secondary type (line)
-officectrl add charts-combo.pptx /slide[2] --type chart \
+cmd_op add charts-combo.pptx /slide[2] --type chart \
   --prop chartType=combo --prop combotypes="column,line,line" \
   --prop combosplit=1 --prop title="combosplit=1 (1 column + 2 lines)" \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D3"
 
 # combosplit=2 with reversed order
-officectrl add charts-combo.pptx /slide[2] --type chart \
+cmd_op add charts-combo.pptx /slide[2] --type chart \
   --prop chartType=combo --prop combotypes="line,line,column" \
   --prop combosplit=2 --prop title="combosplit=2 (2 lines + 1 column)" \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D3"
 
 # Three distinct types: area + column + line
-officectrl add charts-combo.pptx /slide[2] --type chart \
+cmd_op add charts-combo.pptx /slide[2] --type chart \
   --prop chartType=combo --prop combotypes="area,column,line" \
   --prop combosplit=1 --prop title="area + column + line" \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D3"
@@ -89,27 +89,27 @@ officectrl add charts-combo.pptx /slide[2] --type chart \
 
 ```bash
 # Line series on right (secondary) axis
-officectrl add charts-combo.pptx /slide[3] --type chart \
+cmd_op add charts-combo.pptx /slide[3] --type chart \
   --prop chartType=combo --prop combotypes="column,line" --prop secondaryaxis=2 \
   --prop title="secondaryaxis=2" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D2"
 
 # Growth % (3rd series) on right axis
-officectrl add charts-combo.pptx /slide[3] --type chart \
+cmd_op add charts-combo.pptx /slide[3] --type chart \
   --prop chartType=combo --prop combotypes="column,column,line" \
   --prop secondaryaxis=3 --prop combosplit=2 \
   --prop title="secondaryaxis=3 (Growth on right)" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D3"
 
 # Two series on secondary axis
-officectrl add charts-combo.pptx /slide[3] --type chart \
+cmd_op add charts-combo.pptx /slide[3] --type chart \
   --prop chartType=combo --prop combotypes="column,line,line" \
   --prop secondaryaxis="2,3" --prop combosplit=1 \
   --prop title="secondaryaxis=2,3" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D3"
 
 # Secondary axis with gridlines and axis font
-officectrl add charts-combo.pptx /slide[3] --type chart \
+cmd_op add charts-combo.pptx /slide[3] --type chart \
   --prop chartType=combo --prop combotypes="column,line" --prop secondaryaxis=2 \
   --prop title="with grid + tick fonts" \
   --prop gridlines="E0E0E0:0.3" --prop axisfont="9:333333:Calibri" \
@@ -121,25 +121,25 @@ officectrl add charts-combo.pptx /slide[3] --type chart \
 ### Slide 4 — Title and Legend
 
 ```bash
-officectrl add charts-combo.pptx /slide[4] --type chart \
+cmd_op add charts-combo.pptx /slide[4] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="Styled title" --prop title.font=Georgia --prop title.size=20 \
   --prop title.color=4472C4 --prop title.bold=true \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-combo.pptx /slide[4] --type chart \
+cmd_op add charts-combo.pptx /slide[4] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="legend=top + legendFont" --prop legend=top \
   --prop legendFont="10:333333:Calibri" \
   --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-combo.pptx /slide[4] --type chart \
+cmd_op add charts-combo.pptx /slide[4] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="legend.overlay=true" --prop legend=topRight \
   --prop legend.overlay=true \
   --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-combo.pptx /slide[4] --type chart \
+cmd_op add charts-combo.pptx /slide[4] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop autotitledeleted=true --prop legend=none \
   --prop categories="$CATS" --prop data="$D2"
@@ -150,22 +150,22 @@ officectrl add charts-combo.pptx /slide[4] --type chart \
 ### Slide 5 — Data Labels
 
 ```bash
-officectrl add charts-combo.pptx /slide[5] --type chart \
+cmd_op add charts-combo.pptx /slide[5] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="dataLabels=value" --prop dataLabels=value \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-combo.pptx /slide[5] --type chart \
+cmd_op add charts-combo.pptx /slide[5] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="value,series" --prop dataLabels="value,series" \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-combo.pptx /slide[5] --type chart \
+cmd_op add charts-combo.pptx /slide[5] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="dataLabels=none" --prop dataLabels=none \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-combo.pptx /slide[5] --type chart \
+cmd_op add charts-combo.pptx /slide[5] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="labelfont styled" --prop dataLabels=value \
   --prop labelfont="10:C00000:Georgia" \
@@ -180,30 +180,30 @@ officectrl add charts-combo.pptx /slide[5] --type chart \
 
 ```bash
 # Axis min/max + titles + number format
-officectrl add charts-combo.pptx /slide[6] --type chart \
+cmd_op add charts-combo.pptx /slide[6] --type chart \
   --prop chartType=combo --prop combotypes="column,line" --prop secondaryaxis=2 \
   --prop title="both axes min/max" --prop axismin=0 --prop axismax=200 \
   --prop axistitle="Sales" --prop cattitle="Quarter" \
   --prop axisfont="10:333333:Calibri" --prop axisnumfmt="#,##0" \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-combo.pptx /slide[6] --type chart \
+cmd_op add charts-combo.pptx /slide[6] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="gridlines + minorGridlines" \
   --prop gridlines="E0E0E0:0.3" --prop minorGridlines="F0F0F0:0.25" \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-combo.pptx /slide[6] --type chart \
+cmd_op add charts-combo.pptx /slide[6] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="labelrotation=-30" --prop labelrotation=-30 \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D2"
 
 # chart-axis Set: mutate axis after creation
-officectrl add charts-combo.pptx /slide[6] --type chart \
+cmd_op add charts-combo.pptx /slide[6] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="chart-axis Set after add" \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D2"
-officectrl set charts-combo.pptx "/slide[6]/chart[4]/axis[@role=value]" \
+cmd_op set charts-combo.pptx "/slide[6]/chart[4]/axis[@role=value]" \
   --prop title="Sales (USD)" --prop format='$#,##0' \
   --prop majorGridlines=true --prop min=0 --prop max=200
 ```
@@ -213,25 +213,25 @@ officectrl set charts-combo.pptx "/slide[6]/chart[4]/axis[@role=value]" \
 ### Slide 7 — Series Styling
 
 ```bash
-officectrl add charts-combo.pptx /slide[7] --type chart \
+cmd_op add charts-combo.pptx /slide[7] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="colors + seriesoutline" --prop legend=bottom \
   --prop colors="4472C4,ED7D31" --prop seriesoutline="000000:0.5" \
   --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-combo.pptx /slide[7] --type chart \
+cmd_op add charts-combo.pptx /slide[7] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="gradient + seriesshadow" --prop legend=bottom \
   --prop gradient="FF6600-FFCC00" --prop seriesshadow="000000-5-45-3-50" \
   --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-combo.pptx /slide[7] --type chart \
+cmd_op add charts-combo.pptx /slide[7] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="transparency=30" --prop legend=bottom \
   --prop transparency=30 \
   --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-combo.pptx /slide[7] --type chart \
+cmd_op add charts-combo.pptx /slide[7] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="per-series gradients" --prop legend=bottom \
   --prop gradients="FF0000-0000FF;00FF00-FFFF00" \
@@ -244,20 +244,20 @@ officectrl add charts-combo.pptx /slide[7] --type chart \
 
 ```bash
 for p in minimal dark corporate; do
-  officectrl add charts-combo.pptx /slide[8] --type chart \
+  cmd_op add charts-combo.pptx /slide[8] --type chart \
     --prop chartType=combo --prop combotypes="column,line" \
     --prop preset=$p --prop title="preset=$p" --prop legend=bottom \
     --prop categories="$CATS" --prop data="$D2"
 done
 
-officectrl add charts-combo.pptx /slide[8] --type chart \
+cmd_op add charts-combo.pptx /slide[8] --type chart \
   --prop chartType=combo --prop combotypes="column,line" \
   --prop title="chart-series Set" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D2"
 
-officectrl set charts-combo.pptx "/slide[8]/chart[4]/series[1]" \
+cmd_op set charts-combo.pptx "/slide[8]/chart[4]/series[1]" \
   --prop name="Renamed Sales" --prop color=C00000
-officectrl set charts-combo.pptx "/slide[8]/chart[4]/series[2]" \
+cmd_op set charts-combo.pptx "/slide[8]/chart[4]/series[2]" \
   --prop name="Renamed Growth" --prop color=2E75B6 \
   --prop lineWidth=2.5 --prop marker=circle --prop markerSize=8
 ```
@@ -286,8 +286,8 @@ officectrl set charts-combo.pptx "/slide[8]/chart[4]/series[2]" \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-combo.pptx chart
-officectrl get charts-combo.pptx "/slide[1]/chart[1]"
-officectrl get charts-combo.pptx "/slide[3]/chart[1]"
-officectrl get charts-combo.pptx "/slide[8]/chart[4]/series[2]"
+cmd_op query charts-combo.pptx chart
+cmd_op get charts-combo.pptx "/slide[1]/chart[1]"
+cmd_op get charts-combo.pptx "/slide[3]/chart[1]"
+cmd_op get charts-combo.pptx "/slide[8]/chart[4]/series[2]"
 ```

@@ -51,9 +51,9 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            asset: officectrl-linux-x64
+            stem: linux-x64
           - os: windows-latest
-            asset: officectrl-win-x64.exe
+            stem: win-x64.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
@@ -75,16 +75,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG=$(gh release view --repo karlmoriaty/OfficeCTRL --json tagName -q .tagName)
+          TAG=$(gh release view --repo karlmoriaty/office-command-operate --json tagName -q .tagName)
           echo "Checking $TAG"
           mkdir -p dist
-          gh release download "$TAG" --repo karlmoriaty/OfficeCTRL \
-            --pattern '${{ matrix.asset }}' --dir dist
+          # Releases before the office-command-operate rename carry
+          # officectrl-* assets; accept either name during the transition.
+          if ! gh release download "$TAG" --repo karlmoriaty/office-command-operate \
+            --pattern 'cmd_op-${{ matrix.stem }}' --dir dist 2>/dev/null; then
+            gh release download "$TAG" --repo karlmoriaty/office-command-operate \
+              --pattern 'officectrl-${{ matrix.stem }}' --dir dist
+          fi
+          BIN=$(ls dist | head -1)
+          [ -n "$BIN" ] || { echo "No release asset for ${{ matrix.stem }}"; exit 1; }
+          echo "BIN=$BIN" >> "$GITHUB_ENV"
           if [ "$RUNNER_OS" = "Linux" ]; then
-            chmod +x "dist/${{ matrix.asset }}"
+            chmod +x "dist/$BIN"
           fi
 
       - name: Run scenarios
         run: |
           node tools/envelope-check/dist/src/cli.js run tools/envelope-check/scenarios \
-            --cli "dist/${{ matrix.asset }}" --json
+            --cli "dist/$BIN" --json

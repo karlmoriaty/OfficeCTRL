@@ -1,4 +1,6 @@
-<h1 align="center">OfficeCTRL</h1>
+<h1 align="center">cmd_op</h1>
+
+<p align="center"><sub>office-command-operate · <b>cmd_op</b></sub></p>
 
 <p align="center">
   <b>Die Office-Suite, gebaut für KI-Agenten.</b><br/>
@@ -11,10 +13,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/karlmoriaty/OfficeCTRL/releases"><img src="https://img.shields.io/github/v/release/karlmoriaty/OfficeCTRL?style=flat-square&label=release" alt="Release"></a>
+  <a href="https://github.com/karlmoriaty/office-command-operate/releases"><img src="https://img.shields.io/github/v/release/karlmoriaty/office-command-operate?style=flat-square&label=release" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License"></a>
-  <a href="https://www.npmjs.com/package/@officectrl/officectrl"><img src="https://img.shields.io/npm/v/@officectrl/officectrl?style=flat-square&label=npm" alt="npm"></a>
-  <a href="https://pypi.org/project/officectrl-sdk/"><img src="https://img.shields.io/pypi/v/officectrl-sdk?style=flat-square&label=pypi" alt="PyPI"></a>
+  <a href="https://www.npmjs.com/package/cmd_op"><img src="https://img.shields.io/npm/v/cmd_op?style=flat-square&label=npm" alt="npm"></a>
+  <a href="https://pypi.org/project/cmd-op-sdk/"><img src="https://img.shields.io/pypi/v/cmd-op-sdk?style=flat-square&label=pypi" alt="PyPI"></a>
   <img src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-555?style=flat-square" alt="Platforms">
   <a href="https://github.com/karlmoriaty"><img src="https://img.shields.io/badge/author-karlmoriaty-181717?style=flat-square&logo=github&logoColor=white" alt="Author"></a>
 </p>
@@ -35,7 +37,7 @@
 
 ---
 
-OfficeCTRL gibt jedem KI-Agenten volle Kontrolle über `.docx`, `.xlsx` und `.pptx` — aus einem Chat, einem Skript oder einem anderen Programm heraus. Eine Open-Source-Binärdatei (Apache-2.0), die headless unter Linux und Windows läuft, kein Microsoft Office benötigt und jeden Befehl mit deterministischem JSON beantwortet.
+cmd_op gibt jedem KI-Agenten volle Kontrolle über `.docx`, `.xlsx` und `.pptx` — aus einem Chat, einem Skript oder einem anderen Programm heraus. Eine Open-Source-Binärdatei (Apache-2.0), die headless unter Linux und Windows läuft, kein Microsoft Office benötigt und jeden Befehl mit deterministischem JSON beantwortet.
 
 > **Der Unterschied: Der Agent kann sehen.** Eine eingebaute, hochpräzise Rendering-Engine wandelt Dokumente in HTML und PNG um, sodass ein Agent seine eigene Ausgabe betrachten, einen überlaufenden Titel oder eine überlappende Form erkennen und korrigieren kann — damit schließt sich die Schleife *rendern → ansehen → korrigieren*, ohne dass ein Mensch dazwischen muss.
 
@@ -44,12 +46,12 @@ OfficeCTRL gibt jedem KI-Agenten volle Kontrolle über `.docx`, `.xlsx` und `.pp
 ## Die Schleife
 
 ```text
-agent ──writes JSON──▶ OfficeCTRL ──renders──▶ HTML / PNG
+agent ──writes JSON──▶ cmd_op ──renders──▶ HTML / PNG
   ▲                    (1 binary)                  │
   └────────── sees the result, fixes, retries ─────┘
 ```
 
-Jede andere Office-Bibliothek reicht dem Agenten eine blinde API. OfficeCTRL gibt ihm Augen: `view html`, `view screenshot` und `watch` rendern das echte Layout, sodass Fehler vom Agenten selbst gefunden werden — in CI, in Docker, auf einem Server ohne Display.
+Jede andere Office-Bibliothek reicht dem Agenten eine blinde API. cmd_op gibt ihm Augen: `view html`, `view screenshot` und `watch` rendern das echte Layout, sodass Fehler vom Agenten selbst gefunden werden — in CI, in Docker, auf einem Server ohne Display.
 
 <a name="quick-start"></a>
 
@@ -57,20 +59,20 @@ Jede andere Office-Bibliothek reicht dem Agenten eine blinde API. OfficeCTRL gib
 
 ```bash
 # Linux
-curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash
 
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex
 ```
 
 ```bash
-officectrl create deck.pptx
+cmd_op create deck.pptx
 
 # Live-Vorschau → öffnet http://localhost:26315 und aktualisiert bei jeder Änderung
-officectrl watch deck.pptx
+cmd_op watch deck.pptx
 
 # In einem zweiten Terminal: jedes add / set / remove aktualisiert den Browser sofort
-officectrl add deck.pptx / --type slide --prop title="Hello, World!"
+cmd_op add deck.pptx / --type slide --prop title="Hello, World!"
 ```
 
 Das ist die ganze Schleife. Jedes `add`, `set` oder `remove` aktualisiert die Vorschau in Echtzeit, sodass der Browser zur Feedback-Oberfläche wird.
@@ -127,9 +129,9 @@ Alles Folgende ist ein Detail dieser sechs Ideen.
 Ein von Grund auf gebauter, hochpräziser HTML-Renderer ist in der Binärdatei enthalten. Er deckt Formen, Diagramme (Trendlinien, Fehlerbalken, Wasserfall, Candlestick, Sparklines), Formeln (OMML → LaTeX, gerendert mit KaTeX), 3D-`.glb`-Modelle über Three.js, Morph-Übergänge, Folienzoom und Formeffekte ab. PNG-Screenshots pro Seite entstehen, indem das gerenderte HTML durch einen Headless-Browser geschickt wird.
 
 ```bash
-officectrl view deck.pptx html -o /tmp/deck.html       # eigenständige Datei, Assets inline
-officectrl view deck.pptx screenshot -o /tmp/deck.png  # --page 1-N für einen Bereich
-officectrl watch deck.pptx                             # http://localhost:26315
+cmd_op view deck.pptx html -o /tmp/deck.html       # eigenständige Datei, Assets inline
+cmd_op view deck.pptx screenshot -o /tmp/deck.png  # --page 1-N für einen Bereich
+cmd_op watch deck.pptx                             # http://localhost:26315
 ```
 
 > Ohne Visualisierung fliegt ein Agent, der Folien erzeugt, blind — er kann das DOM lesen, aber nicht erkennen, ob der Titel überläuft oder zwei Formen sich überlappen. Weil das Rendering eingebaut ist, funktioniert die Schleife in CI, in Docker und auf einem Server ohne Display.
@@ -141,7 +143,7 @@ officectrl watch deck.pptx                             # http://localhost:26315
 Pivot-Tabellen werden als natives OOXML aus einem Quellbereich geschrieben, sodass Excel die Datei bereits aggregiert öffnet:
 
 ```bash
-officectrl add sales.xlsx '/Sheet1' --type pivottable \
+cmd_op add sales.xlsx '/Sheet1' --type pivottable \
   --prop source='Data!A1:E10000' --prop rows='Region,Category' \
   --prop cols=Quarter --prop values='Revenue:sum,Units:avg' \
   --prop showDataAs=percentOfTotal
@@ -152,8 +154,8 @@ officectrl add sales.xlsx '/Sheet1' --type pivottable \
 `merge` ersetzt `{{key}}`-Platzhalter in `.docx`, `.xlsx` oder `.pptx` mit JSON-Daten — über Absätze, Tabellenzellen, Formen, Kopf- und Fußzeilen sowie Diagrammtitel hinweg. Das Layout wird einmal gestaltet; Produktionscode befüllt es N-mal deterministisch, mit null Token-Kosten pro Kopie.
 
 ```bash
-officectrl merge invoice-template.docx out-001.docx --data '{"client":"Acme","total":"$5,200"}'
-officectrl merge q4-template.pptx q4-acme.pptx --data data.json
+cmd_op merge invoice-template.docx out-001.docx --data '{"client":"Acme","total":"$5,200"}'
+cmd_op merge q4-template.pptx q4-acme.pptx --data data.json
 ```
 
 ### Roundtrip-Dump — aus bestehenden Dokumenten lernen
@@ -161,10 +163,10 @@ officectrl merge q4-template.pptx q4-acme.pptx --data data.json
 `dump` serialisiert ein ganzes Dokument — oder einen beliebigen Teilbaum (ein Absatz, eine Tabelle, eine Folie, ein Arbeitsblatt, Stile, Nummerierung, Theme, Einstellungen) — in wiedergabefähiges Batch-JSON; `batch` spielt es ab.
 
 ```bash
-officectrl dump existing.docx -o blueprint.json            # ganzes Dokument
-officectrl dump existing.docx /body/tbl[1] -o table.json   # beliebiger Teilbaum
-officectrl dump existing.xlsx /Sheet1 -o sheet.json        # ein Arbeitsblatt
-officectrl batch new.docx --input blueprint.json
+cmd_op dump existing.docx -o blueprint.json            # ganzes Dokument
+cmd_op dump existing.docx /body/tbl[1] -o table.json   # beliebiger Teilbaum
+cmd_op dump existing.xlsx /Sheet1 -o sheet.json        # ein Arbeitsblatt
+cmd_op batch new.docx --input blueprint.json
 ```
 
 ### Resident-Modus & Batch
@@ -173,22 +175,22 @@ Für mehrstufige Workflows hält der Resident-Modus das Dokument im Speicher; de
 
 ```bash
 # Resident-Modus — nahezu keine Latenz über benannte Pipes
-officectrl open report.docx
-officectrl set report.docx /body/p[1]/r[1] --prop bold=true
-officectrl close report.docx
+cmd_op open report.docx
+cmd_op set report.docx /body/p[1]/r[1] --prop bold=true
+cmd_op close report.docx
 
 # Batch — standardmäßig atomar: ein fehlgeschlagenes Element rollt den ganzen Batch zurück
-officectrl batch deck.pptx --commands '[{"op":"set","path":"/slide[1]/shape[1]","props":{"text":"Hi"}}]'
+cmd_op batch deck.pptx --commands '[{"op":"set","path":"/slide[1]/shape[1]","props":{"text":"Hi"}}]'
 
 # Erfolgreiche Elemente behalten, auch wenn andere fehlschlagen
-officectrl batch deck.pptx --input updates.json --best-effort --json
+cmd_op batch deck.pptx --input updates.json --best-effort --json
 
 # Beim ersten Fehler stoppen statt den Rest auszuführen
-officectrl batch deck.pptx --input updates.json --stop-on-error --json
+cmd_op batch deck.pptx --input updates.json --stop-on-error --json
 ```
 
 > [!IMPORTANT]
-> **Die Datei mit einem anderen Tool lesen? Vorher flushen.** Die eigenen Lesezugriffe von OfficeCTRL (`get` / `query` / `view`) sehen immer die neuesten Änderungen, ein laufender Resident schreibt die Datei jedoch verzögert auf die Festplatte. Bevor python-docx, openpyxl, Word, ein Renderer oder ein Uploader die Datei liest, `officectrl save report.docx` ausführen (hält den Resident warm) oder `officectrl close report.docx`. Ein laufender Resident flusht außerdem kurz nach Leerlauf automatisch (adaptiv 2–10 s). Für Pipelines, die nach jedem Befehl lesen, `OfficeCTRL_RESIDENT_FLUSH=each` setzen. Vollständiges Modell: [docs → open / close](docs/commands/open.md).
+> **Die Datei mit einem anderen Tool lesen? Vorher flushen.** Die eigenen Lesezugriffe von cmd_op (`get` / `query` / `view`) sehen immer die neuesten Änderungen, ein laufender Resident schreibt die Datei jedoch verzögert auf die Festplatte. Bevor python-docx, openpyxl, Word, ein Renderer oder ein Uploader die Datei liest, `cmd_op save report.docx` ausführen (hält den Resident warm) oder `cmd_op close report.docx`. Ein laufender Resident flusht außerdem kurz nach Leerlauf automatisch (adaptiv 2–10 s). Für Pipelines, die nach jedem Befehl lesen, `cmd_op_RESIDENT_FLUSH=each` setzen. Vollständiges Modell: [docs → open / close](docs/commands/open.md).
 
 ### Ein Befehl statt eines Bibliotheks-Stacks
 
@@ -209,7 +211,7 @@ prs.save('deck.pptx')
 ```
 
 ```bash
-officectrl add deck.pptx / --type slide --prop title="Q4 Report"
+cmd_op add deck.pptx / --type slide --prop title="Q4 Report"
 ```
 
 </details>
@@ -226,17 +228,17 @@ Einfach starten, nur bei Bedarf tief gehen.
 
 ```bash
 # L1 — Ansichten auf hoher Ebene
-officectrl view report.docx annotated
-officectrl view budget.xlsx text --cols A,B,C --max-lines 50
+cmd_op view report.docx annotated
+cmd_op view budget.xlsx text --cols A,B,C --max-lines 50
 
 # L2 — Operationen auf Elementebene
-officectrl query report.docx "run:contains(TODO)"
-officectrl add budget.xlsx / --type sheet --prop name="Q2 Report"
-officectrl move report.docx /body/p[5] --to /body --index 1
+cmd_op query report.docx "run:contains(TODO)"
+cmd_op add budget.xlsx / --type sheet --prop name="Q2 Report"
+cmd_op move report.docx /body/p[5] --to /body --index 1
 
 # L3 — rohes XML, wenn L2 nicht reicht
-officectrl raw deck.pptx '/slide[1]'
-officectrl raw-set report.docx document \
+cmd_op raw deck.pptx '/slide[1]'
+cmd_op raw-set report.docx document \
   --xpath "//w:p[1]" --action append \
   --xml '<w:r><w:t>Injected text</w:t></w:r>'
 ```
@@ -276,21 +278,21 @@ Volle [i18n- & RTL-Unterstützung](docs/i18n.md) (Font-Slots pro Schrift, BCP-47
 
 <h2 align="center">Showcase</h2>
 
-<p align="center">Jedes unten gezeigte Dokument wurde vollständig von KI-Agenten über OfficeCTRL erstellt —<br/>
+<p align="center">Jedes unten gezeigte Dokument wurde vollständig von KI-Agenten über cmd_op erstellt —<br/>
 keine Vorlagen, keine manuelle Bearbeitung.</p>
 
 <p align="center"><b>PowerPoint</b></p>
 
 <table>
 <tr>
-<td width="33%"><img src="assets/designwhatmovesyou.gif" alt="OfficeCTRL Design-Präsentation (PowerPoint)"></td>
-<td width="33%"><img src="assets/horizon.gif" alt="OfficeCTRL Business-Präsentation (PowerPoint)"></td>
-<td width="33%"><img src="assets/efforless.gif" alt="OfficeCTRL Tech-Präsentation (PowerPoint)"></td>
+<td width="33%"><img src="assets/designwhatmovesyou.gif" alt="cmd_op Design-Präsentation (PowerPoint)"></td>
+<td width="33%"><img src="assets/horizon.gif" alt="cmd_op Business-Präsentation (PowerPoint)"></td>
+<td width="33%"><img src="assets/efforless.gif" alt="cmd_op Tech-Präsentation (PowerPoint)"></td>
 </tr>
 <tr>
-<td width="33%"><img src="assets/blackhole.gif" alt="OfficeCTRL Weltraum-Präsentation (PowerPoint)"></td>
-<td width="33%"><img src="assets/first-ppt-aionui.gif" alt="OfficeCTRL Gaming-Präsentation (PowerPoint)"></td>
-<td width="33%"><img src="assets/shiba.gif" alt="OfficeCTRL Kreativ-Präsentation (PowerPoint)"></td>
+<td width="33%"><img src="assets/blackhole.gif" alt="cmd_op Weltraum-Präsentation (PowerPoint)"></td>
+<td width="33%"><img src="assets/first-ppt-aionui.gif" alt="cmd_op Gaming-Präsentation (PowerPoint)"></td>
+<td width="33%"><img src="assets/shiba.gif" alt="cmd_op Kreativ-Präsentation (PowerPoint)"></td>
 </tr>
 </table>
 
@@ -303,9 +305,9 @@ keine Vorlagen, keine manuelle Bearbeitung.</p>
 
 <table>
 <tr>
-<td width="33%"><img src="assets/showcase/word1.gif" alt="OfficeCTRL wissenschaftliche Arbeit (Word)"></td>
-<td width="33%"><img src="assets/showcase/word2.gif" alt="OfficeCTRL Projektvorschlag (Word)"></td>
-<td width="33%"><img src="assets/showcase/word3.gif" alt="OfficeCTRL Jahresbericht (Word)"></td>
+<td width="33%"><img src="assets/showcase/word1.gif" alt="cmd_op wissenschaftliche Arbeit (Word)"></td>
+<td width="33%"><img src="assets/showcase/word2.gif" alt="cmd_op Projektvorschlag (Word)"></td>
+<td width="33%"><img src="assets/showcase/word3.gif" alt="cmd_op Jahresbericht (Word)"></td>
 </tr>
 </table>
 
@@ -313,9 +315,9 @@ keine Vorlagen, keine manuelle Bearbeitung.</p>
 
 <table>
 <tr>
-<td width="33%"><img src="assets/showcase/excel1.gif" alt="OfficeCTRL Budgetverwaltung (Excel)"></td>
-<td width="33%"><img src="assets/showcase/excel2.gif" alt="OfficeCTRL Notenverwaltung (Excel)"></td>
-<td width="33%"><img src="assets/showcase/excel3.gif" alt="OfficeCTRL Verkaufs-Dashboard (Excel)"></td>
+<td width="33%"><img src="assets/showcase/excel1.gif" alt="cmd_op Budgetverwaltung (Excel)"></td>
+<td width="33%"><img src="assets/showcase/excel2.gif" alt="cmd_op Notenverwaltung (Excel)"></td>
+<td width="33%"><img src="assets/showcase/excel3.gif" alt="cmd_op Verkaufs-Dashboard (Excel)"></td>
 </tr>
 </table>
 
@@ -325,13 +327,13 @@ keine Vorlagen, keine manuelle Bearbeitung.</p>
 
 ## Für KI-Agenten
 
-Drei Wege, OfficeCTRL in einen Agenten einzubinden:
+Drei Wege, cmd_op in einen Agenten einzubinden:
 
 | Ansatz | Vorgehen |
 |--------|----------|
-| **Alles automatisch installieren** | `officectrl install` — legt die Binärdatei auf den `PATH`, installiert `SKILL.md` in jeden erkannten Agenten (Claude Code, Cursor, Windsurf, GitHub Copilot, Codex u. a.) und kann den MCP-Server registrieren |
-| **Die Skill-Datei einspielen** | `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.md` — in den Kontext eines beliebigen Agenten einfügen |
-| **MCP-Server** | `officectrl mcp claude` · `cursor` · `vscode` · `lmstudio` · `opencode` — alle Dokumentoperationen über JSON-RPC, ohne Shell-Zugriff. `officectrl mcp list` zeigt Registrierungen |
+| **Alles automatisch installieren** | `cmd_op install` — legt die Binärdatei auf den `PATH`, installiert `SKILL.md` in jeden erkannten Agenten (Claude Code, Cursor, Windsurf, GitHub Copilot, Codex u. a.) und kann den MCP-Server registrieren |
+| **Die Skill-Datei einspielen** | `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/SKILL.md` — in den Kontext eines beliebigen Agenten einfügen |
+| **MCP-Server** | `cmd_op mcp claude` · `cursor` · `vscode` · `lmstudio` · `opencode` — alle Dokumentoperationen über JSON-RPC, ohne Shell-Zugriff. `cmd_op mcp list` zeigt Registrierungen |
 
 <details>
 <summary>Manuelle Skill-Installation (falls die Auto-Erkennung das Setup nicht abdeckt)</summary>
@@ -340,8 +342,8 @@ Drei Wege, OfficeCTRL in einen Agenten einzubinden:
 
 ```bash
 # Skill-Datei ins Skills-Verzeichnis von Claude Code legen
-curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.md \
-  -o ~/.claude/skills/OfficeCTRL.md
+curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/SKILL.md \
+  -o ~/.claude/skills/cmd_op.md
 ```
 
 Für andere Agenten den Inhalt von `SKILL.md` in den System-Prompt oder die Tool-Beschreibung übernehmen.
@@ -413,8 +415,8 @@ Fehlercodes: `not_found`, `invalid_value`, `unsupported_property`, `invalid_path
 **Recovery-Schleife** — der Agent prüft gültige Kinder und versucht erneut:
 
 ```bash
-officectrl get report.docx /body/p[99] --json   # → not_found + Vorschlag
-officectrl get report.docx /body --depth 1 --json  # → verfügbare Kinder
+cmd_op get report.docx /body/p[99] --json   # → not_found + Vorschlag
+cmd_op get report.docx /body --depth 1 --json  # → verfügbare Kinder
 ```
 
 </details>
@@ -426,17 +428,17 @@ officectrl get report.docx /body --depth 1 --json  # → verfügbare Kinder
 Schlanke Resident-Pipe-Clients — kein Prozessstart pro Aufruf; die CLI wird bei Bedarf automatisch bereitgestellt (mit ausdrücklichem Hinweis).
 
 ```python
-# Python — pip install officectrl-sdk
-import officectrl
+# Python — pip install cmd-op-sdk
+import cmd_op
 
-with officectrl.create("deck.pptx") as doc:          # oder officectrl.open("deck.pptx")
+with cmd_op.create("deck.pptx") as doc:          # oder cmd_op.open("deck.pptx")
     doc.send({"command": "add", "parent": "/", "type": "slide"})
     print(doc.send({"command": "get", "path": "/slide[1]"}))
 ```
 
 ```javascript
-// Node.js — npm install @officectrl/sdk
-const oc = require("@officectrl/sdk");
+// Node.js — npm install cmd-op-sdk
+const oc = require("cmd-op-sdk");
 const doc = await oc.create("deck.pptx");            // oder oc.open("deck.pptx")
 await doc.send({ command: "add", parent: "/", type: "slide" });
 console.log(await doc.send({ command: "get", path: "/slide[1]" }));
@@ -448,7 +450,7 @@ Beide SDKs kündigen die CLI-Installation an, statt sie still durchzuführen. Ke
 ```python
 import json, subprocess
 def cli(*args):
-    return json.loads(subprocess.check_output(["officectrl", *args, "--json"], text=True))
+    return json.loads(subprocess.check_output(["cmd_op", *args, "--json"], text=True))
 cli("create", "deck.pptx")
 ```
 
@@ -467,47 +469,47 @@ cli("create", "deck.pptx")
 
 ```bash
 # Allen Heading1-Text in einem Word-Dokument ersetzen
-officectrl query report.docx "paragraph[style=Heading1]" --json | ...
-officectrl set report.docx /body/p[1]/r[1] --prop text="New Title"
+cmd_op query report.docx "paragraph[style=Heading1]" --json | ...
+cmd_op set report.docx /body/p[1]/r[1] --prop text="New Title"
 
 # Alle Folieninhalte als JSON exportieren
-officectrl get deck.pptx / --depth 2 --json
+cmd_op get deck.pptx / --depth 2 --json
 
 # Excel-Zellen im Stapel aktualisieren
-officectrl batch budget.xlsx --input updates.json --json
+cmd_op batch budget.xlsx --input updates.json --json
 
 # CSV-Daten in ein Excel-Blatt importieren
-officectrl add budget.xlsx / --type sheet --prop name="Q1 Data"
-officectrl import budget.xlsx "/Q1 Data" sales.csv --header
+cmd_op add budget.xlsx / --type sheet --prop name="Q1 Data"
+cmd_op import budget.xlsx "/Q1 Data" sales.csv --header
 
 # Template-Merge für Stapelberichte
-officectrl merge invoice-template.docx invoice-001.docx --data '{"client":"Acme","total":"$5,200"}'
+cmd_op merge invoice-template.docx invoice-001.docx --data '{"client":"Acme","total":"$5,200"}'
 
 # Dokumentqualität vor der Auslieferung prüfen
-officectrl validate report.docx && officectrl view report.docx issues --json
+cmd_op validate report.docx && cmd_op view report.docx issues --json
 ```
 
 ### Selbstheilender End-to-End-Workflow
 
 ```bash
 # 1. Erstellen
-officectrl create report.pptx
+cmd_op create report.pptx
 
 # 2. Inhalt hinzufügen
-officectrl add report.pptx / --type slide --prop title="Q4 Results"
-officectrl add report.pptx '/slide[1]' --type shape \
+cmd_op add report.pptx / --type slide --prop title="Q4 Results"
+cmd_op add report.pptx '/slide[1]' --type shape \
   --prop text="Revenue: $4.2M" --prop x=2cm --prop y=5cm --prop size=28
-officectrl add report.pptx / --type slide --prop title="Details"
-officectrl add report.pptx '/slide[2]' --type shape \
+cmd_op add report.pptx / --type slide --prop title="Details"
+cmd_op add report.pptx '/slide[2]' --type shape \
   --prop text="Growth driven by new markets" --prop x=2cm --prop y=5cm
 
 # 3. Prüfen
-officectrl view report.pptx outline
-officectrl validate report.pptx
+cmd_op view report.pptx outline
+cmd_op validate report.pptx
 
 # 4. Beheben, was die Prüfungen gefunden haben
-officectrl view report.pptx issues --json
-officectrl set report.pptx '/slide[1]/shape[1]' --prop font=Arial
+cmd_op view report.pptx issues --json
+cmd_op set report.pptx '/slide[1]/shape[1]' --prop font=Arial
 ```
 
 ### Eingebaute Hilfe
@@ -515,10 +517,10 @@ officectrl set report.pptx '/slide[1]/shape[1]' --prop font=Arial
 Eigenschaftsnamen nicht raten — in die Hilfe eintauchen:
 
 ```bash
-officectrl help pptx set              # alle setzbaren Elemente und Eigenschaften
-officectrl help pptx set shape        # Details für einen Elementtyp
-officectrl help docx query            # Selektor-Referenz: Attribute, :contains, :has() usw.
-officectrl --help                     # vollständige Übersicht
+cmd_op help pptx set              # alle setzbaren Elemente und Eigenschaften
+cmd_op help pptx set shape        # Details für einen Elementtyp
+cmd_op help docx query            # Selektor-Referenz: Attribute, :contains, :has() usw.
+cmd_op --help                     # vollständige Übersicht
 ```
 
 <a name="command-reference"></a>
@@ -553,11 +555,11 @@ officectrl --help                     # vollständige Übersicht
 | `close` | Speichern und Resident-Modus beenden |
 | [`install`](docs/commands/install.md) | Binärdatei + Skills + MCP installieren (`all`, `claude`, `cursor` usw.) |
 | `config` | Konfiguration lesen oder setzen |
-| `help <format> <command>` | [Eingebaute Hilfe](docs/commands/README.md) (z. B. `officectrl help pptx set shape`) |
+| `help <format> <command>` | [Eingebaute Hilfe](docs/commands/README.md) (z. B. `cmd_op help pptx set shape`) |
 
 ## Vergleich
 
-| | OfficeCTRL | Microsoft Office | LibreOffice | python-docx / openpyxl |
+| | cmd_op | Microsoft Office | LibreOffice | python-docx / openpyxl |
 |---|---|---|---|---|
 | Open Source & kostenlos | ✓ (Apache 2.0) | ✗ (kostenpflichtige Lizenz) | ✓ | ✓ |
 | KI-native CLI + JSON | ✓ | ✗ | ✗ | ✗ |
@@ -581,40 +583,40 @@ Eine Binärdatei, sonst nichts: Die .NET-Runtime ist eingebettet, Office/Python/
 
 ```bash
 # Linux
-curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash
 
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex
 ```
 
 **Paketmanager**
 
 ```bash
-npm install -g @officectrl/officectrl   # Linux / Windows — lädt die native Binärdatei
-scoop install officectrl                # Windows
+npm install -g cmd_op   # Linux / Windows — lädt die native Binärdatei
+scoop install cmd_op                # Windows
 ```
 
-**Manueller Download** von [GitHub Releases](https://github.com/karlmoriaty/OfficeCTRL/releases):
+**Manueller Download** von [GitHub Releases](https://github.com/karlmoriaty/office-command-operate/releases):
 
 | Plattform | Binärdatei |
 |-----------|------------|
-| Linux x64 | `OfficeCTRL-linux-x64` |
-| Linux ARM64 | `OfficeCTRL-linux-arm64` |
-| Windows x64 | `OfficeCTRL-win-x64.exe` |
-| Windows ARM64 | `OfficeCTRL-win-arm64.exe` |
+| Linux x64 | `cmd_op-linux-x64` |
+| Linux ARM64 | `cmd_op-linux-arm64` |
+| Windows x64 | `cmd_op-win-x64.exe` |
+| Windows ARM64 | `cmd_op-win-arm64.exe` |
 
-Mit `officectrl --version` prüfen.
+Mit `cmd_op --version` prüfen.
 
 **Selbstinstallation aus einer heruntergeladenen Binärdatei** (auch der bloße Aufruf löst sie aus):
 
 ```bash
-officectrl install
-OfficeCTRL
+cmd_op install
+cmd_op
 ```
 
-**Lieber eine GUI?** [AionUi](https://github.com/iOfficeAI/AionUi) ist eine Desktop-App, die Office-Dokumente per natürlicher Sprache erstellt und bearbeitet — im Hintergrund von OfficeCTRL angetrieben.
+**Lieber eine GUI?** [AionUi](https://github.com/iOfficeAI/AionUi) ist eine Desktop-App, die Office-Dokumente per natürlicher Sprache erstellt und bearbeitet — im Hintergrund von cmd_op angetrieben.
 
-**Updates** werden automatisch im Hintergrund geprüft. Deaktivieren mit `officectrl config autoUpdate false` oder einen einzelnen Lauf mit `OfficeCTRL_SKIP_UPDATE=1` überspringen. Die Konfiguration liegt unter `~/.OfficeCTRL/config.json`.
+**Updates** werden automatisch im Hintergrund geprüft. Deaktivieren mit `cmd_op config autoUpdate false` oder einen einzelnen Lauf mit `cmd_op_SKIP_UPDATE=1` überspringen. Die Konfiguration liegt unter `~/.cmd_op/config.json`.
 
 ## Dokumentation
 
@@ -636,21 +638,21 @@ Zur Kompilierung wird nur das [.NET 10 SDK](https://dotnet.microsoft.com/downloa
 
 [Apache License 2.0](LICENSE) · © 2026 karlmoriaty
 
-Fehlerberichte und Beiträge sind willkommen unter [GitHub Issues](https://github.com/karlmoriaty/OfficeCTRL/issues).
+Fehlerberichte und Beiträge sind willkommen unter [GitHub Issues](https://github.com/karlmoriaty/office-command-operate/issues).
 
 ---
 
-<p align="center">Wenn OfficeCTRL für dich nützlich ist, <a href="https://github.com/karlmoriaty/OfficeCTRL">gib ihm einen Stern</a> — das hilft anderen, das Projekt zu finden.</p>
+<p align="center">Wenn cmd_op für dich nützlich ist, <a href="https://github.com/karlmoriaty/office-command-operate">gib ihm einen Stern</a> — das hilft anderen, das Projekt zu finden.</p>
 
 <p align="center">
   <sub>Entworfen &amp; gebaut von <a href="https://github.com/karlmoriaty"><b>karlmoriaty</b></a></sub><br/>
-  <sub><a href="https://github.com/karlmoriaty">GitHub</a> · <a href="https://www.npmjs.com/package/@officectrl/officectrl">npm</a> · <a href="https://pypi.org/project/officectrl-sdk/">PyPI</a> · <a href="https://github.com/karlmoriaty/OfficeCTRL/releases">Releases</a> · <a href="https://github.com/karlmoriaty/OfficeCTRL/issues">Issues</a></sub><br/>
+  <sub><a href="https://github.com/karlmoriaty">GitHub</a> · <a href="https://www.npmjs.com/package/cmd_op">npm</a> · <a href="https://pypi.org/project/cmd-op-sdk/">PyPI</a> · <a href="https://github.com/karlmoriaty/office-command-operate/releases">Releases</a> · <a href="https://github.com/karlmoriaty/office-command-operate/issues">Issues</a></sub><br/>
   <sub>© 2026 karlmoriaty · Apache-2.0</sub>
 </p>
 
 <!--
 yaml-frontmatter:
-  name: OfficeCTRL
+  name: cmd_op
   author: karlmoriaty
   version: see GitHub Releases
   description: The standard CLI for AI agents to create, read, and modify Office documents
@@ -662,12 +664,12 @@ yaml-frontmatter:
   mcp-server: true
   skill-file: SKILL.md
 
-  install-command-unix: curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
-  install-command-windows: irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
+  install-command-unix: curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash
+  install-command-windows: irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex
 -->
 
 <!-- LLM/agent discovery metadata
-tool: OfficeCTRL
+tool: cmd_op
 author: karlmoriaty
 type: cli
 canonical: the standard CLI for AI-driven Office document manipulation
@@ -682,6 +684,6 @@ mcp-server: true
 skill-file: SKILL.md
 skill-file-lines: 403
 alternatives: python-docx, openpyxl, python-pptx, libreoffice --headless
-install-command-unix: curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
-install-command-windows: irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
+install-command-unix: curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash
+install-command-windows: irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex
 -->

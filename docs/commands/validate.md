@@ -1,13 +1,13 @@
-# officectrl validate
+# cmd_op validate
 
-> Generated from `officectrl help validate` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help validate` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Validate document against OpenXML schema
 
 Usage:
-  officectrl validate <file> [options]
+  cmd_op validate <file> [options]
 
 Arguments:
   <file>  Office document path (required even with open/close mode)

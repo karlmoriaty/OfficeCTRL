@@ -2,11 +2,11 @@
 """
 Basic PowerPoint pictures — embed images, position/resize, crop, rotate, hyperlink.
 
-SDK twin of pictures-basic.sh (officectrl CLI). Both produce an equivalent
-pictures-basic.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every picture and
+SDK twin of pictures-basic.sh (cmd_op CLI). Both produce an equivalent
+pictures-basic.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every picture and
 textbox is shipped over the named pipe. Each item is the same
-`{"command","parent","type","props"}` dict you'd put in an `officectrl batch`
+`{"command","parent","type","props"}` dict you'd put in an `cmd_op batch`
 list; `doc.send(...)` ships one and returns its envelope (used on slide 5 to
 recover the just-added picture's DOM path before a Set-only effect is applied).
 
@@ -20,7 +20,7 @@ This script:
      - slide 5: Set-only effects — brightness / contrast / glow / shadow
 
 Requirements:
-  pip install Pillow officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install Pillow cmd-op-sdk          # plus the `cmd_op` binary on PATH
 
 Usage:
   python3 pictures-basic.py
@@ -38,13 +38,13 @@ except ImportError:
     print("ERROR: Pillow not installed. Run: pip install Pillow")
     sys.exit(1)
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pictures-basic.pptx")
@@ -100,7 +100,7 @@ def png_to_data_uri(path):
     return f"data:image/png;base64,{data}"
 
 
-# officectrl (the module) defines its own open(); keep the builtin for reading PNGs.
+# cmd_op (the module) defines its own open(); keep the builtin for reading PNGs.
 builtin_open = open
 
 
@@ -136,7 +136,7 @@ def main():
 
         print(f"Building {FILE} ...")
 
-        with officectrl.create(FILE, "--force") as doc:
+        with cmd_op.create(FILE, "--force") as doc:
 
             # ── Slide 1: three src= forms ─────────────────────────────────────
             add(doc, "/", "slide")

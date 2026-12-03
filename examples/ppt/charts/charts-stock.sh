@@ -11,13 +11,13 @@
 #   Slide 7  Backgrounds         chartareafill, plotFill, chartborder
 #   Slide 8  Presets & per-ser   preset bundles + chart-series Set
 #
-# CLI twin of charts-stock.py (officectrl Python SDK).
-# Usage: ./charts-stock.sh [officectrl path]
+# CLI twin of charts-stock.py (cmd_op Python SDK).
+# Usage: ./charts-stock.sh [cmd_op path]
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/charts-stock.pptx"
 
 # shared geometry + data

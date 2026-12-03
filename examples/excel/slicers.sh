@@ -1,6 +1,6 @@
 #!/bin/bash
 # slicers.sh — exercise the full xlsx `slicer` element (schemas/help/xlsx/slicer.json)
-# using the officectrl CLI.
+# using the cmd_op CLI.
 #
 # Slicers are the interactive button panels that filter a PivotTable. In OOXML a
 # slicer is NOT free-standing: it is anchored to a *pivot cache field*, so it
@@ -8,14 +8,14 @@
 # script therefore builds the prerequisites first (source data → PivotTable),
 # then adds several slicers on different fields of that pivot.
 #
-# CLI twin of slicers.py (officectrl Python SDK). Both produce an equivalent
+# CLI twin of slicers.py (cmd_op Python SDK). Both produce an equivalent
 # slicers.xlsx. See slicers.md for a per-slicer guide.
 #
-# Usage: ./slicers.sh [officectrl path]
+# Usage: ./slicers.sh [cmd_op path]
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/slicers.xlsx"
 
 echo "Building $FILE ..."

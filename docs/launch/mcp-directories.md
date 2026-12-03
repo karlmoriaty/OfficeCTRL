@@ -1,28 +1,34 @@
 # MCP directory submissions
 
-Status of OfficeCTRL in the MCP ecosystem, with the exact copy and the one
+Status of cmd_op in the MCP ecosystem, with the exact copy and the one
 remaining click per platform. Repo-side prerequisites are committed:
 `server.json` (official registry), `mcpName` in `npm/package.json`, and the
 generic client config in the root README.
 
+> **Paused (2026-12):** the project was renamed from `officectrl` to `cmd_op`
+> and the GitHub repository to `office-command-operate`. All directory
+> submissions stay paused until the new npm packages are published manually
+> for the first time; the old `officectrl` listings remain live and redirect
+> to the renamed repository.
+
 ## Canonical copy
 
-- **Name:** OfficeCTRL
-- **Registry name:** `io.github.karlmoriaty/officectrl`
+- **Name:** cmd_op (short name of `office-command-operate`)
+- **Registry name:** `io.github.karlmoriaty/cmd_op`
 - **One-liner:** The Office suite built for AI agents — create, read, and edit
   Word, Excel, and PowerPoint from one self-contained binary.
 - **Description:** Create, read, and edit Word, Excel, and PowerPoint documents
   from one self-contained binary. Deterministic JSON, stable DOM paths, built-in
   HTML/PNG rendering, and 350+ Excel functions evaluated on write.
-- **Repository:** https://github.com/karlmoriaty/OfficeCTRL
-- **Install (stdio):** `npx -y @officectrl/officectrl mcp`
+- **Repository:** https://github.com/karlmoriaty/office-command-operate
+- **Install (stdio):** `npx -y cmd_op mcp`
 
 ## Status
 
 | Platform | Mechanism | State |
 |---|---|---|
-| Official MCP Registry | `server.json` + `mcp-publisher` | Published 1.3.1 as `io.github.karlmoriaty/officectrl` |
-| Glama | submit + claim from a GitHub repository | Submit at glama.ai/mcp/servers, then claim the `/admin` page |
+| Official MCP Registry | `server.json` + `mcp-publisher` | Old `io.github.karlmoriaty/officectrl@1.3.1` is live; new `io.github.karlmoriaty/cmd_op` waits until npm `cmd_op` exists (ownership is proved by `mcpName`) |
+| Glama | submit + claim from a GitHub repository | Paused with the rename; the former listing redirects from the old repo URL, re-claim after the next release |
 | mcp.so | submit form | Skipped — the submit page only offers a $39 paid listing |
 | PulseMCP | submit form | Paused by PulseMCP since 2026-09-03; they pick up the official registry automatically when they reopen |
 | awesome-mcp-servers | PR to `punkpeye/awesome-mcp-servers` | Blocked until the Glama listing exists (backlink required) |
@@ -37,29 +43,34 @@ which is how the registry verifies package ownership. The registry caps
 checks the file against the live registry and is expected to print
 `✅ server.json is valid`.
 
+Do not publish the new registry entry before the first manual npm publish:
+the registry rejects ownership when the npm version in `server.json` is not
+live. The old `officectrl` entry stays as-is until then.
+
 ```bash
 # from anywhere; prebuilt binaries at github.com/modelcontextprotocol/registry/releases
 mcp-publisher login github
-cd path/to/OfficeCTRL
+cd path/to/cmd_op
 mcp-publisher publish
 ```
 
-Wait until `npm view @officectrl/officectrl version` prints `1.3.1` — npm
+Wait until `npm view cmd_op version` prints the version in `server.json` — npm
 staged publishing can take about an hour after the release workflow succeeds.
 
 ## Glama
 
 Glama ingests the official MCP registry, so the listing may appear on its own.
-Check <https://glama.ai/mcp/servers/karlmoriaty/OfficeCTRL> first.
+Check <https://glama.ai/mcp/servers/karlmoriaty/office-command-operate> first;
+the old `officectrl` listing redirects to the renamed repository.
 
 1. Submit (skip if the page above already exists): open
    <https://glama.ai/mcp/servers>, click **Add MCP Server**, and fill in the
-   GitHub repository URL, display name `OfficeCTRL`, and the canonical
+   GitHub repository URL, display name `cmd_op`, and the canonical
    one-liner. Indexing runs license detection, a security scan, and a health
    test; most submissions pass within minutes.
 2. Claim: sign in at <https://glama.ai/sign-in> with the `karlmoriaty` GitHub
    account, then open
-   <https://glama.ai/mcp/servers/karlmoriaty/OfficeCTRL/admin>. Repo ownership
+   <https://glama.ai/mcp/servers/karlmoriaty/office-command-operate/admin>. Repo ownership
    grants access immediately; the admin page can edit the display name,
    description, categories, and listing README.
 3. `glama.json` is only for organization-owned repositories, so this personal
@@ -97,7 +108,7 @@ Only after the Glama listing is live:
    ```markdown
    ## Listed on Glama
 
-   [![OfficeCTRL MCP server](https://glama.ai/mcp/servers/karlmoriaty/OfficeCTRL/badges/score.svg)](https://glama.ai/mcp/servers/karlmoriaty/OfficeCTRL)
+   [![cmd_op MCP server](https://glama.ai/mcp/servers/karlmoriaty/office-command-operate/badges/score.svg)](https://glama.ai/mcp/servers/karlmoriaty/office-command-operate)
 
    Browse the server's tools and quality score, or test it online with the
    [MCP Inspector](https://glama.ai/mcp/inspector).
@@ -108,14 +119,14 @@ Only after the Glama listing is live:
    ```bash
    gh repo fork punkpeye/awesome-mcp-servers --clone --remote
    cd awesome-mcp-servers
-   git checkout -b add-officectrl
+   git checkout -b add-cmd_op
    ```
 
 3. In `README.md`, under `### 🏢 Workplace & Productivity` (after the
    `kadalcc/deck` line), insert:
 
    ```markdown
-   - [karlmoriaty/OfficeCTRL](https://github.com/karlmoriaty/OfficeCTRL) [![karlmoriaty/OfficeCTRL MCP server](https://glama.ai/mcp/servers/karlmoriaty/OfficeCTRL/badges/score.svg)](https://glama.ai/mcp/servers/karlmoriaty/OfficeCTRL) #️⃣ 🏠 🪟 🐧 - Create, read, and edit Word, Excel, and PowerPoint from one self-contained binary with deterministic JSON, stable document DOM paths, built-in HTML/PNG rendering and formula evaluation.
+   - [karlmoriaty/office-command-operate](https://github.com/karlmoriaty/office-command-operate) [![karlmoriaty/office-command-operate MCP server](https://glama.ai/mcp/servers/karlmoriaty/office-command-operate/badges/score.svg)](https://glama.ai/mcp/servers/karlmoriaty/office-command-operate) #️⃣ 🏠 🪟 🐧 - Create, read, and edit Word, Excel, and PowerPoint from one self-contained binary with deterministic JSON, stable document DOM paths, built-in HTML/PNG rendering and formula evaluation.
    ```
 
    Legend, as of this writing: `#️⃣` C# codebase, `🏠` local service, `🪟`
@@ -125,14 +136,14 @@ Only after the Glama listing is live:
 
    ```bash
    git add README.md
-   git commit -m "Add OfficeCTRL (Office documents for AI agents)"
-   git push -u origin add-officectrl
+   git commit -m "Add cmd_op (Office documents for AI agents)"
+   git push -u origin add-cmd_op
    ```
 
 5. Open the PR:
-   <https://github.com/punkpeye/awesome-mcp-servers/compare/main...karlmoriaty:add-officectrl?expand=1>
+   <https://github.com/punkpeye/awesome-mcp-servers/compare/main...karlmoriaty:add-cmd_op?expand=1>
 
-   - Title: `Add OfficeCTRL (Office documents for AI agents)`
+   - Title: `Add cmd_op (Office documents for AI agents)`
    - Body: one paragraph on what the server does, the install line
-     `npx -y @officectrl/officectrl mcp`, and the Glama backlink URL with a note
+     `npx -y cmd_op mcp`, and the Glama backlink URL with a note
      that it lives in the project README.

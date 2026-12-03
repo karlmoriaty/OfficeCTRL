@@ -1,6 +1,6 @@
 #!/bin/bash
 # Line Charts Showcase — line / stackedLine / percentStackedLine / line3d.
-# CLI twin of charts-line.py (officectrl Python SDK). Both produce an equivalent
+# CLI twin of charts-line.py (cmd_op Python SDK). Both produce an equivalent
 # charts-line.pptx.
 #
 #   Slide 1  Variants     line / stackedLine / percentStackedLine / line3d
@@ -15,9 +15,9 @@
 # Usage: ./charts-line.sh
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/charts-line.pptx"
 
 CATS="Mon,Tue,Wed,Thu,Fri"

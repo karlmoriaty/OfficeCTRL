@@ -1,13 +1,13 @@
-# officectrl raw-set
+# cmd_op raw-set
 
-> Generated from `officectrl help raw-set` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help raw-set` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Modify raw XML in a document part (universal fallback for any OpenXML operation)
 
 Usage:
-  officectrl raw-set <file> <part> [options]
+  cmd_op raw-set <file> <part> [options]
 
 Arguments:
   <file>  Office document path (required even with open/close mode)

@@ -4,8 +4,8 @@
 # area3d) plus titles, legends, data labels, axes, series styling, overlays,
 # backgrounds, presets and per-series Set.
 #
-# CLI twin of charts-area.py (officectrl Python SDK). Both produce an equivalent
-# charts-area.pptx — this one issues one `officectrl` process per command.
+# CLI twin of charts-area.py (cmd_op Python SDK). Both produce an equivalent
+# charts-area.pptx — this one issues one `cmd_op` process per command.
 #
 #   Slide 1  Variants       area / stackedArea / percentStackedArea / area3d
 #   Slide 2  Title & legend
@@ -16,11 +16,11 @@
 #   Slide 7  Backgrounds
 #   Slide 8  Presets & per-series control
 #
-# Usage: ./charts-area.sh [officectrl path]
+# Usage: ./charts-area.sh [cmd_op path]
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/charts-area.pptx"
 
 rm -f "$FILE"

@@ -108,7 +108,7 @@ function needValue(args: string[], flag: string): string {
   return value;
 }
 
-export const USAGE = `envelope-check — validate JSON envelopes produced by the officectrl CLI.
+export const USAGE = `envelope-check — validate JSON envelopes produced by the cmd_op CLI.
 
 usage:
   envelope-check run <scenario.json|dir>... [--cli <path>] [--cwd <dir>]
@@ -118,7 +118,7 @@ usage:
   envelope-check version
 
 environment:
-  OFFICECTRL_BIN   binary used when --cli is not given (default: officectrl)
+  CMD_OP_BIN   binary used when --cli is not given (default: cmd_op)
 
 exit codes:
   0 all scenarios passed

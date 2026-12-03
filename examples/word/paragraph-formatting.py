@@ -13,27 +13,27 @@ Note: paragraph-level `bold` etc. apply to all runs in the paragraph and read
 back on the paragraph; `markRPr.bold` formats only the paragraph mark and is
 distinct. Both are settable + gettable.
 
-SDK twin of paragraph-formatting.sh (officectrl CLI). Both produce an equivalent
-paragraph-formatting.docx. This one drives the **officectrl Python SDK**: one
+SDK twin of paragraph-formatting.sh (cmd_op CLI). Both produce an equivalent
+paragraph-formatting.docx. This one drives the **cmd_op Python SDK**: one
 resident is started and every paragraph is shipped over the named pipe in a
 single `doc.batch(...)` round-trip. Each item is the same
-`{"command","parent","type","props"}` dict you'd put in an `officectrl batch` list.
+`{"command","parent","type","props"}` dict you'd put in an `cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 paragraph-formatting.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                     "paragraph-formatting.docx")
@@ -52,7 +52,7 @@ def heading(text):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     items = [
         para("Paragraph Formatting Showcase", align="center", bold="true", size="20"),
 

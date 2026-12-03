@@ -1,4 +1,4 @@
-# Contributing to OfficeCTRL
+# Contributing to cmd_op
 
 > 中文版 / Chinese version: [CONTRIBUTING.zh.md](./CONTRIBUTING.zh.md)
 
@@ -53,7 +53,7 @@ your change actually works.
 
 ### For bug-fix PRs — pick one (in order of preference)
 
-1. **OfficeCTRL command sequence** showing broken output before and fixed
+1. **cmd_op command sequence** showing broken output before and fixed
    output after
 2. **Shell or Python script** that reproduces the bug and runs clean after
    the fix
@@ -73,15 +73,15 @@ your change actually works.
 
 ```bash
 # Before my fix:
-officectrl create test.docx
-officectrl add test.docx /body --type picture --prop "path=photo-2x1.png" --prop "width=10cm"
-officectrl query test.docx picture
+cmd_op create test.docx
+cmd_op add test.docx /body --type picture --prop "path=photo-2x1.png" --prop "width=10cm"
+cmd_op query test.docx picture
 # → height: "10.2cm"  ❌ WRONG (hardcoded 4-inch default)
 
 # After my fix:
-officectrl create test.docx
-officectrl add test.docx /body --type picture --prop "path=photo-2x1.png" --prop "width=10cm"
-officectrl query test.docx picture
+cmd_op create test.docx
+cmd_op add test.docx /body --type picture --prop "path=photo-2x1.png" --prop "width=10cm"
+cmd_op query test.docx picture
 # → height: "5.0cm"   ✓ CORRECT (auto-computed from 2:1 pixel ratio)
 ```
 
@@ -94,16 +94,16 @@ officectrl query test.docx picture
 >
 > How to trigger:
 > ```bash
-> officectrl create demo.docx
-> officectrl add demo.docx /body --type paragraph --prop "style=Heading1" --prop "text=Chapter One"
-> officectrl watch demo.docx
+> cmd_op create demo.docx
+> cmd_op add demo.docx /body --type paragraph --prop "style=Heading1" --prop "text=Chapter One"
+> cmd_op watch demo.docx
 > ```
 
 ## Release versioning
 
 Every published artifact — the CLI release, the npm wrapper
-(`@officectrl/officectrl`), the Node SDK (`@officectrl/sdk`,
-`@officectrl/officectrl-sdk`), and the Python SDK (`officectrl-sdk`) — uses
+(`cmd_op`), the Node SDK (`cmd-op-sdk`,
+`cmd-op-sdk`), and the Python SDK (`cmd-op-sdk`) — uses
 the same version number and the same rule:
 
 - **Format:** `n.n.n`, where every field is a **single digit 0-9**. Version
@@ -117,7 +117,7 @@ the same version number and the same rule:
 
 To cut a release:
 
-1. Bump `<Version>` in `src/officectrl/officectrl.csproj`,
+1. Bump `<Version>` in `src/cmd_op/cmd_op.csproj`,
    `npm/package.json` (+ its lock), `sdk/node/package.json` (+ its lock),
    and `sdk/python/pyproject.toml` to the next version.
 2. Update the `vX.Y.Z` stamp in `docs/` if the help pages were regenerated.

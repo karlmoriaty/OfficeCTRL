@@ -4,7 +4,7 @@ Line Charts Showcase — line, lineStacked, linePercentStacked, and line3d with 
 
 Generates: charts-line.xlsx
 
-Every line chart feature officectrl supports is demonstrated at least once:
+Every line chart feature cmd_op supports is demonstrated at least once:
 line styles, markers, smoothing, dash patterns, axis scaling, gridlines,
 data labels, legend positioning, reference lines, secondary axis, error bars,
 gradients, transparency, shadows, manual layout, data table, and 3D rotation.
@@ -20,28 +20,28 @@ gradients, transparency, shadows, manual layout, data table, and 3D rotation.
   7-Line Elements         4 charts — drop lines, hi-low lines, up-down bars, 3D gap depth
   8-Axis Extras           4 charts — crossesAt, dispBlanksAs, crosses=max
 
-SDK twin of charts-line.sh (officectrl CLI). Both produce an equivalent
-charts-line.xlsx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every cell write and
+SDK twin of charts-line.sh (cmd_op CLI). Both produce an equivalent
+charts-line.xlsx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every cell write and
 chart is shipped over the named pipe via `doc.batch(...)` / `doc.send(...)`.
 Each item is the same `{"command","parent"/"path","type","props"}` dict you'd
-put in an `officectrl batch` list.
+put in an `cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-line.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-line.xlsx")
 
@@ -58,7 +58,7 @@ def chart(sheet, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ======================================================================
     # Source data — shared across all charts

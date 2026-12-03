@@ -10,8 +10,8 @@ DECK="$SCRIPT_DIR/light__bold_type.pptx"
 
 # Create deck + Slide 1 (blank, light warm gray background)
 rm -f "$DECK"
-officectrl create "$DECK" && \
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=F2F2F2
+cmd_op create "$DECK" && \
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=F2F2F2
 
 # ═══════════════════════════════════════════════════════════════
 # SLIDE 1 — HERO: "MAKE IT BOLD" / "Design Studio"
@@ -48,12 +48,12 @@ echo '[
     "name":"!!hero-subtitle","text":"Design Studio","font":"Segoe UI Light",
     "size":"24","color":"1A1A1A",
     "x":"4cm","y":"8.8cm","width":"20cm","height":"2cm","fill":"none"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 echo '[
   {"command":"set","path":"/slide[1]/shape[7]/paragraph[1]","props":{"align":"left"}},
   {"command":"set","path":"/slide[1]/shape[8]/paragraph[1]","props":{"align":"left"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 # ═══════════════════════════════════════════════════════════════
 # SLIDE 2 — STATEMENT: "Less Noise. More Signal."
@@ -61,7 +61,7 @@ echo '[
 # Red line stretches wide, centered layout
 # ═══════════════════════════════════════════════════════════════
 
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=F2F2F2
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=F2F2F2
 
 echo '[
   {"command":"add","parent":"/slide[2]","type":"shape","props":{
@@ -93,12 +93,12 @@ echo '[
     "name":"!!statement-sub","text":"More Signal.","font":"Segoe UI Black",
     "size":"72","bold":"true","color":"FF3C38",
     "x":"5cm","y":"9.2cm","width":"26cm","height":"3.5cm","fill":"none"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 echo '[
   {"command":"set","path":"/slide[2]/shape[7]/paragraph[1]","props":{"align":"left"}},
   {"command":"set","path":"/slide[2]/shape[8]/paragraph[1]","props":{"align":"left"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 # ═══════════════════════════════════════════════════════════════
 # SLIDE 3 — PILLARS: "Identity / Motion / Print"
@@ -106,7 +106,7 @@ echo '[
 # Thin red lines as column dividers
 # ═══════════════════════════════════════════════════════════════
 
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=F2F2F2
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=F2F2F2
 
 echo '[
   {"command":"add","parent":"/slide[3]","type":"shape","props":{
@@ -173,11 +173,11 @@ echo '[
     "name":"!!col3-desc","text":"Editorial layouts that demand to be read and remembered.","font":"Segoe UI Light",
     "size":"16","color":"1A1A1A",
     "x":"23.6cm","y":"10.2cm","width":"9cm","height":"4cm","fill":"none"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 echo '[
   {"command":"set","path":"/slide[3]/shape[7]/paragraph[1]","props":{"align":"left"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 # ═══════════════════════════════════════════════════════════════
 # SLIDE 4 — EVIDENCE: "340+ Projects / 28 Awards / Since 2015"
@@ -185,7 +185,7 @@ echo '[
 # Red accent as underline for metrics
 # ═══════════════════════════════════════════════════════════════
 
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=F2F2F2
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=F2F2F2
 
 echo '[
   {"command":"add","parent":"/slide[4]","type":"shape","props":{
@@ -240,11 +240,11 @@ echo '[
     "name":"!!metric3-label","text":"Founded","font":"Segoe UI Light",
     "size":"18","color":"1A1A1A",
     "x":"18cm","y":"14.2cm","width":"14cm","height":"2cm","fill":"none"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 echo '[
   {"command":"set","path":"/slide[4]/shape[7]/paragraph[1]","props":{"align":"left"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 # ═══════════════════════════════════════════════════════════════
 # SLIDE 5 — CTA: "hello@studio.com"
@@ -252,7 +252,7 @@ echo '[
 # Red dot as focal punctuation, lines frame edges
 # ═══════════════════════════════════════════════════════════════
 
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=F2F2F2
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=F2F2F2
 
 echo '[
   {"command":"add","parent":"/slide[5]","type":"shape","props":{
@@ -288,13 +288,13 @@ echo '[
     "name":"!!cta-tagline","text":"Bold ideas start with a conversation.","font":"Segoe UI Light",
     "size":"16","color":"1A1A1A",
     "x":"4cm","y":"14.5cm","width":"26cm","height":"2cm","fill":"none"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 echo '[
   {"command":"set","path":"/slide[5]/shape[7]/paragraph[1]","props":{"align":"center"}},
   {"command":"set","path":"/slide[5]/shape[8]/paragraph[1]","props":{"align":"center"}},
   {"command":"set","path":"/slide[5]/shape[9]/paragraph[1]","props":{"align":"center"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 # ═══════════════════════════════════════════════════════════════
 # SET MORPH TRANSITIONS on slides 2-5
@@ -305,11 +305,11 @@ echo '[
   {"command":"set","path":"/slide[3]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[4]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[5]","props":{"transition":"morph"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 # ═══════════════════════════════════════════════════════════════
 # VALIDATE & OUTLINE
 # ═══════════════════════════════════════════════════════════════
 
-officectrl validate "$DECK"
-officectrl view "$DECK" outline
+cmd_op validate "$DECK"
+cmd_op view "$DECK" outline

@@ -1,6 +1,6 @@
 #!/bin/bash
 # sparklines.sh — exercise the full xlsx `sparkline` element (in-cell mini charts)
-# (schemas/help/xlsx/sparkline.json) using the officectrl CLI.
+# (schemas/help/xlsx/sparkline.json) using the cmd_op CLI.
 #
 # One dashboard sheet: a label column + 12 months of trend data per row, with a
 # sparkline placed in the cell adjacent to each data row so the result reads like
@@ -8,38 +8,38 @@
 # winLoss) plus every point-highlight, marker, colour and line-weight prop the
 # element declares.
 #
-# CLI twin of sparklines.py (officectrl SDK); both produce an equivalent
+# CLI twin of sparklines.py (cmd_op SDK); both produce an equivalent
 # sparklines.xlsx.
 #
 # Each sparkline is one `add` against the sheet: type= picks the kind,
 # dataRange= is the source values, location= is the target cell. The group is
 # stored under the x14 extension list and renders a tiny inline chart.
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/sparklines.xlsx"
 echo "Building $FILE ..."
 rm -f "$FILE"
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # helper: write a data row — label in A, 12 monthly values across B..M
 row() {  # row <r> <label> <v1> ... <v12>
   local r="$1" label="$2"; shift 2
-  officectrl set "$FILE" "/Sheet1/A$r" --prop value="$label" --prop font.bold=true
+  cmd_op set "$FILE" "/Sheet1/A$r" --prop value="$label" --prop font.bold=true
   local cols=(B C D E F G H I J K L M) i=0
-  for v in "$@"; do officectrl set "$FILE" "/Sheet1/${cols[$i]}$r" --prop value="$v"; i=$((i+1)); done
+  for v in "$@"; do cmd_op set "$FILE" "/Sheet1/${cols[$i]}$r" --prop value="$v"; i=$((i+1)); done
 }
-sp() { officectrl add "$FILE" /Sheet1 --type sparkline "${@:1}"; }   # sp --prop ...
+sp() { cmd_op add "$FILE" /Sheet1 --type sparkline "${@:1}"; }   # sp --prop ...
 
 # ===== Header row: label · Jan..Dec · Trend =====
-officectrl set "$FILE" /Sheet1/A1 --prop value="Region / Product" --prop font.bold=true --prop fill=1F4E79 --prop font.color=FFFFFF
+cmd_op set "$FILE" /Sheet1/A1 --prop value="Region / Product" --prop font.bold=true --prop fill=1F4E79 --prop font.color=FFFFFF
 mcols=(B C D E F G H I J K L M); mnames=(Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec); i=0
 for m in "${mnames[@]}"; do
-  officectrl set "$FILE" "/Sheet1/${mcols[$i]}1" --prop value="$m" --prop font.bold=true --prop fill=1F4E79 --prop font.color=FFFFFF
+  cmd_op set "$FILE" "/Sheet1/${mcols[$i]}1" --prop value="$m" --prop font.bold=true --prop fill=1F4E79 --prop font.color=FFFFFF
   i=$((i+1))
 done
-officectrl set "$FILE" /Sheet1/N1 --prop value="Trend" --prop font.bold=true --prop fill=1F4E79 --prop font.color=FFFFFF
+cmd_op set "$FILE" /Sheet1/N1 --prop value="Trend" --prop font.bold=true --prop fill=1F4E79 --prop font.color=FFFFFF
 
 # ===== Data rows (rows 2..8) =====
 row 2 "North"    45 52 48 61 58 67 72 69 74 81 78 90
@@ -77,6 +77,6 @@ sp --prop type=winLoss --prop dataRange=B7:M7 --prop location=N7 --prop color=#4
 sp --prop type=win-loss --prop dataRange=B8:M8 --prop location=N8 --prop color=#7030A0 \
    --prop highPoint=true --prop lowPoint=true --prop negative=true --prop negativeColor=#FF0000
 
-officectrl close "$FILE"
-officectrl validate "$FILE"
+cmd_op close "$FILE"
+cmd_op validate "$FILE"
 echo "Created: $FILE"

@@ -21,9 +21,9 @@
     { "name": "/<zip-uri>.xml",  "desc": "Any path ending in .xml is resolved as a literal zip-internal URI (e.g. /ppt/slides/slide1.xml, /ppt/slideLayouts/slideLayout3.xml, /ppt/theme/theme1.xml). Use semantic names when slides may be reordered." }
   ],
   "examples": [
-    "officectrl raw deck.pptx /presentation",
-    "officectrl raw deck.pptx '/slide[1]'",
-    "officectrl raw deck.pptx /ppt/slideMasters/slideMaster1.xml",
-    "officectrl raw-set deck.pptx '/slide[1]' --xpath \"//p:sp[1]\" --action remove"
+    "cmd_op raw deck.pptx /presentation",
+    "cmd_op raw deck.pptx '/slide[1]'",
+    "cmd_op raw deck.pptx /ppt/slideMasters/slideMaster1.xml",
+    "cmd_op raw-set deck.pptx '/slide[1]' --xpath \"//p:sp[1]\" --action remove"
   ]
 }

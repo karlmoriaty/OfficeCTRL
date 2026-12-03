@@ -3,8 +3,8 @@
 Exercises the xlsx `workbook` property surface — the workbook-level settings with
 no per-cell or per-sheet equivalent. Four files work together:
 
-- **workbook-settings.sh** — builds the workbook via the `officectrl` CLI (this file walks through it).
-- **workbook-settings.py** — the same build via the **officectrl Python SDK** (one `doc.send()` per command, mirroring the `.sh` line for line).
+- **workbook-settings.sh** — builds the workbook via the `cmd_op` CLI (this file walks through it).
+- **workbook-settings.py** — the same build via the **cmd_op Python SDK** (one `doc.send()` per command, mirroring the `.sh` line for line).
 - **workbook-settings.xlsx** — the generated workbook (either script produces it).
 - **workbook-settings.md** — this file.
 
@@ -17,8 +17,8 @@ The CLI commands shown below are exactly what `workbook-settings.sh` runs; the
 `remove` it, only `set`/`get`:
 
 ```bash
-officectrl set file.xlsx / --prop author="Jane" --prop calc.mode=manual
-officectrl get file.xlsx /
+cmd_op set file.xlsx / --prop author="Jane" --prop calc.mode=manual
+cmd_op get file.xlsx /
 ```
 
 ## Regenerate
@@ -27,7 +27,7 @@ officectrl get file.xlsx /
 cd examples/excel
 bash workbook-settings.sh            # via the CLI
 # — or —
-pip install officectrl-sdk            # the SDK (officectrl binary still required)
+pip install cmd-op-sdk            # the SDK (cmd_op binary still required)
 python3 workbook-settings.py         # via the SDK, same result
 # → workbook-settings.xlsx
 ```
@@ -37,18 +37,18 @@ python3 workbook-settings.py         # via the SDK, same result
 ### 1. Metadata (core + extended properties)
 
 ```bash
-officectrl set file.xlsx / --prop author="Jane Author" --prop title="2026 Revenue Model" \
+cmd_op set file.xlsx / --prop author="Jane Author" --prop title="2026 Revenue Model" \
   --prop subject=Finance --prop keywords="finance,2026,model" \
   --prop description="Annual revenue summary." --prop category=Reports \
   --prop lastModifiedBy=Editorial --prop revisionNumber=3
-officectrl set file.xlsx / --prop extended.company="Acme Corp" \
+cmd_op set file.xlsx / --prop extended.company="Acme Corp" \
   --prop extended.manager="Dana Lead" --prop extended.template="Book.xltx"
 ```
 
 ### 2. Calc engine
 
 ```bash
-officectrl set file.xlsx / \
+cmd_op set file.xlsx / \
   --prop calc.mode=manual \            # auto | manual | autoNoTable
   --prop calc.iterate=true \           # allow circular-reference iteration
   --prop calc.iterateCount=100 \
@@ -62,7 +62,7 @@ heavy models. The generated file has a live `=SUM(...)` so the effect is testabl
 ### 3. Protection & display
 
 ```bash
-officectrl set file.xlsx / \
+cmd_op set file.xlsx / \
   --prop workbook.lockStructure=true \    # can't add/delete/rename sheets
   --prop workbook.lockWindows=false \
   --prop workbook.password=secret \       # structure-protection password
@@ -74,16 +74,16 @@ officectrl set file.xlsx / \
 ### 4. Theme — palette accents and major/minor fonts
 
 ```bash
-officectrl set file.xlsx / \
+cmd_op set file.xlsx / \
   --prop theme.color.accent1=1F6FEB --prop theme.color.accent2=E3572A \
   --prop theme.color.accent3=2DA44E --prop theme.color.hlink=0969DA
-officectrl set file.xlsx / \
+cmd_op set file.xlsx / \
   --prop theme.font.major.latin=Georgia --prop theme.font.minor.latin=Calibri \
   --prop theme.font.major.eastAsia=SimHei --prop theme.font.minor.eastAsia=SimSun
 ```
 
 Full palette keys: `accent1..6`, `dk1`/`dk2`, `lt1`/`lt2`, `hlink`/`folHlink`.
-A freshly created officectrl workbook ships a theme part (like docx/pptx), so
+A freshly created cmd_op workbook ships a theme part (like docx/pptx), so
 these resolve and round-trip.
 
 ## Complete feature coverage
@@ -95,7 +95,7 @@ these resolve and round-trip.
 | Protection/display | `workbook.lockStructure`, `workbook.lockWindows`, `workbook.password`, `workbook.dateCompatibility`, `workbook.filterPrivacy`, `workbook.showObjects` |
 | Theme | `theme.color.accent1..6/dk1/dk2/lt1/lt2/hlink/folHlink`, `theme.font.major/minor.latin/eastAsia` |
 
-Full list: `officectrl help xlsx workbook`.
+Full list: `cmd_op help xlsx workbook`.
 
 ## Set → Get round-trip
 

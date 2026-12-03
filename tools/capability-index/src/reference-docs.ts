@@ -5,7 +5,7 @@ import type { Capability, Format } from "./schema.js";
 /**
  * Drift check between the generated catalog and the hand-published reference
  * pages. `docs/reference/*.md` each carry an element tree copied from
- * `officectrl help <format>`; the catalog is built from the schema JSON. Both
+ * `cmd_op help <format>`; the catalog is built from the schema JSON. Both
  * describe the same surface, so a name in one and not the other means one of
  * them rotted.
  *
@@ -63,7 +63,7 @@ export function parseElementTree(markdown: string): string[] | undefined {
   const names: string[] = [];
   for (const raw of (fence[1] ?? "").split(/\r?\n/)) {
     const line = raw.trim();
-    if (line.length === 0 || /^Elements for \w+:$/.test(line) || /^Run 'officectrl help/.test(line)) {
+    if (line.length === 0 || /^Elements for \w+:$/.test(line) || /^Run 'cmd_op help/.test(line)) {
       continue;
     }
     names.push(line);

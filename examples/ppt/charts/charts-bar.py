@@ -13,28 +13,28 @@ Generates: charts-bar.pptx
   Slide 7  Overlays           referenceline, errbars, gapwidth, overlap, dataTable
   Slide 8  Presets & per-ser  preset bundles + seriesN.* + chart-series Set
 
-SDK twin of charts-bar.sh (officectrl CLI). Both produce an equivalent
-charts-bar.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every slide, title
+SDK twin of charts-bar.sh (cmd_op CLI). Both produce an equivalent
+charts-bar.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every slide, title
 shape and chart is shipped over the named pipe in `doc.batch(...)` round-trips.
 Each item is the same `{"command","parent","type","props"}` dict you'd put in
-an `officectrl batch` list.
+an `cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-bar.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-bar.pptx")
 
@@ -51,7 +51,7 @@ D3 = "East:120,135,148,162;South:95,108,115,128;West:80,90,98,110"
 def main():
     print(f"Building {FILE} ...")
     slide = 0
-    with officectrl.create(FILE, "--force") as doc:
+    with cmd_op.create(FILE, "--force") as doc:
 
         def new_slide(title):
             """Append a slide + its title shape; return the new slide's 1-based index."""

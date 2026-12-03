@@ -1,6 +1,6 @@
-# officectrl Examples
+# cmd_op Examples
 
-Comprehensive examples demonstrating officectrl capabilities for Word, Excel, and PowerPoint automation.
+Comprehensive examples demonstrating cmd_op capabilities for Word, Excel, and PowerPoint automation.
 
 ## 📂 Directory Structure
 
@@ -68,8 +68,8 @@ Each example ships the same **four-file set**:
 | File | Role |
 |------|------|
 | `<name>.md` | Walkthrough — what the example demonstrates and the key techniques |
-| `<name>.sh` | **CLI** build script — drives the `officectrl` binary directly (`officectrl create / add / set / close / validate`) |
-| `<name>.py` | **SDK** build script — drives the [`officectrl` Python SDK](../sdk/python/) (`import officectrl`; `with officectrl.create(...) as doc: doc.batch([...])`) |
+| `<name>.sh` | **CLI** build script — drives the `cmd_op` binary directly (`cmd_op create / add / set / close / validate`) |
+| `<name>.py` | **SDK** build script — drives the [`cmd_op` Python SDK](../sdk/python/) (`import cmd_op`; `with cmd_op.create(...) as doc: doc.batch([...])`) |
 | `<name>.<ext>` | Pre-generated output (`.docx` / `.xlsx` / `.pptx`) |
 
 The `.sh` and `.py` are **equivalent twins** — both regenerate the same output document, one via the command line and one via the Python SDK. Run whichever fits your workflow.
@@ -84,8 +84,8 @@ The `.sh` and `.py` are **equivalent twins** — both regenerate the same output
 Every example runs **two equivalent ways** — pick one:
 
 ```bash
-bash <name>.sh        # via the officectrl CLI binary
-python3 <name>.py     # via the officectrl Python SDK  (pip install officectrl-sdk)
+bash <name>.sh        # via the cmd_op CLI binary
+python3 <name>.py     # via the cmd_op Python SDK  (pip install cmd-op-sdk)
 ```
 
 Both regenerate the same output document. The commands below show one form per
@@ -190,9 +190,9 @@ python pictures/pictures-basic.py            # picture src/crop/rotation/links (
 set -e
 
 FILE="document.docx"
-officectrl create "$FILE"
-officectrl add "$FILE" /body --type paragraph --prop text="Hello World"
-officectrl validate "$FILE"
+cmd_op create "$FILE"
+cmd_op add "$FILE" /body --type paragraph --prop text="Hello World"
+cmd_op validate "$FILE"
 ```
 
 ### Batch Operations
@@ -204,26 +204,26 @@ cat << 'EOF' > commands.json
   {"command":"set","path":"/body/p[1]","props":{"bold":"true","size":"24"}}
 ]
 EOF
-officectrl batch document.docx < commands.json
+cmd_op batch document.docx < commands.json
 ```
 
 ### Resident Mode (3+ operations)
 
 ```bash
-officectrl open document.docx
-officectrl add document.docx /body --type paragraph --prop text="Fast operation"
-officectrl set document.docx /body/p[1] --prop bold=true
-officectrl close document.docx
+cmd_op open document.docx
+cmd_op add document.docx /body --type paragraph --prop text="Fast operation"
+cmd_op set document.docx /body/p[1] --prop bold=true
+cmd_op close document.docx
 ```
 
 ### Query and Modify
 
 ```bash
 # Find all Heading1 paragraphs
-officectrl query report.docx "paragraph[style=Heading1]" --json
+cmd_op query report.docx "paragraph[style=Heading1]" --json
 
 # Change their color
-officectrl set report.docx /body/p[1] --prop color=FF0000
+cmd_op set report.docx /body/p[1] --prop color=FF0000
 ```
 
 ---
@@ -242,28 +242,28 @@ officectrl set report.docx /body/p[1] --prop color=FF0000
 
 | Command | Purpose | Example |
 |---------|---------|---------|
-| `create` | Create blank document | `officectrl create file.docx` |
-| `view` | View content | `officectrl view file.docx text` |
-| `get` | Get element | `officectrl get file.docx /body/p[1]` |
-| `set` | Modify element | `officectrl set file.docx /body/p[1] --prop bold=true` |
-| `add` | Add element | `officectrl add file.docx /body --type paragraph` |
-| `remove` | Remove element | `officectrl remove file.docx /body/p[5]` |
-| `query` | CSS-like query | `officectrl query file.docx "paragraph[style=Normal]"` |
-| `batch` | Multiple operations | `officectrl batch file.docx < commands.json` |
-| `validate` | Check schema | `officectrl validate file.docx` |
+| `create` | Create blank document | `cmd_op create file.docx` |
+| `view` | View content | `cmd_op view file.docx text` |
+| `get` | Get element | `cmd_op get file.docx /body/p[1]` |
+| `set` | Modify element | `cmd_op set file.docx /body/p[1] --prop bold=true` |
+| `add` | Add element | `cmd_op add file.docx /body --type paragraph` |
+| `remove` | Remove element | `cmd_op remove file.docx /body/p[5]` |
+| `query` | CSS-like query | `cmd_op query file.docx "paragraph[style=Normal]"` |
+| `batch` | Multiple operations | `cmd_op batch file.docx < commands.json` |
+| `validate` | Check schema | `cmd_op validate file.docx` |
 
 ### View Modes
 
 | Mode | Description | Usage |
 |------|-------------|-------|
-| `text` | Plain text | `officectrl view file.docx text` |
-| `annotated` | Text with formatting | `officectrl view file.docx annotated` |
-| `outline` | Structure | `officectrl view file.docx outline` |
-| `stats` | Statistics | `officectrl view file.docx stats` |
-| `issues` | Problems | `officectrl view file.docx issues` |
-| `html` | HTML preview | `officectrl view file.docx html` |
-| `svg` | SVG preview | `officectrl view file.docx svg` |
-| `forms` | Form fields | `officectrl view file.docx forms` |
+| `text` | Plain text | `cmd_op view file.docx text` |
+| `annotated` | Text with formatting | `cmd_op view file.docx annotated` |
+| `outline` | Structure | `cmd_op view file.docx outline` |
+| `stats` | Statistics | `cmd_op view file.docx stats` |
+| `issues` | Problems | `cmd_op view file.docx issues` |
+| `html` | HTML preview | `cmd_op view file.docx html` |
+| `svg` | SVG preview | `cmd_op view file.docx svg` |
+| `forms` | Form fields | `cmd_op view file.docx forms` |
 
 ---
 
@@ -271,32 +271,32 @@ officectrl set report.docx /body/p[1] --prop color=FF0000
 
 1. **Explore before modifying:**
    ```bash
-   officectrl view document.docx outline
-   officectrl get document.docx /body --depth 2
+   cmd_op view document.docx outline
+   cmd_op get document.docx /body --depth 2
    ```
 
 2. **Use `--json` for automation:**
    ```bash
-   officectrl query data.xlsx "cell[formula~=SUM]" --json | jq
+   cmd_op query data.xlsx "cell[formula~=SUM]" --json | jq
    ```
 
 3. **Check help for properties** (schema reference is under the `help` verb):
    ```bash
-   officectrl help docx set paragraph
-   officectrl help xlsx set cell
-   officectrl help pptx set shape
+   cmd_op help docx set paragraph
+   cmd_op help xlsx set cell
+   cmd_op help pptx set shape
    ```
 
 4. **Validate after changes:**
    ```bash
-   officectrl validate document.docx
+   cmd_op validate document.docx
    ```
 
 5. **Use resident mode for performance** (3+ operations on same file):
    ```bash
-   officectrl open file.pptx
+   cmd_op open file.pptx
    # ... multiple commands ...
-   officectrl close file.pptx
+   cmd_op close file.pptx
    ```
 
 ---
@@ -318,9 +318,9 @@ officectrl set report.docx /body/p[1] --prop color=FF0000
 set -e
 
 FILE="output.docx"
-officectrl create "$FILE"
+cmd_op create "$FILE"
 # ... your commands ...
-officectrl validate "$FILE"
+cmd_op validate "$FILE"
 echo "Created: $FILE"
 ```
 
@@ -337,13 +337,13 @@ echo "Created: $FILE"
 
 **Top-level help:**
 ```bash
-officectrl --help                       # CLI usage
-officectrl help                         # Schema reference entry point
-officectrl help docx                    # All docx elements
-officectrl help docx set                # Elements that support `set` for docx
-officectrl help docx set paragraph      # Settable properties on paragraph
-officectrl help docx paragraph --json   # Raw schema JSON
-officectrl help all                     # Flat dump of every (format, element, property)
+cmd_op --help                       # CLI usage
+cmd_op help                         # Schema reference entry point
+cmd_op help docx                    # All docx elements
+cmd_op help docx set                # Elements that support `set` for docx
+cmd_op help docx set paragraph      # Settable properties on paragraph
+cmd_op help docx paragraph --json   # Raw schema JSON
+cmd_op help all                     # Flat dump of every (format, element, property)
 ```
 
 Format aliases: `word→docx`, `excel→xlsx`, `ppt`/`powerpoint→pptx`.
@@ -353,4 +353,4 @@ Verbs: `add`, `set`, `get`, `query`, `remove`.
 
 **Happy automating! 🚀**
 
-For questions or issues, visit [GitHub Issues](https://github.com/karlmoriaty/officectrl/issues).
+For questions or issues, visit [GitHub Issues](https://github.com/karlmoriaty/cmd_op/issues).

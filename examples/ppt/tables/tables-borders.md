@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **tables-borders.sh** — Shell script that calls `officectrl` commands to generate the deck.
+- **tables-borders.sh** — Shell script that calls `cmd_op` commands to generate the deck.
 - **tables-borders.pptx** — The generated 3-slide deck (shorthand + per-edge borders, inside dividers + dash patterns, diagonal borders).
 - **tables-borders.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -21,47 +21,47 @@ bash tables/tables-borders.sh
 Seven small tables demonstrating `border.all` shorthand and each of the four per-edge properties.
 
 ```bash
-officectrl create tables-borders.pptx
-officectrl open tables-borders.pptx
-officectrl add tables-borders.pptx / --type slide
+cmd_op create tables-borders.pptx
+cmd_op open tables-borders.pptx
+cmd_op add tables-borders.pptx / --type slide
 
 DATA="A,B,C;1,2,3;4,5,6;7,8,9"
 
 # border.all shorthand — applies to every cell edge in the table
 # Format: "Npt dash HEX"  (width, dash pattern, color)
-officectrl add tables-borders.pptx '/slide[1]' --type table \
+cmd_op add tables-borders.pptx '/slide[1]' --type table \
   --prop x=0.5in --prop y=1.35in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.all="1pt solid 808080"
 
-officectrl add tables-borders.pptx '/slide[1]' --type table \
+cmd_op add tables-borders.pptx '/slide[1]' --type table \
   --prop x=5in --prop y=1.35in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.all="2pt solid FF0000"
 
 # border.all=none — explicitly removes all borders
-officectrl add tables-borders.pptx '/slide[1]' --type table \
+cmd_op add tables-borders.pptx '/slide[1]' --type table \
   --prop x=9.5in --prop y=1.35in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.all=none
 
 # Per-edge borders — each targets one side of every cell in the table
-officectrl add tables-borders.pptx '/slide[1]' --type table \
+cmd_op add tables-borders.pptx '/slide[1]' --type table \
   --prop x=0.5in --prop y=3.85in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.top="3pt solid 000000"
 
-officectrl add tables-borders.pptx '/slide[1]' --type table \
+cmd_op add tables-borders.pptx '/slide[1]' --type table \
   --prop x=5in --prop y=3.85in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.bottom="3pt solid 0070C0"
 
-officectrl add tables-borders.pptx '/slide[1]' --type table \
+cmd_op add tables-borders.pptx '/slide[1]' --type table \
   --prop x=9.5in --prop y=3.85in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.left="3pt solid 00B050"
 
-officectrl add tables-borders.pptx '/slide[1]' --type table \
+cmd_op add tables-borders.pptx '/slide[1]' --type table \
   --prop x=0.5in --prop y=6.15in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.right="3pt solid C00000"
@@ -76,39 +76,39 @@ officectrl add tables-borders.pptx '/slide[1]' --type table \
 Three tables showing inner horizontal/vertical dividers, and three tables cycling through dash pattern names.
 
 ```bash
-officectrl add tables-borders.pptx / --type slide
+cmd_op add tables-borders.pptx / --type slide
 
 # border.horizontal — divider lines between rows (inside the table body)
-officectrl add tables-borders.pptx '/slide[2]' --type table \
+cmd_op add tables-borders.pptx '/slide[2]' --type table \
   --prop x=0.5in --prop y=1.35in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.horizontal="1pt solid CCCCCC" --prop border.all="1pt solid 404040"
 
 # border.vertical — divider lines between columns
-officectrl add tables-borders.pptx '/slide[2]' --type table \
+cmd_op add tables-borders.pptx '/slide[2]' --type table \
   --prop x=5in --prop y=1.35in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.vertical="1pt dash 0070C0" --prop border.all="1pt solid 404040"
 
 # horizontal + vertical together (both inside dividers as dots)
-officectrl add tables-borders.pptx '/slide[2]' --type table \
+cmd_op add tables-borders.pptx '/slide[2]' --type table \
   --prop x=9.5in --prop y=1.35in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.horizontal="1pt dot 808080" --prop border.vertical="1pt dot 808080" \
   --prop border.all="2pt solid 000000"
 
 # Dash pattern showcase (border.all)
-officectrl add tables-borders.pptx '/slide[2]' --type table \
+cmd_op add tables-borders.pptx '/slide[2]' --type table \
   --prop x=0.5in --prop y=3.85in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.all="1.5pt lgDash FF0000"
 
-officectrl add tables-borders.pptx '/slide[2]' --type table \
+cmd_op add tables-borders.pptx '/slide[2]' --type table \
   --prop x=5in --prop y=3.85in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.all="1.5pt dashDot 0070C0"
 
-officectrl add tables-borders.pptx '/slide[2]' --type table \
+cmd_op add tables-borders.pptx '/slide[2]' --type table \
   --prop x=9.5in --prop y=3.85in --prop width=3.5in --prop height=1.8in \
   --prop style=none --prop data="$DATA" \
   --prop border.all="1.5pt sysDash 00B050"
@@ -123,46 +123,46 @@ officectrl add tables-borders.pptx '/slide[2]' --type table \
 Diagonal borders are set on individual cells, not on the table. The classic use is a "crossed-out" corner cell that labels both the row and column axes.
 
 ```bash
-officectrl add tables-borders.pptx / --type slide
+cmd_op add tables-borders.pptx / --type slide
 
 # Main cross-reference table — top-left corner cell gets a diagonal split
-officectrl add tables-borders.pptx '/slide[3]' --type table \
+cmd_op add tables-borders.pptx '/slide[3]' --type table \
   --prop x=2in --prop y=1.6in --prop width=9in --prop height=3in \
   --prop rows=4 --prop cols=4 --prop border.all="1pt solid 808080"
 
 # tl2br — diagonal line from top-left to bottom-right (splits the corner cell)
-officectrl set tables-borders.pptx '/slide[3]/table[1]/tr[1]/tc[1]' \
+cmd_op set tables-borders.pptx '/slide[3]/table[1]/tr[1]/tc[1]' \
   --prop text="" --prop fill=F2F2F2 \
   --prop border.tl2br="1pt solid 808080"
 
 # Column and row headers
-officectrl set tables-borders.pptx '/slide[3]/table[1]/tr[1]/tc[2]' \
+cmd_op set tables-borders.pptx '/slide[3]/table[1]/tr[1]/tc[2]' \
   --prop text="Jan" --prop bold=true --prop align=center --prop fill=DEEAF6
-officectrl set tables-borders.pptx '/slide[3]/table[1]/tr[1]/tc[3]' \
+cmd_op set tables-borders.pptx '/slide[3]/table[1]/tr[1]/tc[3]' \
   --prop text="Feb" --prop bold=true --prop align=center --prop fill=DEEAF6
-officectrl set tables-borders.pptx '/slide[3]/table[1]/tr[1]/tc[4]' \
+cmd_op set tables-borders.pptx '/slide[3]/table[1]/tr[1]/tc[4]' \
   --prop text="Mar" --prop bold=true --prop align=center --prop fill=DEEAF6
-officectrl set tables-borders.pptx '/slide[3]/table[1]/tr[2]/tc[1]' \
+cmd_op set tables-borders.pptx '/slide[3]/table[1]/tr[2]/tc[1]' \
   --prop text="North" --prop bold=true --prop fill=DEEAF6
-officectrl set tables-borders.pptx '/slide[3]/table[1]/tr[2]/tc[2]' --prop text="120"
+cmd_op set tables-borders.pptx '/slide[3]/table[1]/tr[2]/tc[2]' --prop text="120"
 # … fill remaining body cells
 
 # Standalone cell with both diagonals (X / crossed-out pattern)
-officectrl add tables-borders.pptx '/slide[3]' --type table \
+cmd_op add tables-borders.pptx '/slide[3]' --type table \
   --prop x=5in --prop y=5.7in --prop width=3in --prop height=1.2in \
   --prop rows=1 --prop cols=1 --prop border.all="1pt solid 000000"
-officectrl set tables-borders.pptx '/slide[3]/table[2]/tr[1]/tc[1]' \
+cmd_op set tables-borders.pptx '/slide[3]/table[2]/tr[1]/tc[1]' \
   --prop text="N/A" --prop align=center --prop fill=F2F2F2 \
   --prop border.tl2br="1pt solid C00000" \
   --prop border.tr2bl="1pt solid C00000"
 
-officectrl close tables-borders.pptx
-officectrl validate tables-borders.pptx
+cmd_op close tables-borders.pptx
+cmd_op validate tables-borders.pptx
 ```
 
 **Features:** `border.tl2br` (diagonal from top-left to bottom-right; per-cell), `border.tr2bl` (diagonal from top-right to bottom-left; per-cell; combine with tl2br for X pattern)
 
-> Diagonal borders are cell-level properties set via `officectrl set /table[N]/tr[R]/tc[C]`, not table-level properties. They are independent of the table's `border.all` shorthand.
+> Diagonal borders are cell-level properties set via `cmd_op set /table[N]/tr[R]/tc[C]`, not table-level properties. They are independent of the table's `border.all` shorthand.
 
 ---
 
@@ -187,18 +187,18 @@ officectrl validate tables-borders.pptx
 
 ```bash
 # List all tables on slide 1
-officectrl query tables-borders.pptx '/slide[1]/table'
+cmd_op query tables-borders.pptx '/slide[1]/table'
 
 # Get border properties on the first table
-officectrl get tables-borders.pptx '/slide[1]/table[1]'
+cmd_op get tables-borders.pptx '/slide[1]/table[1]'
 
 # Inspect inner divider table on slide 2
-officectrl get tables-borders.pptx '/slide[2]/table[1]'
-officectrl get tables-borders.pptx '/slide[2]/table[2]'
+cmd_op get tables-borders.pptx '/slide[2]/table[1]'
+cmd_op get tables-borders.pptx '/slide[2]/table[2]'
 
 # Check diagonal border on the corner cell (slide 3)
-officectrl get tables-borders.pptx '/slide[3]/table[1]/tr[1]/tc[1]'
+cmd_op get tables-borders.pptx '/slide[3]/table[1]/tr[1]/tc[1]'
 
 # Inspect the X-pattern cell on slide 3
-officectrl get tables-borders.pptx '/slide[3]/table[2]/tr[1]/tc[1]'
+cmd_op get tables-borders.pptx '/slide[3]/table[2]/tr[1]/tc[1]'
 ```

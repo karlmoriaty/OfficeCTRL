@@ -1,4 +1,4 @@
-# 为 OfficeCTRL 贡献代码
+# 为 cmd_op 贡献代码
 
 > English / 英文主文件: [CONTRIBUTING.md](./CONTRIBUTING.md)
 
@@ -50,7 +50,7 @@
 
 ### Bug 修复 PR —— 至少给出一种(按优先顺序)
 
-1. **officectrl 命令序列**,展示改动前的错误输出和改动后的正确输出
+1. **cmd_op 命令序列**,展示改动前的错误输出和改动后的正确输出
 2. **shell 或 python 脚本**,能复现 bug、在修复后干净退出
 3. **权威文档引用**,说明正确行为应该是什么样(OOXML spec、Microsoft / ECMA
    文档等)
@@ -68,15 +68,15 @@
 
 ```bash
 # Before my fix:
-officectrl create test.docx
-officectrl add test.docx /body --type picture --prop "path=photo-2x1.png" --prop "width=10cm"
-officectrl query test.docx picture
+cmd_op create test.docx
+cmd_op add test.docx /body --type picture --prop "path=photo-2x1.png" --prop "width=10cm"
+cmd_op query test.docx picture
 # → height: "10.2cm"  ❌ 错(硬编码 4 英寸 fallback)
 
 # After my fix:
-officectrl create test.docx
-officectrl add test.docx /body --type picture --prop "path=photo-2x1.png" --prop "width=10cm"
-officectrl query test.docx picture
+cmd_op create test.docx
+cmd_op add test.docx /body --type picture --prop "path=photo-2x1.png" --prop "width=10cm"
+cmd_op query test.docx picture
 # → height: "5.0cm"   ✓ 对(根据 2:1 像素比例自动计算)
 ```
 
@@ -89,16 +89,16 @@ officectrl query test.docx picture
 >
 > 如何触发:
 > ```bash
-> officectrl create demo.docx
-> officectrl add demo.docx /body --type paragraph --prop "style=Heading1" --prop "text=Chapter One"
-> officectrl watch demo.docx
+> cmd_op create demo.docx
+> cmd_op add demo.docx /body --type paragraph --prop "style=Heading1" --prop "text=Chapter One"
+> cmd_op watch demo.docx
 > ```
 
 ## 版本号与发布规则
 
-所有发布产物——CLI 正式版、npm 包装器(`@officectrl/officectrl`)、Node SDK
-(`@officectrl/sdk`、`@officectrl/officectrl-sdk`)、Python SDK
-(`officectrl-sdk`)——共用同一个版本号，遵循同一条规则：
+所有发布产物——CLI 正式版、npm 包装器(`cmd_op`)、Node SDK
+(`cmd-op-sdk`、`cmd-op-sdk`)、Python SDK
+(`cmd-op-sdk`)——共用同一个版本号，遵循同一条规则：
 
 - **格式:** `n.n.n`，每一段都是 **0-9 的单个数字**，永远不允许出现两位数。
 - **每次发布**末位加一: `1.2.4` → `1.2.5`。
@@ -108,7 +108,7 @@ officectrl query test.docx picture
 
 发布流程:
 
-1. 把 `src/officectrl/officectrl.csproj`、`npm/package.json`(含 lock)、
+1. 把 `src/cmd_op/cmd_op.csproj`、`npm/package.json`(含 lock)、
    `sdk/node/package.json`(含 lock)、`sdk/python/pyproject.toml` 的版本
    改到下一个版本号。
 2. 如果重新生成了 help 文档，同步 `docs/` 里的 `vX.Y.Z` 标注。

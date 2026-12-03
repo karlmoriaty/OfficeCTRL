@@ -3,7 +3,7 @@
 Exercises the docx `document` property surface — the document-level settings that
 have no per-paragraph or per-run equivalent. Three files work together:
 
-- **document-formatting.py** — builds the doc via the **officectrl Python SDK**.
+- **document-formatting.py** — builds the doc via the **cmd_op Python SDK**.
 - **document-formatting.docx** — the generated document.
 - **document-formatting.md** — this file.
 
@@ -13,11 +13,11 @@ have no per-paragraph or per-run equivalent. Three files work together:
 `remove` it, only `set`/`get` its properties:
 
 ```bash
-officectrl set file.docx / --prop author="Jane" --prop title="Q3 Report"
-officectrl get file.docx /            # read the whole property bag back
+cmd_op set file.docx / --prop author="Jane" --prop title="Q3 Report"
+cmd_op get file.docx /            # read the whole property bag back
 ```
 
-Built on the [`officectrl-sdk`](../../sdk/python) (one resident, writes shipped
+Built on the [`cmd-op-sdk`](../../sdk/python) (one resident, writes shipped
 over the pipe); falls back to the in-repo SDK copy when the package isn't
 pip-installed.
 
@@ -25,7 +25,7 @@ pip-installed.
 
 ```bash
 cd examples/word
-pip install officectrl-sdk
+pip install cmd-op-sdk
 python3 document-formatting.py
 # → document-formatting.docx
 ```
@@ -35,10 +35,10 @@ python3 document-formatting.py
 ### 1. Metadata (core + extended properties)
 
 ```bash
-officectrl set file.docx / --prop author="Jane Author" --prop title="Q3 Field Report" \
+cmd_op set file.docx / --prop author="Jane Author" --prop title="Q3 Field Report" \
   --prop subject=Finance --prop keywords="report,q3,finance" \
   --prop description="Quarterly field summary." --prop lastModifiedBy=Editorial
-officectrl set file.docx / --prop extended.company="Acme Corp" \
+cmd_op set file.docx / --prop extended.company="Acme Corp" \
   --prop extended.manager="Dana Lead" --prop extended.template="Normal.dotm"
 ```
 
@@ -48,12 +48,12 @@ officectrl set file.docx / --prop extended.company="Acme Corp" \
 ### 2. Page setup
 
 ```bash
-officectrl set file.docx / --prop pageWidth=21cm --prop pageHeight=29.7cm \
+cmd_op set file.docx / --prop pageWidth=21cm --prop pageHeight=29.7cm \
   --prop orientation=portrait \
   --prop marginTop=2.54cm --prop marginBottom=2.54cm \
   --prop marginLeft=3.18cm --prop marginRight=3.18cm \
   --prop marginHeader=1.5cm --prop marginFooter=1.75cm
-officectrl set file.docx / --prop mirrorMargins=true --prop gutterAtTop=false \
+cmd_op set file.docx / --prop mirrorMargins=true --prop gutterAtTop=false \
   --prop bookFoldPrinting=false
 ```
 
@@ -73,7 +73,7 @@ paragraphs carry **no** run formatting, so they render in `Georgia 12pt` slate �
 straight from here, not from the runs:
 
 ```bash
-officectrl set file.docx / \
+cmd_op set file.docx / \
   --prop docDefaults.font=Georgia --prop docDefaults.font.eastAsia=SimSun \
   --prop docDefaults.fontSize=12 --prop docDefaults.color=2F3640 \
   --prop docDefaults.alignment=left \
@@ -90,10 +90,10 @@ Remapping the theme shifts every element that references it (styles, charts,
 shapes) by reference, not by value:
 
 ```bash
-officectrl set file.docx / \
+cmd_op set file.docx / \
   --prop theme.color.accent1=1F6FEB --prop theme.color.accent2=E3572A \
   --prop theme.color.accent3=2DA44E --prop theme.color.hlink=0969DA
-officectrl set file.docx / \
+cmd_op set file.docx / \
   --prop theme.font.major.latin=Georgia --prop theme.font.minor.latin=Calibri \
   --prop theme.font.major.eastAsia=SimHei --prop theme.font.minor.eastAsia=SimSun
 ```
@@ -103,7 +103,7 @@ Full palette keys: `accent1..6`, `dk1`/`dk2`, `lt1`/`lt2`, `hlink`/`folHlink`.
 ### 5. CJK grid & spacing
 
 ```bash
-officectrl set file.docx / \
+cmd_op set file.docx / \
   --prop docGrid.type=lines --prop docGrid.linePitch=312 \
   --prop charSpacingControl=compressPunctuation \
   --prop autoSpaceDE=true --prop autoSpaceDN=true \
@@ -115,14 +115,14 @@ officectrl set file.docx / \
 ### 6. Font embedding
 
 ```bash
-officectrl set file.docx / --prop embedFonts=true --prop embedSystemFonts=false \
+cmd_op set file.docx / --prop embedFonts=true --prop embedSystemFonts=false \
   --prop saveSubsetFonts=true
 ```
 
 ### 7. Display / print / privacy
 
 ```bash
-officectrl set file.docx / \
+cmd_op set file.docx / \
   --prop evenAndOddHeaders=true --prop autoHyphenation=false \
   --prop defaultTabStop=720 --prop displayBackgroundShape=true \
   --prop removePersonalInformation=false --prop removeDateAndTime=false \
@@ -141,7 +141,7 @@ officectrl set file.docx / \
 | Fonts | `embedFonts`, `embedSystemFonts`, `saveSubsetFonts` | No (portability) |
 | Display/privacy | `evenAndOddHeaders`, `autoHyphenation`, `defaultTabStop`, `displayBackgroundShape`, `removePersonalInformation`, `removeDateAndTime`, `printFormsData` | Partly |
 
-Full list: `officectrl help docx document`.
+Full list: `cmd_op help docx document`.
 
 ## Set → Get round-trip
 

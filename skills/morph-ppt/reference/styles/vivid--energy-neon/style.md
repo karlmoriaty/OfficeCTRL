@@ -54,7 +54,7 @@ High-energy editorial design with light grey background and bold neon green bloc
 
 ## Reference Script
 
-Complete build script available in `build.py` (Python with officectrl).
+Complete build script available in `build.py` (Python with cmd_op).
 
 **Recommended slides to read for core techniques**:
 

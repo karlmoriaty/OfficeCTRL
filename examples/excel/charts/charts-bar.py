@@ -4,7 +4,7 @@ Bar (Horizontal) Charts Showcase — bar, barStacked, barPercentStacked, and bar
 
 Generates: charts-bar.xlsx
 
-Every horizontal bar chart feature officectrl supports is demonstrated at least once:
+Every horizontal bar chart feature cmd_op supports is demonstrated at least once:
 gap width, overlap, data labels, axis scaling, gridlines, legend positioning,
 reference lines, secondary axis, error bars, gradients, transparency, shadows,
 manual layout, data table, 3D rotation, and conditional coloring.
@@ -19,28 +19,28 @@ manual layout, data table, 3D rotation, and conditional coloring.
   6-Advanced              4 charts — reference line, colorRule, glow/shadow, errBars/dataTable
   7-Axis Controls         4 charts — crosses/crossBetween, label rotation/skip, axisposition/serlines, markercolor
 
-SDK twin of charts-bar.sh (officectrl CLI). Both produce an equivalent
-charts-bar.xlsx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every cell write and
+SDK twin of charts-bar.sh (cmd_op CLI). Both produce an equivalent
+charts-bar.xlsx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every cell write and
 chart is shipped over the named pipe via `doc.batch(...)` / `doc.send(...)`.
 Each item is the same `{"command","parent"/"path","type","props"}` dict you'd
-put in an `officectrl batch` list.
+put in an `cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-bar.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-bar.xlsx")
 
@@ -57,7 +57,7 @@ def chart(sheet, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ======================================================================
     # Source data — shared across all charts

@@ -1,10 +1,10 @@
-# officectrl batch
+# cmd_op batch
 
-> Generated from `officectrl help batch` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help batch` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
-  Execute multiple commands from a JSON array in a single pass. Standalone, this is one open/save cycle; through a live resident the items apply in memory and the disk write is deferred to save/close/idle-autosave — adaptive 2-10s after going idle, or before the batch returns under OFFICECTRL_RESIDENT_FLUSH=each (officectrl's own reads still see the changes immediately).
+  Execute multiple commands from a JSON array in a single pass. Standalone, this is one open/save cycle; through a live resident the items apply in memory and the disk write is deferred to save/close/idle-autosave — adaptive 2-10s after going idle, or before the batch returns under CMD_OP_RESIDENT_FLUSH=each (cmd_op's own reads still see the changes immediately).
   
   Each array item is an OBJECT whose "command" is the bare verb (add/set/remove/move/swap/get/query/...); the verb's arguments are SIBLING fields, not a CLI string inside "command". Common fields: "parent" (add target), "path" (set/remove/get target), "selector" (query filter; "path" is accepted as an alias), "type" (element type for add), "props" (a key->value map of --prop values), "to"/"after"/"before" (move), "path2" (swap's second path).
   
@@ -22,7 +22,7 @@ Description:
   Clean-slate replay (dump->batch into a fresh target): `create` refuses to overwrite an existing file (exit 1, code file_exists) and refuses one a live resident still holds (exit 1, code file_locked). A script that ignores create's exit code then replays onto the PREVIOUS run's document, so add style / add bookmark items fail with 'already exists'. Reliable idiom: close -> rm -> create -> batch -> close. rm BEFORE create matters: with the on-disk file gone, create auto-closes a resident still pinning that path; the leading close just covers the handle-release window. (`create --force` overwrites an existing file but does NOT release a resident lock — close first when a resident is up.)
 
 Usage:
-  officectrl batch <file> [options]
+  cmd_op batch <file> [options]
 
 Arguments:
   <file>  Office document path

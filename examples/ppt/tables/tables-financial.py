@@ -5,28 +5,28 @@ quarterly financial-report deck. Combines: built-in table style, header
 banding, per-cell fills for traffic-light status, gridSpan section headers,
 right-aligned numbers, and a totals row.
 
-SDK twin of tables-financial.sh (officectrl CLI). Both produce an equivalent
-tables-financial.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every slide, shape,
+SDK twin of tables-financial.sh (cmd_op CLI). Both produce an equivalent
+tables-financial.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every slide, shape,
 table and cell edit is shipped over the named pipe in a single `doc.batch(...)`
 round-trip. Each item is the same `{"command","parent"/"path","type","props"}`
-dict you'd put in an `officectrl batch` list.
+dict you'd put in an `cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 tables-financial.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tables-financial.pptx")
 
@@ -69,7 +69,7 @@ def set_row(slide, r, label, q1, q2, q3, q4, tot, emphasize=False):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     items = []
 
     # ==================== Slide 1: Title ====================

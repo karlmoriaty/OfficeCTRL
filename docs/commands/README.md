@@ -1,7 +1,7 @@
 # Command reference
 
 Generated pages live next to this file. Each page is the output of
-`officectrl help <command>` at generation time; run the command again for the
+`cmd_op help <command>` at generation time; run the command again for the
 authoritative, version-matched text.
 
 | Page | Command | Purpose |

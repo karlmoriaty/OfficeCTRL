@@ -24,10 +24,10 @@
     { "name": "/<zip-uri>.xml", "desc": "Any path ending in .xml is resolved as a literal zip-internal URI (e.g. /xl/worksheets/sheet1.xml, /xl/styles.xml, /xl/sharedStrings.xml, /xl/theme/theme1.xml). Use when you need positional-by-zip-order access; semantic names are preferred for stability." }
   ],
   "examples": [
-    "officectrl raw data.xlsx /workbook",
-    "officectrl raw data.xlsx /Sheet1",
-    "officectrl raw data.xlsx /styles",
-    "officectrl raw data.xlsx /xl/worksheets/sheet1.xml",
-    "officectrl raw-set data.xlsx /Sheet1 --xpath \"//x:c[@r='A1']\" --action replace --xml \"<c r='A1'><v>42</v></c>\""
+    "cmd_op raw data.xlsx /workbook",
+    "cmd_op raw data.xlsx /Sheet1",
+    "cmd_op raw data.xlsx /styles",
+    "cmd_op raw data.xlsx /xl/worksheets/sheet1.xml",
+    "cmd_op raw-set data.xlsx /Sheet1 --xpath \"//x:c[@r='A1']\" --action replace --xml \"<c r='A1'><v>42</v></c>\""
   ]
 }

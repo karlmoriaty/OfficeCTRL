@@ -5,29 +5,29 @@ deck with a GLB 3D model on every slide, dark cinematic backgrounds, and a
 morph transition between slides. The Sun model is repositioned/rotated slide
 to slide so the morph animates a smooth orbit/spin.
 
-SDK twin of 3d-model.sh (officectrl CLI). Both produce an equivalent
-3d-model.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every slide, 3D
+SDK twin of 3d-model.sh (cmd_op CLI). Both produce an equivalent
+3d-model.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every slide, 3D
 model, and text shape is shipped over the named pipe in a single
 `doc.batch(...)` round-trip. Each item is the same
-`{"command","parent","type","props"}` dict you'd put in an `officectrl batch`
+`{"command","parent","type","props"}` dict you'd put in an `cmd_op batch`
 list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 3d-model.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(DIR, "3d-model.pptx")
@@ -53,7 +53,7 @@ def shape(slide_idx, text, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     items = []
 
     # ====================================================================

@@ -5,8 +5,8 @@ has no per-paragraph or per-run equivalent: multi-column layout, footnote and
 endnote behaviour, per-section page setup, line numbering and vertical
 alignment. Three files work together:
 
-- **sections.sh** — builds the doc via the **officectrl CLI** directly.
-- **sections.py** — the SDK twin (officectrl Python SDK), same document.
+- **sections.sh** — builds the doc via the **cmd_op CLI** directly.
+- **sections.py** — the SDK twin (cmd_op Python SDK), same document.
 - **sections.docx** — the generated document.
 - **sections.md** — this file.
 
@@ -40,10 +40,10 @@ Addressing:
 | `/` | the final trailing section (body-level `sectPr`) | `get` `set` (rejects break `type`) |
 
 ```bash
-officectrl add  file.docx / --type section --prop type=nextPage --prop columns=2
-officectrl query file.docx section        # list all sections + their layout
-officectrl get   file.docx /section[1]    # read one section's property bag
-officectrl set   file.docx /section[1] --prop vAlign=center
+cmd_op add  file.docx / --type section --prop type=nextPage --prop columns=2
+cmd_op query file.docx section        # list all sections + their layout
+cmd_op get   file.docx /section[1]    # read one section's property bag
+cmd_op set   file.docx /section[1] --prop vAlign=center
 ```
 
 > The final section at `/` has no break `type` (nothing follows it), so
@@ -56,7 +56,7 @@ officectrl set   file.docx /section[1] --prop vAlign=center
 cd examples/word
 bash sections.sh                 # CLI
 # or
-pip install officectrl-sdk
+pip install cmd-op-sdk
 python3 sections.py              # SDK twin
 # → sections.docx
 ```
@@ -69,7 +69,7 @@ tolerates forward-compat `UNSUPPORTED props` warnings and keeps building.
 ### 1. Two-column layout with footnotes
 
 ```bash
-officectrl add file.docx / --type section \
+cmd_op add file.docx / --type section \
   --prop type=nextPage \
   --prop pageWidth=21cm --prop pageHeight=29.7cm --prop orientation=portrait \
   --prop marginTop=2.54cm --prop marginBottom=2.54cm \
@@ -86,7 +86,7 @@ enough running text for the wrap to be visible. Footnotes attach to a body
 paragraph and render per `footnotePr.pos`:
 
 ```bash
-officectrl add file.docx /body/p[3] --type footnote --prop text="See note."
+cmd_op add file.docx /body/p[3] --type footnote --prop text="See note."
 ```
 
 `columns` also accepts a combined form on `add`: `--prop columns=2,1cm` (count
@@ -96,7 +96,7 @@ header/footer.
 ### 2. Landscape, single column, vertically centered, line numbering
 
 ```bash
-officectrl add file.docx / --type section \
+cmd_op add file.docx / --type section \
   --prop type=nextPage \
   --prop orientation=landscape \
   --prop pageWidth=29.7cm --prop pageHeight=21cm \
@@ -119,7 +119,7 @@ the gutter to the body text. `pageNumFmt` sets the page-number format and
 ### 3. Continuous two-column with endnotes
 
 ```bash
-officectrl add file.docx / --type section \
+cmd_op add file.docx / --type section \
   --prop type=continuous \
   --prop orientation=portrait \
   --prop pageWidth=21cm --prop pageHeight=29.7cm \
@@ -133,7 +133,7 @@ officectrl add file.docx / --type section \
 `endnotePr.pos` points (`sectEnd` or `docEnd`):
 
 ```bash
-officectrl add file.docx /body/p[9] --type endnote --prop text="End reference."
+cmd_op add file.docx /body/p[9] --type endnote --prop text="End reference."
 ```
 
 ## Complete feature coverage
@@ -154,7 +154,7 @@ officectrl add file.docx /body/p[9] --type endnote --prop text="End reference."
 | Paper source | `paperSrc.first`, `paperSrc.other` | No (printer trays) |
 | Read-only | `headerRef[.default/first/even]`, `footerRef[…]`, `colSpaces`, `columns.equalWidth`, `columns.separator` | — (`get` only) |
 
-Full list: `officectrl help docx section`.
+Full list: `cmd_op help docx section`.
 
 > **`get`-only keys.** `columns.equalWidth` and `columns.separator` (the vertical
 > rule between columns) surface on `get`/`dump` but are **not** settable through a
@@ -164,11 +164,11 @@ Full list: `officectrl help docx section`.
 ## Inspect the result
 
 ```bash
-officectrl query sections.docx section          # list every section + layout
-officectrl get   sections.docx /section[1]      # two-column + footnotePr.*
-officectrl get   sections.docx /section[2]      # landscape + vAlign + line nums
-officectrl get   sections.docx /section[3]      # continuous + endnotePr.*
-officectrl get   sections.docx /                # final trailing section
+cmd_op query sections.docx section          # list every section + layout
+cmd_op get   sections.docx /section[1]      # two-column + footnotePr.*
+cmd_op get   sections.docx /section[2]      # landscape + vAlign + line nums
+cmd_op get   sections.docx /section[3]      # continuous + endnotePr.*
+cmd_op get   sections.docx /                # final trailing section
 ```
 
 Note normalization on `get`: lengths read back unit-qualified in `cm` (e.g.

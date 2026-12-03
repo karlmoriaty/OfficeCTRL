@@ -26,7 +26,7 @@
 # seconds, so each add runs as its own process rather than contending for the
 # resident's single command pipe. (The Python SDK twin keeps a resident — its
 # client retries a busy connect, so it is safe there.)
-export OFFICECTRL_NO_AUTO_RESIDENT=1
+export CMD_OP_NO_AUTO_RESIDENT=1
 
 DIR="$(dirname "$0")"
 PPTX="$DIR/diagram.pptx"
@@ -50,10 +50,10 @@ FLOW="flowchart TD
   H --x B"
 
 rm -f "$PPTX"
-officectrl create "$PPTX"
+cmd_op create "$PPTX"
 
 title() { # $1=slide  $2=text
-    officectrl add "$PPTX" "/slide[$1]" --type textbox \
+    cmd_op add "$PPTX" "/slide[$1]" --type textbox \
         --prop text="$2" --prop size=24 --prop bold=true \
         --prop x=0.5in --prop y=0.3in --prop width=12.3in --prop height=0.6in
 }
@@ -61,11 +61,11 @@ title() { # $1=slide  $2=text
 # ─────────────────────────────────────────────────────────────────────────────
 # Slide 1 — Title
 # ─────────────────────────────────────────────────────────────────────────────
-officectrl add "$PPTX" / --type slide
-officectrl add "$PPTX" '/slide[1]' --type textbox \
+cmd_op add "$PPTX" / --type slide
+cmd_op add "$PPTX" '/slide[1]' --type textbox \
     --prop text="Mermaid Diagrams" --prop size=44 --prop bold=true \
     --prop x=1in --prop y=2.5in --prop width=11.3in --prop height=1in --prop align=center
-officectrl add "$PPTX" '/slide[1]' --type textbox \
+cmd_op add "$PPTX" '/slide[1]' --type textbox \
     --prop text="native editable shapes  ·  full-fidelity PNG for every mermaid type" \
     --prop size=20 --prop color=595959 \
     --prop x=1in --prop y=3.6in --prop width=11.3in --prop height=0.6in --prop align=center
@@ -74,28 +74,28 @@ officectrl add "$PPTX" '/slide[1]' --type textbox \
 # Slide 2 — NATIVE flowchart (mermaid= source). Editable shapes + connectors,
 #           fitted and CENTRED in the placement box.
 # ─────────────────────────────────────────────────────────────────────────────
-officectrl add "$PPTX" / --type slide
+cmd_op add "$PPTX" / --type slide
 title 2 "render=native — flowchart (editable shapes + connectors)"
-officectrl add "$PPTX" '/slide[2]' --type diagram --prop render=native --prop mermaid="$FLOW" "${BOX[@]}"
+cmd_op add "$PPTX" '/slide[2]' --type diagram --prop render=native --prop mermaid="$FLOW" "${BOX[@]}"
 # The whole native diagram is ONE group at the returned path — read its box back.
 # `set /slide[2]/group[1] --prop width=…` resizes it as a unit (fonts re-bake);
 # `remove /slide[2]/group[1]` deletes the group and every child.
-officectrl get "$PPTX" '/slide[2]/group[1]'
+cmd_op get "$PPTX" '/slide[2]/group[1]'
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Slide 3 — IMAGE of the SAME flowchart (dsl= alias). Real mermaid.js → PNG.
 #           Apples-to-apples comparison with slide 2.
 # ─────────────────────────────────────────────────────────────────────────────
-officectrl add "$PPTX" / --type slide
+cmd_op add "$PPTX" / --type slide
 title 3 "render=image — the same flowchart as a full-fidelity PNG"
-officectrl add "$PPTX" '/slide[3]' --type diagram --prop render=image --prop dsl="$FLOW" "${BOX[@]}"
+cmd_op add "$PPTX" '/slide[3]' --type diagram --prop render=image --prop dsl="$FLOW" "${BOX[@]}"
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Slide 4 — NATIVE sequenceDiagram (text= alias). The 2nd native-supported type.
 # ─────────────────────────────────────────────────────────────────────────────
-officectrl add "$PPTX" / --type slide
+cmd_op add "$PPTX" / --type slide
 title 4 "render=native — sequenceDiagram"
-officectrl add "$PPTX" '/slide[4]' --type diagram --prop render=native --prop text="sequenceDiagram
+cmd_op add "$PPTX" '/slide[4]' --type diagram --prop render=native --prop text="sequenceDiagram
   participant U as User
   participant S as Server
   participant D as Database
@@ -122,15 +122,15 @@ EOF
 n=4
 img() {     # $1=title suffix   $2=mermaid source (inline)
     n=$((n + 1))
-    officectrl add "$PPTX" / --type slide
+    cmd_op add "$PPTX" / --type slide
     title "$n" "render=image — $1"
-    officectrl add "$PPTX" "/slide[$n]" --type diagram --prop render=image --prop text="$2" "${BOX[@]}"
+    cmd_op add "$PPTX" "/slide[$n]" --type diagram --prop render=image --prop text="$2" "${BOX[@]}"
 }
 img_src() { # $1=title suffix   $2=.mmd file path (loaded with src=, alias path=)
     n=$((n + 1))
-    officectrl add "$PPTX" / --type slide
+    cmd_op add "$PPTX" / --type slide
     title "$n" "render=image — $1"
-    officectrl add "$PPTX" "/slide[$n]" --type diagram --prop render=image --prop src="$2" "${BOX[@]}"
+    cmd_op add "$PPTX" "/slide[$n]" --type diagram --prop render=image --prop src="$2" "${BOX[@]}"
 }
 
 img_src "pie — proportions" "$MMD"
@@ -267,8 +267,8 @@ img "radar-beta — multi-axis scores" "radar-beta
 # poster= is deck-wide: pptx has a single presentation slide size, so poster=true
 # grows the WHOLE deck to the diagram's natural size (export-a-diagram-as-a-slide).
 # It is mutually exclusive with a multi-slide showcase — use it in a single-diagram
-# file:  officectrl add poster.pptx '/slide[1]' --type diagram --prop poster=true \
+# file:  cmd_op add poster.pptx '/slide[1]' --type diagram --prop poster=true \
 #            --prop mermaid="flowchart LR; A --> B --> C"
 
-officectrl validate "$PPTX"
+cmd_op validate "$PPTX"
 echo "Created: $PPTX ($n slides)"

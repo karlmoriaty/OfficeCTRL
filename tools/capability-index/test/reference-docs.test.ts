@@ -23,7 +23,7 @@ Elements for docx:
     bookmark
   table-row
   fieldChar
-Run 'officectrl help docx <element>' for detail.
+Run 'cmd_op help docx <element>' for detail.
 \`\`\`
 `;
 

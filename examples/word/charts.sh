@@ -1,6 +1,6 @@
 #!/bin/bash
 # Word Charts Showcase — every docx chart family, embedded inline in a document.
-# CLI twin of charts.py (officectrl Python SDK). Both produce an equivalent
+# CLI twin of charts.py (cmd_op Python SDK). Both produce an equivalent
 # charts.docx.
 #
 # In Word a chart is an INLINE DrawingML object anchored on a paragraph. You
@@ -21,25 +21,25 @@
 # Usage:
 #   ./charts.sh
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/charts.docx"
 rm -f "$FILE"
 
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # Every chart anchors on its own body paragraph. We keep a running 1-based
 # paragraph index ($P) so each chart's anchor path (/body/p[$P]) is explicit.
 # Layout per demo: one Heading2 paragraph, then one empty body paragraph that
 # hosts the inline chart. Charts are read back via the flat /chart[N] path.
 P=0
-heading() { officectrl add "$FILE" /body --type paragraph --prop text="$1" --prop style=Heading2; P=$((P+1)); }
-host()    { officectrl add "$FILE" /body --type paragraph --prop text="";   P=$((P+1)); }
+heading() { cmd_op add "$FILE" /body --type paragraph --prop text="$1" --prop style=Heading2; P=$((P+1)); }
+host()    { cmd_op add "$FILE" /body --type paragraph --prop text="";   P=$((P+1)); }
 
 # Title + intro (p[1], p[2])
-officectrl add "$FILE" /body --type paragraph --prop text="Word Charts Showcase" --prop style=Heading1 --prop align=center; P=$((P+1))
-officectrl add "$FILE" /body --type paragraph --prop text="Each chart below is an inline DrawingML object anchored on its own paragraph. Charts are addressed document-globally as /chart[N]."; P=$((P+1))
+cmd_op add "$FILE" /body --type paragraph --prop text="Word Charts Showcase" --prop style=Heading1 --prop align=center; P=$((P+1))
+cmd_op add "$FILE" /body --type paragraph --prop text="Each chart below is an inline DrawingML object anchored on its own paragraph. Charts are addressed document-globally as /chart[N]."; P=$((P+1))
 
 # ==========================================================================
 # 1. Column — the workhorse. Axis titles, axis scaling, gridlines, colors.
@@ -47,7 +47,7 @@ officectrl add "$FILE" /body --type paragraph --prop text="Each chart below is a
 heading "1. Column — axis titles, scaling & gridlines"; host
 # Features: chartType=column, data (inline Name:v;Name2:v), categories, colors,
 #   catTitle/axisTitle, axisMin/axisMax/axisNumFmt, gridlines, legend, width/height
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=column \
   --prop title="Quarterly Revenue by Region" \
   --prop 'data=East:120,135,148,162;West:110,118,130,145;South:95,108,115,128' \
@@ -64,7 +64,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "2. Bar — gap width & data labels"; host
 # Features: chartType=bar, gapwidth, dataLabels=value, labelPos=outsideEnd, labelfont
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=bar \
   --prop title="Product Units Sold" \
   --prop 'data=Units:320,280,410,190,360' \
@@ -81,7 +81,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "3. Line — markers, smoothing & drop lines"; host
 # Features: chartType=line, marker (symbol:size), smooth, droplines, linewidth
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=line \
   --prop title="Monthly Active Users" \
   --prop 'data=2023:120,180,210,250,280,310;2024:150,220,260,300,340,380' \
@@ -99,7 +99,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "4. Pie — percent labels & slice explosion"; host
 # Features: chartType=pie, dataLabels=percent, explosion, firstSliceAngle, colors
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=pie \
   --prop title="Market Share" \
   --prop 'data=Share:42,28,18,12' \
@@ -116,7 +116,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "5. Area — gradient fill (areafill)"; host
 # Features: chartType=area, areafill=c1-c2:angle (gradient applied to every series shape)
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=area \
   --prop title="Cumulative Traffic" \
   --prop 'data=Visits:20,35,30,55,48,70,65' \
@@ -131,7 +131,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "6. Scatter — smoothMarker style"; host
 # Features: chartType=scatter, scatterstyle=smoothMarker, marker, catTitle/axisTitle
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=scatter \
   --prop title="Load vs Response Time" \
   --prop series1="Latency:12,18,27,41,60,88" \
@@ -147,7 +147,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "7. Radar — filled style (radarstyle)"; host
 # Features: chartType=radar, radarstyle=filled, multi-series, transparency
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=radar \
   --prop title="Product Comparison" \
   --prop 'data=Model A:4,5,3,4,5;Model B:5,3,4,5,3' \
@@ -163,7 +163,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "8. Doughnut — hole size & percent labels"; host
 # Features: chartType=doughnut, holeSize, dataLabels=percent, colors
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=doughnut \
   --prop title="Budget Allocation" \
   --prop 'data=Budget:35,25,20,20' \
@@ -179,7 +179,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "9. Stock — high / low / close series"; host
 # Features: chartType=stock, three ordered series (High, Low, Close), hilowlines
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=stock \
   --prop title="Share Price (5 Days)" \
   --prop series1="High:32,35,34,38,37" \
@@ -195,7 +195,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "10. Combo — column + line on secondary axis"; host
 # Features: chartType=combo, combotypes=column,line, secondaryaxis=2
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=combo \
   --prop title="Revenue vs Growth Rate" \
   --prop series1="Revenue:120,180,250,310,380" \
@@ -212,7 +212,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "11. Column — display units & rounded corners"; host
 # Features: dispUnits=thousands, roundedcorners=true, chartFill, title.font/size/color/bold
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=column \
   --prop title="Revenue (in Thousands)" \
   --prop 'data=Revenue:12000,18500,22000,31000,45000' \
@@ -231,7 +231,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "12. Funnel — extended (cx) chart"; host
 # Features: chartType=funnel (extended cx:chart), single-series stage breakdown
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=funnel \
   --prop title="Sales Funnel" \
   --prop 'data=Stage:1000,720,430,210,95' \
@@ -243,7 +243,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "13. Treemap — extended (cx) chart"; host
 # Features: chartType=treemap (extended cx:chart), proportional area tiles
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=treemap \
   --prop title="Storage by File Type" \
   --prop 'data=Size:420,310,180,90,45' \
@@ -255,7 +255,7 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
 # ==========================================================================
 heading "14. Waterfall — increase / decrease / total colors"; host
 # Features: chartType=waterfall, increaseColor, decreaseColor, totalColor (all add-time)
-officectrl add "$FILE" "/body/p[$P]" --type chart \
+cmd_op add "$FILE" "/body/p[$P]" --type chart \
   --prop chartType=waterfall \
   --prop title="Cash Flow" \
   --prop 'data=Cash:100,-30,50,-20,80' \
@@ -265,6 +265,6 @@ officectrl add "$FILE" "/body/p[$P]" --type chart \
   --prop totalColor=4472C4 \
   --prop width=16cm --prop height=9cm
 
-officectrl close "$FILE"
-officectrl validate "$FILE"
+cmd_op close "$FILE"
+cmd_op validate "$FILE"
 echo "Generated: $FILE"

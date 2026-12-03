@@ -2,8 +2,8 @@
 
 This demo consists of three files that work together:
 
-- **pivot-tables.py** — Python script that calls `officectrl` commands to generate the workbook. Each pivot table command is shown as a copyable shell command in the comments, then executed by the script. Read this to learn the exact `officectrl add --type pivottable --prop ...` syntax.
-- **pivot-tables.xlsx** — The generated workbook with 19 sheets (Sheet1 + CNData + 17 pivot tables). Open in Excel to see the rendered pivot tables. Use `officectrl get` or `officectrl query` to inspect programmatically.
+- **pivot-tables.py** — Python script that calls `cmd_op` commands to generate the workbook. Each pivot table command is shown as a copyable shell command in the comments, then executed by the script. Read this to learn the exact `cmd_op add --type pivottable --prop ...` syntax.
+- **pivot-tables.xlsx** — The generated workbook with 19 sheets (Sheet1 + CNData + 17 pivot tables). Open in Excel to see the rendered pivot tables. Use `cmd_op get` or `cmd_op query` to inspect programmatically.
 - **pivot-tables.md** — This file. Maps each sheet in the xlsx to the feature it demonstrates and the command that created it.
 
 ## Regenerate
@@ -28,7 +28,7 @@ python3 pivot-tables.py
 The most feature-rich pivot. Tabular layout with 2-level row hierarchy crossed against quarterly columns. Three value fields where Cost is shown as percentage of row total. Dual page filters let users slice by Channel and Priority. Outer row labels repeat on every row.
 
 ```bash
-officectrl add pivot-tables.xlsx "/1-Sales Overview" --type pivottable \
+cmd_op add pivot-tables.xlsx "/1-Sales Overview" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop rows=Region,Category \
   --prop cols=Quarter \
@@ -49,7 +49,7 @@ officectrl add pivot-tables.xlsx "/1-Sales Overview" --type pivottable \
 Each region's share within each category, shown as column percentages. Outline layout provides expand/collapse grouping.
 
 ```bash
-officectrl add pivot-tables.xlsx "/2-Market Share" --type pivottable \
+cmd_op add pivot-tables.xlsx "/2-Market Share" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop rows=Region \
   --prop cols=Category \
@@ -67,7 +67,7 @@ officectrl add pivot-tables.xlsx "/2-Market Share" --type pivottable \
 Five value fields with three different aggregation functions on the same source column (Sales:sum, Sales:average, Sales:max). No column axis — values become column headers automatically.
 
 ```bash
-officectrl add pivot-tables.xlsx "/3-Product Deep Dive" --type pivottable \
+cmd_op add pivot-tables.xlsx "/3-Product Deep Dive" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop rows=Category,Product \
   --prop 'values=Sales:sum,Sales:average,Sales:max,Quantity:sum,Cost:sum' \
@@ -86,7 +86,7 @@ officectrl add pivot-tables.xlsx "/3-Product Deep Dive" --type pivottable \
 Sales shown as percentage of the grand total — reveals each channel's global share across quarters. No page filters.
 
 ```bash
-officectrl add pivot-tables.xlsx "/4-Channel Analysis" --type pivottable \
+cmd_op add pivot-tables.xlsx "/4-Channel Analysis" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop rows=Channel \
   --prop cols=Quarter \
@@ -103,7 +103,7 @@ officectrl add pivot-tables.xlsx "/4-Channel Analysis" --type pivottable \
 Blank rows inserted after each outer group (Priority) for visual separation. Ascending sort puts High first.
 
 ```bash
-officectrl add pivot-tables.xlsx "/5-Priority Matrix" --type pivottable \
+cmd_op add pivot-tables.xlsx "/5-Priority Matrix" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop rows=Priority,Region \
   --prop cols=Category \
@@ -124,7 +124,7 @@ officectrl add pivot-tables.xlsx "/5-Priority Matrix" --type pivottable \
 Three-level row hierarchy (Region > Category > Product) in compact layout — all labels share one column with progressive indentation.
 
 ```bash
-officectrl add pivot-tables.xlsx "/6-Compact 3-Level" --type pivottable \
+cmd_op add pivot-tables.xlsx "/6-Compact 3-Level" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop rows=Region,Category,Product \
   --prop 'values=Sales:sum,Quantity:sum' \
@@ -143,7 +143,7 @@ officectrl add pivot-tables.xlsx "/6-Compact 3-Level" --type pivottable \
 Flat tabular view with subtotals disabled. Only the bottom grand total row remains. Outer labels are repeated on every row since there are no subtotal rows to carry them.
 
 ```bash
-officectrl add pivot-tables.xlsx "/7-No Subtotals" --type pivottable \
+cmd_op add pivot-tables.xlsx "/7-No Subtotals" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop rows=Region,Category \
   --prop cols=Quarter \
@@ -163,7 +163,7 @@ officectrl add pivot-tables.xlsx "/7-No Subtotals" --type pivottable \
 Automatic date grouping from a date column. `Date:year` creates year buckets ("2024", "2025"), `Date:quarter` creates quarter sub-buckets ("2024-Q1", ...). Uses native Excel fieldGroup XML.
 
 ```bash
-officectrl add pivot-tables.xlsx "/8-Date Grouping" --type pivottable \
+cmd_op add pivot-tables.xlsx "/8-Date Grouping" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop 'rows=Date:year,Date:quarter' \
   --prop 'values=Sales:sum,Cost:sum' \
@@ -181,7 +181,7 @@ officectrl add pivot-tables.xlsx "/8-Date Grouping" --type pivottable \
 Only the top 5 products by sales are shown. Grand totals are hidden entirely.
 
 ```bash
-officectrl add pivot-tables.xlsx "/9-Top 5 Products" --type pivottable \
+cmd_op add pivot-tables.xlsx "/9-Top 5 Products" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop rows=Product \
   --prop 'values=Sales:sum,Quantity:sum,Cost:sum' \
@@ -199,7 +199,7 @@ officectrl add pivot-tables.xlsx "/9-Top 5 Products" --type pivottable \
 Every feature combined in one pivot table — the kitchen sink.
 
 ```bash
-officectrl add pivot-tables.xlsx "/10-Ultimate" --type pivottable \
+cmd_op add pivot-tables.xlsx "/10-Ultimate" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop rows=Region,Category \
   --prop cols=Quarter \
@@ -221,7 +221,7 @@ officectrl add pivot-tables.xlsx "/10-Ultimate" --type pivottable \
 Chinese data with pinyin-order sorting and a custom grand total label. Demonstrates that field names, filter values, and captions all work with non-ASCII text.
 
 ```bash
-officectrl add pivot-tables.xlsx "/11-Chinese Locale" --type pivottable \
+cmd_op add pivot-tables.xlsx "/11-Chinese Locale" --type pivottable \
   --prop source=CNData!A1:C13 \
   --prop rows=地区,品类 \
   --prop values=销售额:sum \
@@ -240,7 +240,7 @@ officectrl add pivot-tables.xlsx "/11-Chinese Locale" --type pivottable \
 Anchors the pivot at cell D2 instead of the auto-placed default. Demonstrates the less-common value aggregations (count, min, product, countNums) and the `aggregate=avg` default used when a value tuple omits its aggregation.
 
 ```bash
-officectrl add pivot-tables.xlsx "/12-Position + Aggregates" --type pivottable \
+cmd_op add pivot-tables.xlsx "/12-Position + Aggregates" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop position=D2 \
   --prop rows=Category \
@@ -258,7 +258,7 @@ officectrl add pivot-tables.xlsx "/12-Position + Aggregates" --type pivottable \
 User-defined formula fields (`Margin = Sales - Cost`, `Tax = Sales * 0.1`) are auto-added as data fields — no need to list them in `values=`. A pre-cache `labelFilter` keeps only rows where Region begins with "N".
 
 ```bash
-officectrl add pivot-tables.xlsx "/13-Calculated Field" --type pivottable \
+cmd_op add pivot-tables.xlsx "/13-Calculated Field" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop 'calculatedField1=Margin:=Sales-Cost' \
   --prop 'calculatedField2=Tax:=Sales*0.1' \
@@ -277,7 +277,7 @@ officectrl add pivot-tables.xlsx "/13-Calculated Field" --type pivottable \
 Completes the aggregate set with sample/population variance (`var` / `varP`). `showDataAs=running_total` is set as a standalone prop (vs the per-value `Field:agg:mode` tuple) and applies to all value fields as the default display.
 
 ```bash
-officectrl add pivot-tables.xlsx "/14-Statistical" --type pivottable \
+cmd_op add pivot-tables.xlsx "/14-Statistical" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop rows=Region \
   --prop cols=Quarter \
@@ -295,7 +295,7 @@ officectrl add pivot-tables.xlsx "/14-Statistical" --type pivottable \
 Row and column grand totals toggled independently (vs the combined `grandtotals=both/rows/cols/none`). `defaultSubtotal=true` sets the default-subtotal flag on every pivotField. `sort=locale-desc` reverses pinyin order.
 
 ```bash
-officectrl add pivot-tables.xlsx "/15-Independent Totals" --type pivottable \
+cmd_op add pivot-tables.xlsx "/15-Independent Totals" --type pivottable \
   --prop source=CNData!A1:C13 \
   --prop rows=地区 \
   --prop cols=品类 \
@@ -316,7 +316,7 @@ officectrl add pivot-tables.xlsx "/15-Independent Totals" --type pivottable \
 All five `pivotTableStyleInfo` flags wired up — row/col banding, row/col header emphasis, last-column highlight. These map directly to the checkboxes in Excel's PivotTable Styles ribbon.
 
 ```bash
-officectrl add pivot-tables.xlsx "/16-Style Flags" --type pivottable \
+cmd_op add pivot-tables.xlsx "/16-Style Flags" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop rows=Region,Category \
   --prop cols=Quarter \
@@ -338,7 +338,7 @@ officectrl add pivot-tables.xlsx "/16-Style Flags" --type pivottable \
 `showDrill=false` hides the +/- expand-collapse buttons on every field. `mergeLabels=true` merges and centers repeated outer-axis item cells (`<pivotTableDefinition mergeItem="1">`).
 
 ```bash
-officectrl add pivot-tables.xlsx "/17-Display Toggles" --type pivottable \
+cmd_op add pivot-tables.xlsx "/17-Display Toggles" --type pivottable \
   --prop source=Sheet1!A1:J51 \
   --prop rows=Region,Category \
   --prop values=Sales:sum \
@@ -356,11 +356,11 @@ officectrl add pivot-tables.xlsx "/17-Display Toggles" --type pivottable \
 
 ```bash
 # List all pivot tables
-officectrl query pivot-tables.xlsx pivottable
+cmd_op query pivot-tables.xlsx pivottable
 
 # Get details of a specific pivot
-officectrl get pivot-tables.xlsx "/1-Sales Overview/pivottable[1]"
+cmd_op get pivot-tables.xlsx "/1-Sales Overview/pivottable[1]"
 
 # View rendered data as text
-officectrl view pivot-tables.xlsx text --sheet "1-Sales Overview"
+cmd_op view pivot-tables.xlsx text --sheet "1-Sales Overview"
 ```

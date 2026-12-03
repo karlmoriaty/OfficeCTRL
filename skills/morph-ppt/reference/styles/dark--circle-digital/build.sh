@@ -25,9 +25,9 @@ C_SKY="1A3870"    # sky blue
 C_ROOM="2A3540"   # interior/room
 C_PERS="4A5560"   # person portrait
 
-a()  { officectrl add "$F" "$1" --type shape     "${@:2}"; }
-c()  { officectrl add "$F" "$1" --type connector "${@:2}"; }
-sl() { officectrl add "$F" /    --type slide      "${@}"; }
+a()  { cmd_op add "$F" "$1" --type shape     "${@:2}"; }
+c()  { cmd_op add "$F" "$1" --type connector "${@:2}"; }
+sl() { cmd_op add "$F" /    --type slide      "${@}"; }
 
 # circle: path name x y diameter fill [text]
 circ() {
@@ -107,7 +107,7 @@ stat_card() {
 
 echo "Building $F..."
 rm -f "$F"
-officectrl create "$F"
+cmd_op create "$F"
 
 
 # ============================================================
@@ -578,7 +578,7 @@ a '/slide[7]' --prop preset=ellipse \
 # ============================================================
 echo "  Applying morph..."
 for i in 2 3 4 5 6 7; do
-  officectrl set "$F" "/slide[$i]" --prop transition=morph 2>&1
+  cmd_op set "$F" "/slide[$i]" --prop transition=morph 2>&1
 done
 
 echo ""

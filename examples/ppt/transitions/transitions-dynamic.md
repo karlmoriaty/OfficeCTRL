@@ -14,18 +14,18 @@ bash transitions-dynamic.sh
 # → transitions-dynamic.pptx
 ```
 
-These transitions require PowerPoint 2010 or later. officectrl writes each one with an inline fade fallback baked in, so pre-2010 PowerPoint plays a plain fade instead of failing.
+These transitions require PowerPoint 2010 or later. cmd_op writes each one with an inline fade fallback baked in, so pre-2010 PowerPoint plays a plain fade instead of failing.
 
 ## Slides
 
 ### Slide 1 — Cover (no transition)
 
 ```bash
-officectrl add transitions-dynamic.pptx / --type slide
-officectrl add transitions-dynamic.pptx /slide[1] --type shape \
+cmd_op add transitions-dynamic.pptx / --type slide
+cmd_op add transitions-dynamic.pptx /slide[1] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=1F3864
-officectrl add transitions-dynamic.pptx /slide[1] --type shape \
+cmd_op add transitions-dynamic.pptx /slide[1] --type shape \
   --prop text="Dynamic Transitions" --prop size=40 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
@@ -35,15 +35,15 @@ officectrl add transitions-dynamic.pptx /slide[1] --type shape \
 
 ```bash
 for t in switch flip ferris gallery conveyor reveal; do
-  officectrl add transitions-dynamic.pptx / --type slide
-  officectrl add transitions-dynamic.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-dynamic.pptx / --type slide
+  cmd_op add transitions-dynamic.pptx "/slide[N]" --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
     --prop fill=2E5C8A
-  officectrl add transitions-dynamic.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-dynamic.pptx "/slide[N]" --type shape \
     --prop text="$t-right" --prop size=40 --prop bold=true \
     --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-  officectrl set transitions-dynamic.pptx "/slide[N]" --prop transition="$t-right"
+  cmd_op set transitions-dynamic.pptx "/slide[N]" --prop transition="$t-right"
 done
 ```
 
@@ -53,7 +53,7 @@ done
 
 ```bash
 for t in shred flythrough warp; do
-  officectrl set transitions-dynamic.pptx "/slide[N]" --prop transition="$t-out"
+  cmd_op set transitions-dynamic.pptx "/slide[N]" --prop transition="$t-out"
 done
 ```
 
@@ -64,7 +64,7 @@ done
 ```bash
 for t in vortex glitter pan; do
   for d in up right; do
-    officectrl set transitions-dynamic.pptx "/slide[N]" --prop transition="$t-$d"
+    cmd_op set transitions-dynamic.pptx "/slide[N]" --prop transition="$t-$d"
   done
 done
 ```
@@ -76,13 +76,13 @@ done
 These three map to the same `<p14:prism>` OOXML element but with different flags.
 
 ```bash
-officectrl set transitions-dynamic.pptx "/slide[17]" --prop transition=prism
+cmd_op set transitions-dynamic.pptx "/slide[17]" --prop transition=prism
 # prism (= "Cube" in PowerPoint UI)
 
-officectrl set transitions-dynamic.pptx "/slide[18]" --prop transition=rotate
+cmd_op set transitions-dynamic.pptx "/slide[18]" --prop transition=rotate
 # rotate (= "Rotate" Dynamic Content tile, isContent=1)
 
-officectrl set transitions-dynamic.pptx "/slide[19]" --prop transition=orbit
+cmd_op set transitions-dynamic.pptx "/slide[19]" --prop transition=orbit
 # orbit (= "Orbit" Dynamic Content tile, isContent=1 isInverted=1)
 ```
 
@@ -93,7 +93,7 @@ officectrl set transitions-dynamic.pptx "/slide[19]" --prop transition=orbit
 ```bash
 for t in doors window; do
   for d in horizontal vertical; do
-    officectrl set transitions-dynamic.pptx "/slide[N]" --prop transition="$t-$d"
+    cmd_op set transitions-dynamic.pptx "/slide[N]" --prop transition="$t-$d"
   done
 done
 ```
@@ -103,8 +103,8 @@ done
 ### Slides 24–25 — Direction-less (ripple, honeycomb)
 
 ```bash
-officectrl set transitions-dynamic.pptx "/slide[24]" --prop transition=ripple
-officectrl set transitions-dynamic.pptx "/slide[25]" --prop transition=honeycomb
+cmd_op set transitions-dynamic.pptx "/slide[24]" --prop transition=ripple
+cmd_op set transitions-dynamic.pptx "/slide[25]" --prop transition=honeycomb
 ```
 
 **Features:** `transition=ripple`, `transition=honeycomb`
@@ -123,10 +123,10 @@ officectrl set transitions-dynamic.pptx "/slide[25]" --prop transition=honeycomb
 ## Inspect the Generated File
 
 ```bash
-officectrl query transitions-dynamic.pptx slide
-officectrl get transitions-dynamic.pptx /slide[2]
-officectrl get transitions-dynamic.pptx /slide[17]
-officectrl get transitions-dynamic.pptx /slide[24]
+cmd_op query transitions-dynamic.pptx slide
+cmd_op get transitions-dynamic.pptx /slide[2]
+cmd_op get transitions-dynamic.pptx /slide[17]
+cmd_op get transitions-dynamic.pptx /slide[24]
 ```
 
 ## Related

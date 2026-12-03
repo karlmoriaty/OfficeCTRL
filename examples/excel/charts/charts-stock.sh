@@ -3,27 +3,27 @@
 # `chart` element with chartType=stock: OHLC series, hi-low lines, up-down
 # bars, axis/title/legend styling, data labels, reference lines, borders.
 #
-# CLI twin of charts-stock.py (officectrl Python SDK). Both produce an
+# CLI twin of charts-stock.py (cmd_op Python SDK). Both produce an
 # equivalent charts-stock.xlsx.
 #
 # Usage: ./charts-stock.sh
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/charts-stock.xlsx"
 rm -f "$FILE"
 
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # ==========================================================================
 # Sheet: 1-Stock Fundamentals
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="1-Stock Fundamentals"
+cmd_op add "$FILE" / --type sheet --prop name="1-Stock Fundamentals"
 
 # Chart 1: Basic OHLC stock chart
 # Features: chartType=stock, 4 series (Open/High/Low/Close), catTitle, axisTitle
-officectrl add "$FILE" "/1-Stock Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Stock Fundamentals" --type chart \
   --prop chartType=stock \
   --prop title="ACME Corp Weekly OHLC" \
   --prop series1=Open:142,145,148,150,147,152 \
@@ -37,7 +37,7 @@ officectrl add "$FILE" "/1-Stock Fundamentals" --type chart \
 
 # Chart 2: Stock with gridlines and axisfont
 # Features: gridlines, axisfont on stock chart
-officectrl add "$FILE" "/1-Stock Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Stock Fundamentals" --type chart \
   --prop chartType=stock \
   --prop title="Tech Sector Daily" \
   --prop series1=Open:210,215,212,218,220 \
@@ -52,7 +52,7 @@ officectrl add "$FILE" "/1-Stock Fundamentals" --type chart \
 
 # Chart 3: Stock with hiLowLines
 # Features: hiLowLines=true (vertical lines connecting high to low)
-officectrl add "$FILE" "/1-Stock Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Stock Fundamentals" --type chart \
   --prop chartType=stock \
   --prop title="Energy Sector with Hi-Low Lines" \
   --prop series1=Open:78,80,82,79,83,85 \
@@ -66,7 +66,7 @@ officectrl add "$FILE" "/1-Stock Fundamentals" --type chart \
 
 # Chart 4: Stock with updownbars
 # Features: updownbars=gapWidth:upColor:downColor
-officectrl add "$FILE" "/1-Stock Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Stock Fundamentals" --type chart \
   --prop chartType=stock \
   --prop title="Pharma Index with Up-Down Bars" \
   --prop series1=Open:55,58,56,60,62,59 \
@@ -81,11 +81,11 @@ officectrl add "$FILE" "/1-Stock Fundamentals" --type chart \
 # ==========================================================================
 # Sheet: 2-Stock Styling
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="2-Stock Styling"
+cmd_op add "$FILE" / --type sheet --prop name="2-Stock Styling"
 
 # Chart 1: Title styling, legend positioning
 # Features: title.font/size/color/bold, legend=right, legendfont
-officectrl add "$FILE" "/2-Stock Styling" --type chart \
+cmd_op add "$FILE" "/2-Stock Styling" --type chart \
   --prop chartType=stock \
   --prop title="Styled Stock Chart" \
   --prop series1=Open:165,170,168,172,175 \
@@ -100,7 +100,7 @@ officectrl add "$FILE" "/2-Stock Styling" --type chart \
 
 # Chart 2: Series effects, axisLine, catAxisLine
 # Features: axisLine, catAxisLine on stock chart
-officectrl add "$FILE" "/2-Stock Styling" --type chart \
+cmd_op add "$FILE" "/2-Stock Styling" --type chart \
   --prop chartType=stock \
   --prop title="Axis Line Styling" \
   --prop series1=Open:92,95,93,97,99 \
@@ -115,7 +115,7 @@ officectrl add "$FILE" "/2-Stock Styling" --type chart \
 
 # Chart 3: axisMin/Max, majorUnit
 # Features: axisMin/Max, majorUnit
-officectrl add "$FILE" "/2-Stock Styling" --type chart \
+cmd_op add "$FILE" "/2-Stock Styling" --type chart \
   --prop chartType=stock \
   --prop title="Custom Axis Range" \
   --prop series1=Open:120,125,122,128,130 \
@@ -131,7 +131,7 @@ officectrl add "$FILE" "/2-Stock Styling" --type chart \
 
 # Chart 4: plotFill, chartFill, roundedCorners
 # Features: plotFill, chartFill, roundedCorners
-officectrl add "$FILE" "/2-Stock Styling" --type chart \
+cmd_op add "$FILE" "/2-Stock Styling" --type chart \
   --prop chartType=stock \
   --prop title="Styled Chart Area" \
   --prop series1=Open:48,50,52,49,53 \
@@ -148,11 +148,11 @@ officectrl add "$FILE" "/2-Stock Styling" --type chart \
 # ==========================================================================
 # Sheet: 3-Stock Advanced
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="3-Stock Advanced"
+cmd_op add "$FILE" / --type sheet --prop name="3-Stock Advanced"
 
 # Chart 1: dataLabels, labelFont
 # Features: dataLabels, labelPos, labelFont on stock
-officectrl add "$FILE" "/3-Stock Advanced" --type chart \
+cmd_op add "$FILE" "/3-Stock Advanced" --type chart \
   --prop chartType=stock \
   --prop title="Stock with Data Labels" \
   --prop series1=Open:185,190,188,192,195 \
@@ -167,7 +167,7 @@ officectrl add "$FILE" "/3-Stock Advanced" --type chart \
 
 # Chart 2: referenceLine (support/resistance)
 # Features: referenceLine as support/resistance level
-officectrl add "$FILE" "/3-Stock Advanced" --type chart \
+cmd_op add "$FILE" "/3-Stock Advanced" --type chart \
   --prop chartType=stock \
   --prop title="Support & Resistance" \
   --prop series1=Open:105,108,106,110,112,109 \
@@ -182,7 +182,7 @@ officectrl add "$FILE" "/3-Stock Advanced" --type chart \
 
 # Chart 3: chartArea.border, plotArea.border
 # Features: chartArea.border, plotArea.border
-officectrl add "$FILE" "/3-Stock Advanced" --type chart \
+cmd_op add "$FILE" "/3-Stock Advanced" --type chart \
   --prop chartType=stock \
   --prop title="Bordered Stock Chart" \
   --prop series1=Open:72,75,73,77,79 \
@@ -198,7 +198,7 @@ officectrl add "$FILE" "/3-Stock Advanced" --type chart \
 
 # Chart 4: dispUnits, axisNumFmt
 # Features: axisNumFmt (dollar format)
-officectrl add "$FILE" "/3-Stock Advanced" --type chart \
+cmd_op add "$FILE" "/3-Stock Advanced" --type chart \
   --prop chartType=stock \
   --prop title="Large Cap Stock" \
   --prop series1=Open:2850,2900,2880,2920,2950 \
@@ -212,8 +212,8 @@ officectrl add "$FILE" "/3-Stock Advanced" --type chart \
   --prop legend=bottom
 
 # Remove blank default Sheet1 (all data is inline)
-officectrl remove "$FILE" /Sheet1
+cmd_op remove "$FILE" /Sheet1
 
-officectrl close "$FILE"
-officectrl validate "$FILE"
+cmd_op close "$FILE"
+cmd_op validate "$FILE"
 echo "Generated: $FILE"

@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **textboxes-basic.sh** — Shell script that calls `officectrl` commands to generate the deck.
+- **textboxes-basic.sh** — Shell script that calls `cmd_op` commands to generate the deck.
 - **textboxes-basic.pptx** — The generated 4-slide deck (alignment, multi-paragraph lists, styled runs, multilingual fonts + layout).
 - **textboxes-basic.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -21,32 +21,32 @@ bash textboxes/textboxes-basic.sh
 Four textboxes with identical long text, one per `align=` value.
 
 ```bash
-officectrl create textboxes-basic.pptx
-officectrl open textboxes-basic.pptx
-officectrl add textboxes-basic.pptx / --type slide
+cmd_op create textboxes-basic.pptx
+cmd_op open textboxes-basic.pptx
+cmd_op add textboxes-basic.pptx / --type slide
 
 LOREM='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.'
 
 # align=left (default)
-officectrl add textboxes-basic.pptx '/slide[1]' --type textbox \
+cmd_op add textboxes-basic.pptx '/slide[1]' --type textbox \
   --prop x=0.5in --prop y=1.3in --prop width=12in --prop height=1.3in \
   --prop fill=F1FAEE --prop text="[align=left] $LOREM" --prop size=14 \
   --prop align=left
 
 # align=center
-officectrl add textboxes-basic.pptx '/slide[1]' --type textbox \
+cmd_op add textboxes-basic.pptx '/slide[1]' --type textbox \
   --prop x=0.5in --prop y=2.8in --prop width=12in --prop height=1.3in \
   --prop fill=F1FAEE --prop text="[align=center] $LOREM" --prop size=14 \
   --prop align=center
 
 # align=right
-officectrl add textboxes-basic.pptx '/slide[1]' --type textbox \
+cmd_op add textboxes-basic.pptx '/slide[1]' --type textbox \
   --prop x=0.5in --prop y=4.3in --prop width=12in --prop height=1.3in \
   --prop fill=F1FAEE --prop text="[align=right] $LOREM" --prop size=14 \
   --prop align=right
 
 # align=justify
-officectrl add textboxes-basic.pptx '/slide[1]' --type textbox \
+cmd_op add textboxes-basic.pptx '/slide[1]' --type textbox \
   --prop x=0.5in --prop y=5.8in --prop width=12in --prop height=1.3in \
   --prop fill=F1FAEE --prop text="[align=justify] $LOREM" --prop size=14 \
   --prop align=justify
@@ -61,50 +61,50 @@ officectrl add textboxes-basic.pptx '/slide[1]' --type textbox \
 Two textboxes: a bulleted list on the left and a numbered list with a sub-item on the right.
 
 ```bash
-officectrl add textboxes-basic.pptx / --type slide
+cmd_op add textboxes-basic.pptx / --type slide
 
 # Bulleted list — add title paragraph first, then append body paragraphs,
 # then apply list=bullet via Set to turn all paragraphs into bullets.
-officectrl add textboxes-basic.pptx '/slide[2]' --type textbox \
+cmd_op add textboxes-basic.pptx '/slide[2]' --type textbox \
   --prop x=0.5in --prop y=1.2in --prop width=6in --prop height=4in \
   --prop text="Coffee preparation steps" \
   --prop bold=true --prop size=18 --prop color=1D3557
 
-officectrl add textboxes-basic.pptx '/slide[2]/shape[1]' --type paragraph \
+cmd_op add textboxes-basic.pptx '/slide[2]/shape[1]' --type paragraph \
   --prop text="Grind beans to medium-fine"
-officectrl add textboxes-basic.pptx '/slide[2]/shape[1]' --type paragraph \
+cmd_op add textboxes-basic.pptx '/slide[2]/shape[1]' --type paragraph \
   --prop text="Heat water to 93°C"
-officectrl add textboxes-basic.pptx '/slide[2]/shape[1]' --type paragraph \
+cmd_op add textboxes-basic.pptx '/slide[2]/shape[1]' --type paragraph \
   --prop text="Bloom 30s with 2× coffee weight"
-officectrl add textboxes-basic.pptx '/slide[2]/shape[1]' --type paragraph \
+cmd_op add textboxes-basic.pptx '/slide[2]/shape[1]' --type paragraph \
   --prop text="Pour remaining water in spirals"
-officectrl add textboxes-basic.pptx '/slide[2]/shape[1]' --type paragraph \
+cmd_op add textboxes-basic.pptx '/slide[2]/shape[1]' --type paragraph \
   --prop text="Total brew time: 3-4 minutes"
 
 # Turn all paragraphs into bullets at shape level
-officectrl set textboxes-basic.pptx '/slide[2]/shape[1]' --prop list=bullet
+cmd_op set textboxes-basic.pptx '/slide[2]/shape[1]' --prop list=bullet
 
 # Numbered list — similar pattern
-officectrl add textboxes-basic.pptx '/slide[2]' --type textbox \
+cmd_op add textboxes-basic.pptx '/slide[2]' --type textbox \
   --prop x=7in --prop y=1.2in --prop width=6in --prop height=4in \
   --prop text="Release checklist" \
   --prop bold=true --prop size=18 --prop color=1D3557
 
-officectrl add textboxes-basic.pptx '/slide[2]/shape[2]' --type paragraph \
+cmd_op add textboxes-basic.pptx '/slide[2]/shape[2]' --type paragraph \
   --prop text="Run tests"
-officectrl add textboxes-basic.pptx '/slide[2]/shape[2]' --type paragraph \
+cmd_op add textboxes-basic.pptx '/slide[2]/shape[2]' --type paragraph \
   --prop text="Tag the release"
-officectrl add textboxes-basic.pptx '/slide[2]/shape[2]' --type paragraph \
+cmd_op add textboxes-basic.pptx '/slide[2]/shape[2]' --type paragraph \
   --prop text="Push to registry"
-officectrl add textboxes-basic.pptx '/slide[2]/shape[2]' --type paragraph \
+cmd_op add textboxes-basic.pptx '/slide[2]/shape[2]' --type paragraph \
   --prop text="Announce in #releases"
 
-officectrl set textboxes-basic.pptx '/slide[2]/shape[2]' --prop list=numbered
+cmd_op set textboxes-basic.pptx '/slide[2]/shape[2]' --prop list=numbered
 
 # Sub-item: level=1 nests one step deeper
-officectrl add textboxes-basic.pptx '/slide[2]/shape[2]' --type paragraph \
+cmd_op add textboxes-basic.pptx '/slide[2]/shape[2]' --type paragraph \
   --prop text="(verify checksum)" --prop level=1
-officectrl set textboxes-basic.pptx '/slide[2]/shape[2]' --prop list=numbered
+cmd_op set textboxes-basic.pptx '/slide[2]/shape[2]' --prop list=numbered
 ```
 
 **Features:** `--type paragraph` (appends a paragraph to the parent shape), `list` (bullet, numbered — applied via `set` at shape level), `level` (indent depth; 0 = top-level, 1 = one indent, …)
@@ -116,51 +116,51 @@ officectrl set textboxes-basic.pptx '/slide[2]/shape[2]' --prop list=numbered
 Three textboxes demonstrating per-run styling within a single paragraph.
 
 ```bash
-officectrl add textboxes-basic.pptx / --type slide
+cmd_op add textboxes-basic.pptx / --type slide
 
 # Empty textbox — filled run-by-run via --type run
-officectrl add textboxes-basic.pptx '/slide[3]' --type textbox \
+cmd_op add textboxes-basic.pptx '/slide[3]' --type textbox \
   --prop x=0.5in --prop y=1.5in --prop width=12in --prop height=1in \
   --prop text="" --prop size=20
 
 # Append runs with different styles to paragraph [1]
-officectrl add textboxes-basic.pptx '/slide[3]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[1]/p[1]' --type run \
   --prop text="The "
-officectrl add textboxes-basic.pptx '/slide[3]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[1]/p[1]' --type run \
   --prop text="quick " --prop bold=true --prop color=E63946
-officectrl add textboxes-basic.pptx '/slide[3]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[1]/p[1]' --type run \
   --prop text="brown " --prop italic=true --prop color=A0522D
-officectrl add textboxes-basic.pptx '/slide[3]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[1]/p[1]' --type run \
   --prop text="fox jumps over the "
-officectrl add textboxes-basic.pptx '/slide[3]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[1]/p[1]' --type run \
   --prop text="lazy " --prop underline=single --prop color=2A9D8F
-officectrl add textboxes-basic.pptx '/slide[3]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[1]/p[1]' --type run \
   --prop text="dog."
 
 # Superscript / subscript via baseline= (also accepts baseline=super/sub)
-officectrl add textboxes-basic.pptx '/slide[3]' --type textbox \
+cmd_op add textboxes-basic.pptx '/slide[3]' --type textbox \
   --prop x=0.5in --prop y=3in --prop width=12in --prop height=0.8in \
   --prop text="" --prop size=24
 
-officectrl add textboxes-basic.pptx '/slide[3]/shape[2]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[2]/p[1]' --type run \
   --prop text="E = mc"
-officectrl add textboxes-basic.pptx '/slide[3]/shape[2]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[2]/p[1]' --type run \
   --prop text="2" --prop baseline=super
-officectrl add textboxes-basic.pptx '/slide[3]/shape[2]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[2]/p[1]' --type run \
   --prop text="    and H"
-officectrl add textboxes-basic.pptx '/slide[3]/shape[2]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[2]/p[1]' --type run \
   --prop text="2" --prop baseline=sub
-officectrl add textboxes-basic.pptx '/slide[3]/shape[2]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[2]/p[1]' --type run \
   --prop text="O"
 
 # Strikethrough + size override in one paragraph
-officectrl add textboxes-basic.pptx '/slide[3]' --type textbox \
+cmd_op add textboxes-basic.pptx '/slide[3]' --type textbox \
   --prop x=0.5in --prop y=4.2in --prop width=12in --prop height=0.8in \
   --prop text="" --prop size=20
 
-officectrl add textboxes-basic.pptx '/slide[3]/shape[3]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[3]/p[1]' --type run \
   --prop text="OLD PRICE: \$99   " --prop strike=single --prop color=999999
-officectrl add textboxes-basic.pptx '/slide[3]/shape[3]/p[1]' --type run \
+cmd_op add textboxes-basic.pptx '/slide[3]/shape[3]/p[1]' --type run \
   --prop text="NOW \$49!" --prop bold=true --prop color=E63946 --prop size=24
 ```
 
@@ -173,10 +173,10 @@ officectrl add textboxes-basic.pptx '/slide[3]/shape[3]/p[1]' --type run \
 Per-script font selection, vertical text alignment within a tall box, and inner margin padding.
 
 ```bash
-officectrl add textboxes-basic.pptx / --type slide
+cmd_op add textboxes-basic.pptx / --type slide
 
 # Mixed-script textbox: font.latin for Latin text, font.ea for East Asian characters
-officectrl add textboxes-basic.pptx '/slide[4]' --type textbox \
+cmd_op add textboxes-basic.pptx '/slide[4]' --type textbox \
   --prop x=0.5in --prop y=1.5in --prop width=6in --prop height=2in \
   --prop fill=F1FAEE --prop margin=0.2in \
   --prop text="Hello, 世界! こんにちは、世界。" \
@@ -187,7 +187,7 @@ officectrl add textboxes-basic.pptx '/slide[4]' --type textbox \
 # top (default), middle, bottom
 X=7
 for va in top middle bottom; do
-  officectrl add textboxes-basic.pptx '/slide[4]' --type textbox \
+  cmd_op add textboxes-basic.pptx '/slide[4]' --type textbox \
     --prop x="${X}in" --prop y=1.5in --prop width=2in --prop height=3in \
     --prop fill=A8DADC --prop margin=0.15in \
     --prop text="valign=$va" --prop size=16 --prop bold=true \
@@ -195,8 +195,8 @@ for va in top middle bottom; do
   X=$(echo "$X + 2.2" | bc -l)
 done
 
-officectrl close textboxes-basic.pptx
-officectrl validate textboxes-basic.pptx
+cmd_op close textboxes-basic.pptx
+cmd_op validate textboxes-basic.pptx
 ```
 
 **Features:** `font.latin` (Latin script font slot), `font.ea` (East Asian script font slot), `valign` (top, middle, bottom), `margin` (uniform inner padding; also `marginLeft`, `marginRight`, `marginTop`, `marginBottom`), `align=center`
@@ -229,19 +229,19 @@ officectrl validate textboxes-basic.pptx
 
 ```bash
 # List shapes on slide 1
-officectrl query textboxes-basic.pptx '/slide[1]/shape'
+cmd_op query textboxes-basic.pptx '/slide[1]/shape'
 
 # Get alignment on each textbox
-officectrl get textboxes-basic.pptx '/slide[1]/shape[2]'
+cmd_op get textboxes-basic.pptx '/slide[1]/shape[2]'
 
 # Check list type on slide 2 shapes
-officectrl get textboxes-basic.pptx '/slide[2]/shape[1]'
-officectrl get textboxes-basic.pptx '/slide[2]/shape[2]'
+cmd_op get textboxes-basic.pptx '/slide[2]/shape[1]'
+cmd_op get textboxes-basic.pptx '/slide[2]/shape[2]'
 
 # Inspect paragraph [1] runs on slide 3
-officectrl query textboxes-basic.pptx '/slide[3]/shape[1]/p[1]/run'
+cmd_op query textboxes-basic.pptx '/slide[3]/shape[1]/p[1]/run'
 
 # Get valign and font on slide 4
-officectrl get textboxes-basic.pptx '/slide[4]/shape[1]'
-officectrl get textboxes-basic.pptx '/slide[4]/shape[3]'
+cmd_op get textboxes-basic.pptx '/slide[4]/shape[1]'
+cmd_op get textboxes-basic.pptx '/slide[4]/shape[3]'
 ```

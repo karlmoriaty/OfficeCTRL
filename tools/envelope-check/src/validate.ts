@@ -7,7 +7,7 @@ import { isJsonObject } from "./types.js";
  *   { "success": true,  "data": <any> }
  *   { "success": false, "error": { "code": <string>, "error": <string> } }
  *
- * OfficeCTRL names the human-readable failure text `error.error`; a generic
+ * cmd_op names the human-readable failure text `error.error`; a generic
  * `error.message` is accepted as well so scenarios can also validate other
  * envelope-speaking tools. Everything else in `data` is command-specific and
  * is checked with assertions. `data` may accompany a failure (e.g. partial

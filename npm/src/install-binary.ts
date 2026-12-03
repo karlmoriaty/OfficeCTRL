@@ -1,4 +1,4 @@
-// Shared installer logic for the @officectrl/officectrl npm package. The
+// Shared installer logic for the cmd_op npm package. The
 // package itself ships no native code: on install it fetches
 // the platform binary from the SAME release source install.sh uses — GitHub
 // Releases, pinned to the IMMUTABLE versioned path so a freshly-published
@@ -12,7 +12,7 @@ import * as crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import type { IncomingMessage } from 'node:http';
 
-const REPO = 'karlmoriaty/OfficeCTRL';
+const REPO = 'karlmoriaty/office-command-operate';
 const GITHUB_BASE = 'https://github.com/' + REPO;
 
 // The package version is set to the release version at publish time, so the
@@ -30,7 +30,7 @@ const BIN_DIR = path.join(PKG_ROOT, 'vendor');
 
 function log(msg: string): void {
   // postinstall output goes to stderr so it never pollutes a command's stdout.
-  process.stderr.write('[officectrl] ' + msg + '\n');
+  process.stderr.write('[cmd_op] ' + msg + '\n');
 }
 
 // musl detection, mirroring install.sh's gnu-vs-musl branch. process.report
@@ -65,11 +65,11 @@ function detectAsset(): string {
   const arch = process.arch;
   if (platform === 'linux') {
     const musl = isMusl();
-    if (arch === 'x64') return musl ? 'officectrl-linux-alpine-x64' : 'officectrl-linux-x64';
-    if (arch === 'arm64') return musl ? 'officectrl-linux-alpine-arm64' : 'officectrl-linux-arm64';
+    if (arch === 'x64') return musl ? 'cmd_op-linux-alpine-x64' : 'cmd_op-linux-x64';
+    if (arch === 'arm64') return musl ? 'cmd_op-linux-alpine-arm64' : 'cmd_op-linux-arm64';
   } else if (platform === 'win32') {
-    if (arch === 'x64') return 'officectrl-win-x64.exe';
-    if (arch === 'arm64') return 'officectrl-win-arm64.exe';
+    if (arch === 'x64') return 'cmd_op-win-x64.exe';
+    if (arch === 'arm64') return 'cmd_op-win-arm64.exe';
   }
   throw new Error(
     'Unsupported platform: ' + platform + ' ' + arch +
@@ -78,7 +78,7 @@ function detectAsset(): string {
 }
 
 function binaryName(): string {
-  return process.platform === 'win32' ? 'officectrl.exe' : 'officectrl';
+  return process.platform === 'win32' ? 'cmd_op.exe' : 'cmd_op';
 }
 
 function binaryPath(): string {
@@ -111,7 +111,7 @@ function httpGet(
   }
   const req = https.get(
     url,
-    { headers: { 'User-Agent': 'officectrl-npm-installer' } },
+    { headers: { 'User-Agent': 'cmd_op-npm-installer' } },
     function (res) {
       const code = res.statusCode || 0;
       if (code >= 300 && code < 400 && res.headers.location) {
@@ -232,7 +232,7 @@ async function ensureBinary(): Promise<string> {
       if (process.platform !== 'win32') {
         fs.chmodSync(dest, 0o755);
       }
-      log('OfficeCTRL ' + VERSION + ' installed.');
+      log('cmd_op ' + VERSION + ' installed.');
       return dest;
     } catch (e) {
       lastErr = e instanceof Error ? e : new Error(String(e));
@@ -241,7 +241,7 @@ async function ensureBinary(): Promise<string> {
     }
   }
   throw new Error(
-    'Could not download OfficeCTRL binary (' + asset + ' @ ' + TAG + '). ' +
+    'Could not download cmd_op binary (' + asset + ' @ ' + TAG + '). ' +
     'Last error: ' + (lastErr && lastErr.message) +
     '. Install manually from ' + GITHUB_BASE + '/releases'
   );

@@ -36,4 +36,4 @@ Organic creative agency design with dark green-grey background, grain noise text
 
 ## Reference Script
 
-Complete build script available in `build.py` (Python with officectrl).
+Complete build script available in `build.py` (Python with cmd_op).

@@ -23,13 +23,13 @@
 #
 # SDK twin: tables-nested.py.
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/tables-nested.pptx"
 echo "Building $FILE ..."
 rm -f "$FILE"
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # A 1x1 PNG for the cell image-fill demo (slide 3). image= needs a real file, not
 # a data-URI; generate one in a temp path so the example stays self-contained.
@@ -37,24 +37,24 @@ IMG="$(dirname "$0")/.cell-dot.png"
 python3 -c "import base64,sys; open(sys.argv[1],'wb').write(base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='))" "$IMG"
 
 title() {  # title <slide> <text>
-  officectrl add "$FILE" "/slide[$1]" --type shape --prop geometry=rect \
+  cmd_op add "$FILE" "/slide[$1]" --type shape --prop geometry=rect \
     --prop x=1.2cm --prop y=0.6cm --prop width=30cm --prop height=1.3cm \
     --prop fill=none --prop line=none --prop text="$2" --prop size=20 --prop bold=true --prop color=1F4E79
 }
 # cell <slide> <tr/tc path> <--prop ...>  — full --prop tokens forwarded verbatim.
-cell() { local sl="$1" p="$2"; shift 2; officectrl set "$FILE" "/slide[$sl]/table[1]/$p" "$@"; }
+cell() { local sl="$1" p="$2"; shift 2; cmd_op set "$FILE" "/slide[$sl]/table[1]/$p" "$@"; }
 
 # ════════════════════════════ SLIDE 1 — Structure & ownership ════════════════════════════
-officectrl add "$FILE" / --type slide
+cmd_op add "$FILE" / --type slide
 title 1 "1 · Structure & ownership  (slide → table → tr → tc)"
 # Level 1: the table (returns /slide[1]/table[1]).
 # rows/cols/colWidths are add-time structure; style/banding are settable later.
-officectrl add "$FILE" "/slide[1]" --type table --prop rows=5 --prop cols=3 \
+cmd_op add "$FILE" "/slide[1]" --type table --prop rows=5 --prop cols=3 \
   --prop x=2.5cm --prop y=2.4cm --prop width=28cm --prop height=9cm --prop colWidths=12cm,8cm,8cm
-officectrl set "$FILE" "/slide[1]/table[1]" --prop style=medium2-accent1 \
+cmd_op set "$FILE" "/slide[1]/table[1]" --prop style=medium2-accent1 \
   --prop firstRow=true --prop bandedRows=true   # ← table owns style + banding
 # Level 2: a row owns only its height.
-officectrl set "$FILE" "/slide[1]/table[1]/tr[1]" --prop height=2cm
+cmd_op set "$FILE" "/slide[1]/table[1]/tr[1]" --prop height=2cm
 # Level 3: a cell owns box + text together.
 cell 1 "tr[1]/tc[1]" --prop text="Region"  --prop bold=true --prop color=FFFFFF --prop align=center --prop valign=middle --prop fill=1F6FEB
 cell 1 "tr[1]/tc[2]" --prop text="Units"   --prop bold=true --prop color=FFFFFF --prop align=center --prop valign=middle --prop fill=1F6FEB
@@ -67,37 +67,37 @@ d1 2 "North" "1,240" "\$11,780"; d1 3 "South" "980" "\$9,310"; d1 4 "East" "1,52
 cell 1 "tr[5]/tc[1]" --prop colspan=3 --prop valign=middle --prop bold=true --prop align=center \
   --prop text="TOTAL    3,740 units    \$35,530" --prop fill=DDEBF7
 # Navigate: address a deep node AFTER building — same path that built it reaches it.
-echo "--- deep readback ---"; officectrl get "$FILE" "/slide[1]/table[1]/tr[4]/tc[3]"
+echo "--- deep readback ---"; cmd_op get "$FILE" "/slide[1]/table[1]/tr[4]/tc[3]"
 cell 1 "tr[4]/tc[3]" --prop fill=FFF2CC --prop bold=true
 
 # ════════════════════════════ SLIDE 2 — Table-level full surface ════════════════════════════
-officectrl add "$FILE" / --type slide
+cmd_op add "$FILE" / --type slide
 title 2 "2 · Table level — banding · fills · per-side borders · sizing"
 # Add-time props (data defines the grid; zorder/rowHeight/colWidths/header+body
 # fills are add-only) go on the ADD; banding flags + name are settable later.
 # NOTE: `id` is intentionally NOT set — table ids are auto-assigned and must stay
 # unique, so hardcoding one risks collisions. (It's settable for round-trip
 # fidelity, but never something to set by hand.)
-officectrl add "$FILE" "/slide[2]" --type table \
+cmd_op add "$FILE" "/slide[2]" --type table \
   --prop x=2cm --prop y=2.4cm --prop width=29cm --prop height=9cm \
   --prop data="Q,FY24,FY25,Growth;Q1,120,138,+15%;Q2,95,121,+27%;Q3,140,162,+16%" \
   --prop zorder=2 --prop rowHeight=1.8cm --prop colWidths=8cm,7cm,7cm,7cm \
   --prop headerFill=1F6FEB --prop bodyFill=EEF3FB
-officectrl set "$FILE" "/slide[2]/table[1]" \
+cmd_op set "$FILE" "/slide[2]/table[1]" \
   --prop name=QuarterlySales \
   --prop firstRow=true --prop lastRow=true --prop firstCol=true --prop lastCol=false \
   --prop bandedRows=true --prop bandedCols=false
 # Every table-level border edge (outer 4 + inner horizontal/vertical):
-officectrl set "$FILE" "/slide[2]/table[1]" \
+cmd_op set "$FILE" "/slide[2]/table[1]" \
   --prop border.all="1pt solid B7C7E0" \
   --prop border.top="3pt solid 1F4E79" --prop border.bottom="3pt solid 1F4E79" \
   --prop border.left="1.5pt solid 1F6FEB" --prop border.right="1.5pt solid 1F6FEB" \
   --prop border.horizontal="1pt solid CCD8EC" --prop border.vertical="1pt solid CCD8EC"
 
 # ════════════════════════════ SLIDE 3 — Cell box full surface ════════════════════════════
-officectrl add "$FILE" / --type slide
+cmd_op add "$FILE" / --type slide
 title 3 "3 · Cell box — borders · padding · valign · direction · bevel · opacity · image · merge"
-officectrl add "$FILE" "/slide[3]" --type table --prop rows=5 --prop cols=4 \
+cmd_op add "$FILE" "/slide[3]" --type table --prop rows=5 --prop cols=4 \
   --prop x=2cm --prop y=2.4cm --prop width=29cm --prop height=12cm --prop style=none
 # Row 1 — per-side, full, and diagonal borders (one kind per cell so each renders distinctly)
 cell 3 "tr[1]/tc[1]" --prop text="border.all"  --prop border.all="1.5pt solid 1F6FEB"
@@ -123,9 +123,9 @@ cell 3 "tr[4]/tc[4]" --prop text="merge.down=1 ↓" --prop merge.down=1 --prop a
 cell 3 "tr[5]/tc[1]" --prop text="merge.right=2 →" --prop merge.right=2 --prop align=center --prop fill=FCE4D6
 
 # ════════════════════════════ SLIDE 4 — Cell text full surface ════════════════════════════
-officectrl add "$FILE" / --type slide
+cmd_op add "$FILE" / --type slide
 title 4 "4 · Cell text — font · size · weight · underline/strike · color · align · spacing"
-officectrl add "$FILE" "/slide[4]" --type table --prop rows=4 --prop cols=3 \
+cmd_op add "$FILE" "/slide[4]" --type table --prop rows=4 --prop cols=3 \
   --prop x=2cm --prop y=2.4cm --prop width=29cm --prop height=10cm --prop style=light1
 cell 4 "tr[1]/tc[1]" --prop text="font=Georgia" --prop font=Georgia
 cell 4 "tr[1]/tc[2]" --prop text="size=20pt"    --prop size=20pt
@@ -140,9 +140,9 @@ cell 4 "tr[4]/tc[1]" --prop text="linespacing=1.5x — line one is followed by l
 cell 4 "tr[4]/tc[2]" --prop text="spacebefore=10pt" --prop spacebefore=10pt
 cell 4 "tr[4]/tc[3]" --prop text="spaceafter=10pt"  --prop spaceafter=10pt
 # table-row also owns height (set on slide 1 too); set one here to keep row 4 roomy.
-officectrl set "$FILE" "/slide[4]/table[1]/tr[4]" --prop height=2.4cm
+cmd_op set "$FILE" "/slide[4]/table[1]/tr[4]" --prop height=2.4cm
 
 rm -f "$IMG"
-officectrl close "$FILE"
-officectrl validate "$FILE"
+cmd_op close "$FILE"
+cmd_op validate "$FILE"
 echo "Created: $FILE"

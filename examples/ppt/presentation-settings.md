@@ -3,8 +3,8 @@
 Exercises the pptx `presentation` property surface — the deck-level settings with
 no per-slide or per-shape equivalent. Four files work together:
 
-- **presentation-settings.sh** — builds the deck via the `officectrl` CLI (this file walks through it).
-- **presentation-settings.py** — the same build via the **officectrl Python SDK** (one `doc.send()` per command, mirroring the `.sh` line for line).
+- **presentation-settings.sh** — builds the deck via the `cmd_op` CLI (this file walks through it).
+- **presentation-settings.py** — the same build via the **cmd_op Python SDK** (one `doc.send()` per command, mirroring the `.sh` line for line).
 - **presentation-settings.pptx** — the generated deck (either script produces it).
 - **presentation-settings.md** — this file.
 
@@ -17,8 +17,8 @@ the `.py` issues the identical sequence over the SDK pipe.
 or `remove` it, only `set`/`get`:
 
 ```bash
-officectrl set file.pptx / --prop title="Q4 Review" --prop slideSize=widescreen
-officectrl get file.pptx /
+cmd_op set file.pptx / --prop title="Q4 Review" --prop slideSize=widescreen
+cmd_op get file.pptx /
 ```
 
 > A blank pptx has a master + layouts but **no slides**. The script adds one
@@ -31,7 +31,7 @@ officectrl get file.pptx /
 cd examples/ppt
 bash presentation-settings.sh        # via the CLI
 # — or —
-pip install officectrl-sdk            # the SDK (officectrl binary still required)
+pip install cmd-op-sdk            # the SDK (cmd_op binary still required)
 python3 presentation-settings.py     # via the SDK, same result
 # → presentation-settings.pptx
 ```
@@ -41,18 +41,18 @@ python3 presentation-settings.py     # via the SDK, same result
 ### 1. Metadata (core + extended properties)
 
 ```bash
-officectrl set file.pptx / --prop author="Jane Author" --prop title="Q4 Business Review" \
+cmd_op set file.pptx / --prop author="Jane Author" --prop title="Q4 Business Review" \
   --prop subject=Strategy --prop keywords="q4,review,strategy" \
   --prop description="Quarterly business review deck." --prop category=Marketing \
   --prop lastModifiedBy=Editorial --prop revisionNumber=3
-officectrl set file.pptx / --prop extended.company="Acme Corp" \
+cmd_op set file.pptx / --prop extended.company="Acme Corp" \
   --prop extended.manager="Dana Lead" --prop extended.template="Widescreen.potx"
 ```
 
 ### 2. Slide setup
 
 ```bash
-officectrl set file.pptx / --prop slideSize=widescreen \   # 4:3 | widescreen | onscreen16x10 | a4 | letter
+cmd_op set file.pptx / --prop slideSize=widescreen \   # 4:3 | widescreen | onscreen16x10 | a4 | letter
   --prop firstSlideNum=1 --prop rtl=false --prop compatMode=false
 ```
 
@@ -60,13 +60,13 @@ officectrl set file.pptx / --prop slideSize=widescreen \   # 4:3 | widescreen | 
 instead makes the deck a **custom** size (the two are mutually exclusive):
 
 ```bash
-officectrl set file.pptx / --prop slideWidth=25.4cm --prop slideHeight=19.05cm   # custom 4:3
+cmd_op set file.pptx / --prop slideWidth=25.4cm --prop slideHeight=19.05cm   # custom 4:3
 ```
 
 ### 3. Print setup
 
 ```bash
-officectrl set file.pptx / \
+cmd_op set file.pptx / \
   --prop print.what=slides \           # slides | handouts | notes | outline
   --prop print.colorMode=color \       # color | gray | bw
   --prop print.frameSlides=true \
@@ -77,7 +77,7 @@ officectrl set file.pptx / \
 ### 4. Slideshow behaviour
 
 ```bash
-officectrl set file.pptx / \
+cmd_op set file.pptx / \
   --prop show.loop=false --prop show.narration=true \
   --prop show.animation=true --prop show.useTimings=true
 ```
@@ -85,7 +85,7 @@ officectrl set file.pptx / \
 ### 5. Privacy
 
 ```bash
-officectrl set file.pptx / --prop removePersonalInfo=false
+cmd_op set file.pptx / --prop removePersonalInfo=false
 ```
 
 ### 6. Theme — palette accents and major/minor fonts
@@ -95,10 +95,10 @@ A blank pptx ships a theme part, so theme edits resolve. The title shape uses
 deck shows the title bar in the new accent, not the Office default:
 
 ```bash
-officectrl set file.pptx / \
+cmd_op set file.pptx / \
   --prop theme.color.accent1=1F6FEB --prop theme.color.accent2=E3572A \
   --prop theme.color.hlink=0969DA
-officectrl set file.pptx / \
+cmd_op set file.pptx / \
   --prop theme.font.major.latin=Georgia --prop theme.font.minor.latin=Calibri
 ```
 
@@ -113,8 +113,8 @@ officectrl set file.pptx / \
 | Privacy | `removePersonalInfo` |
 | Theme | `theme.color.accent1..6/dk/lt/hlink/folHlink`, `theme.font.major/minor.latin/eastAsia` |
 
-Full list: `officectrl help pptx presentation`. (A separate `/theme` element —
-`officectrl help pptx theme` — exposes the same palette under shorter keys.)
+Full list: `cmd_op help pptx presentation`. (A separate `/theme` element —
+`cmd_op help pptx theme` — exposes the same palette under shorter keys.)
 
 ## Set → Get round-trip
 

@@ -5,10 +5,10 @@ xlsx `validation` (dataValidation) feature surface
 (schemas/help/xlsx/validation.json).
 
 Unlike the other excel/*.py (which shell out per command), this one drives the
-**officectrl Python SDK** (`pip install officectrl-sdk`): one resident is started,
+**cmd_op Python SDK** (`pip install cmd-op-sdk`): one resident is started,
 every write goes over the named pipe, and all the validations for a sheet are
 applied in a single `doc.batch(...)` round-trip. Same `{"command","parent",
-"type","props"}` dict shape you'd put in an `officectrl batch` list.
+"type","props"}` dict shape you'd put in an `cmd_op batch` list.
 
 6 sheets, one validation family each:
   Sheet1     — list: inline CSV list AND range-based list (=$H$2:$H$5), inCellDropdown
@@ -22,7 +22,7 @@ applied in a single `doc.batch(...)` round-trip. Same `{"command","parent",
 Closes with a Get round-trip proving the canonical keys read back.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 data-validation.py
 """
 
@@ -30,13 +30,13 @@ import os
 import sys
 import subprocess
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data-validation.xlsx")
 
@@ -66,7 +66,7 @@ print("\n==========================================")
 print(f"Generating data-validation showcase: {FILE}")
 print("==========================================")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ======================================================================
     # Sheet1: List — inline CSV list AND range-based list (helper column)
@@ -214,7 +214,7 @@ with officectrl.create(FILE, "--force") as doc:
 # validations live in each sheet's <dataValidations> block, so validate from
 # disk to confirm they serialized cleanly.
 print("\n--- Validate (fresh process, from disk) ---")
-r = subprocess.run(["officectrl", "validate", FILE], capture_output=True, text=True)
+r = subprocess.run(["cmd_op", "validate", FILE], capture_output=True, text=True)
 print(" ", (r.stdout or r.stderr).strip().split("\n")[0])
 
 print(f"\nCreated: {FILE}")

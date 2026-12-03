@@ -15,8 +15,8 @@ remove it, only `set`/`get` its properties. They fall into seven groups:
   Fonts        — embedFonts / embedSystemFonts / saveSubsetFonts
   Display      — evenAndOddHeaders, autoHyphenation, defaultTabStop, privacy flags
 
-Like examples/excel/conditional-formatting.py, this drives the officectrl Python
-SDK (`pip install officectrl-sdk`): one resident, writes shipped over the pipe.
+Like examples/excel/conditional-formatting.py, this drives the cmd_op Python
+SDK (`pip install cmd-op-sdk`): one resident, writes shipped over the pipe.
 
 Usage:
   python3 document-formatting.py
@@ -27,11 +27,11 @@ import sys
 import subprocess
 
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "document-formatting.docx")
 
@@ -50,7 +50,7 @@ print("\n==========================================")
 print(f"Generating document-formatting showcase: {FILE}")
 print("==========================================")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ----------------------------------------------------------------------
     # Body — a few paragraphs so the inherited docDefaults / theme are visible.
@@ -183,7 +183,7 @@ with officectrl.create(FILE, "--force") as doc:
             print(f"  {k} = {fmt[k]}")
 
 print("\n--- Validate (fresh process, from disk) ---")
-r = subprocess.run(["officectrl", "validate", FILE], capture_output=True, text=True)
+r = subprocess.run(["cmd_op", "validate", FILE], capture_output=True, text=True)
 print(" ", (r.stdout or r.stderr).strip().split("\n")[0])
 
 print(f"\nCreated: {FILE}")

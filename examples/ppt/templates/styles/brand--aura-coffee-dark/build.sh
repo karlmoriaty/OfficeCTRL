@@ -4,7 +4,7 @@
 
 # 1. Initialize PPT
 rm -f "AURA_COFFEE.pptx"
-officectrl create "AURA_COFFEE.pptx"
+cmd_op create "AURA_COFFEE.pptx"
 
 # 2. Generate JSON using Python
 python3 - << 'PYEOF'
@@ -154,10 +154,10 @@ PYEOF
 
 # 3. Execute batch commands
 echo "Executing batch commands..."
-cat commands.json | officectrl batch "AURA_COFFEE.pptx"
+cat commands.json | cmd_op batch "AURA_COFFEE.pptx"
 
 # 4. Clean up
 rm commands.json
-officectrl close "AURA_COFFEE.pptx"
+cmd_op close "AURA_COFFEE.pptx"
 echo "Build complete."
 

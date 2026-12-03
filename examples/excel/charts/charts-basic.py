@@ -7,28 +7,28 @@ Generates: charts-basic.xlsx
 Each sheet demonstrates one chart family with all its variants and key properties.
 See charts-basic.md for a guide to each sheet.
 
-SDK twin of charts-basic.sh (officectrl CLI). Both produce an equivalent
-charts-basic.xlsx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started, every cell write and
+SDK twin of charts-basic.sh (cmd_op CLI). Both produce an equivalent
+charts-basic.xlsx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started, every cell write and
 every chart is shipped over the named pipe, batched per sheet. Each item is the
 same `{"command","parent","type","props"}` / `{"command":"set","path","props"}`
-dict you'd put in an `officectrl batch` list.
+dict you'd put in an `cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-basic.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-basic.xlsx")
 
@@ -45,7 +45,7 @@ def chart(sheet, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ======================================================================
     # Source data — shared across all charts

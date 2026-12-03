@@ -1,13 +1,13 @@
-# officectrl create
+# cmd_op create
 
-> Generated from `officectrl help create` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help create` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Create a blank Office document
 
 Usage:
-  officectrl create <file> [options]
+  cmd_op create <file> [options]
 
 Arguments:
   <file>  Output file path (.docx, .xlsx, .pptx)

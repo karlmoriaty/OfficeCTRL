@@ -1,7 +1,7 @@
 #!/bin/bash
 # content-controls.sh — exercise the docx `sdt` (structured document tag /
 # content control) property surface (schemas/help/docx/sdt.json) using the
-# officectrl CLI directly.
+# cmd_op CLI directly.
 #
 # An `sdt` is a content control: a bounded region Word treats as a form field.
 # Block-level SDTs (added at /body) wrap paragraphs. Every control shares
@@ -14,42 +14,42 @@
 #   picture   — image placeholder
 #   group     — a locked grouping wrapper
 #   checkbox  — a check-box toggle          (checked=)
-# CLI twin of content-controls.py (officectrl SDK); both produce an equivalent
+# CLI twin of content-controls.py (cmd_op SDK); both produce an equivalent
 # content-controls.docx modelling a small employee-intake form.
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/content-controls.docx"
 echo "Building $FILE ..."
 rm -f "$FILE"
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # --- Title + intro ---
-officectrl add "$FILE" /body --type paragraph --prop text="Employee Intake Form" --prop style=Title
-officectrl add "$FILE" /body --type paragraph --prop text="Complete every field. Grey boxes are content controls — click one and Word treats it as a single fillable region." --prop style=Subtitle
+cmd_op add "$FILE" /body --type paragraph --prop text="Employee Intake Form" --prop style=Title
+cmd_op add "$FILE" /body --type paragraph --prop text="Complete every field. Grey boxes are content controls — click one and Word treats it as a single fillable region." --prop style=Subtitle
 
 # --- 1. plainText — the employee's full name ---
 # Features: type=text, alias (Word label), tag (data-binding key),
 #           text= (initial/placeholder content), lock, placeholderText.
-officectrl add "$FILE" /body --type paragraph --prop text="Full name" --prop style=Heading2
-officectrl add "$FILE" /body --type sdt --prop type=text \
+cmd_op add "$FILE" /body --type paragraph --prop text="Full name" --prop style=Heading2
+cmd_op add "$FILE" /body --type sdt --prop type=text \
   --prop alias="Full Name" --prop tag=fullName \
   --prop text="[Enter full legal name]" \
   --prop lock=unlocked --prop placeholderText=DefaultPlaceholder
 
 # --- 2. dropDown — department (pick-one, typing disabled) ---
 # Features: type=dropdown, items= (comma list), dropDown.lastValue= (current pick).
-officectrl add "$FILE" /body --type paragraph --prop text="Department" --prop style=Heading2
-officectrl add "$FILE" /body --type sdt --prop type=dropdown \
+cmd_op add "$FILE" /body --type paragraph --prop text="Department" --prop style=Heading2
+cmd_op add "$FILE" /body --type sdt --prop type=dropdown \
   --prop alias="Department" --prop tag=department \
   --prop items="Sales,Engineering,Human Resources,Finance,Operations" \
   --prop dropDown.lastValue=Engineering
 
 # --- 3. comboBox — office location (pick-one OR free-type) ---
 # Features: type=combobox, items= with display|value form, comboBox.lastValue=.
-officectrl add "$FILE" /body --type paragraph --prop text="Primary office" --prop style=Heading2
-officectrl add "$FILE" /body --type sdt --prop type=combobox \
+cmd_op add "$FILE" /body --type paragraph --prop text="Primary office" --prop style=Heading2
+cmd_op add "$FILE" /body --type sdt --prop type=combobox \
   --prop alias="Office Location" --prop tag=office \
   --prop items="New York|NYC,London|LON,Singapore|SIN,Remote|REMOTE" \
   --prop comboBox.lastValue=LON
@@ -57,8 +57,8 @@ officectrl add "$FILE" /body --type sdt --prop type=combobox \
 # --- 4. date — start date (calendar picker) ---
 # Features: type=date, format= (display mask), date.fullDate (ISO value),
 #           date.calendar, date.lid (locale), date.storeMappedDataAs.
-officectrl add "$FILE" /body --type paragraph --prop text="Start date" --prop style=Heading2
-officectrl add "$FILE" /body --type sdt --prop type=date \
+cmd_op add "$FILE" /body --type paragraph --prop text="Start date" --prop style=Heading2
+cmd_op add "$FILE" /body --type sdt --prop type=date \
   --prop alias="Start Date" --prop tag=startDate \
   --prop format="yyyy-MM-dd" \
   --prop date.fullDate=2026-02-01T00:00:00Z \
@@ -67,15 +67,15 @@ officectrl add "$FILE" /body --type sdt --prop type=date \
 
 # --- 5. picture — profile photo placeholder ---
 # Features: type=picture. Word shows the image-insert placeholder; alias/tag apply.
-officectrl add "$FILE" /body --type paragraph --prop text="Profile photo" --prop style=Heading2
-officectrl add "$FILE" /body --type sdt --prop type=picture \
+cmd_op add "$FILE" /body --type paragraph --prop text="Profile photo" --prop style=Heading2
+cmd_op add "$FILE" /body --type sdt --prop type=picture \
   --prop alias="Profile Photo" --prop tag=photo
 
 # --- 6. richText — reviewer notes (formatted, multi-run field) ---
 # Features: type=richtext, text=. Rich content controls allow bold/colour/etc.
 #           inside; lock=contentLocked freezes the content (editable=false).
-officectrl add "$FILE" /body --type paragraph --prop text="Reviewer notes" --prop style=Heading2
-officectrl add "$FILE" /body --type sdt --prop type=richtext \
+cmd_op add "$FILE" /body --type paragraph --prop text="Reviewer notes" --prop style=Heading2
+cmd_op add "$FILE" /body --type sdt --prop type=richtext \
   --prop alias="Reviewer Notes" --prop tag=notes \
   --prop text="Manager may add formatted commentary here." \
   --prop lock=contentLocked
@@ -84,8 +84,8 @@ officectrl add "$FILE" /body --type sdt --prop type=richtext \
 # Features: type=group, lock=sdtContentLocked. A group SDT bundles content so
 #           the whole region behaves as one unit; sdtContentLocked blocks both
 #           deletion of the control and edits to its contents.
-officectrl add "$FILE" /body --type paragraph --prop text="Approval" --prop style=Heading2
-officectrl add "$FILE" /body --type sdt --prop type=group \
+cmd_op add "$FILE" /body --type paragraph --prop text="Approval" --prop style=Heading2
+cmd_op add "$FILE" /body --type sdt --prop type=group \
   --prop alias="Approval Block" --prop tag=approval \
   --prop text="Approved by HR — signature on file." \
   --prop lock=sdtContentLocked
@@ -93,16 +93,16 @@ officectrl add "$FILE" /body --type sdt --prop type=group \
 # --- 8. checkbox — the HR approval toggle (real Word check-box control) ---
 # Features: type=checkbox, checked= (true → ☒ / false → ☐). Emits a <w14:checkbox>
 #           content control; Word renders a clickable box that flips 2612/2610.
-officectrl add "$FILE" /body --type paragraph --prop text="HR approved" --prop style=Heading2
-officectrl add "$FILE" /body --type sdt --prop type=checkbox \
+cmd_op add "$FILE" /body --type paragraph --prop text="HR approved" --prop style=Heading2
+cmd_op add "$FILE" /body --type sdt --prop type=checkbox \
   --prop alias="Approved" --prop tag=hrApproved \
   --prop checked=true
 
 # --- Post-add tweak via `set` (alias / tag / lock / text are settable) ---
 # Rename the department control's Word label and lock it against deletion.
 # (Per-type props like dropDown.lastValue are add/get-only, not settable.)
-officectrl set "$FILE" /body/sdt[2] --prop alias="Home Department" --prop lock=sdtLocked
+cmd_op set "$FILE" /body/sdt[2] --prop alias="Home Department" --prop lock=sdtLocked
 
-officectrl close "$FILE"
-officectrl validate "$FILE"
+cmd_op close "$FILE"
+cmd_op validate "$FILE"
 echo "Created: $FILE"

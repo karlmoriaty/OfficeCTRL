@@ -1,9 +1,9 @@
 # rust
 
-Rust tooling for OfficeCTRL. Nothing here ships inside the CLI or the SDKs;
+Rust tooling for cmd_op. Nothing here ships inside the CLI or the SDKs;
 this directory grows one self-contained tool at a time.
 
-## Step 1 — `officectrl-verify`
+## Step 1 — `cmd_op-verify`
 
 A zero-dependency (std only) verifier for release assets:
 
@@ -12,10 +12,10 @@ cargo test --workspace
 cargo build --release --workspace
 
 # check a downloaded release against its SHA256SUMS
-officectrl-verify checksums <dir>
+cmd_op-verify checksums <dir>
 
 # assert that a binary reports the version its tag claims
-officectrl-verify version <exe> --expect 1.2.4
+cmd_op-verify version <exe> --expect 1.2.4
 ```
 
 `rust-verify.yml` builds and tests it on Linux and Windows x64, then runs it
@@ -26,7 +26,7 @@ output, not fixtures.
 Why this is step one: it validates the Rust toolchain, the CI job shape, and
 the release-asset flow at low risk.
 
-## Step 2 — `officectrl-formula`
+## Step 2 — `cmd_op-formula`
 
 A zero-dependency Excel formula engine (lexer, precedence-correct parser, and
 about 140 worksheet functions over values, text, statistics, logic, lookup,
@@ -35,16 +35,16 @@ releases on the shipped CLI:
 
 ```bash
 # evaluate a formula against a scratch cell
-officectrl-formula eval "=ROUND(2.675,2)"
-officectrl-formula eval "=SUM(A1:A3)" --cell A1=1 --cell A2=2 --cell A3=3
+cmd_op-formula eval "=ROUND(2.675,2)"
+cmd_op-formula eval "=SUM(A1:A3)" --cell A1=1 --cell A2=2 --cell A3=3
 
 # drive the real CLI with the corpus and diff every answer
-officectrl-formula conformance path/to/officectrl [--filter SUBSTR] [--verbose] [--keep]
+cmd_op-formula conformance path/to/cmd_op [--filter SUBSTR] [--verbose] [--keep]
 ```
 
 How the harness works: it creates a workbook through the CLI, seeds the fixed
-grid documented in `officectrl-formula/src/corpus.rs`, writes the 240 formulas
-from `officectrl-formula/corpus/core.tsv` into column H with one `batch`
+grid documented in `cmd_op-formula/src/corpus.rs`, writes the 240 formulas
+from `cmd_op-formula/corpus/core.tsv` into column H with one `batch`
 command, reads the computed values back with `get --json`, and re-evaluates
 the same formulas locally against the same grid. The CLI is the oracle; any
 disagreement is a harness failure. Comparisons are numeric-relative (1e-9),
@@ -64,7 +64,7 @@ other formula still breaks the build, and the known list stays visible:
 harness against the **latest published release** on Linux and Windows x64, so
 the Rust code is checked against the product binary users actually download.
 
-## Step 3 — `officectrl-ooxml`
+## Step 3 — `cmd_op-ooxml`
 
 A zero-dependency (std only) reader for Office Open XML packages: it
 implements DEFLATE (RFC 1951), the ZIP container, CRC-32 and a tolerant XML
@@ -73,21 +73,21 @@ file without launching Office or the CLI:
 
 ```bash
 # structure: format, main part, macros, signatures, media, largest parts
-officectrl-ooxml inspect examples/word/tables.docx
-officectrl-ooxml inspect examples/excel/cell-formatting.xlsx --json
+cmd_op-ooxml inspect examples/word/tables.docx
+cmd_op-ooxml inspect examples/excel/cell-formatting.xlsx --json
 
 # readable text: paragraphs (docx), rendered cells (xlsx), slides (pptx)
-officectrl-ooxml text examples/Alien_Guide.pptx
-officectrl-ooxml text examples/excel/cell-formatting.xlsx --json
+cmd_op-ooxml text examples/Alien_Guide.pptx
+cmd_op-ooxml text examples/excel/cell-formatting.xlsx --json
 
 # structural gate: required parts, duplicate names, CRC of every entry,
 # dangling relationship targets, decompression bombs
-officectrl-ooxml verify examples/Alien_Guide.pptx
+cmd_op-ooxml verify examples/Alien_Guide.pptx
 
 # line-level comparison: sections align by name (document name, sheet names,
 # slide numbers), so inserted sheets/slides are reported structurally
-officectrl-ooxml diff old.docx new.docx
-officectrl-ooxml diff a.xlsx b.xlsx --json
+cmd_op-ooxml diff old.docx new.docx
+cmd_op-ooxml diff a.xlsx b.xlsx --json
 ```
 
 `diff` prints removed lines with `-` and added lines with `+`, and exits `1`

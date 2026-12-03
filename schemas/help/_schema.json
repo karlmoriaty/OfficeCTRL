@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "officectrl/help-schema/v1",
-  "title": "OfficeCTRL Help Schema",
-  "description": "Capability schema for one (format, element) pair. Consumed by `officectrl <format> <op> <element> --help --json`, contract tests, and release-time wiki generation. This is the agent-facing source of truth for what officectrl can do; it is updated in the same PR as the implementation.",
+  "$id": "cmd_op/help-schema/v1",
+  "title": "cmd_op Help Schema",
+  "description": "Capability schema for one (format, element) pair. Consumed by `cmd_op <format> <op> <element> --help --json`, contract tests, and release-time wiki generation. This is the agent-facing source of truth for what cmd_op can do; it is updated in the same PR as the implementation.",
   "type": "object",
   "required": ["format", "element", "operations", "properties"],
   "properties": {
@@ -43,7 +43,7 @@
       "additionalProperties": false
     },
     "addParent": {
-      "description": "concrete CLI parent path(s) accepted by Add. Used by help renderer to print accurate `officectrl add <file> <parent> --type <element>` usage. Required when the element's positional/stable paths describe the element's own addressable location (e.g. /comments/comment[N], /footnotes/footnote[N]) rather than its Add-time parent. If omitted, the renderer derives parent by dropping the last segment of paths.positional[0].",
+      "description": "concrete CLI parent path(s) accepted by Add. Used by help renderer to print accurate `cmd_op add <file> <parent> --type <element>` usage. Required when the element's positional/stable paths describe the element's own addressable location (e.g. /comments/comment[N], /footnotes/footnote[N]) rather than its Add-time parent. If omitted, the renderer derives parent by dropping the last segment of paths.positional[0].",
       "oneOf": [
         { "type": "string" },
         { "type": "array", "items": { "type": "string" } }
@@ -86,7 +86,7 @@
         "type": "object",
         "required": ["name", "desc"],
         "properties": {
-          "name": { "type": "string", "description": "part path as accepted by `officectrl raw <file> <part>` (e.g. /workbook, /Sheet1)" },
+          "name": { "type": "string", "description": "part path as accepted by `cmd_op raw <file> <part>` (e.g. /workbook, /Sheet1)" },
           "desc": { "type": "string", "description": "one-line description of what this part contains" }
         },
         "additionalProperties": false

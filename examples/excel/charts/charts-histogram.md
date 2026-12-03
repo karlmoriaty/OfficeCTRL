@@ -1,13 +1,13 @@
 # Histogram Charts — Grand Showcase
 
-The most thorough histogram demo officectrl can produce. Every binning knob,
+The most thorough histogram demo cmd_op can produce. Every binning knob,
 every styling vocabulary, every canonical distribution shape, six design
 themes, four font-family type specimens, and a cohesive production-grade
 ML dashboard.
 
 This demo is three files that work together:
 
-- **charts-histogram.py** — Python script that calls `officectrl` to generate
+- **charts-histogram.py** — Python script that calls `cmd_op` to generate
   the workbook. Each chart command is shown as a copyable shell command in
   the comments.
 - **charts-histogram.xlsx** — The generated workbook: 6 sheets, 29 charts.
@@ -30,7 +30,7 @@ explicit count, bin width, interval-closed side, outlier cut-offs — and
 getting them right takes some care because Excel rejects the file entirely
 if the XML uses the wrong form of `cx:binCount` / `cx:binSize`.
 
-Beyond binning, the cx pipeline in officectrl has full parity with regular
+Beyond binning, the cx pipeline in cmd_op has full parity with regular
 cChart for typography, axis scaling, area fills/borders, drop shadows,
 data labels, and legend styling. This file exercises every binning knob
 AND every styling knob in one place, so you can copy-paste from whichever
@@ -57,7 +57,7 @@ top legend with compound font styling. If this chart renders correctly,
 the entire histogram pipeline is healthy.
 
 ```bash
-officectrl add charts-histogram.xlsx "/0-Hero" --type chart \
+cmd_op add charts-histogram.xlsx "/0-Hero" --type chart \
   --prop chartType=histogram \
   --prop title="The Shape of Data · 200-sample bell curve" \
   --prop title.color=F5F1E0 --prop title.size=22 --prop title.bold=true \
@@ -96,32 +96,32 @@ side, this sheet is the binning Rosetta stone.
 
 ```bash
 # 1. Auto-binning (no binCount, no binSize — Excel picks it)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=histogram --prop series1="Samples:<values>" \
   --prop title="1 · Auto-binning (Excel default)" --prop fill=4472C4
 
 # 2. Explicit binCount=8 (coarse)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=histogram --prop series1="Samples:<values>" \
   --prop binCount=8 --prop title="2 · binCount=8 (coarse)"
 
 # 3. Explicit binCount=32 (fine)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=histogram --prop series1="Samples:<values>" \
   --prop binCount=32 --prop title="3 · binCount=32 (fine)"
 
 # 4. Fixed bin width (binSize=5)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=histogram --prop series1="Samples:<values>" \
   --prop binSize=5 --prop title="4 · binSize=5 (fixed-width bins)"
 
 # 5. Outlier fencing (underflowBin=55, overflowBin=95)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=histogram --prop series1="Samples:<values>" \
   --prop binSize=5 --prop underflowBin=55 --prop overflowBin=95
 
 # 6. Left-closed intervals [a,b) with gapWidth=30 between bars
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=histogram --prop series1="Samples:<values>" \
   --prop binCount=16 --prop intervalClosed=l --prop gapWidth=30
 ```
@@ -258,17 +258,17 @@ binning choices is enough to build a production dashboard. Copy the
 
 ```bash
 # Count all charts across all sheets
-officectrl query charts-histogram.xlsx chart
+cmd_op query charts-histogram.xlsx chart
 
 # Introspect a single chart's bound properties
-officectrl get charts-histogram.xlsx "/0-Hero/chart[1]"
-officectrl get charts-histogram.xlsx "/5-ML Dashboard/chart[1]"
+cmd_op get charts-histogram.xlsx "/0-Hero/chart[1]"
+cmd_op get charts-histogram.xlsx "/5-ML Dashboard/chart[1]"
 
 # Render any sheet to HTML preview
-officectrl view charts-histogram.xlsx html > preview.html
+cmd_op view charts-histogram.xlsx html > preview.html
 ```
 
-> Note: officectrl's HTML preview renders the full parity vocabulary
+> Note: cmd_op's HTML preview renders the full parity vocabulary
 > (plot-area / chart-area fills, gridline + axis line colors, tick
 > label colors, data labels, locked axis scales, gapWidth, etc.),
 > but does not currently reproduce custom axis-label font families —

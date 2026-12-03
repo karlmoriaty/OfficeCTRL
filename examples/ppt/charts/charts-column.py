@@ -4,7 +4,7 @@ Column Charts Showcase — column, stackedColumn, percentStackedColumn, column3d
 
 Generates: charts-column.pptx
 
-Every column-applicable property officectrl exposes is demonstrated at least
+Every column-applicable property cmd_op exposes is demonstrated at least
 once across the slides:
 
   Slide 1  Basic variants     column / stackedColumn / percentStackedColumn / column3d
@@ -19,29 +19,29 @@ once across the slides:
   Slide 7  Backgrounds        chartareafill, plotFill, chartborder, plotborder, roundedcorners
   Slide 8  Presets & per-ser  preset bundles + seriesN.name/values/color + chart-series Set
 
-SDK twin of charts-column.sh (officectrl CLI). Both produce an equivalent
-charts-column.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every slide, shape,
+SDK twin of charts-column.sh (cmd_op CLI). Both produce an equivalent
+charts-column.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every slide, shape,
 chart and post-Add Set is shipped over the named pipe in a single
 `doc.batch(...)` round-trip. Each item is the same
 `{"command","parent","type","props"}` / `{"command","path","props"}` dict you'd
-put in an `officectrl batch` list.
+put in an `cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-column.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-column.pptx")
 
@@ -83,7 +83,7 @@ def chart_set(path, p):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     items = []
 
     # -----------------------------------------------------------------------

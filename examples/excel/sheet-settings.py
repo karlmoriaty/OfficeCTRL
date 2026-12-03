@@ -9,20 +9,20 @@ workbook-level settings in workbook-settings.{sh,py}.
 Four themed sheets: freeze panes, print setup, headers/footers, display +
 protection (plus a sorted sheet and a hidden sheet).
 
-SDK twin of sheet-settings.sh. Drives the officectrl Python SDK
-(`pip install officectrl-sdk`) and maps onto the shell script one-for-one:
+SDK twin of sheet-settings.sh. Drives the cmd_op Python SDK
+(`pip install cmd-op-sdk`) and maps onto the shell script one-for-one:
 
-    officectrl.create(...)          ≈  officectrl create + open  (file + resident)
-    doc.send({...})                ≈  one officectrl set/add    (one call each, no batch)
-    doc.close()                    ≈  officectrl close          (flush to disk)
+    cmd_op.create(...)          ≈  cmd_op create + open  (file + resident)
+    doc.send({...})                ≈  one cmd_op set/add    (one call each, no batch)
+    doc.close()                    ≈  cmd_op close          (flush to disk)
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 sheet-settings.py
 """
 
 import os
-import officectrl  # pip install officectrl-sdk
+import cmd_op  # pip install cmd-op-sdk
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sheet-settings.xlsx")
 
@@ -30,12 +30,12 @@ print("\n==========================================")
 print(f"Generating sheet-settings showcase: {FILE}")
 print("==========================================")
 
-doc = officectrl.create(FILE, "--force")      # create the .xlsx + start its resident
+doc = cmd_op.create(FILE, "--force")      # create the .xlsx + start its resident
 
 COLS = "ABCDEFGH"
 
 
-def cell(path, **props):                      # one cell write = one `officectrl set`
+def cell(path, **props):                      # one cell write = one `cmd_op set`
     doc.send({"command": "set", "path": path, "props": props})
 
 
@@ -43,7 +43,7 @@ def sheet(path, **props):                     # one sheet-container `set`
     doc.send({"command": "set", "path": path, "props": props})
 
 
-def add_sheet(**props):                       # one `officectrl add --type sheet`
+def add_sheet(**props):                       # one `cmd_op add --type sheet`
     doc.send({"command": "add", "parent": "/", "type": "sheet", "props": props})
 
 

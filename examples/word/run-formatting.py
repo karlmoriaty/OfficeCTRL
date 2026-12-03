@@ -12,29 +12,29 @@ Most lines set run formatting on the paragraph's implicit run via
 `add ... type=paragraph`; the super/subscript and a few border/grid lines use
 explicit `type=run` children (targeting `/body/p[last()]`) for mixed runs.
 
-SDK twin of run-formatting.sh (officectrl CLI). Both produce an equivalent
-run-formatting.docx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every paragraph and
+SDK twin of run-formatting.sh (cmd_op CLI). Both produce an equivalent
+run-formatting.docx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every paragraph and
 run is shipped over the named pipe in a single `doc.batch(...)` round-trip.
 Each item is the same `{"command","parent","type","props"}` dict you'd put in
-an `officectrl batch` list. Within the batch, `/body/p[last()]` re-resolves
+an `cmd_op batch` list. Within the batch, `/body/p[last()]` re-resolves
 after each append, so a `type=run` item lands on the paragraph just added.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 run-formatting.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run-formatting.docx")
 
@@ -58,7 +58,7 @@ def run(text, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     items = [
         para("Run / Character Formatting Showcase", align="center", bold="true", size="20"),
 

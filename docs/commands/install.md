@@ -1,12 +1,12 @@
-# officectrl install
+# cmd_op install
 
-> Generated from `officectrl help install` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help install` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Usage:
-  officectrl install           One-step setup: install binary + skills + MCP to all detected agents
-  officectrl install <target>  Install to a specific agent (claude, copilot, cursor, vscode, ...)
+  cmd_op install           One-step setup: install binary + skills + MCP to all detected agents
+  cmd_op install <target>  Install to a specific agent (claude, copilot, cursor, vscode, ...)
 
-Equivalent to: installing the binary, then `officectrl skills install` and `officectrl mcp <target>`.
+Equivalent to: installing the binary, then `cmd_op skills install` and `cmd_op mcp <target>`.
 Targets: claude, copilot, codex, cursor, pi, windsurf, vscode, minimax, opencode, openclaw, nanobot, zeroclaw, hermes, dsh, all
 ```

@@ -1,15 +1,17 @@
 name: Publish SDK (PyPI)
 
-# Publishes officectrl-sdk (sdk/python) to PyPI on its OWN cadence — same model as
+# Publishes cmd-op-sdk (sdk/python) to PyPI on its OWN cadence — same model as
 # publish-sdk.yml for npm. Triggers on a push touching sdk/python/** (or manual
 # dispatch); a guard skips when that version is already on PyPI, so only a
 # version bump in pyproject.toml actually publishes. A CLI release does NOT
 # republish the SDK.
 #
 # Auth: PyPI Trusted Publishing (OIDC), no token / no API key. Configure the
-# trusted publisher for the officectrl-sdk project on pypi.org:
-#   owner: karlmoriaty repo: officectrl   workflow: publish-pypi.yml
-# (officectrl-sdk already exists on PyPI, so the publisher can be added directly.)
+# trusted publisher for the cmd-op-sdk project on pypi.org:
+#   owner: karlmoriaty repo: office-command-operate   workflow: publish-pypi.yml
+# (cmd-op-sdk is a brand-new project; its one-time manual first publish must
+# happen before the trusted publisher can be attached — the guard below skips
+# with a green notice until the project exists.)
 
 on:
   push:
@@ -46,6 +48,12 @@ jobs:
             exit 1
           fi
           echo "Publishing candidate: $NAME==$VERSION"
+          PROJECT_CODE=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/$NAME/json")
+          if [ "$PROJECT_CODE" != "200" ]; then
+            echo "already=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$NAME is not on PyPI yet — first publish must be manual; skipping."
+            exit 0
+          fi
           CODE=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/$NAME/$VERSION/json")
           if [ "$CODE" = "200" ]; then
             echo "already=true" >> "$GITHUB_OUTPUT"

@@ -1,14 +1,14 @@
 {
-  "name": "@officectrl/capability-index",
+  "name": "@cmd_op/capability-index",
   "version": "0.1.0",
   "private": true,
   "description": "Typed catalog generated from schemas/help: every format, element, operation and property documented in one place, with an audit that keeps the published schemas internally consistent.",
   "license": "Apache-2.0",
   "author": "karlmoriaty",
-  "homepage": "https://github.com/karlmoriaty/OfficeCTRL/tree/main/tools/capability-index",
+  "homepage": "https://github.com/karlmoriaty/office-command-operate/tree/main/tools/capability-index",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/karlmoriaty/OfficeCTRL.git",
+    "url": "git+https://github.com/karlmoriaty/office-command-operate.git",
     "directory": "tools/capability-index"
   },
   "type": "module",

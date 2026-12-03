@@ -1,13 +1,13 @@
-# officectrl plugins
+# cmd_op plugins
 
-> Generated from `officectrl help plugins` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help plugins` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Manage and inspect installed plugins
 
 Usage:
-  officectrl plugins [command] [options]
+  cmd_op plugins [command] [options]
 
 Options:
   -?, -h, --help  Show help and usage information

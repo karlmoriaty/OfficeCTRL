@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-radar.py** — Python script that calls `officectrl` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
+- **charts-radar.py** — Python script that calls `cmd_op` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
 - **charts-radar.xlsx** — The generated workbook with 5 sheets (1 default + 4 chart sheets, 16 charts total).
 - **charts-radar.md** — This file. Maps each sheet to the features it demonstrates.
 
@@ -22,7 +22,7 @@ Four radar chart variants covering standard, marker, and filled styles.
 
 ```bash
 # Basic radar (standard) with 3 series
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop radarStyle=standard \
   --prop series1="Alice:85,70,90,60,75" \
@@ -31,20 +31,20 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop colors=4472C4,ED7D31,70AD47
 
 # Radar with markers and data labels
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop radarStyle=marker \
   --prop marker=circle:6:2E75B6 \
   --prop dataLabels=true
 
 # Filled radar with transparency
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop radarStyle=filled \
   --prop transparency=40
 
 # Filled radar with white outline separators
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop radarStyle=filled \
   --prop series.outline=FFFFFF-0.5 \
@@ -59,27 +59,27 @@ Four charts demonstrating title styling, shadows, axis fonts, gridlines, and cha
 
 ```bash
 # Title styling with font, size, color, bold, shadow
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop title.font=Georgia --prop title.size=18 \
   --prop title.color=1F4E79 --prop title.bold=true \
   --prop title.shadow=000000-3-315-2-30
 
 # Series shadow on filled radar
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop radarStyle=filled \
   --prop series.shadow=000000-4-315-2-30 \
   --prop transparency=30
 
 # Axis font and gridlines
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop axisfont=10:333333:Calibri \
   --prop gridlines=D9D9D9:0.5
 
 # Chart area styling with fills, corners, borders
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop plotFill=F5F5F5 --prop chartFill=FAFAFA \
   --prop roundedCorners=true \
@@ -95,7 +95,7 @@ Four charts covering data labels, legend positioning, manual layout, and multi-s
 
 ```bash
 # Data labels with font styling
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop radarStyle=marker \
   --prop dataLabels=true --prop labelPos=outsideEnd \
@@ -103,20 +103,20 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop marker=circle:6:2E75B6
 
 # Legend positioning with overlay
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop legend=right \
   --prop legendfont=10:1F4E79:Calibri \
   --prop legend.overlay=true
 
 # Manual plot area layout (fractional)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop plotArea.x=0.1 --prop plotArea.y=0.15 \
   --prop plotArea.w=0.8 --prop plotArea.h=0.75
 
 # Five series comparison
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop series1="Dev:90,70,80,65,75" \
   --prop series2="QA:60,85,70,80,90" \
@@ -134,21 +134,21 @@ Four charts with advanced effects: title glow, many-spoke layouts, themed stylin
 
 ```bash
 # Title with glow and shadow effects
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop title.glow=4472C4-8 \
   --prop title.shadow=000000-3-315-2-30 \
   --prop marker=diamond:7:2E75B6
 
 # 8-spoke radar with benchmark overlay
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop radarStyle=filled \
   --prop categories=Technical,Communication,Leadership,Creativity,Analytical,Teamwork,Adaptability,Initiative \
   --prop gridlines=D9D9D9:0.25 --prop transparency=35
 
 # Single-series with themed purple styling
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop radarStyle=marker \
   --prop colors=7030A0 --prop marker=square:7:7030A0 \
@@ -156,7 +156,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop chartArea.border=7030A0:0.5 --prop roundedCorners=true
 
 # Before/After comparison with low transparency overlap
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=radar \
   --prop radarStyle=filled \
   --prop transparency=20 \
@@ -169,6 +169,6 @@ officectrl add data.xlsx /Sheet --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-radar.xlsx chart
-officectrl get charts-radar.xlsx "/1-Radar Fundamentals/chart[1]"
+cmd_op query charts-radar.xlsx chart
+cmd_op get charts-radar.xlsx "/1-Radar Fundamentals/chart[1]"
 ```

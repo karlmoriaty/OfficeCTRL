@@ -12,7 +12,7 @@ Render [Mermaid](https://mermaid.js.org/) source into a slide two ways:
 
 This demo ships four files:
 
-- **diagram.sh** — CLI build script (`officectrl add … --type diagram`).
+- **diagram.sh** — CLI build script (`cmd_op add … --type diagram`).
 - **diagram.py** — SDK twin, regenerates the same deck.
 - **diagram.pptx** — the generated deck (native flowchart + sequence, the same
   flowchart as PNG, then an image gallery of every other mermaid type).
@@ -49,7 +49,7 @@ bash diagram.sh          # or: python3 diagram.py
 
 ```bash
 # flowchart — full node-shape vocabulary + edge forms
-officectrl add diagram.pptx '/slide[2]' --type diagram \
+cmd_op add diagram.pptx '/slide[2]' --type diagram \
   --prop render=native \
   --prop mermaid="flowchart TD
   A([Start]) --> B{Decision}
@@ -64,7 +64,7 @@ officectrl add diagram.pptx '/slide[2]' --type diagram \
   --prop x=1in --prop y=1.2in --prop width=11.3in --prop height=5.8in
 
 # sequenceDiagram (text= is an alias of mermaid=)
-officectrl add diagram.pptx '/slide[4]' --type diagram \
+cmd_op add diagram.pptx '/slide[4]' --type diagram \
   --prop render=native \
   --prop text="sequenceDiagram
   participant U as User
@@ -82,7 +82,7 @@ The diagram is fitted into the box (aspect preserved) and **centred**.
 ### Image — same flowchart as a PNG (slide 3)
 
 ```bash
-officectrl add diagram.pptx '/slide[3]' --type diagram \
+cmd_op add diagram.pptx '/slide[3]' --type diagram \
   --prop render=image \
   --prop dsl="flowchart TD; A([Start]) --> B{Decision} --> C[Process]" \
   --prop x=1in --prop y=1.2in --prop width=11.3in --prop height=5.8in
@@ -106,7 +106,7 @@ pie showData title Traffic Sources
     "Social" : 10
 EOF
 
-officectrl add diagram.pptx '/slide[5]' --type diagram \
+cmd_op add diagram.pptx '/slide[5]' --type diagram \
   --prop render=image --prop src=pie.mmd \
   --prop x=1in --prop y=1.2in --prop width=11.3in --prop height=5.8in
 ```
@@ -139,9 +139,9 @@ slide** to the diagram's natural size. It is mutually exclusive with a multi-sli
 showcase, so it lives in a single-diagram file rather than this gallery:
 
 ```bash
-officectrl create poster.pptx
-officectrl add poster.pptx / --type slide
-officectrl add poster.pptx '/slide[1]' --type diagram --prop poster=true \
+cmd_op create poster.pptx
+cmd_op add poster.pptx / --type slide
+cmd_op add poster.pptx '/slide[1]' --type diagram --prop poster=true \
   --prop mermaid="flowchart LR; A --> B --> C"
 # → the slide is grown to the diagram's exact size (x/y/width/height ignored)
 ```
@@ -151,9 +151,9 @@ officectrl add poster.pptx '/slide[1]' --type diagram --prop poster=true \
 `add` returns the object path. For a **native** diagram that is a group:
 
 ```bash
-officectrl get diagram.pptx '/slide[2]/group[1]'                 # read the box back
-officectrl set diagram.pptx '/slide[2]/group[1]' --prop width=6in # resize as a unit (fonts re-bake)
-officectrl remove diagram.pptx '/slide[2]/group[1]'              # delete group + every child
+cmd_op get diagram.pptx '/slide[2]/group[1]'                 # read the box back
+cmd_op set diagram.pptx '/slide[2]/group[1]' --prop width=6in # resize as a unit (fonts re-bake)
+cmd_op remove diagram.pptx '/slide[2]/group[1]'              # delete group + every child
 ```
 
 For an **image** diagram it is a picture (`/slide[N]/picture[K]`) — move / resize
@@ -172,15 +172,15 @@ For an **image** diagram it is a picture (`/slide[N]/picture[K]`) — move / res
 ## Inspect the Generated File
 
 ```bash
-officectrl view diagram.pptx outline                 # native groups on 2/4, pictures on 3 & 5–23
-officectrl get diagram.pptx '/slide[2]/group[1]'      # native flowchart — shapes + connectors
-officectrl get diagram.pptx '/slide[3]/picture[1]'    # image flowchart — PNG (mermaid source in alt-text)
-officectrl query diagram.pptx '/slide[2]/shape'       # each editable node in the native group
+cmd_op view diagram.pptx outline                 # native groups on 2/4, pictures on 3 & 5–23
+cmd_op get diagram.pptx '/slide[2]/group[1]'      # native flowchart — shapes + connectors
+cmd_op get diagram.pptx '/slide[3]/picture[1]'    # image flowchart — PNG (mermaid source in alt-text)
+cmd_op query diagram.pptx '/slide[2]/shape'       # each editable node in the native group
 ```
 
 ## docx parity
 
-The same `--type diagram` element works in Word (`officectrl add report.docx /body
+The same `--type diagram` element works in Word (`cmd_op add report.docx /body
 --type diagram …`), with the same `mermaid` / `text` / `dsl` / `src` / `width` /
 `height` / `render` props. Word has no slide, so there is no `poster` and no
 `x` / `y` — the diagram fits the section text-area width. The parse + layout

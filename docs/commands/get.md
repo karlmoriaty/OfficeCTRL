@@ -1,13 +1,13 @@
-# officectrl get
+# cmd_op get
 
-> Generated from `officectrl help get` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help get` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Get a document node by path
 
 Usage:
-  officectrl get <file> [<path>] [options]
+  cmd_op get <file> [<path>] [options]
 
 Arguments:
   <file>  Office document path (required even with open/close mode)

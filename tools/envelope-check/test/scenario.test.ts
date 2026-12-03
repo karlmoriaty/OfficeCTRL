@@ -63,10 +63,10 @@ test("rejects steps with no steps array", () => {
 test("accepts env and envelope=ignore", () => {
   const scenario = parseScenario({
     name: "version",
-    env: { OFFICECTRL_NO_UPDATE: "1" },
+    env: { CMD_OP_NO_UPDATE: "1" },
     steps: [{ name: "version", args: ["--version"], envelope: "ignore", expectExit: 0 }],
   });
-  assert.deepEqual(scenario.env, { OFFICECTRL_NO_UPDATE: "1" });
+  assert.deepEqual(scenario.env, { CMD_OP_NO_UPDATE: "1" });
   assert.equal(scenario.steps[0]?.envelope, "ignore");
 });
 

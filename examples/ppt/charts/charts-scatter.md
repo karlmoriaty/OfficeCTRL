@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-scatter.py** — Python script that calls `officectrl` commands to generate the deck (9 slides).
+- **charts-scatter.py** — Python script that calls `cmd_op` commands to generate the deck (9 slides).
 - **charts-scatter.pptx** — The generated 9-slide deck.
 - **charts-scatter.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -21,24 +21,24 @@ python3 charts-scatter.py
 Five scatter style modes demonstrated with the same dataset.
 
 ```bash
-officectrl add charts-scatter.pptx /slide[1] --type chart \
+cmd_op add charts-scatter.pptx /slide[1] --type chart \
   --prop chartType=scatter --prop scatterstyle=line --prop title="scatterstyle=line" \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55,52,65" \
   --prop x=0.3in --prop y=1.05in --prop width=6.1in --prop height=3in
 
-officectrl add charts-scatter.pptx /slide[1] --type chart \
+cmd_op add charts-scatter.pptx /slide[1] --type chart \
   --prop chartType=scatter --prop scatterstyle=lineMarker \
   --prop title="scatterstyle=lineMarker" \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55,52,65" \
   --prop x=6.95in --prop y=1.05in --prop width=6.1in --prop height=3in
 
-officectrl add charts-scatter.pptx /slide[1] --type chart \
+cmd_op add charts-scatter.pptx /slide[1] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="scatterstyle=marker" \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55,52,65" \
   --prop x=0.3in --prop y=4.25in --prop width=6.1in --prop height=3in
 
-officectrl add charts-scatter.pptx /slide[1] --type chart \
+cmd_op add charts-scatter.pptx /slide[1] --type chart \
   --prop chartType=scatter --prop scatterstyle=smoothMarker \
   --prop title="scatterstyle=smoothMarker" \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55,52,65" \
@@ -51,23 +51,23 @@ officectrl add charts-scatter.pptx /slide[1] --type chart \
 
 ```bash
 # circle with explicit size and color
-officectrl add charts-scatter.pptx /slide[2] --type chart \
+cmd_op add charts-scatter.pptx /slide[2] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="circle:10:FF0000" --prop marker="circle:10:FF0000" \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55,52,65"
 
-officectrl add charts-scatter.pptx /slide[2] --type chart \
+cmd_op add charts-scatter.pptx /slide[2] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="diamond:12:0070C0" --prop marker="diamond:12:0070C0" \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55,52,65"
 
-officectrl add charts-scatter.pptx /slide[2] --type chart \
+cmd_op add charts-scatter.pptx /slide[2] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="square:8:70AD47" --prop marker="square:8:70AD47" \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55,52,65"
 
 # markercolor — fill color independent of marker= compound form
-officectrl add charts-scatter.pptx /slide[2] --type chart \
+cmd_op add charts-scatter.pptx /slide[2] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="markercolor=E63946" --prop marker="circle:10" \
   --prop markercolor=E63946 \
@@ -79,21 +79,21 @@ officectrl add charts-scatter.pptx /slide[2] --type chart \
 ### Slide 3 — Title and Legend
 
 ```bash
-officectrl add charts-scatter.pptx /slide[3] --type chart \
+cmd_op add charts-scatter.pptx /slide[3] --type chart \
   --prop chartType=scatter --prop scatterstyle=smoothMarker \
   --prop title="Styled title" \
   --prop title.font=Georgia --prop title.size=20 \
   --prop title.color=4472C4 --prop title.bold=true \
   --prop legend=bottom --prop data="A:10,20,18,30;B:5,12,15,22"
 
-officectrl add charts-scatter.pptx /slide[3] --type chart \
+cmd_op add charts-scatter.pptx /slide[3] --type chart \
   --prop chartType=scatter --prop scatterstyle=lineMarker \
   --prop title="legend=top + legendFont" --prop legend=top \
   --prop legendFont="10:333333:Calibri" \
   --prop data="A:10,20,18,30;B:5,12,15,22"
 
 # title.overlay — title drawn over plot area (saves vertical space)
-officectrl add charts-scatter.pptx /slide[3] --type chart \
+cmd_op add charts-scatter.pptx /slide[3] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="title.overlay=true" --prop title.overlay=true \
   --prop legend=none --prop data="A:10,20,18,30;B:5,12,15,22"
@@ -104,23 +104,23 @@ officectrl add charts-scatter.pptx /slide[3] --type chart \
 ### Slide 4 — Data Labels
 
 ```bash
-officectrl add charts-scatter.pptx /slide[4] --type chart \
+cmd_op add charts-scatter.pptx /slide[4] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="value" --prop dataLabels=value \
   --prop labelfont="9:333333:Calibri" --prop legend=none \
   --prop data="A:10,20,18,30,28,40,42,55"
 
-officectrl add charts-scatter.pptx /slide[4] --type chart \
+cmd_op add charts-scatter.pptx /slide[4] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="value,series" --prop dataLabels="value,series" \
   --prop legend=none --prop data="A:10,20,18,30;B:5,12,15,22"
 
-officectrl add charts-scatter.pptx /slide[4] --type chart \
+cmd_op add charts-scatter.pptx /slide[4] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="labelPos=top" --prop dataLabels=value --prop labelPos=top \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55"
 
-officectrl add charts-scatter.pptx /slide[4] --type chart \
+cmd_op add charts-scatter.pptx /slide[4] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="dataLabels=none" --prop dataLabels=none \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55"
@@ -131,7 +131,7 @@ officectrl add charts-scatter.pptx /slide[4] --type chart \
 ### Slide 5 — Axes
 
 ```bash
-officectrl add charts-scatter.pptx /slide[5] --type chart \
+cmd_op add charts-scatter.pptx /slide[5] --type chart \
   --prop chartType=scatter --prop scatterstyle=lineMarker \
   --prop title="min/max + titles" --prop legend=none \
   --prop axismin=0 --prop axismax=80 --prop majorunit=20 \
@@ -139,14 +139,14 @@ officectrl add charts-scatter.pptx /slide[5] --type chart \
   --prop axisfont="10:333333:Calibri" --prop axisline="666666:1" \
   --prop axisnumfmt="#,##0" --prop data="A:10,20,18,30,28,40,42,55"
 
-officectrl add charts-scatter.pptx /slide[5] --type chart \
+cmd_op add charts-scatter.pptx /slide[5] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="gridlines + minorGridlines" --prop legend=none \
   --prop gridlines="E0E0E0:0.3" --prop minorGridlines="F0F0F0:0.25" \
   --prop data="A:10,20,18,30,28,40,42,55"
 
 # Log scale on Y axis
-officectrl add charts-scatter.pptx /slide[5] --type chart \
+cmd_op add charts-scatter.pptx /slide[5] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="logbase=10 (Y)" --prop logbase=10 \
   --prop axismin=1 --prop axismax=100 --prop legend=none \
@@ -158,24 +158,24 @@ officectrl add charts-scatter.pptx /slide[5] --type chart \
 ### Slide 6 — Series Styling
 
 ```bash
-officectrl add charts-scatter.pptx /slide[6] --type chart \
+cmd_op add charts-scatter.pptx /slide[6] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="colors + seriesoutline" --prop legend=bottom \
   --prop colors="4472C4,ED7D31" --prop seriesoutline="000000:0.5" \
   --prop data="A:10,20,18,30;B:5,12,15,22"
 
-officectrl add charts-scatter.pptx /slide[6] --type chart \
+cmd_op add charts-scatter.pptx /slide[6] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="gradient + seriesshadow" --prop legend=none \
   --prop gradient="FF6600-FFCC00" --prop seriesshadow="000000-5-45-3-50" \
   --prop data="A:10,20,18,30,28,40,42,55"
 
-officectrl add charts-scatter.pptx /slide[6] --type chart \
+cmd_op add charts-scatter.pptx /slide[6] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="transparency=30" --prop legend=bottom \
   --prop transparency=30 --prop data="A:10,20,18,30;B:5,12,15,22"
 
-officectrl add charts-scatter.pptx /slide[6] --type chart \
+cmd_op add charts-scatter.pptx /slide[6] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="per-series gradients" --prop legend=bottom \
   --prop gradients="FF0000-0000FF;00FF00-FFFF00" \
@@ -187,22 +187,22 @@ officectrl add charts-scatter.pptx /slide[6] --type chart \
 ### Slide 7 — Overlays (trendlines, error bars)
 
 ```bash
-officectrl add charts-scatter.pptx /slide[7] --type chart \
+cmd_op add charts-scatter.pptx /slide[7] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="trendline=linear" --prop trendline=linear \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55"
 
-officectrl add charts-scatter.pptx /slide[7] --type chart \
+cmd_op add charts-scatter.pptx /slide[7] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="trendline=poly:3" --prop trendline="poly:3" \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55"
 
-officectrl add charts-scatter.pptx /slide[7] --type chart \
+cmd_op add charts-scatter.pptx /slide[7] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="trendline=movingAvg:3" --prop trendline="movingAvg:3" \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55"
 
-officectrl add charts-scatter.pptx /slide[7] --type chart \
+cmd_op add charts-scatter.pptx /slide[7] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="errbars=stdDev:1" --prop errbars="stdDev:1" \
   --prop legend=none --prop data="A:10,20,18,30,28,40,42,55"
@@ -214,23 +214,23 @@ officectrl add charts-scatter.pptx /slide[7] --type chart \
 
 ```bash
 for p in minimal dark corporate; do
-  officectrl add charts-scatter.pptx /slide[8] --type chart \
+  cmd_op add charts-scatter.pptx /slide[8] --type chart \
     --prop chartType=scatter --prop scatterstyle=smoothMarker \
     --prop preset=$p --prop title="preset=$p" --prop legend=bottom \
     --prop data="A:10,20,18,30;B:5,12,15,22"
 done
 
-officectrl add charts-scatter.pptx /slide[8] --type chart \
+cmd_op add charts-scatter.pptx /slide[8] --type chart \
   --prop chartType=scatter --prop scatterstyle=lineMarker \
   --prop title="chart-series Set per series" --prop legend=bottom \
   --prop data="A:10,20,18,30;B:5,12,15,22"
 
 # Per-series Set: lineWidth, lineDash, marker, markerSize, smooth
-officectrl set charts-scatter.pptx "/slide[8]/chart[4]/series[1]" \
+cmd_op set charts-scatter.pptx "/slide[8]/chart[4]/series[1]" \
   --prop name="Alpha" --prop color=C00000 --prop lineWidth=2.5 \
   --prop lineDash=solid --prop marker=circle --prop markerSize=10 \
   --prop smooth=true
-officectrl set charts-scatter.pptx "/slide[8]/chart[4]/series[2]" \
+cmd_op set charts-scatter.pptx "/slide[8]/chart[4]/series[2]" \
   --prop name="Beta" --prop color=2E75B6 --prop lineWidth=1.5 \
   --prop lineDash=dash --prop marker=diamond --prop markerSize=8
 ```
@@ -241,13 +241,13 @@ officectrl set charts-scatter.pptx "/slide[8]/chart[4]/series[2]" \
 
 ```bash
 # series{N}= is an alternative to data= that names each series at Add time
-officectrl add charts-scatter.pptx /slide[9] --type chart \
+cmd_op add charts-scatter.pptx /slide[9] --type chart \
   --prop chartType=scatter --prop scatterstyle=lineMarker \
   --prop title="series1= + series2=" \
   --prop series1="Alpha:10,25,18,40" --prop series2="Beta:5,15,12,30" \
   --prop legend=bottom
 
-officectrl add charts-scatter.pptx /slide[9] --type chart \
+cmd_op add charts-scatter.pptx /slide[9] --type chart \
   --prop chartType=scatter --prop scatterstyle=marker \
   --prop title="series1.* per-series naming + colors=" \
   --prop series1.name="Alpha" --prop series1.values="10,25,18,40" \
@@ -283,8 +283,8 @@ officectrl add charts-scatter.pptx /slide[9] --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-scatter.pptx chart
-officectrl get charts-scatter.pptx "/slide[1]/chart[1]"
-officectrl get charts-scatter.pptx "/slide[8]/chart[4]/series[1]"
-officectrl get charts-scatter.pptx "/slide[5]/chart[1]/axis[@role=value]"
+cmd_op query charts-scatter.pptx chart
+cmd_op get charts-scatter.pptx "/slide[1]/chart[1]"
+cmd_op get charts-scatter.pptx "/slide[8]/chart[4]/series[1]"
+cmd_op get charts-scatter.pptx "/slide[5]/chart[1]/axis[@role=value]"
 ```

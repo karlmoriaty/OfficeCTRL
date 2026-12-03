@@ -1,13 +1,13 @@
 # Excel (.xlsx) reference
 
-Index of every element the schema exposes for `.xlsx` documents. Generated from `officectrl help xlsx` (v1.3.1) - regenerate after CLI changes.
+Index of every element the schema exposes for `.xlsx` documents. Generated from `cmd_op help xlsx` (v1.3.2) - regenerate after CLI changes.
 
 ## Usage
 
-- `officectrl help xlsx` - list all elements (tree below).
-- `officectrl help xlsx <element>` - full property reference for one element (add/set/get/query/remove surfaces).
-- `officectrl help xlsx <element> --json` - the same reference as raw schema JSON.
-- `officectrl help all --jsonl` - one JSON object per (format, element, property).
+- `cmd_op help xlsx` - list all elements (tree below).
+- `cmd_op help xlsx <element>` - full property reference for one element (add/set/get/query/remove surfaces).
+- `cmd_op help xlsx <element> --json` - the same reference as raw schema JSON.
+- `cmd_op help all --jsonl` - one JSON object per (format, element, property).
 
 Element details are intentionally not duplicated here: the binary ships a version-matched schema, so the authoritative reference never drifts.
 
@@ -57,7 +57,7 @@ Elements for xlsx:
   validation
   workbook
 
-Run 'officectrl help xlsx <element>' for detail.
+Run 'cmd_op help xlsx <element>' for detail.
 ```
 
 ## Related

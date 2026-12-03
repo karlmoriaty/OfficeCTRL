@@ -11,18 +11,18 @@
 # formatting inside one paragraph (2) and a nested table (3). See textbox.md.
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 OUT="$(dirname "$0")/textbox.docx"
 
-echo "Using CLI: officectrl"
+echo "Using CLI: cmd_op"
 echo "Output file: $OUT"
 
 # ==================== Create base document ====================
 rm -f "$OUT"
-officectrl create "$OUT"
-officectrl add "$OUT" /body --type paragraph --prop text="Complex Textbox Examples" --prop style=Heading1 --prop align=center
-officectrl add "$OUT" /body --type paragraph --prop text="The following contains multiple complex textbox scenarios for testing textbox behavior under various conditions."
+cmd_op create "$OUT"
+cmd_op add "$OUT" /body --type paragraph --prop text="Complex Textbox Examples" --prop style=Heading1 --prop align=center
+cmd_op add "$OUT" /body --type paragraph --prop text="The following contains multiple complex textbox scenarios for testing textbox behavior under various conditions."
 
 # ==================== Scenario 1: Basic Textbox (with border and background) ====================
 # HIGH-LEVEL API. `add --type textbox` creates the floating shape + its first
@@ -30,22 +30,22 @@ officectrl add "$OUT" /body --type paragraph --prop text="The following contains
 # <textbox-path>/p[N] for run formatting, and more paragraphs are appended with
 # `add <textbox-path> --type paragraph`. Paragraph-level format keys are the bare
 # forms (bold/italic/color/size/align) — they apply to every run in the paragraph.
-officectrl add "$OUT" /body --type paragraph --prop text="Scenario 1: Basic Textbox (with border and background)" --prop style=Heading2
+cmd_op add "$OUT" /body --type paragraph --prop text="Scenario 1: Basic Textbox (with border and background)" --prop style=Heading2
 
-TB=$(officectrl add "$OUT" /body --type textbox \
+TB=$(cmd_op add "$OUT" /body --type textbox \
   --prop text="Basic Textbox" \
   --prop width=15cm --prop height=3.33cm \
   --prop fill=E6F3FF --prop line.color=0070C0 --prop line.width=2pt \
   --prop wrap=topAndBottom --prop textAnchor=top | grep -oE '/body/textbox\[[0-9]+\]')
-officectrl set "$OUT" "$TB/p[1]" --prop align=center --prop bold=true --prop color=0070C0 --prop size=14
-officectrl add "$OUT" "$TB" --type paragraph --prop text="This is a textbox with a blue border and light blue background. It contains a centered title and a normal paragraph."
+cmd_op set "$OUT" "$TB/p[1]" --prop align=center --prop bold=true --prop color=0070C0 --prop size=14
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="This is a textbox with a blue border and light blue background. It contains a centered title and a normal paragraph."
 
 echo "Done: Scenario 1: Basic Textbox"
 
 # ==================== Scenario 2: Multi-paragraph Rich Text Textbox ====================
-officectrl add "$OUT" /body --type paragraph --prop text="Scenario 2: Multi-paragraph Rich Text Textbox" --prop style=Heading2
+cmd_op add "$OUT" /body --type paragraph --prop text="Scenario 2: Multi-paragraph Rich Text Textbox" --prop style=Heading2
 
-officectrl raw-set "$OUT" /document --xpath "//w:body/w:sectPr" --action insertbefore --xml '
+cmd_op raw-set "$OUT" /document --xpath "//w:body/w:sectPr" --action insertbefore --xml '
 <w:p>
   <w:r>
     <w:rPr><w:noProof/></w:rPr>
@@ -93,9 +93,9 @@ officectrl raw-set "$OUT" /document --xpath "//w:body/w:sectPr" --action insertb
 echo "Done: Scenario 2: Rich Text Textbox"
 
 # ==================== Scenario 3: Textbox with Nested Table ====================
-officectrl add "$OUT" /body --type paragraph --prop text="Scenario 3: Textbox with Nested Table" --prop style=Heading2
+cmd_op add "$OUT" /body --type paragraph --prop text="Scenario 3: Textbox with Nested Table" --prop style=Heading2
 
-officectrl raw-set "$OUT" /document --xpath "//w:body/w:sectPr" --action insertbefore --xml '
+cmd_op raw-set "$OUT" /document --xpath "//w:body/w:sectPr" --action insertbefore --xml '
 <w:p>
   <w:r>
     <w:rPr><w:noProof/></w:rPr>
@@ -173,32 +173,32 @@ echo "Done: Scenario 3: Nested Table"
 # HIGH-LEVEL API. rotation= takes degrees (emits a:xfrm rot); fill.gradient= takes
 # a comma-separated stop list (NOT the cChart `C1-C2:angle` form). textAnchor=center
 # centres the text vertically despite the rotation.
-officectrl add "$OUT" /body --type paragraph --prop text="Scenario 4: Rotated Textbox (45 degrees)" --prop style=Heading2
+cmd_op add "$OUT" /body --type paragraph --prop text="Scenario 4: Rotated Textbox (45 degrees)" --prop style=Heading2
 
-TB=$(officectrl add "$OUT" /body --type textbox \
+TB=$(cmd_op add "$OUT" /body --type textbox \
   --prop text="Rotated 45" \
   --prop width=6.67cm --prop height=3.33cm \
   --prop rotation=45 \
   --prop fill.gradient=FF6B6B,FFE66D --prop line.color=C0392B --prop line.width=1.5pt \
   --prop wrap=topAndBottom --prop textAnchor=center \
   --prop hRelative=column --prop anchor.x=4.17cm | grep -oE '/body/textbox\[[0-9]+\]')
-officectrl set "$OUT" "$TB/p[1]" --prop align=center --prop bold=true --prop color=FFFFFF --prop size=14
-officectrl add "$OUT" "$TB" --type paragraph --prop text="Gradient + Rotation"
-officectrl set "$OUT" "$TB/p[2]" --prop align=center --prop color=FFFFFF
+cmd_op set "$OUT" "$TB/p[1]" --prop align=center --prop bold=true --prop color=FFFFFF --prop size=14
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="Gradient + Rotation"
+cmd_op set "$OUT" "$TB/p[2]" --prop align=center --prop color=FFFFFF
 
 echo "Done: Scenario 4: Rotated Textbox"
 
 # ==================== Scenario 5: Vertical Text Textbox ====================
 # HIGH-LEVEL API. textDirection=eaVert (alias: vert) rotates the text flow to
 # East-Asian top-to-bottom. Other values: horz, vert, vert270, wordArtVert.
-officectrl add "$OUT" /body --type paragraph --prop text="Scenario 5: Vertical Text Textbox" --prop style=Heading2
+cmd_op add "$OUT" /body --type paragraph --prop text="Scenario 5: Vertical Text Textbox" --prop style=Heading2
 
-TB=$(officectrl add "$OUT" /body --type textbox \
+TB=$(cmd_op add "$OUT" /body --type textbox \
   --prop text="Vertical text content" \
   --prop width=2.22cm --prop height=6.67cm \
   --prop fill=FFF0F5 --prop line.color=8B0000 --prop line.width=1pt \
   --prop textDirection=eaVert --prop wrap=topAndBottom --prop textAnchor=top | grep -oE '/body/textbox\[[0-9]+\]')
-officectrl set "$OUT" "$TB/p[1]" --prop align=center --prop bold=true --prop color=8B0000 --prop size=18
+cmd_op set "$OUT" "$TB/p[1]" --prop align=center --prop bold=true --prop color=8B0000 --prop size=18
 
 echo "Done: Scenario 5: Vertical Textbox"
 
@@ -207,19 +207,19 @@ echo "Done: Scenario 5: Vertical Textbox"
 # 16667 ≈ 16.7%); shadow=true emits the standard outer drop shadow (its default
 # blur/dist/dir/color/alpha match Word's preset — a compact "blur;dist;dir;color;alpha"
 # form is also accepted for custom shadows).
-officectrl add "$OUT" /body --type paragraph --prop text="Scenario 6: Rounded Rectangle Textbox" --prop style=Heading2
+cmd_op add "$OUT" /body --type paragraph --prop text="Scenario 6: Rounded Rectangle Textbox" --prop style=Heading2
 
-TB=$(officectrl add "$OUT" /body --type textbox \
+TB=$(cmd_op add "$OUT" /body --type textbox \
   --prop text="Rounded Rectangle + Shadow" \
   --prop width=15cm --prop height=4.17cm \
   --prop geometry=roundRect --prop cornerRadius=16667 \
   --prop fill=E8F5E9 --prop line.color=2E7D32 --prop line.width=2.25pt \
   --prop shadow=true --prop wrap=topAndBottom --prop textAnchor=center | grep -oE '/body/textbox\[[0-9]+\]')
-officectrl set "$OUT" "$TB/p[1]" --prop align=center --prop bold=true --prop color=2E7D32 --prop size=15
-officectrl add "$OUT" "$TB" --type paragraph --prop text="This is a rounded rectangle textbox with an outer shadow effect."
-officectrl set "$OUT" "$TB/p[2]" --prop align=center
-officectrl add "$OUT" "$TB" --type paragraph --prop text="Uses geometry=roundRect + cornerRadius for rounded corners"
-officectrl set "$OUT" "$TB/p[3]" --prop align=center --prop italic=true --prop color=666666
+cmd_op set "$OUT" "$TB/p[1]" --prop align=center --prop bold=true --prop color=2E7D32 --prop size=15
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="This is a rounded rectangle textbox with an outer shadow effect."
+cmd_op set "$OUT" "$TB/p[2]" --prop align=center
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="Uses geometry=roundRect + cornerRadius for rounded corners"
+cmd_op set "$OUT" "$TB/p[3]" --prop align=center --prop italic=true --prop color=666666
 
 echo "Done: Scenario 6: Rounded Rectangle"
 
@@ -230,20 +230,20 @@ echo "Done: Scenario 6: Rounded Rectangle"
 # cards sit at a slight vertical stagger rather than a single shared baseline (the
 # raw-XML original packed all three wp:anchor into one paragraph). For pixel-exact
 # co-baseline cards, fall back to raw-set (see the raw scenarios below).
-officectrl add "$OUT" /body --type paragraph --prop text="Scenario 7: Side-by-side Textboxes (Card Layout)" --prop style=Heading2
+cmd_op add "$OUT" /body --type paragraph --prop text="Scenario 7: Side-by-side Textboxes (Card Layout)" --prop style=Heading2
 
 add_card() {   # $1=title $2=big $3=label $4=fill $5=accent $6=offset
   local tb
-  tb=$(officectrl add "$OUT" /body --type textbox \
+  tb=$(cmd_op add "$OUT" /body --type textbox \
     --prop text="$1" \
     --prop geometry=roundRect --prop width=4.72cm --prop height=3.89cm \
     --prop fill="$4" --prop line.color="$5" --prop line.width=1pt \
     --prop wrap=none --prop hRelative=column --prop anchor.x="$6" --prop textAnchor=center | grep -oE '/body/textbox\[[0-9]+\]')
-  officectrl set "$OUT" "$tb/p[1]" --prop align=center --prop bold=true --prop color="$5" --prop size=14
-  officectrl add "$OUT" "$tb" --type paragraph --prop text="$2"
-  officectrl set "$OUT" "$tb/p[2]" --prop align=center --prop size=24
-  officectrl add "$OUT" "$tb" --type paragraph --prop text="$3"
-  officectrl set "$OUT" "$tb/p[3]" --prop align=center --prop color=888888 --prop size=9
+  cmd_op set "$OUT" "$tb/p[1]" --prop align=center --prop bold=true --prop color="$5" --prop size=14
+  cmd_op add "$OUT" "$tb" --type paragraph --prop text="$2"
+  cmd_op set "$OUT" "$tb/p[2]" --prop align=center --prop size=24
+  cmd_op add "$OUT" "$tb" --type paragraph --prop text="$3"
+  cmd_op set "$OUT" "$tb/p[3]" --prop align=center --prop color=888888 --prop size=9
 }
 add_card "Card A" "128"   "Daily Visits" E3F2FD 1565C0 0cm
 add_card "Card B" "56"    "New Orders"   FFF3E0 E65100 5.28cm
@@ -255,15 +255,15 @@ echo "Done: Scenario 7: Side-by-side Cards"
 # HIGH-LEVEL API. fill=none + line.color=none make a fully invisible container —
 # only the text shows. (Both sentinels emit a:noFill; before that fix a literal
 # "none" was rejected by the color parser and this box needed raw-set.)
-officectrl add "$OUT" /body --type paragraph --prop text="Scenario 8: Borderless Transparent Textbox" --prop style=Heading2
+cmd_op add "$OUT" /body --type paragraph --prop text="Scenario 8: Borderless Transparent Textbox" --prop style=Heading2
 
-TB=$(officectrl add "$OUT" /body --type textbox \
+TB=$(cmd_op add "$OUT" /body --type textbox \
   --prop text="Borderless transparent text" \
   --prop width=11.11cm --prop height=2.22cm \
   --prop fill=none --prop line.color=none \
   --prop hRelative=column --prop anchor.x=1.39cm \
   --prop wrap=topAndBottom --prop textAnchor=center | grep -oE '/body/textbox\[[0-9]+\]')
-officectrl set "$OUT" "$TB/p[1]" --prop align=center --prop italic=true --prop size=22 --prop color=AAAAAA
+cmd_op set "$OUT" "$TB/p[1]" --prop align=center --prop italic=true --prop size=22 --prop color=AAAAAA
 
 echo "Done: Scenario 8: Transparent Textbox"
 
@@ -271,19 +271,19 @@ echo "Done: Scenario 8: Transparent Textbox"
 # HIGH-LEVEL API. A short fixed height with more text than fits — autoFit is
 # deliberately omitted so the box does NOT grow (omitting autoFit = fixed height;
 # --prop autoFit=true would emit a:spAutoFit and resize to content instead).
-officectrl add "$OUT" /body --type paragraph --prop text="Scenario 9: Text Overflow Textbox" --prop style=Heading2
+cmd_op add "$OUT" /body --type paragraph --prop text="Scenario 9: Text Overflow Textbox" --prop style=Heading2
 
-TB=$(officectrl add "$OUT" /body --type textbox \
+TB=$(cmd_op add "$OUT" /body --type textbox \
   --prop text="Line 1: This is a fixed-height textbox with too much text to test overflow behavior." \
   --prop width=15cm --prop height=1.67cm \
   --prop fill=FCE4EC --prop line.color=C62828 --prop line.width=1pt \
   --prop wrap=topAndBottom --prop textAnchor=top | grep -oE '/body/textbox\[[0-9]+\]')
-officectrl set "$OUT" "$TB/p[1]" --prop bold=true --prop color=C62828
-officectrl add "$OUT" "$TB" --type paragraph --prop text="Line 2: In real usage, the textbox height is limited but content can be long."
-officectrl add "$OUT" "$TB" --type paragraph --prop text="Line 3: Word usually auto-expands the textbox height, but fixed height may truncate."
-officectrl add "$OUT" "$TB" --type paragraph --prop text="Line 4: This line may be truncated or overflow, depending on bodyPr settings."
-officectrl add "$OUT" "$TB" --type paragraph --prop text="Line 5: Continuing to test more overflow content..."
-officectrl add "$OUT" "$TB" --type paragraph --prop text="Line 6: Final overflow line."
+cmd_op set "$OUT" "$TB/p[1]" --prop bold=true --prop color=C62828
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="Line 2: In real usage, the textbox height is limited but content can be long."
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="Line 3: Word usually auto-expands the textbox height, but fixed height may truncate."
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="Line 4: This line may be truncated or overflow, depending on bodyPr settings."
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="Line 5: Continuing to test more overflow content..."
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="Line 6: Final overflow line."
 
 echo "Done: Scenario 9: Overflow Textbox"
 
@@ -291,39 +291,39 @@ echo "Done: Scenario 9: Overflow Textbox"
 # HIGH-LEVEL API. behindDoc=true pushes the bottom box behind the body text;
 # relativeHeight sets the stacking order (higher = front). The top box uses
 # fill.opacity for its translucent (80%) fill so the bottom box shows through.
-officectrl add "$OUT" /body --type paragraph --prop text="Scenario 10: Textbox Stacking (Z-order)" --prop style=Heading2
+cmd_op add "$OUT" /body --type paragraph --prop text="Scenario 10: Textbox Stacking (Z-order)" --prop style=Heading2
 
 # Bottom layer — behind the document text, lower relativeHeight.
-TB=$(officectrl add "$OUT" /body --type textbox \
+TB=$(cmd_op add "$OUT" /body --type textbox \
   --prop text="Bottom layer (behindDoc)" \
   --prop width=8.33cm --prop height=4.17cm \
   --prop fill=BBDEFB --prop line.color=1565C0 --prop line.width=1.5pt \
   --prop wrap=none --prop hRelative=column --prop anchor.x=0.56cm \
   --prop behindDoc=true --prop relativeHeight=251670528 --prop textAnchor=top | grep -oE '/body/textbox\[[0-9]+\]')
-officectrl set "$OUT" "$TB/p[1]" --prop bold=true --prop color=1565C0 --prop size=14
-officectrl add "$OUT" "$TB" --type paragraph --prop text="This textbox is behind the document content."
-officectrl add "$OUT" "$TB" --type paragraph --prop text="It should be partially obscured by the top layer textbox."
+cmd_op set "$OUT" "$TB/p[1]" --prop bold=true --prop color=1565C0 --prop size=14
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="This textbox is behind the document content."
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="It should be partially obscured by the top layer textbox."
 
 # Top layer — in front (higher relativeHeight), translucent 80% fill so the bottom shows through.
-TB=$(officectrl add "$OUT" /body --type textbox \
+TB=$(cmd_op add "$OUT" /body --type textbox \
   --prop text="Top layer (translucent)" \
   --prop width=8.33cm --prop height=3.33cm \
   --prop fill=FFCDD2 --prop fill.opacity=80 --prop line.color=C62828 --prop line.width=1.5pt \
   --prop wrap=none --prop hRelative=column --prop anchor.x=3.33cm \
   --prop vRelative=paragraph --prop anchor.y=1.11cm \
   --prop relativeHeight=251671552 --prop textAnchor=top | grep -oE '/body/textbox\[[0-9]+\]')
-officectrl set "$OUT" "$TB/p[1]" --prop bold=true --prop color=C62828 --prop size=14
-officectrl add "$OUT" "$TB" --type paragraph --prop text="This textbox is on top, 80% opacity."
-officectrl add "$OUT" "$TB" --type paragraph --prop text="It partially obscures the bottom blue textbox."
+cmd_op set "$OUT" "$TB/p[1]" --prop bold=true --prop color=C62828 --prop size=14
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="This textbox is on top, 80% opacity."
+cmd_op add "$OUT" "$TB" --type paragraph --prop text="It partially obscures the bottom blue textbox."
 
 echo "Done: Scenario 10: Z-order Stacking"
 
 # ==================== Verification ====================
-officectrl close "$OUT"
+cmd_op close "$OUT"
 echo ""
 echo "=========================================="
 echo "Document generated: $OUT"
 echo "=========================================="
-officectrl view "$OUT" outline
+cmd_op view "$OUT" outline
 echo ""
-officectrl validate "$OUT"
+cmd_op validate "$OUT"

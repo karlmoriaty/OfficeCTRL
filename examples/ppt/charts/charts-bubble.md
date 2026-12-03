@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-bubble.py** — Python script that calls `officectrl` commands to generate the deck.
+- **charts-bubble.py** — Python script that calls `cmd_op` commands to generate the deck.
 - **charts-bubble.pptx** — The generated 8-slide deck (4 charts per slide, 32 charts total).
 - **charts-bubble.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -21,7 +21,7 @@ python3 charts-bubble.py
 ```bash
 # bubbleScale controls relative size of all bubbles (% of default)
 for s in 50 100 150 200; do
-  officectrl add charts-bubble.pptx /slide[1] --type chart \
+  cmd_op add charts-bubble.pptx /slide[1] --type chart \
     --prop chartType=bubble --prop title="bubbleScale=$s" \
     --prop bubbleScale=$s --prop legend=none \
     --prop data="A:5,12,8,18,22,9,15,11"
@@ -33,23 +33,23 @@ done
 ### Slide 2 — sizerepresents (area vs width)
 
 ```bash
-officectrl add charts-bubble.pptx /slide[2] --type chart \
+cmd_op add charts-bubble.pptx /slide[2] --type chart \
   --prop chartType=bubble --prop title="sizerepresents=area" \
   --prop sizerepresents=area --prop legend=none \
   --prop data="A:5,12,8,18,22,9,15,11"
 
-officectrl add charts-bubble.pptx /slide[2] --type chart \
+cmd_op add charts-bubble.pptx /slide[2] --type chart \
   --prop chartType=bubble --prop title="sizerepresents=width" \
   --prop sizerepresents=width --prop legend=none \
   --prop data="A:5,12,8,18,22,9,15,11"
 
 # Two series with area
-officectrl add charts-bubble.pptx /slide[2] --type chart \
+cmd_op add charts-bubble.pptx /slide[2] --type chart \
   --prop chartType=bubble --prop title="area + 2 series" \
   --prop sizerepresents=area --prop legend=bottom \
   --prop data="A:5,12,8,18,22,9;B:7,11,15,9,20,14"
 
-officectrl add charts-bubble.pptx /slide[2] --type chart \
+cmd_op add charts-bubble.pptx /slide[2] --type chart \
   --prop chartType=bubble --prop title="width + 2 series" \
   --prop sizerepresents=width --prop legend=bottom \
   --prop data="A:5,12,8,18,22,9;B:7,11,15,9,20,14"
@@ -61,12 +61,12 @@ officectrl add charts-bubble.pptx /slide[2] --type chart \
 
 ```bash
 # With negative values: shownegbubbles controls visibility
-officectrl add charts-bubble.pptx /slide[3] --type chart \
+cmd_op add charts-bubble.pptx /slide[3] --type chart \
   --prop chartType=bubble --prop title="shownegbubbles=false" \
   --prop shownegbubbles=false --prop legend=none \
   --prop data="A:5,-8,12,-15,18,22"
 
-officectrl add charts-bubble.pptx /slide[3] --type chart \
+cmd_op add charts-bubble.pptx /slide[3] --type chart \
   --prop chartType=bubble --prop title="shownegbubbles=true" \
   --prop shownegbubbles=true --prop legend=none \
   --prop data="A:5,-8,12,-15,18,22"
@@ -77,23 +77,23 @@ officectrl add charts-bubble.pptx /slide[3] --type chart \
 ### Slide 4 — Title and Legend
 
 ```bash
-officectrl add charts-bubble.pptx /slide[4] --type chart \
+cmd_op add charts-bubble.pptx /slide[4] --type chart \
   --prop chartType=bubble --prop title="Styled title" \
   --prop title.font=Georgia --prop title.size=20 \
   --prop title.color=4472C4 --prop title.bold=true \
   --prop legend=bottom --prop data="A:5,12,8,18;B:7,11,15,9"
 
-officectrl add charts-bubble.pptx /slide[4] --type chart \
+cmd_op add charts-bubble.pptx /slide[4] --type chart \
   --prop chartType=bubble --prop title="legend=top + legendFont" \
   --prop legend=top --prop legendFont="10:333333:Calibri" \
   --prop data="A:5,12,8,18;B:7,11,15,9"
 
-officectrl add charts-bubble.pptx /slide[4] --type chart \
+cmd_op add charts-bubble.pptx /slide[4] --type chart \
   --prop chartType=bubble --prop title="legend.overlay=true" \
   --prop legend=topRight --prop legend.overlay=true \
   --prop data="A:5,12,8,18;B:7,11,15,9"
 
-officectrl add charts-bubble.pptx /slide[4] --type chart \
+cmd_op add charts-bubble.pptx /slide[4] --type chart \
   --prop chartType=bubble --prop autotitledeleted=true --prop legend=none \
   --prop data="A:5,12,8,18;B:7,11,15,9"
 ```
@@ -103,22 +103,22 @@ officectrl add charts-bubble.pptx /slide[4] --type chart \
 ### Slide 5 — Data Labels
 
 ```bash
-officectrl add charts-bubble.pptx /slide[5] --type chart \
+cmd_op add charts-bubble.pptx /slide[5] --type chart \
   --prop chartType=bubble --prop title="value" --prop dataLabels=value \
   --prop labelfont="9:333333:Calibri" --prop legend=none \
   --prop data="A:5,12,8,18,22,9,15,11"
 
-officectrl add charts-bubble.pptx /slide[5] --type chart \
+cmd_op add charts-bubble.pptx /slide[5] --type chart \
   --prop chartType=bubble --prop title="value,series" \
   --prop dataLabels="value,series" --prop legend=none \
   --prop data="A:5,12,8,18;B:7,11,15,9"
 
-officectrl add charts-bubble.pptx /slide[5] --type chart \
+cmd_op add charts-bubble.pptx /slide[5] --type chart \
   --prop chartType=bubble --prop title="labelPos=top" \
   --prop dataLabels=value --prop labelPos=top --prop legend=none \
   --prop data="A:5,12,8,18,22,9,15,11"
 
-officectrl add charts-bubble.pptx /slide[5] --type chart \
+cmd_op add charts-bubble.pptx /slide[5] --type chart \
   --prop chartType=bubble --prop title="dataLabels=none" \
   --prop dataLabels=none --prop legend=none \
   --prop data="A:5,12,8,18,22,9,15,11"
@@ -129,24 +129,24 @@ officectrl add charts-bubble.pptx /slide[5] --type chart \
 ### Slide 6 — Axes
 
 ```bash
-officectrl add charts-bubble.pptx /slide[6] --type chart \
+cmd_op add charts-bubble.pptx /slide[6] --type chart \
   --prop chartType=bubble --prop title="min/max + titles" \
   --prop axismin=0 --prop axismax=30 --prop majorunit=10 \
   --prop axistitle="Y" --prop cattitle="X" \
   --prop axisfont="10:333333:Calibri" --prop axisline="666666:1" \
   --prop legend=none --prop data="A:5,12,8,18,22,9,15,11"
 
-officectrl add charts-bubble.pptx /slide[6] --type chart \
+cmd_op add charts-bubble.pptx /slide[6] --type chart \
   --prop chartType=bubble --prop title="gridlines + minorGridlines" \
   --prop gridlines="E0E0E0:0.3" --prop minorGridlines="F0F0F0:0.25" \
   --prop legend=none --prop data="A:5,12,8,18,22,9,15,11"
 
-officectrl add charts-bubble.pptx /slide[6] --type chart \
+cmd_op add charts-bubble.pptx /slide[6] --type chart \
   --prop chartType=bubble --prop title="labelrotation=-30" \
   --prop labelrotation=-30 --prop legend=none \
   --prop data="A:5,12,8,18,22,9,15,11"
 
-officectrl add charts-bubble.pptx /slide[6] --type chart \
+cmd_op add charts-bubble.pptx /slide[6] --type chart \
   --prop chartType=bubble --prop title="dispunits=hundreds" \
   --prop dispunits=hundreds --prop legend=none \
   --prop data="A:500,1200,800,1800,2200,900"
@@ -157,22 +157,22 @@ officectrl add charts-bubble.pptx /slide[6] --type chart \
 ### Slide 7 — Series Styling
 
 ```bash
-officectrl add charts-bubble.pptx /slide[7] --type chart \
+cmd_op add charts-bubble.pptx /slide[7] --type chart \
   --prop chartType=bubble --prop title="colors + seriesoutline" \
   --prop colors="4472C4,ED7D31" --prop seriesoutline="000000:0.5" \
   --prop legend=bottom --prop data="A:5,12,8,18;B:7,11,15,9"
 
-officectrl add charts-bubble.pptx /slide[7] --type chart \
+cmd_op add charts-bubble.pptx /slide[7] --type chart \
   --prop chartType=bubble --prop title="gradient + seriesshadow" \
   --prop gradient="FF6600-FFCC00" --prop seriesshadow="000000-5-45-3-50" \
   --prop legend=none --prop data="A:5,12,8,18,22,9,15,11"
 
-officectrl add charts-bubble.pptx /slide[7] --type chart \
+cmd_op add charts-bubble.pptx /slide[7] --type chart \
   --prop chartType=bubble --prop title="transparency=30" \
   --prop transparency=30 --prop legend=bottom \
   --prop data="A:5,12,8,18;B:7,11,15,9"
 
-officectrl add charts-bubble.pptx /slide[7] --type chart \
+cmd_op add charts-bubble.pptx /slide[7] --type chart \
   --prop chartType=bubble --prop title="per-series gradients" \
   --prop gradients="FF0000-0000FF;00FF00-FFFF00" --prop legend=bottom \
   --prop data="A:5,12,8,18;B:7,11,15,9"
@@ -184,18 +184,18 @@ officectrl add charts-bubble.pptx /slide[7] --type chart \
 
 ```bash
 for p in minimal dark corporate; do
-  officectrl add charts-bubble.pptx /slide[8] --type chart \
+  cmd_op add charts-bubble.pptx /slide[8] --type chart \
     --prop chartType=bubble --prop preset=$p --prop title="preset=$p" \
     --prop legend=bottom --prop data="A:5,12,8,18;B:7,11,15,9"
 done
 
-officectrl add charts-bubble.pptx /slide[8] --type chart \
+cmd_op add charts-bubble.pptx /slide[8] --type chart \
   --prop chartType=bubble --prop title="chart-series Set name+color" \
   --prop legend=bottom --prop data="A:5,12,8,18;B:7,11,15,9"
 
-officectrl set charts-bubble.pptx "/slide[8]/chart[4]/series[1]" \
+cmd_op set charts-bubble.pptx "/slide[8]/chart[4]/series[1]" \
   --prop name="Renamed A" --prop color=C00000
-officectrl set charts-bubble.pptx "/slide[8]/chart[4]/series[2]" \
+cmd_op set charts-bubble.pptx "/slide[8]/chart[4]/series[2]" \
   --prop name="Renamed B" --prop color=2E75B6
 ```
 
@@ -224,8 +224,8 @@ officectrl set charts-bubble.pptx "/slide[8]/chart[4]/series[2]" \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-bubble.pptx chart
-officectrl get charts-bubble.pptx "/slide[1]/chart[1]"
-officectrl get charts-bubble.pptx "/slide[3]/chart[1]"
-officectrl get charts-bubble.pptx "/slide[8]/chart[4]/series[1]"
+cmd_op query charts-bubble.pptx chart
+cmd_op get charts-bubble.pptx "/slide[1]/chart[1]"
+cmd_op get charts-bubble.pptx "/slide[3]/chart[1]"
+cmd_op get charts-bubble.pptx "/slide[8]/chart[4]/series[1]"
 ```

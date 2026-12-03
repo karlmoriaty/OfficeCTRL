@@ -1,33 +1,33 @@
 #!/bin/bash
 # data-validation.sh — exercise the full xlsx `validation` (dataValidation)
-# feature surface (schemas/help/xlsx/validation.json) using the officectrl CLI.
+# feature surface (schemas/help/xlsx/validation.json) using the cmd_op CLI.
 #
 # 6 sheets, one validation family each: list (inline + range), number
 # (whole/decimal), date & time, text length, custom formula, and the
 # input-prompt / error-message / errorStyle surface. CLI twin of
-# data-validation.py (officectrl SDK); both produce an equivalent
+# data-validation.py (cmd_op SDK); both produce an equivalent
 # data-validation.xlsx.
 #
 # Each rule is one `add --type validation` against the sheet, with type=
 # selecting the rule kind and ref= (alias sqref) the target range. The rule
 # lands at /SheetName/dataValidation[N].
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/data-validation.xlsx"
 echo "Building $FILE ..."
 rm -f "$FILE"
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # helper: write a bold-blue header in <cell> then a column of values below it
-hdr() { officectrl set "$FILE" "/$1/$2" --prop value="$3" --prop font.bold=true --prop fill=1F4E79 --prop font.color=FFFFFF; }
+hdr() { cmd_op set "$FILE" "/$1/$2" --prop value="$3" --prop font.bold=true --prop fill=1F4E79 --prop font.color=FFFFFF; }
 col() {  # col <sheet> <col-letter> <start-row> <v1> <v2> ...
   local sheet="$1" c="$2" r="$3"; shift 3
-  for v in "$@"; do officectrl set "$FILE" "/$sheet/$c$r" --prop value="$v"; r=$((r+1)); done
+  for v in "$@"; do cmd_op set "$FILE" "/$sheet/$c$r" --prop value="$v"; r=$((r+1)); done
 }
-dv() { officectrl add "$FILE" "/$1" --type validation "${@:2}"; }   # dv <sheet> --prop ...
-sheet() { officectrl add "$FILE" / --type sheet --prop name="$1"; }
+dv() { cmd_op add "$FILE" "/$1" --type validation "${@:2}"; }   # dv <sheet> --prop ...
+sheet() { cmd_op add "$FILE" / --type sheet --prop name="$1"; }
 
 # ==========================================================================
 # Sheet1: List — inline CSV list AND range-based list (helper column)
@@ -160,6 +160,6 @@ dv Messages --prop type=whole --prop ref=D2:D50 --prop operator=greaterThan --pr
   --prop allowBlank=false --prop showInput=false --prop showError=true \
   --prop errorTitle="Required" --prop error="This field is required and must be > 0"
 
-officectrl close "$FILE"
-officectrl validate "$FILE"
+cmd_op close "$FILE"
+cmd_op validate "$FILE"
 echo "Created: $FILE"

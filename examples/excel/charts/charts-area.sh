@@ -1,101 +1,101 @@
 #!/bin/bash
 # Area Charts Showcase — area, areaStacked, areaPercentStacked, and area3d.
-# CLI twin of charts-area.py (officectrl Python SDK). Both produce an
+# CLI twin of charts-area.py (cmd_op Python SDK). Both produce an
 # equivalent charts-area.xlsx.
 #
-# 5 sheets, 20 charts total. Every area chart feature officectrl supports is
+# 5 sheets, 20 charts total. Every area chart feature cmd_op supports is
 # demonstrated at least once: area fills, gradients, transparency, stacking,
 # axis scaling, gridlines, data labels, legend positioning, reference lines,
 # secondary axis, shadows, manual layout, and 3D rotation.
 #
 # Usage: ./charts-area.sh
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/charts-area.xlsx"
 rm -f "$FILE"
 
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # ==========================================================================
 # Source data — shared across all charts
 # ==========================================================================
-officectrl set "$FILE" /Sheet1/A1 --prop text=Month    --prop bold=true
-officectrl set "$FILE" /Sheet1/B1 --prop text=Organic  --prop bold=true
-officectrl set "$FILE" /Sheet1/C1 --prop text=Paid     --prop bold=true
-officectrl set "$FILE" /Sheet1/D1 --prop text=Social   --prop bold=true
-officectrl set "$FILE" /Sheet1/E1 --prop text=Referral --prop bold=true
+cmd_op set "$FILE" /Sheet1/A1 --prop text=Month    --prop bold=true
+cmd_op set "$FILE" /Sheet1/B1 --prop text=Organic  --prop bold=true
+cmd_op set "$FILE" /Sheet1/C1 --prop text=Paid     --prop bold=true
+cmd_op set "$FILE" /Sheet1/D1 --prop text=Social   --prop bold=true
+cmd_op set "$FILE" /Sheet1/E1 --prop text=Referral --prop bold=true
 
-officectrl set "$FILE" /Sheet1/A2  --prop text=Jan
-officectrl set "$FILE" /Sheet1/B2  --prop text=4200
-officectrl set "$FILE" /Sheet1/C2  --prop text=3100
-officectrl set "$FILE" /Sheet1/D2  --prop text=1800
-officectrl set "$FILE" /Sheet1/E2  --prop text=1200
-officectrl set "$FILE" /Sheet1/A3  --prop text=Feb
-officectrl set "$FILE" /Sheet1/B3  --prop text=4800
-officectrl set "$FILE" /Sheet1/C3  --prop text=3500
-officectrl set "$FILE" /Sheet1/D3  --prop text=2100
-officectrl set "$FILE" /Sheet1/E3  --prop text=1400
-officectrl set "$FILE" /Sheet1/A4  --prop text=Mar
-officectrl set "$FILE" /Sheet1/B4  --prop text=5100
-officectrl set "$FILE" /Sheet1/C4  --prop text=3800
-officectrl set "$FILE" /Sheet1/D4  --prop text=2400
-officectrl set "$FILE" /Sheet1/E4  --prop text=1500
-officectrl set "$FILE" /Sheet1/A5  --prop text=Apr
-officectrl set "$FILE" /Sheet1/B5  --prop text=5600
-officectrl set "$FILE" /Sheet1/C5  --prop text=4200
-officectrl set "$FILE" /Sheet1/D5  --prop text=2800
-officectrl set "$FILE" /Sheet1/E5  --prop text=1700
-officectrl set "$FILE" /Sheet1/A6  --prop text=May
-officectrl set "$FILE" /Sheet1/B6  --prop text=6200
-officectrl set "$FILE" /Sheet1/C6  --prop text=4800
-officectrl set "$FILE" /Sheet1/D6  --prop text=3200
-officectrl set "$FILE" /Sheet1/E6  --prop text=1900
-officectrl set "$FILE" /Sheet1/A7  --prop text=Jun
-officectrl set "$FILE" /Sheet1/B7  --prop text=6800
-officectrl set "$FILE" /Sheet1/C7  --prop text=5200
-officectrl set "$FILE" /Sheet1/D7  --prop text=3600
-officectrl set "$FILE" /Sheet1/E7  --prop text=2100
-officectrl set "$FILE" /Sheet1/A8  --prop text=Jul
-officectrl set "$FILE" /Sheet1/B8  --prop text=7500
-officectrl set "$FILE" /Sheet1/C8  --prop text=5800
-officectrl set "$FILE" /Sheet1/D8  --prop text=4000
-officectrl set "$FILE" /Sheet1/E8  --prop text=2300
-officectrl set "$FILE" /Sheet1/A9  --prop text=Aug
-officectrl set "$FILE" /Sheet1/B9  --prop text=8100
-officectrl set "$FILE" /Sheet1/C9  --prop text=6300
-officectrl set "$FILE" /Sheet1/D9  --prop text=4300
-officectrl set "$FILE" /Sheet1/E9  --prop text=2500
-officectrl set "$FILE" /Sheet1/A10 --prop text=Sep
-officectrl set "$FILE" /Sheet1/B10 --prop text=7600
-officectrl set "$FILE" /Sheet1/C10 --prop text=5900
-officectrl set "$FILE" /Sheet1/D10 --prop text=3900
-officectrl set "$FILE" /Sheet1/E10 --prop text=2300
-officectrl set "$FILE" /Sheet1/A11 --prop text=Oct
-officectrl set "$FILE" /Sheet1/B11 --prop text=7200
-officectrl set "$FILE" /Sheet1/C11 --prop text=5500
-officectrl set "$FILE" /Sheet1/D11 --prop text=3500
-officectrl set "$FILE" /Sheet1/E11 --prop text=2100
-officectrl set "$FILE" /Sheet1/A12 --prop text=Nov
-officectrl set "$FILE" /Sheet1/B12 --prop text=6900
-officectrl set "$FILE" /Sheet1/C12 --prop text=5100
-officectrl set "$FILE" /Sheet1/D12 --prop text=3200
-officectrl set "$FILE" /Sheet1/E12 --prop text=1900
-officectrl set "$FILE" /Sheet1/A13 --prop text=Dec
-officectrl set "$FILE" /Sheet1/B13 --prop text=7800
-officectrl set "$FILE" /Sheet1/C13 --prop text=5700
-officectrl set "$FILE" /Sheet1/D13 --prop text=3800
-officectrl set "$FILE" /Sheet1/E13 --prop text=2200
+cmd_op set "$FILE" /Sheet1/A2  --prop text=Jan
+cmd_op set "$FILE" /Sheet1/B2  --prop text=4200
+cmd_op set "$FILE" /Sheet1/C2  --prop text=3100
+cmd_op set "$FILE" /Sheet1/D2  --prop text=1800
+cmd_op set "$FILE" /Sheet1/E2  --prop text=1200
+cmd_op set "$FILE" /Sheet1/A3  --prop text=Feb
+cmd_op set "$FILE" /Sheet1/B3  --prop text=4800
+cmd_op set "$FILE" /Sheet1/C3  --prop text=3500
+cmd_op set "$FILE" /Sheet1/D3  --prop text=2100
+cmd_op set "$FILE" /Sheet1/E3  --prop text=1400
+cmd_op set "$FILE" /Sheet1/A4  --prop text=Mar
+cmd_op set "$FILE" /Sheet1/B4  --prop text=5100
+cmd_op set "$FILE" /Sheet1/C4  --prop text=3800
+cmd_op set "$FILE" /Sheet1/D4  --prop text=2400
+cmd_op set "$FILE" /Sheet1/E4  --prop text=1500
+cmd_op set "$FILE" /Sheet1/A5  --prop text=Apr
+cmd_op set "$FILE" /Sheet1/B5  --prop text=5600
+cmd_op set "$FILE" /Sheet1/C5  --prop text=4200
+cmd_op set "$FILE" /Sheet1/D5  --prop text=2800
+cmd_op set "$FILE" /Sheet1/E5  --prop text=1700
+cmd_op set "$FILE" /Sheet1/A6  --prop text=May
+cmd_op set "$FILE" /Sheet1/B6  --prop text=6200
+cmd_op set "$FILE" /Sheet1/C6  --prop text=4800
+cmd_op set "$FILE" /Sheet1/D6  --prop text=3200
+cmd_op set "$FILE" /Sheet1/E6  --prop text=1900
+cmd_op set "$FILE" /Sheet1/A7  --prop text=Jun
+cmd_op set "$FILE" /Sheet1/B7  --prop text=6800
+cmd_op set "$FILE" /Sheet1/C7  --prop text=5200
+cmd_op set "$FILE" /Sheet1/D7  --prop text=3600
+cmd_op set "$FILE" /Sheet1/E7  --prop text=2100
+cmd_op set "$FILE" /Sheet1/A8  --prop text=Jul
+cmd_op set "$FILE" /Sheet1/B8  --prop text=7500
+cmd_op set "$FILE" /Sheet1/C8  --prop text=5800
+cmd_op set "$FILE" /Sheet1/D8  --prop text=4000
+cmd_op set "$FILE" /Sheet1/E8  --prop text=2300
+cmd_op set "$FILE" /Sheet1/A9  --prop text=Aug
+cmd_op set "$FILE" /Sheet1/B9  --prop text=8100
+cmd_op set "$FILE" /Sheet1/C9  --prop text=6300
+cmd_op set "$FILE" /Sheet1/D9  --prop text=4300
+cmd_op set "$FILE" /Sheet1/E9  --prop text=2500
+cmd_op set "$FILE" /Sheet1/A10 --prop text=Sep
+cmd_op set "$FILE" /Sheet1/B10 --prop text=7600
+cmd_op set "$FILE" /Sheet1/C10 --prop text=5900
+cmd_op set "$FILE" /Sheet1/D10 --prop text=3900
+cmd_op set "$FILE" /Sheet1/E10 --prop text=2300
+cmd_op set "$FILE" /Sheet1/A11 --prop text=Oct
+cmd_op set "$FILE" /Sheet1/B11 --prop text=7200
+cmd_op set "$FILE" /Sheet1/C11 --prop text=5500
+cmd_op set "$FILE" /Sheet1/D11 --prop text=3500
+cmd_op set "$FILE" /Sheet1/E11 --prop text=2100
+cmd_op set "$FILE" /Sheet1/A12 --prop text=Nov
+cmd_op set "$FILE" /Sheet1/B12 --prop text=6900
+cmd_op set "$FILE" /Sheet1/C12 --prop text=5100
+cmd_op set "$FILE" /Sheet1/D12 --prop text=3200
+cmd_op set "$FILE" /Sheet1/E12 --prop text=1900
+cmd_op set "$FILE" /Sheet1/A13 --prop text=Dec
+cmd_op set "$FILE" /Sheet1/B13 --prop text=7800
+cmd_op set "$FILE" /Sheet1/C13 --prop text=5700
+cmd_op set "$FILE" /Sheet1/D13 --prop text=3800
+cmd_op set "$FILE" /Sheet1/E13 --prop text=2200
 
 # ==========================================================================
 # Sheet: 1-Area Fundamentals
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="1-Area Fundamentals"
+cmd_op add "$FILE" / --type sheet --prop name="1-Area Fundamentals"
 
 # Chart 1: Basic area chart with dataRange, axis titles, and custom colors
 # Features: chartType=area, dataRange, colors, catTitle, axisTitle, gridlines
-officectrl add "$FILE" "/1-Area Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Area Fundamentals" --type chart \
   --prop chartType=area \
   --prop title="Website Traffic Overview" \
   --prop dataRange=Sheet1!A1:E13 \
@@ -106,7 +106,7 @@ officectrl add "$FILE" "/1-Area Fundamentals" --type chart \
 
 # Chart 2: Inline series with transparency
 # Features: inline series, transparency (0-100), legend=bottom
-officectrl add "$FILE" "/1-Area Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Area Fundamentals" --type chart \
   --prop chartType=area \
   --prop title="Quarterly Revenue Streams" \
   --prop series1="Subscriptions:120,180,210,250" \
@@ -120,7 +120,7 @@ officectrl add "$FILE" "/1-Area Fundamentals" --type chart \
 
 # Chart 3: Area with areafill gradient
 # Features: areafill (gradient from-to:angle), legend=none, single series
-officectrl add "$FILE" "/1-Area Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Area Fundamentals" --type chart \
   --prop chartType=area \
   --prop title="Monthly Active Users" \
   --prop series1="Users:3200,3800,4500,5100,5800,6400" \
@@ -132,7 +132,7 @@ officectrl add "$FILE" "/1-Area Fundamentals" --type chart \
 # Chart 4: Per-series gradient fills
 # Features: gradients (per-series gradient fills from-to:angle;...),
 #   legendfont (size:color:font)
-officectrl add "$FILE" "/1-Area Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Area Fundamentals" --type chart \
   --prop chartType=area \
   --prop title="Revenue by Channel" \
   --prop series1="Direct:45,52,61,70" \
@@ -145,11 +145,11 @@ officectrl add "$FILE" "/1-Area Fundamentals" --type chart \
 # ==========================================================================
 # Sheet: 2-Area Variants
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="2-Area Variants"
+cmd_op add "$FILE" / --type sheet --prop name="2-Area Variants"
 
 # Chart 1: Stacked area with plotFill and rounded corners
 # Features: chartType=areaStacked, plotFill (solid), roundedCorners
-officectrl add "$FILE" "/2-Area Variants" --type chart \
+cmd_op add "$FILE" "/2-Area Variants" --type chart \
   --prop chartType=areaStacked \
   --prop title="Cumulative Traffic Sources" \
   --prop dataRange=Sheet1!A1:E13 \
@@ -161,7 +161,7 @@ officectrl add "$FILE" "/2-Area Variants" --type chart \
 
 # Chart 2: 100% stacked area with axis number format and axis line
 # Features: chartType=areaPercentStacked, axisNumFmt, axisLine
-officectrl add "$FILE" "/2-Area Variants" --type chart \
+cmd_op add "$FILE" "/2-Area Variants" --type chart \
   --prop chartType=areaPercentStacked \
   --prop title="Traffic Share by Channel" \
   --prop dataRange=Sheet1!A1:E13 \
@@ -173,7 +173,7 @@ officectrl add "$FILE" "/2-Area Variants" --type chart \
 
 # Chart 3: 3D area with perspective rotation
 # Features: chartType=area3d, view3d (rotX,rotY,perspective)
-officectrl add "$FILE" "/2-Area Variants" --type chart \
+cmd_op add "$FILE" "/2-Area Variants" --type chart \
   --prop chartType=area3d \
   --prop title="3D Regional Sales" \
   --prop series1="East:120,135,148,162,155,178" \
@@ -187,7 +187,7 @@ officectrl add "$FILE" "/2-Area Variants" --type chart \
 
 # Chart 4: 3D stacked area
 # Features: area3d stacked appearance, multiple series, gridlines
-officectrl add "$FILE" "/2-Area Variants" --type chart \
+cmd_op add "$FILE" "/2-Area Variants" --type chart \
   --prop chartType=area3d \
   --prop title="3D Stacked Inventory" \
   --prop series1="Warehouse A:500,480,520,550,530,560" \
@@ -202,11 +202,11 @@ officectrl add "$FILE" "/2-Area Variants" --type chart \
 # ==========================================================================
 # Sheet: 3-Area Styling
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="3-Area Styling"
+cmd_op add "$FILE" / --type sheet --prop name="3-Area Styling"
 
 # Chart 1: Title styling (font, size, color, bold, shadow)
 # Features: title.font, title.size, title.color, title.bold, title.shadow
-officectrl add "$FILE" "/3-Area Styling" --type chart \
+cmd_op add "$FILE" "/3-Area Styling" --type chart \
   --prop chartType=area \
   --prop title="Styled Title Demo" \
   --prop series1="Revenue:80,120,160,200,240,280" \
@@ -221,7 +221,7 @@ officectrl add "$FILE" "/3-Area Styling" --type chart \
 # Chart 2: Series shadow, outline, and smooth curve
 # Features: smooth, series.shadow (color-blur-angle-dist-opacity),
 #   series.outline (color-width)
-officectrl add "$FILE" "/3-Area Styling" --type chart \
+cmd_op add "$FILE" "/3-Area Styling" --type chart \
   --prop chartType=area \
   --prop title="Smooth Area with Effects" \
   --prop series1="Signups:150,180,220,260,310,350" \
@@ -237,7 +237,7 @@ officectrl add "$FILE" "/3-Area Styling" --type chart \
 # Chart 3: Axis font styling, gridlines, and minor gridlines
 # Features: axisfont (size:color:font), gridlines (color:width:dash),
 #   minorGridlines
-officectrl add "$FILE" "/3-Area Styling" --type chart \
+cmd_op add "$FILE" "/3-Area Styling" --type chart \
   --prop chartType=area \
   --prop title="Gridline Configuration" \
   --prop dataRange=Sheet1!A1:C13 \
@@ -251,7 +251,7 @@ officectrl add "$FILE" "/3-Area Styling" --type chart \
 # Chart 4: Chart fill, plot fill gradient, chart/plot area borders
 # Features: chartFill, plotFill (gradient from-to:angle),
 #   chartArea.border, plotArea.border, roundedCorners
-officectrl add "$FILE" "/3-Area Styling" --type chart \
+cmd_op add "$FILE" "/3-Area Styling" --type chart \
   --prop chartType=area \
   --prop title="Fills and Borders" \
   --prop series1="Sales:200,240,280,320,360,400" \
@@ -267,12 +267,12 @@ officectrl add "$FILE" "/3-Area Styling" --type chart \
 # ==========================================================================
 # Sheet: 4-Labels & Legend
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="4-Labels & Legend"
+cmd_op add "$FILE" / --type sheet --prop name="4-Labels & Legend"
 
 # Chart 1: Data labels with position, font, and number format
 # Features: dataLabels, labelPos (top), labelFont (size:color:bold),
 #   dataLabels.numFmt
-officectrl add "$FILE" "/4-Labels & Legend" --type chart \
+cmd_op add "$FILE" "/4-Labels & Legend" --type chart \
   --prop chartType=area \
   --prop title="Labeled Area Chart" \
   --prop series1="Users:3200,3800,4500,5100,5800,6400" \
@@ -285,7 +285,7 @@ officectrl add "$FILE" "/4-Labels & Legend" --type chart \
 
 # Chart 2: Individual label deletion and per-point colors
 # Features: dataLabel{N}.delete, point{N}.color
-officectrl add "$FILE" "/4-Labels & Legend" --type chart \
+cmd_op add "$FILE" "/4-Labels & Legend" --type chart \
   --prop chartType=area \
   --prop title="Highlighted Peak Month" \
   --prop series1="Revenue:180,210,250,310,280,260" \
@@ -300,7 +300,7 @@ officectrl add "$FILE" "/4-Labels & Legend" --type chart \
 
 # Chart 3: Legend positioning with overlay and font styling
 # Features: legend=right, legendfont, legend.overlay
-officectrl add "$FILE" "/4-Labels & Legend" --type chart \
+cmd_op add "$FILE" "/4-Labels & Legend" --type chart \
   --prop chartType=area \
   --prop title="Legend Overlay Demo" \
   --prop series1="Desktop:4200,4800,5100,5600" \
@@ -315,7 +315,7 @@ officectrl add "$FILE" "/4-Labels & Legend" --type chart \
 
 # Chart 4: Manual layout — plotArea positioning
 # Features: plotArea.x/y/w/h, title.x/y, legend.x/y/w/h (manual layout)
-officectrl add "$FILE" "/4-Labels & Legend" --type chart \
+cmd_op add "$FILE" "/4-Labels & Legend" --type chart \
   --prop chartType=area \
   --prop title="Manual Layout" \
   --prop series1="Growth:100,130,170,220,280,350" \
@@ -331,11 +331,11 @@ officectrl add "$FILE" "/4-Labels & Legend" --type chart \
 # ==========================================================================
 # Sheet: 5-Advanced
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="5-Advanced"
+cmd_op add "$FILE" / --type sheet --prop name="5-Advanced"
 
 # Chart 1: Secondary axis (dual scale)
 # Features: secondaryAxis (1-based series index on secondary Y axis)
-officectrl add "$FILE" "/5-Advanced" --type chart \
+cmd_op add "$FILE" "/5-Advanced" --type chart \
   --prop chartType=area \
   --prop title="Revenue vs Conversion Rate" \
   --prop series1="Revenue:120,180,250,310,280,340" \
@@ -348,7 +348,7 @@ officectrl add "$FILE" "/5-Advanced" --type chart \
 
 # Chart 2: Reference line
 # Features: referenceLine (value:color:width:dash)
-officectrl add "$FILE" "/5-Advanced" --type chart \
+cmd_op add "$FILE" "/5-Advanced" --type chart \
   --prop chartType=area \
   --prop title="Sales vs Target" \
   --prop series1="Sales:85,92,108,115,98,120" \
@@ -361,7 +361,7 @@ officectrl add "$FILE" "/5-Advanced" --type chart \
 
 # Chart 3: Axis min/max, major unit, log scale, display units
 # Features: axisMin, axisMax, majorUnit, dispUnits (thousands/millions)
-officectrl add "$FILE" "/5-Advanced" --type chart \
+cmd_op add "$FILE" "/5-Advanced" --type chart \
   --prop chartType=area \
   --prop title="Axis Scaling Demo" \
   --prop series1="Visits:3200,3800,4500,5100,5800,6400" \
@@ -377,7 +377,7 @@ officectrl add "$FILE" "/5-Advanced" --type chart \
 # Chart 4: Color rule, title glow, series shadow
 # Features: colorRule (threshold:belowColor:aboveColor), title.glow
 #   (color-radius-opacity), series.shadow
-officectrl add "$FILE" "/5-Advanced" --type chart \
+cmd_op add "$FILE" "/5-Advanced" --type chart \
   --prop chartType=area \
   --prop title="Performance Threshold" \
   --prop series1="Score:45,62,38,71,55,80" \
@@ -389,7 +389,7 @@ officectrl add "$FILE" "/5-Advanced" --type chart \
   --prop series.shadow=000000-3-315-1-30 \
   --prop transparency=20
 
-officectrl close "$FILE"
+cmd_op close "$FILE"
 
-officectrl validate "$FILE"
+cmd_op validate "$FILE"
 echo "Generated: $FILE"

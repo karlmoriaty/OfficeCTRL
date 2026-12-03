@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-column.py** — Python script that calls `officectrl` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
+- **charts-column.py** — Python script that calls `cmd_op` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
 - **charts-column.xlsx** — The generated workbook with 8 sheets (1 data + 7 chart sheets, 28 charts total).
 - **charts-column.md** — This file. Maps each sheet to the features it demonstrates.
 
@@ -22,14 +22,14 @@ Four basic column charts covering every data input method.
 
 ```bash
 # dataRange with axis titles and axis font
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop dataRange=Sheet1!A1:E13 \
   --prop catTitle=Month --prop axisTitle=Revenue \
   --prop axisfont=9:58626E:Arial --prop gridlines=D9D9D9:0.5:dot
 
 # Inline named series with gap width
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop series1="Laptops:320,280,350,310" \
   --prop series2="Phones:450,420,480,460" \
@@ -38,7 +38,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop gapwidth=80
 
 # Cell-range series (dotted syntax)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop series1.name=East \
   --prop series1.values=Sheet1!B2:B13 \
@@ -46,7 +46,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop minorGridlines=EEEEEE:0.3:dot
 
 # Inline data shorthand
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop 'data=Team A:85,92,78;Team B:70,80,85' \
   --prop categories=Mon,Tue,Wed \
@@ -61,23 +61,23 @@ Four charts covering all column chart type variants.
 
 ```bash
 # Stacked column with center labels and series outline
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=columnStacked \
   --prop dataLabels=center \
   --prop series.outline=FFFFFF-0.5
 
 # 100% stacked column — proportional
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=columnPercentStacked \
   --prop axisNumFmt=0%
 
 # 3D column with perspective
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column3d \
   --prop view3d=15,20,30 --prop style=3
 
 # 3D column with gap depth
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column3d \
   --prop gapDepth=200
 ```
@@ -90,24 +90,24 @@ Four charts demonstrating visual styling — title formatting, shadows, gradient
 
 ```bash
 # Styled title
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop title.font=Georgia --prop title.size=16 \
   --prop title.color=1F4E79 --prop title.bold=true
 
 # Series shadow and outline effects
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop series.shadow=000000-4-315-2-40 \
   --prop series.outline=FFFFFF-0.5
 
 # Per-series gradient fills
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop 'gradients=4472C4-BDD7EE:90;ED7D31-FBE5D6:90;70AD47-C5E0B4:90'
 
 # Transparent columns on gradient background
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop transparency=30 \
   --prop plotFill=F0F4F8-D6E4F0:90 --prop chartFill=FFFFFF \
@@ -122,25 +122,25 @@ Four charts demonstrating every axis and gridline configuration.
 
 ```bash
 # Custom axis scaling with axis lines
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop axisMin=50 --prop axisMax=250 \
   --prop majorUnit=50 --prop minorUnit=25 \
   --prop axisLine=C00000:1.5:solid --prop catAxisLine=2E75B6:1.5:solid
 
 # Logarithmic scale with reversed axis
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop logBase=10 --prop axisReverse=true
 
 # Display units with tick marks
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop dispUnits=thousands --prop axisNumFmt=#,##0 \
   --prop majorTickMark=outside --prop minorTickMark=inside
 
 # Hidden axes with data table
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop gridlines=none --prop axisVisible=false \
   --prop dataTable=true --prop legend=none
@@ -154,27 +154,27 @@ Four charts demonstrating data label and legend customization.
 
 ```bash
 # Data labels with number format
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop dataLabels=true --prop labelPos=outsideEnd \
   --prop labelFont=9:333333:true \
   --prop dataLabels.numFmt=#,##0
 
 # Custom individual labels (hide some, highlight peak)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop dataLabels=true \
   --prop dataLabel1.delete=true --prop dataLabel2.delete=true \
   --prop point4.color=C00000 --prop dataLabel4.text=Peak!
 
 # Legend overlay with styled font
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop legend=right --prop legend.overlay=true \
   --prop legendfont=10:333333:Calibri --prop plotFill=F5F5F5
 
 # Manual layout — plotArea, title, legend positioning
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop plotArea.x=0.12 --prop plotArea.y=0.18 \
   --prop plotArea.w=0.82 --prop plotArea.h=0.55 \
@@ -191,26 +191,26 @@ Four charts demonstrating advanced features — secondary axis, reference lines,
 
 ```bash
 # Secondary axis (dual scale)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop secondaryAxis=2 \
   --prop series1="Revenue:120,180,250,310" \
   --prop series2="Growth %:50,33,39,24"
 
 # Reference line (target threshold)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop referenceLine=150:FF0000:1.5:dash
 
 # Title glow/shadow effects
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop title.glow=4472C4-8-60 \
   --prop title.shadow=000000-3-315-2-40 \
   --prop series.shadow=000000-3-315-1-30
 
 # Conditional coloring with chart/plot borders
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop colorRule=0:C00000:70AD47 \
   --prop referenceLine=0:888888:1:solid \
@@ -226,22 +226,22 @@ Four charts demonstrating column gap width, overlap, and 3D bar shapes.
 
 ```bash
 # Narrow gap (bars close together)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop gapwidth=30
 
 # Wide gap with negative overlap (separated bars within group)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column \
   --prop gapwidth=200 --prop overlap=-50
 
 # Cylinder shape (3D)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column3d \
   --prop shape=cylinder --prop view3d=15,20,30
 
 # Cone shape (3D)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=column3d \
   --prop shape=cone --prop view3d=15,20,30
 ```
@@ -278,6 +278,6 @@ officectrl add data.xlsx /Sheet --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-column.xlsx chart
-officectrl get charts-column.xlsx "/1-Column Fundamentals/chart[1]"
+cmd_op query charts-column.xlsx chart
+cmd_op get charts-column.xlsx "/1-Column Fundamentals/chart[1]"
 ```

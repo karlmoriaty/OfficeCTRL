@@ -1,13 +1,13 @@
-# officectrl add
+# cmd_op add
 
-> Generated from `officectrl help add` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help add` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Add a new element to the document
 
 Usage:
-  officectrl add <file> <parent> [options] [[--] <additional arguments>...]]
+  cmd_op add <file> <parent> [options] [[--] <additional arguments>...]]
 
 Arguments:
   <file>    Office document path (required even with open/close mode)

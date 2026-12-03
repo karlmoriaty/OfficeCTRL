@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **shapes-effects.sh** — Shell script that calls `officectrl` commands to generate the deck. It generates a sample PNG inline via a Python heredoc — no external image file is needed.
+- **shapes-effects.sh** — Shell script that calls `cmd_op` commands to generate the deck. It generates a sample PNG inline via a Python heredoc — no external image file is needed.
 - **shapes-effects.pptx** — The generated 5-slide deck (autoFit, flipH/V, image fill, 3D bevel/depth/lighting/material, softEdge/link/name/zorder).
 - **shapes-effects.md** — This file. Covers shape properties not found in shapes-basic or shapes-connectors.
 
@@ -21,26 +21,26 @@ bash shapes/shapes-effects.sh
 Three textboxes with the same long text and a fixed height, each using a different `autoFit=` mode.
 
 ```bash
-officectrl create shapes-effects.pptx
-officectrl open shapes-effects.pptx
-officectrl add shapes-effects.pptx / --type slide
+cmd_op create shapes-effects.pptx
+cmd_op open shapes-effects.pptx
+cmd_op add shapes-effects.pptx / --type slide
 
 LONGTEXT='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.'
 
 # autoFit=none — text runs off the box boundary (no shrink, no clip)
-officectrl add shapes-effects.pptx '/slide[1]' --type textbox \
+cmd_op add shapes-effects.pptx '/slide[1]' --type textbox \
   --prop x=0.5in --prop y=1.5in --prop width=4in --prop height=1.5in \
   --prop fill=F1FAEE --prop size=18 --prop text="$LONGTEXT" \
   --prop autoFit=none
 
 # autoFit=normal — font size shrinks until all text fits inside the fixed box
-officectrl add shapes-effects.pptx '/slide[1]' --type textbox \
+cmd_op add shapes-effects.pptx '/slide[1]' --type textbox \
   --prop x=5in --prop y=1.5in --prop width=4in --prop height=1.5in \
   --prop fill=A8DADC --prop size=18 --prop text="$LONGTEXT" \
   --prop autoFit=normal
 
 # autoFit=shape — box grows taller to accommodate the text at the declared font size
-officectrl add shapes-effects.pptx '/slide[1]' --type textbox \
+cmd_op add shapes-effects.pptx '/slide[1]' --type textbox \
   --prop x=9.5in --prop y=1.5in --prop width=4in --prop height=1.5in \
   --prop fill=F4A261 --prop size=18 --prop text="$LONGTEXT" \
   --prop autoFit=shape
@@ -55,27 +55,27 @@ officectrl add shapes-effects.pptx '/slide[1]' --type textbox \
 Four `rightArrow` shapes showing all combinations of horizontal and vertical flipping.
 
 ```bash
-officectrl add shapes-effects.pptx / --type slide
+cmd_op add shapes-effects.pptx / --type slide
 
 # Original — no flip flags
-officectrl add shapes-effects.pptx '/slide[2]' --type shape --prop geometry=rightArrow \
+cmd_op add shapes-effects.pptx '/slide[2]' --type shape --prop geometry=rightArrow \
   --prop x=0.5in --prop y=2in --prop width=2.8in --prop height=1.5in \
   --prop fill=4472C4 --prop color=FFFFFF --prop bold=true --prop text="original"
 
 # flipH=true — mirror horizontally (arrow points left)
-officectrl add shapes-effects.pptx '/slide[2]' --type shape --prop geometry=rightArrow \
+cmd_op add shapes-effects.pptx '/slide[2]' --type shape --prop geometry=rightArrow \
   --prop x=4in --prop y=2in --prop width=2.8in --prop height=1.5in \
   --prop fill=E63946 --prop color=FFFFFF --prop bold=true --prop text="flipH=true" \
   --prop flipH=true
 
 # flipV=true — mirror vertically (arrow points down-right)
-officectrl add shapes-effects.pptx '/slide[2]' --type shape --prop geometry=rightArrow \
+cmd_op add shapes-effects.pptx '/slide[2]' --type shape --prop geometry=rightArrow \
   --prop x=7.5in --prop y=2in --prop width=2.8in --prop height=1.5in \
   --prop fill=2A9D8F --prop color=FFFFFF --prop bold=true --prop text="flipV=true" \
   --prop flipV=true
 
 # flipH + flipV together — visually 180° rotation, stored as flip flags not rotation
-officectrl add shapes-effects.pptx '/slide[2]' --type shape --prop geometry=rightArrow \
+cmd_op add shapes-effects.pptx '/slide[2]' --type shape --prop geometry=rightArrow \
   --prop x=11in --prop y=2in --prop width=2.8in --prop height=1.5in \
   --prop fill=F4A261 --prop color=000000 --prop bold=true --prop text="flipH + flipV" \
   --prop flipH=true --prop flipV=true
@@ -90,21 +90,21 @@ officectrl add shapes-effects.pptx '/slide[2]' --type shape --prop geometry=righ
 Three shapes with different geometries all filled with an image. The geometry preset clips the bitmap to its outline.
 
 ```bash
-officectrl add shapes-effects.pptx / --type slide
+cmd_op add shapes-effects.pptx / --type slide
 
 # Ellipse with image fill + outline border — image clipped to ellipse shape
-officectrl add shapes-effects.pptx '/slide[3]' --type shape --prop geometry=ellipse \
+cmd_op add shapes-effects.pptx '/slide[3]' --type shape --prop geometry=ellipse \
   --prop x=0.5in --prop y=1.5in --prop width=3.5in --prop height=3.5in \
   --prop image="$SAMPLE_PNG" \
   --prop lineColor=1D3557 --prop lineWidth=3pt
 
 # Star5 — image clipped to a 5-pointed star
-officectrl add shapes-effects.pptx '/slide[3]' --type shape --prop geometry=star5 \
+cmd_op add shapes-effects.pptx '/slide[3]' --type shape --prop geometry=star5 \
   --prop x=4.5in --prop y=1.5in --prop width=3.5in --prop height=3.5in \
   --prop image="$SAMPLE_PNG"
 
 # Diamond with image fill + outline
-officectrl add shapes-effects.pptx '/slide[3]' --type shape --prop geometry=diamond \
+cmd_op add shapes-effects.pptx '/slide[3]' --type shape --prop geometry=diamond \
   --prop x=8.5in --prop y=1.5in --prop width=3.5in --prop height=3.5in \
   --prop image="$SAMPLE_PNG" \
   --prop lineColor=1D3557 --prop lineWidth=3pt
@@ -119,10 +119,10 @@ officectrl add shapes-effects.pptx '/slide[3]' --type shape --prop geometry=diam
 Six shapes demonstrating bevel types, extrusion depth, and lighting/material combinations.
 
 ```bash
-officectrl add shapes-effects.pptx / --type slide
+cmd_op add shapes-effects.pptx / --type slide
 
 # bevel=circle — top bevel only, default size
-officectrl add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=roundRect \
   --prop x=0.5in --prop y=1.4in --prop width=3in --prop height=1.8in \
   --prop fill=4472C4 --prop color=FFFFFF --prop bold=true --prop size=14 \
   --prop text='bevel=circle' \
@@ -130,35 +130,35 @@ officectrl add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=roun
 
 # bevel with explicit dimensions + separate bottom bevel
 # bevel=TYPE-W-H: bevel type, width in pt, height in pt
-officectrl add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=roundRect \
   --prop x=4in --prop y=1.4in --prop width=3in --prop height=1.8in \
   --prop fill=E63946 --prop color=FFFFFF --prop bold=true --prop size=14 \
   --prop text='bevel=angle-8-4 + bevelBottom=circle-4-4' \
   --prop bevel=angle-8-4 --prop bevelBottom=circle-4-4
 
 # depth= — extrusion thickness (pt-suffixed)
-officectrl add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=roundRect \
   --prop x=7.5in --prop y=1.4in --prop width=3in --prop height=1.8in \
   --prop fill=2A9D8F --prop color=FFFFFF --prop bold=true --prop size=14 \
   --prop text='depth=14pt + bevel=softRound' \
   --prop depth=14pt --prop bevel=softRound
 
 # lighting=threePt material=metal
-officectrl add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=ellipse \
+cmd_op add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=ellipse \
   --prop x=0.5in --prop y=3.7in --prop width=3in --prop height=1.8in \
   --prop fill=F4A261 --prop color=000000 --prop bold=true --prop size=12 \
   --prop text='lighting=threePt material=metal' \
   --prop bevel=circle-8 --prop depth=10 --prop lighting=threePt --prop material=metal
 
 # lighting=balanced material=plastic
-officectrl add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=ellipse \
+cmd_op add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=ellipse \
   --prop x=4in --prop y=3.7in --prop width=3in --prop height=1.8in \
   --prop fill=A8DADC --prop color=000000 --prop bold=true --prop size=12 \
   --prop text='lighting=balanced material=plastic' \
   --prop bevel=circle-6 --prop depth=8 --prop lighting=balanced --prop material=plastic
 
 # lighting=harsh material=warmMatte
-officectrl add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=ellipse \
+cmd_op add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=ellipse \
   --prop x=7.5in --prop y=3.7in --prop width=3in --prop height=1.8in \
   --prop fill=FFD700 --prop color=000000 --prop bold=true --prop size=12 \
   --prop text='lighting=harsh material=warmMatte' \
@@ -174,26 +174,26 @@ officectrl add shapes-effects.pptx '/slide[4]' --type shape --prop geometry=elli
 Feathered edges, clickable hyperlinks with tooltip, named addressable shapes, and explicit z-order stacking.
 
 ```bash
-officectrl add shapes-effects.pptx / --type slide
+cmd_op add shapes-effects.pptx / --type slide
 
 # softEdge — feathered/blurred edge in points; 0 = sharp
-officectrl add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=ellipse \
+cmd_op add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=ellipse \
   --prop x=0.5in --prop y=1.5in --prop width=3in --prop height=2in \
   --prop fill=E63946 --prop color=FFFFFF --prop bold=true \
   --prop text='softEdge=0  (sharp)' --prop softEdge=0
 
-officectrl add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=ellipse \
+cmd_op add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=ellipse \
   --prop x=4in --prop y=1.5in --prop width=3in --prop height=2in \
   --prop fill=E63946 --prop color=FFFFFF --prop bold=true \
   --prop text='softEdge=8pt' --prop softEdge=8pt
 
-officectrl add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=ellipse \
+cmd_op add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=ellipse \
   --prop x=7.5in --prop y=1.5in --prop width=3in --prop height=2in \
   --prop fill=E63946 --prop color=FFFFFF --prop bold=true \
   --prop text='softEdge=20pt  (heavy feather)' --prop softEdge=20pt
 
 # link + tooltip — makes the entire shape a clickable hyperlink
-officectrl add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=roundRect \
   --prop x=0.5in --prop y=4in --prop width=4in --prop height=1in \
   --prop fill=2A9D8F --prop color=FFFFFF --prop bold=true --prop size=16 \
   --prop text="Click me → example.com" \
@@ -201,23 +201,23 @@ officectrl add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=roun
   --prop name="cta-button"
 
 # zorder — three overlapping rects with explicit stack depth
-officectrl add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=8in --prop y=4in --prop width=2.5in --prop height=2.5in \
   --prop fill=4472C4 --prop name="back" --prop zorder=1 \
   --prop color=FFFFFF --prop bold=true --prop text="back (zorder=1)"
 
-officectrl add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=9in --prop y=4.5in --prop width=2.5in --prop height=2.5in \
   --prop fill=E63946 --prop name="middle" --prop zorder=2 \
   --prop color=FFFFFF --prop bold=true --prop text="middle (zorder=2)"
 
-officectrl add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-effects.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=10in --prop y=5in --prop width=2.5in --prop height=2.5in \
   --prop fill=F4A261 --prop name="front" --prop zorder=3 \
   --prop color=000000 --prop bold=true --prop text="front (zorder=3)"
 
-officectrl close shapes-effects.pptx
-officectrl validate shapes-effects.pptx
+cmd_op close shapes-effects.pptx
+cmd_op validate shapes-effects.pptx
 ```
 
 **Features:** `softEdge` (pt-suffixed radius; 0 = sharp), `link` (URL, `slide[N]` in-deck jump, or named action like `nextslide`), `tooltip` (hover text on hyperlinked shapes), `name` (stable identifier; addressable as `/slide[N]/shape[@name=...]`), `zorder` (integer stack depth; aliases: z-order, order)
@@ -246,21 +246,21 @@ officectrl validate shapes-effects.pptx
 
 ```bash
 # Check autoFit mode on each textbox (slide 1)
-officectrl get shapes-effects.pptx '/slide[1]/shape[1]'
-officectrl get shapes-effects.pptx '/slide[1]/shape[3]'
+cmd_op get shapes-effects.pptx '/slide[1]/shape[1]'
+cmd_op get shapes-effects.pptx '/slide[1]/shape[3]'
 
 # Read back flip flags on slide 2
-officectrl get shapes-effects.pptx '/slide[2]/shape[2]'
-officectrl get shapes-effects.pptx '/slide[2]/shape[4]'
+cmd_op get shapes-effects.pptx '/slide[2]/shape[2]'
+cmd_op get shapes-effects.pptx '/slide[2]/shape[4]'
 
 # Get bevel/depth/lighting details on slide 4
-officectrl get shapes-effects.pptx '/slide[4]/shape[1]'
-officectrl get shapes-effects.pptx '/slide[4]/shape[4]'
+cmd_op get shapes-effects.pptx '/slide[4]/shape[1]'
+cmd_op get shapes-effects.pptx '/slide[4]/shape[4]'
 
 # Verify link, tooltip, name on the CTA button
-officectrl get shapes-effects.pptx '/slide[5]/shape[@name=cta-button]'
+cmd_op get shapes-effects.pptx '/slide[5]/shape[@name=cta-button]'
 
 # Check zorder stack on slide 5
-officectrl get shapes-effects.pptx '/slide[5]/shape[@name=back]'
-officectrl get shapes-effects.pptx '/slide[5]/shape[@name=front]'
+cmd_op get shapes-effects.pptx '/slide[5]/shape[@name=back]'
+cmd_op get shapes-effects.pptx '/slide[5]/shape[@name=front]'
 ```

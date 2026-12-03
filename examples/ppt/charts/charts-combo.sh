@@ -11,15 +11,15 @@
 #   Slide 7  Series styling         colors, gradients, transparency, outline, shadow
 #   Slide 8  Presets & per-series   preset bundles + chart-series Set
 #
-# CLI twin of charts-combo.py (officectrl Python SDK). Both produce an
+# CLI twin of charts-combo.py (cmd_op Python SDK). Both produce an
 # equivalent charts-combo.pptx.
 #
 # Usage:
-#   ./charts-combo.sh [officectrl path]
+#   ./charts-combo.sh [cmd_op path]
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/charts-combo.pptx"
 
 rm -f "$FILE"

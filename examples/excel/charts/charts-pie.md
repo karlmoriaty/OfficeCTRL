@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-pie.py** — Python script that calls `officectrl` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
+- **charts-pie.py** — Python script that calls `cmd_op` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
 - **charts-pie.xlsx** — The generated workbook with 3 sheets (3 chart sheets, 12 charts total).
 - **charts-pie.md** — This file. Maps each sheet to the features it demonstrates.
 
@@ -22,7 +22,7 @@ Four pie chart variants covering flat, 3D, exploded, and gradient fills.
 
 ```bash
 # Basic pie with colors and data labels
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=pie \
   --prop series1="Share:40,25,20,15" \
   --prop categories=Product A,Product B,Product C,Product D \
@@ -30,21 +30,21 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop dataLabels=true --prop labelPos=outsideEnd
 
 # Exploded pie with per-point colors and percentage labels
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=pie \
   --prop explosion=15 \
   --prop point1.color=1F4E79 --prop point2.color=2E75B6 \
   --prop dataLabels.numFmt=0.0"%" --prop labelPos=bestFit
 
 # 3D pie with tilt angle and styled title
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=pie3d \
   --prop view3d=30,0,0 \
   --prop title.font=Georgia --prop title.size=16 \
   --prop labelFont=12:FFFFFF:true --prop labelPos=center
 
 # Pie with per-slice gradients and leader lines
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=pie \
   --prop 'gradients=4472C4-BDD7EE:90;ED7D31-FBE5D6:90;...' \
   --prop dataLabels.showLeaderLines=true \
@@ -59,27 +59,27 @@ Four doughnut chart variants including multi-ring and styled effects.
 
 ```bash
 # Basic doughnut with center labels
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=doughnut \
   --prop dataLabels=true --prop labelPos=center \
   --prop labelFont=14:FFFFFF:true
 
 # Multi-ring doughnut (multiple series = concentric rings)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=doughnut \
   --prop series1="2024:40,35,25" \
   --prop series2="2025:45,30,25" \
   --prop series.outline=FFFFFF-1
 
 # Styled doughnut with shadow effects
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=doughnut \
   --prop series.shadow=000000-4-315-2-30 \
   --prop title.shadow=000000-3-315-2-30 \
   --prop plotFill=F5F5F5
 
 # Doughnut with explosion and per-slice gradients
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=doughnut \
   --prop explosion=8 \
   --prop 'gradients=1F4E79-5B9BD5:90;C55A11-F4B183:90;...'
@@ -93,7 +93,7 @@ Four charts demonstrating advanced pie/doughnut-specific properties: automatic s
 
 ```bash
 # Pie — varyColors + firstSliceAngle
-officectrl add charts-pie.xlsx "/3-Pie Advanced" --type chart \
+cmd_op add charts-pie.xlsx "/3-Pie Advanced" --type chart \
   --prop chartType=pie \
   --prop title="Pie — varyColors + firstSliceAngle" \
   --prop series1="Share:40,30,20,10" \
@@ -103,7 +103,7 @@ officectrl add charts-pie.xlsx "/3-Pie Advanced" --type chart \
   --prop dataLabels=true --prop labelPos=bestFit
 
 # Doughnut — holeSize + leaderlines
-officectrl add charts-pie.xlsx "/3-Pie Advanced" --type chart \
+cmd_op add charts-pie.xlsx "/3-Pie Advanced" --type chart \
   --prop chartType=doughnut \
   --prop title="Doughnut — holeSize + leaderlines" \
   --prop series1="Revenue:35,28,22,15" \
@@ -114,7 +114,7 @@ officectrl add charts-pie.xlsx "/3-Pie Advanced" --type chart \
   --prop dataLabels=true --prop labelPos=outsideEnd
 
 # Pie — title.overlay (title floats over plot area)
-officectrl add charts-pie.xlsx "/3-Pie Advanced" --type chart \
+cmd_op add charts-pie.xlsx "/3-Pie Advanced" --type chart \
   --prop chartType=pie \
   --prop title="Overlaid Title" \
   --prop title.overlay=true \
@@ -125,7 +125,7 @@ officectrl add charts-pie.xlsx "/3-Pie Advanced" --type chart \
   --prop dataLabels=percent --prop labelPos=center
 
 # Doughnut — holeSize + firstSliceAngle + title.overlay combined
-officectrl add charts-pie.xlsx "/3-Pie Advanced" --type chart \
+cmd_op add charts-pie.xlsx "/3-Pie Advanced" --type chart \
   --prop chartType=doughnut \
   --prop title="Doughnut — Combined" \
   --prop title.overlay=true \
@@ -167,6 +167,6 @@ officectrl add charts-pie.xlsx "/3-Pie Advanced" --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-pie.xlsx chart
-officectrl get charts-pie.xlsx "/1-Pie Charts/chart[1]"
+cmd_op query charts-pie.xlsx chart
+cmd_op get charts-pie.xlsx "/1-Pie Charts/chart[1]"
 ```

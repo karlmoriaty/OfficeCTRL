@@ -2,8 +2,8 @@
 
 Demonstrates 10 complex textbox scenarios built on the `wps:wsp` WordprocessingShape model (OOXML Drawing ML). The example is **hybrid**:
 
-- **Scenarios 1, 4, 5, 6, 7, 8, 9, 10** use the high-level `officectrl add --type textbox` command — fill, border, gradient, rotation, vertical text, geometry, corner radius, shadow, no-fill/no-line, wrap, positioning and z-order are `--prop`s on one `add`, and the inner text is formatted with `set` on the `<textbox>/p[N]` paths plus extra `add … --type paragraph` calls.
-- **Scenarios 2 and 3** stay on `officectrl raw-set` with pre-authored XML, because they exercise surface the high-level command does not expose (per-run mixed formatting inside one paragraph, and a nested table — see the per-scenario notes below).
+- **Scenarios 1, 4, 5, 6, 7, 8, 9, 10** use the high-level `cmd_op add --type textbox` command — fill, border, gradient, rotation, vertical text, geometry, corner radius, shadow, no-fill/no-line, wrap, positioning and z-order are `--prop`s on one `add`, and the inner text is formatted with `set` on the `<textbox>/p[N]` paths plus extra `add … --type paragraph` calls.
+- **Scenarios 2 and 3** stay on `cmd_op raw-set` with pre-authored XML, because they exercise surface the high-level command does not expose (per-run mixed formatting inside one paragraph, and a nested table — see the per-scenario notes below).
 
 Three files:
 
@@ -25,12 +25,12 @@ bash textbox.sh          # or: python3 textbox.py
 **High-level (1/4/5/7/9).** One `add` creates the box and its first paragraph; the returned path (`/body/textbox[N]`) is then addressable for run formatting and more paragraphs:
 
 ```bash
-TB=$(officectrl add textbox.docx /body --type textbox \
+TB=$(cmd_op add textbox.docx /body --type textbox \
   --prop text="Basic Textbox" --prop width=15cm --prop height=3.33cm \
   --prop fill=E6F3FF --prop line.color=0070C0 --prop line.width=2pt \
   --prop wrap=topAndBottom --prop textAnchor=top | grep -oE '/body/textbox\[[0-9]+\]')
-officectrl set textbox.docx "$TB/p[1]" --prop align=center --prop bold=true --prop color=0070C0 --prop size=14
-officectrl add textbox.docx "$TB" --type paragraph --prop text="… body text …"
+cmd_op set textbox.docx "$TB/p[1]" --prop align=center --prop bold=true --prop color=0070C0 --prop size=14
+cmd_op add textbox.docx "$TB" --type paragraph --prop text="… body text …"
 ```
 
 Paragraph-level format keys are the **bare** forms (`bold`/`italic`/`color`/`size`/`align`) — each applies to every run in that paragraph. (For different formatting on different runs *within one paragraph*, use `raw-set` — see Scenario 2.)
@@ -38,7 +38,7 @@ Paragraph-level format keys are the **bare** forms (`bold`/`italic`/`color`/`siz
 **Raw (2/3/6/8/10).** The whole textbox paragraph is injected before the body `sectPr`:
 
 ```bash
-officectrl raw-set textbox.docx /document \
+cmd_op raw-set textbox.docx /document \
   --xpath "//w:body/w:sectPr" \
   --action insertbefore \
   --xml '<w:p> ... <mc:AlternateContent> ... </mc:AlternateContent> ... </w:p>'
@@ -202,11 +202,11 @@ Both use `wrap=none` with `hRelative=column`/`anchor.x` (and the top box `vRelat
 
 ```bash
 # View the document outline (headings and textbox scenario labels)
-officectrl view textbox.docx outline
+cmd_op view textbox.docx outline
 
 # Query all drawing anchors (each textbox is a wp:anchor drawing)
-officectrl query textbox.docx drawing
+cmd_op query textbox.docx drawing
 
 # Validate the generated file
-officectrl validate textbox.docx
+cmd_op validate textbox.docx
 ```

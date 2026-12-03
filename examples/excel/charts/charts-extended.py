@@ -7,30 +7,30 @@ chart-meta knobs (anchor, preset, autotitledeleted, plotvisonly).
 Covers every extended-chart-specific property plus representative generic
 cx styling knobs (title.glow, chartFill, legendfont, dataLabels...).
 
-SDK twin of charts-extended.sh (officectrl CLI). Both produce an equivalent
-charts-extended.xlsx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every sheet and
+SDK twin of charts-extended.sh (cmd_op CLI). Both produce an equivalent
+charts-extended.xlsx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every sheet and
 chart is shipped over the named pipe in `doc.batch(...)` round-trips. Each
 item is the same `{"command","parent","type","props"}` dict you'd put in an
-`officectrl batch` list.
+`cmd_op batch` list.
 
 Generates: charts-extended.xlsx
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-extended.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-extended.xlsx")
 
@@ -47,7 +47,7 @@ def chart(parent, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ======================================================================
     # Sheet 1: Waterfall & Funnel
@@ -302,7 +302,7 @@ with officectrl.create(FILE, "--force") as doc:
     # Features: chartType=pareto (2-series under the hood — clusteredColumn bars
     #   + paretoLine cumulative %), automatic descending sort, cumulative %
     #   computed server-side, dataLabels on both series.
-    #   Input is a SINGLE user series; officectrl pre-sorts by value desc and
+    #   Input is a SINGLE user series; cmd_op pre-sorts by value desc and
     #   emits the two cx:series MSO expects (layoutId=clusteredColumn +
     #   layoutId=paretoLine with cx:binning intervalClosed="r").
     # ------------------------------------------------------------------
@@ -316,7 +316,7 @@ with officectrl.create(FILE, "--force") as doc:
 
     # ------------------------------------------------------------------
     # Chart 2: Pareto — root cause analysis, 10 categories, out-of-order input
-    # Features: pareto with unsorted input values (12, 87, 5, ...) — officectrl
+    # Features: pareto with unsorted input values (12, 87, 5, ...) — cmd_op
     #   re-sorts by value desc (120, 87, 67, ...) and re-aligns categories so
     #   the biggest contributor renders first. title.glow + legend=bottom
     #   demonstrate generic cx styling on pareto.

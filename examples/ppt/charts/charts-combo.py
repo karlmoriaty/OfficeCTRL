@@ -13,32 +13,32 @@ Generates: charts-combo.pptx
   Slide 7  Series styling         colors, gradients, transparency, outline, shadow
   Slide 8  Presets & per-series   preset bundles + chart-series Set
 
-SDK twin of charts-combo.sh (officectrl CLI). Both produce an equivalent
-charts-combo.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every slide, shape,
+SDK twin of charts-combo.sh (cmd_op CLI). Both produce an equivalent
+charts-combo.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every slide, shape,
 chart and per-element Set is shipped over the named pipe in `doc.batch(...)`
 round-trips. Each item is the same `{"command","parent"/"path","type","props"}`
-dict you'd put in an `officectrl batch` list.
+dict you'd put in an `cmd_op batch` list.
 
 Forward-compat note: any prop a future-built handler doesn't yet support is
 carried through verbatim (faithful to charts-combo.sh). The resident
 silently skips unsupported props during `add`/`set`; nothing here strips them.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-combo.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-combo.pptx")
 
@@ -73,7 +73,7 @@ def ch(n, box, p):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ---- Slide 1: combotypes ---------------------------------------------
     doc.batch([

@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-boxwhisker.py** — Python script that calls `officectrl` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
+- **charts-boxwhisker.py** — Python script that calls `cmd_op` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
 - **charts-boxwhisker.xlsx** — The generated workbook with 2 sheets (8 box-whisker charts total).
 - **charts-boxwhisker.md** — This file. Maps each sheet to the features it demonstrates.
 
@@ -22,7 +22,7 @@ Four box-whisker charts covering basic usage, quartile methods, title styling, a
 
 ```bash
 # Chart 1: Single series, exclusive quartile, data labels
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=boxWhisker \
   --prop title="Test Score Distribution" \
   --prop series1="Scores:45,52,58,61,63,65,67,68,70,72,75,78,82,85,90,95,99" \
@@ -30,7 +30,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop dataLabels=true
 
 # Chart 2: Three-series comparison, inclusive quartile, legend
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=boxWhisker \
   --prop title="Salary by Department ($k)" \
   --prop series1="Engineering:85,92,95,98,102,105,108,112,118,125,135,150,180" \
@@ -40,7 +40,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop legend=bottom
 
 # Chart 3: Title styling — color, size, bold, font, shadow
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=boxWhisker \
   --prop title="Styled Title Demo" \
   --prop title.color=1B2838 --prop title.size=20 \
@@ -49,7 +49,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop series1="Data:18,22,25,28,30,32,35,38,40,42,45,55,62,78"
 
 # Chart 4: Per-series colors and drop shadow
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=boxWhisker \
   --prop title="Custom Series Colors" \
   --prop series1="GroupA:30,38,45,52,58,62,65,68,71,74,78,85,92" \
@@ -66,7 +66,7 @@ Four box-whisker charts covering axis control, gridlines, area fills, and a full
 
 ```bash
 # Chart 5: Axis scaling, axis titles, axis title styling, axis font
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=boxWhisker \
   --prop title="Response Time (ms)" \
   --prop series1="API:12,18,22,25,28,30,32,35,38,40,42,45,55,62,78,95,120" \
@@ -79,7 +79,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop "axisfont=10:6B7280:Consolas"
 
 # Chart 6: Axis visibility, axis lines, gridlines, cross-axis gridlines
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=boxWhisker \
   --prop title="Axis & Gridline Control" \
   --prop series1="Temp:15,18,20,22,24,26,28,30,32,35,38,40,42" \
@@ -89,7 +89,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop xGridlines=true --prop xGridlineColor=F1F5F9
 
 # Chart 7: Card style — area fills/borders, gapWidth, no tick labels
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=boxWhisker \
   --prop title="Card Style" \
   --prop series1="Weight:50,55,58,60,62,64,66,68,70,72,75,78,82,88,95" \
@@ -100,7 +100,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop chartareafill=FFFFFF --prop "chartarea.border=CBD5E1:0.75"
 
 # Chart 8: Full presentation-grade — all properties combined
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=boxWhisker \
   --prop title="Server Latency Dashboard" \
   --prop title.color=0F172A --prop title.size=18 \
@@ -176,6 +176,6 @@ officectrl add data.xlsx /Sheet --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-boxwhisker.xlsx chart
-officectrl get charts-boxwhisker.xlsx "/1-Basics & Quartile/chart[1]"
+cmd_op query charts-boxwhisker.xlsx chart
+cmd_op get charts-boxwhisker.xlsx "/1-Basics & Quartile/chart[1]"
 ```

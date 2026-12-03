@@ -1,11 +1,11 @@
 #!/bin/bash
-# Histogram Charts — Grand Showcase (officectrl CLI twin of charts-histogram.py)
+# Histogram Charts — Grand Showcase (cmd_op CLI twin of charts-histogram.py)
 #
-# The most thorough, most visually polished histogram demo officectrl can
+# The most thorough, most visually polished histogram demo cmd_op can
 # produce. Every binning knob, every styling vocabulary, every canonical
 # distribution shape, six design themes on one dataset, four font type
 # specimens, and a cohesive production-grade ML dashboard — all driven by
-# real copyable officectrl CLI commands.
+# real copyable cmd_op CLI commands.
 #
 # Generates: charts-histogram.xlsx (6 sheets, 29 histograms)
 #
@@ -20,7 +20,7 @@
 #   ./charts-histogram.sh
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/charts-histogram.xlsx"
 
@@ -28,7 +28,7 @@ FILE="$(dirname "$0")/charts-histogram.xlsx"
 # Deterministic sample generators — same seed, same file every regeneration.
 # bash has no Gaussian RNG, so the datasets are produced once by an inline
 # python3 helper (identical seeds/maths to charts-histogram.py) and read into
-# shell variables. Everything below is plain `officectrl ... --prop k=v`.
+# shell variables. Everything below is plain `cmd_op ... --prop k=v`.
 # --------------------------------------------------------------------------
 eval "$(python3 - <<'PY'
 import random, math
@@ -51,8 +51,8 @@ PY
 )"
 
 rm -f "$FILE"
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # ==========================================================================
 # Sheet 0: "0-Hero" — the full-bleed magazine hero poster
@@ -65,8 +65,8 @@ officectrl open "$FILE"
 # sample" — if it renders correctly, the entire histogram pipeline is healthy.
 # ==========================================================================
 echo "--- 0-Hero ---"
-officectrl set "$FILE" /Sheet1 --prop name="0-Hero"
-officectrl add "$FILE" "/0-Hero" --type chart \
+cmd_op set "$FILE" /Sheet1 --prop name="0-Hero"
+cmd_op add "$FILE" "/0-Hero" --type chart \
   --prop chartType=histogram \
   --prop title="The Shape of Data · 200-sample bell curve" \
   --prop title.color=F5F1E0 --prop title.size=22 --prop title.bold=true \
@@ -98,7 +98,7 @@ officectrl add "$FILE" "/0-Hero" --type chart \
 # confused about which to use.
 # ==========================================================================
 echo "--- 1-Binning Lab ---"
-officectrl add "$FILE" / --type sheet --prop name="1-Binning Lab"
+cmd_op add "$FILE" / --type sheet --prop name="1-Binning Lab"
 
 # Shared "clean lab" style — every chart wears the exact same outfit so the
 # bin-shape difference is the only visible variable.
@@ -117,39 +117,39 @@ LAB=(
 )
 
 # no binCount, no binSize — Excel picks the bin count automatically.
-officectrl add "$FILE" "/1-Binning Lab" --type chart \
+cmd_op add "$FILE" "/1-Binning Lab" --type chart \
   --prop chartType=histogram --prop title="1 · Auto-binning (Excel default)" \
   --prop series1="Samples:$BELL_CSV" "${LAB[@]}" \
   --prop x=0 --prop y=0 --prop width=13 --prop height=18
 
 # binCount=8 — coarse. Fewer, wider bars. Good for "what's the mode?"
-officectrl add "$FILE" "/1-Binning Lab" --type chart \
+cmd_op add "$FILE" "/1-Binning Lab" --type chart \
   --prop chartType=histogram --prop title="2 · binCount=8 (coarse)" \
   --prop series1="Samples:$BELL_CSV" --prop binCount=8 "${LAB[@]}" \
   --prop x=14 --prop y=0 --prop width=13 --prop height=18
 
 # binCount=32 — fine. Many narrow bars. Good for "is it really Gaussian?"
-officectrl add "$FILE" "/1-Binning Lab" --type chart \
+cmd_op add "$FILE" "/1-Binning Lab" --type chart \
   --prop chartType=histogram --prop title="3 · binCount=32 (fine)" \
   --prop series1="Samples:$BELL_CSV" --prop binCount=32 "${LAB[@]}" \
   --prop x=0 --prop y=19 --prop width=13 --prop height=18
 
 # binSize=5 — fixed bin width. Human-friendly bin boundaries regardless of range.
-officectrl add "$FILE" "/1-Binning Lab" --type chart \
+cmd_op add "$FILE" "/1-Binning Lab" --type chart \
   --prop chartType=histogram --prop title="4 · binSize=5 (fixed-width bins)" \
   --prop series1="Samples:$BELL_CSV" --prop binSize=5 "${LAB[@]}" \
   --prop x=14 --prop y=19 --prop width=13 --prop height=18
 
 # underflowBin=55 + overflowBin=95 — outlier fencing. Everything below 55 or
 # above 95 collapses into a single <55 / >95 bar.
-officectrl add "$FILE" "/1-Binning Lab" --type chart \
+cmd_op add "$FILE" "/1-Binning Lab" --type chart \
   --prop chartType=histogram --prop title="5 · underflow=55 · overflow=95 (fencing)" \
   --prop series1="Samples:$BELL_CSV" --prop binSize=5 --prop underflowBin=55 --prop overflowBin=95 "${LAB[@]}" \
   --prop x=0 --prop y=38 --prop width=13 --prop height=18
 
 # intervalClosed=l (half-open [a,b)) + gapWidth=30 — left-closed variant AND
 # bars pushed apart. Useful when values lie exactly on a bin boundary.
-officectrl add "$FILE" "/1-Binning Lab" --type chart \
+cmd_op add "$FILE" "/1-Binning Lab" --type chart \
   --prop chartType=histogram --prop title="6 · [a,b) intervals + gapWidth=30" \
   --prop series1="Samples:$BELL_CSV" --prop binCount=16 --prop intervalClosed=l --prop gapWidth=30 "${LAB[@]}" \
   --prop x=14 --prop y=38 --prop width=13 --prop height=18
@@ -162,7 +162,7 @@ officectrl add "$FILE" "/1-Binning Lab" --type chart \
 # binning strategy change.
 # ==========================================================================
 echo "--- 2-Distribution Zoo ---"
-officectrl add "$FILE" / --type sheet --prop name="2-Distribution Zoo"
+cmd_op add "$FILE" / --type sheet --prop name="2-Distribution Zoo"
 
 ZOO=(
   --prop title.color=1F2937 --prop title.size=13 --prop title.bold=true
@@ -177,35 +177,35 @@ ZOO=(
 )
 
 # classic bell curve reference, binCount=18, midnight blue fill.
-officectrl add "$FILE" "/2-Distribution Zoo" --type chart \
+cmd_op add "$FILE" "/2-Distribution Zoo" --type chart \
   --prop chartType=histogram --prop title="Normal · bell curve (reference)" \
   --prop series1="Samples:$BELL_CSV" --prop binCount=18 --prop fill=2F5597 \
   --prop xAxisTitle="Score" --prop yAxisTitle="Count" "${ZOO[@]}" \
   --prop x=0 --prop y=0 --prop width=13 --prop height=18
 
 # bimodal — two hidden populations. Narrow bins reveal the split.
-officectrl add "$FILE" "/2-Distribution Zoo" --type chart \
+cmd_op add "$FILE" "/2-Distribution Zoo" --type chart \
   --prop chartType=histogram --prop title="Bimodal · two hidden cohorts" \
   --prop series1="Score:$BIMODAL_CSV" --prop binCount=22 --prop fill=ED7D31 \
   --prop xAxisTitle="Test score" --prop yAxisTitle="Students" "${ZOO[@]}" \
   --prop x=14 --prop y=0 --prop width=13 --prop height=18
 
 # right-skewed log-normal. Mean >> median, long tail to the right.
-officectrl add "$FILE" "/2-Distribution Zoo" --type chart \
+cmd_op add "$FILE" "/2-Distribution Zoo" --type chart \
   --prop chartType=histogram --prop title="Right-skewed · log-normal (income)" \
   --prop series1="Income:$LOGNORM_CSV" --prop binCount=20 --prop fill=70AD47 \
   --prop xAxisTitle="Monthly income (\$k)" --prop yAxisTitle="People" "${ZOO[@]}" \
   --prop x=0 --prop y=19 --prop width=13 --prop height=18
 
 # left-skewed — retirement ages cluster high, tail stretches left.
-officectrl add "$FILE" "/2-Distribution Zoo" --type chart \
+cmd_op add "$FILE" "/2-Distribution Zoo" --type chart \
   --prop chartType=histogram --prop title="Left-skewed · retirement ages" \
   --prop series1="Age:$LEFT_CSV" --prop binCount=18 --prop fill=7030A0 \
   --prop xAxisTitle="Age at retirement" --prop yAxisTitle="Retirees" "${ZOO[@]}" \
   --prop x=14 --prop y=19 --prop width=13 --prop height=18
 
 # uniform — every value equally likely. binSize emphasizes the "flat floor".
-officectrl add "$FILE" "/2-Distribution Zoo" --type chart \
+cmd_op add "$FILE" "/2-Distribution Zoo" --type chart \
   --prop chartType=histogram --prop title="Uniform · flat floor" \
   --prop series1="Draws:$UNIFORM_CSV" --prop binSize=10 --prop fill=00B0F0 \
   --prop xAxisTitle="Random draw (0-100)" --prop yAxisTitle="Count" "${ZOO[@]}" \
@@ -213,7 +213,7 @@ officectrl add "$FILE" "/2-Distribution Zoo" --type chart \
 
 # heavy-tailed Pareto + overflowBin. Fences the catastrophic tail so the
 # interesting bulk of the distribution stays readable.
-officectrl add "$FILE" "/2-Distribution Zoo" --type chart \
+cmd_op add "$FILE" "/2-Distribution Zoo" --type chart \
   --prop chartType=histogram --prop title="Heavy-tailed · Pareto (overflow=250)" \
   --prop series1="Latency:$PARETO_CSV" --prop binSize=20 --prop overflowBin=250 --prop fill=C00000 \
   --prop xAxisTitle="Latency (ms)" --prop yAxisTitle="Requests" "${ZOO[@]}" \
@@ -226,10 +226,10 @@ officectrl add "$FILE" "/2-Distribution Zoo" --type chart \
 # theme is a coordinated palette chosen to read as one coherent mood.
 # ==========================================================================
 echo "--- 3-Theme Gallery ---"
-officectrl add "$FILE" / --type sheet --prop name="3-Theme Gallery"
+cmd_op add "$FILE" / --type sheet --prop name="3-Theme Gallery"
 
 # Theme 1 · Midnight Academia (dark plot area, gold bars, shadows)
-officectrl add "$FILE" "/3-Theme Gallery" --type chart \
+cmd_op add "$FILE" "/3-Theme Gallery" --type chart \
   --prop chartType=histogram --prop title="Midnight Academia" \
   --prop title.color=F5F1E0 --prop title.size=14 --prop title.bold=true \
   --prop title.font="Georgia" --prop title.shadow=000000-6-45-3-70 \
@@ -245,7 +245,7 @@ officectrl add "$FILE" "/3-Theme Gallery" --type chart \
   --prop x=0 --prop y=0 --prop width=13 --prop height=18
 
 # Theme 2 · Sunset Terracotta (warm cream + coral, serif)
-officectrl add "$FILE" "/3-Theme Gallery" --type chart \
+cmd_op add "$FILE" "/3-Theme Gallery" --type chart \
   --prop chartType=histogram --prop title="Sunset Terracotta" \
   --prop title.color=3F2818 --prop title.size=14 --prop title.bold=true \
   --prop title.font="Georgia" \
@@ -260,7 +260,7 @@ officectrl add "$FILE" "/3-Theme Gallery" --type chart \
   --prop x=14 --prop y=0 --prop width=13 --prop height=18
 
 # Theme 3 · Forest Parchment (beige + forest green, serif)
-officectrl add "$FILE" "/3-Theme Gallery" --type chart \
+cmd_op add "$FILE" "/3-Theme Gallery" --type chart \
   --prop chartType=histogram --prop title="Forest Parchment" \
   --prop title.color=1F3A1F --prop title.size=14 --prop title.bold=true \
   --prop title.font="Georgia" \
@@ -275,7 +275,7 @@ officectrl add "$FILE" "/3-Theme Gallery" --type chart \
   --prop x=0 --prop y=19 --prop width=13 --prop height=18
 
 # Theme 4 · Editorial Mono (pure grayscale, sans)
-officectrl add "$FILE" "/3-Theme Gallery" --type chart \
+cmd_op add "$FILE" "/3-Theme Gallery" --type chart \
   --prop chartType=histogram --prop title="Editorial Mono" \
   --prop title.color=111111 --prop title.size=14 --prop title.bold=true \
   --prop title.font="Helvetica Neue" \
@@ -290,7 +290,7 @@ officectrl add "$FILE" "/3-Theme Gallery" --type chart \
   --prop x=14 --prop y=19 --prop width=13 --prop height=18
 
 # Theme 5 · Neon Terminal (black + electric cyan, mono)
-officectrl add "$FILE" "/3-Theme Gallery" --type chart \
+cmd_op add "$FILE" "/3-Theme Gallery" --type chart \
   --prop chartType=histogram --prop title="Neon Terminal" \
   --prop title.color=00F0C8 --prop title.size=14 --prop title.bold=true \
   --prop title.font="Courier New" --prop title.shadow=00F0C8-6-45-0-40 \
@@ -306,7 +306,7 @@ officectrl add "$FILE" "/3-Theme Gallery" --type chart \
   --prop x=0 --prop y=38 --prop width=13 --prop height=18
 
 # Theme 6 · Pastel Bloom (lavender cream + rose, sans)
-officectrl add "$FILE" "/3-Theme Gallery" --type chart \
+cmd_op add "$FILE" "/3-Theme Gallery" --type chart \
   --prop chartType=histogram --prop title="Pastel Bloom" \
   --prop title.color=5A3C4A --prop title.size=14 --prop title.bold=true \
   --prop title.font="Helvetica Neue" \
@@ -328,10 +328,10 @@ officectrl add "$FILE" "/3-Theme Gallery" --type chart \
 # is data, Verdana is approachable.
 # ==========================================================================
 echo "--- 4-Typography ---"
-officectrl add "$FILE" / --type sheet --prop name="4-Typography"
+cmd_op add "$FILE" / --type sheet --prop name="4-Typography"
 
 # Specimen 1 · Helvetica Neue (modern sans — dashboards, corporate reports)
-officectrl add "$FILE" "/4-Typography" --type chart \
+cmd_op add "$FILE" "/4-Typography" --type chart \
   --prop chartType=histogram --prop title="Helvetica Neue · modern sans" \
   --prop title.color=1F2937 --prop title.size=16 --prop title.bold=true \
   --prop title.font="Helvetica Neue" \
@@ -346,7 +346,7 @@ officectrl add "$FILE" "/4-Typography" --type chart \
   --prop x=0 --prop y=0 --prop width=13 --prop height=18
 
 # Specimen 2 · Georgia (editorial serif — magazines, long-form reports)
-officectrl add "$FILE" "/4-Typography" --type chart \
+cmd_op add "$FILE" "/4-Typography" --type chart \
   --prop chartType=histogram --prop title="Georgia · editorial serif" \
   --prop title.color=3F2818 --prop title.size=16 --prop title.bold=true \
   --prop title.font="Georgia" \
@@ -361,7 +361,7 @@ officectrl add "$FILE" "/4-Typography" --type chart \
   --prop x=14 --prop y=0 --prop width=13 --prop height=18
 
 # Specimen 3 · Courier New (monospace — data, telemetry, engineering)
-officectrl add "$FILE" "/4-Typography" --type chart \
+cmd_op add "$FILE" "/4-Typography" --type chart \
   --prop chartType=histogram --prop title="Courier New · data mono" \
   --prop title.color=1A3A1A --prop title.size=16 --prop title.bold=true \
   --prop title.font="Courier New" \
@@ -376,7 +376,7 @@ officectrl add "$FILE" "/4-Typography" --type chart \
   --prop x=0 --prop y=19 --prop width=13 --prop height=18
 
 # Specimen 4 · Verdana (friendly sans — onboarding, public-facing UI)
-officectrl add "$FILE" "/4-Typography" --type chart \
+cmd_op add "$FILE" "/4-Typography" --type chart \
   --prop chartType=histogram --prop title="Verdana · friendly sans" \
   --prop title.color=4A2B6A --prop title.size=16 --prop title.bold=true \
   --prop title.font="Verdana" \
@@ -402,7 +402,7 @@ officectrl add "$FILE" "/4-Typography" --type chart \
 #   Row 3:  GPU utilization (%)      |  Cost per request ($ × 0.001)
 # ==========================================================================
 echo "--- 5-ML Dashboard ---"
-officectrl add "$FILE" / --type sheet --prop name="5-ML Dashboard"
+cmd_op add "$FILE" / --type sheet --prop name="5-ML Dashboard"
 
 DASH=(
   --prop title.color=1F2937 --prop title.size=12 --prop title.bold=true
@@ -418,7 +418,7 @@ DASH=(
 )
 
 # 1 · Inference Latency — heavy-tail, overflow-fenced, red for "watch this"
-officectrl add "$FILE" "/5-ML Dashboard" --type chart \
+cmd_op add "$FILE" "/5-ML Dashboard" --type chart \
   --prop chartType=histogram --prop title="Inference Latency · p50-p99 (ms)" \
   --prop series1="Latency:$LATENCY_CSV" --prop binSize=25 --prop overflowBin=300 --prop fill=EF4444 \
   --prop series.shadow=EF4444-4-45-2-25 \
@@ -426,7 +426,7 @@ officectrl add "$FILE" "/5-ML Dashboard" --type chart \
   --prop x=0 --prop y=0 --prop width=13 --prop height=18
 
 # 2 · Prediction Confidence — beta-like, axismin/max locked to 0..100
-officectrl add "$FILE" "/5-ML Dashboard" --type chart \
+cmd_op add "$FILE" "/5-ML Dashboard" --type chart \
   --prop chartType=histogram --prop title="Prediction Confidence" \
   --prop series1="Confidence:$CONFIDENCE_CSV" --prop binSize=5 --prop fill=10B981 \
   --prop axismin=0 --prop majorunit=50 \
@@ -434,21 +434,21 @@ officectrl add "$FILE" "/5-ML Dashboard" --type chart \
   --prop x=14 --prop y=0 --prop width=13 --prop height=18
 
 # 3 · Residual Magnitude — half-normal, intervalClosed=l so bin=0 catches zeros
-officectrl add "$FILE" "/5-ML Dashboard" --type chart \
+cmd_op add "$FILE" "/5-ML Dashboard" --type chart \
   --prop chartType=histogram --prop title="|Residual| · model calibration" \
   --prop series1="Residual:$ERROR_MAG_CSV" --prop binSize=0.25 --prop intervalClosed=l --prop fill=F59E0B \
   --prop xAxisTitle="|y - ŷ| (logit)" --prop yAxisTitle="Samples" "${DASH[@]}" \
   --prop x=0 --prop y=19 --prop width=13 --prop height=18
 
 # 4 · Token Length — bimodal (short prompts vs long prompts)
-officectrl add "$FILE" "/5-ML Dashboard" --type chart \
+cmd_op add "$FILE" "/5-ML Dashboard" --type chart \
   --prop chartType=histogram --prop title="Token Length · short vs long prompts" \
   --prop series1="Tokens:$TOKEN_CSV" --prop binCount=24 --prop fill=6366F1 \
   --prop xAxisTitle="Tokens" --prop yAxisTitle="Requests" "${DASH[@]}" \
   --prop x=14 --prop y=19 --prop width=13 --prop height=18
 
 # 5 · GPU Utilization — locked axis range so dashboard charts share scale
-officectrl add "$FILE" "/5-ML Dashboard" --type chart \
+cmd_op add "$FILE" "/5-ML Dashboard" --type chart \
   --prop chartType=histogram --prop title="GPU Utilization" \
   --prop series1="GPU:$GPU_CSV" --prop binSize=5 --prop fill=8B5CF6 \
   --prop axismin=0 --prop axismax=50 --prop majorunit=10 \
@@ -457,15 +457,15 @@ officectrl add "$FILE" "/5-ML Dashboard" --type chart \
 
 # 6 · Cost per Request — log-normal, overflow-fenced, data labels with numfmt.
 # DASH carries dataLabels=false; this chart overrides it to true (last wins).
-officectrl add "$FILE" "/5-ML Dashboard" --type chart \
+cmd_op add "$FILE" "/5-ML Dashboard" --type chart \
   --prop chartType=histogram --prop title="Cost per Request (\$ × 0.001)" \
   --prop series1="Cost:$COST_CSV" --prop binSize=5 --prop overflowBin=120 --prop fill=EC4899 \
   --prop xAxisTitle="Cost (m\$)" --prop yAxisTitle="Requests" "${DASH[@]}" \
   --prop dataLabels=true --prop datalabels.numfmt=0 \
   --prop x=14 --prop y=38 --prop width=13 --prop height=18
 
-officectrl close "$FILE"
-officectrl validate "$FILE"
+cmd_op close "$FILE"
+cmd_op validate "$FILE"
 
 echo "Done! Generated: $FILE"
 echo "  6 sheets, 29 histograms total"

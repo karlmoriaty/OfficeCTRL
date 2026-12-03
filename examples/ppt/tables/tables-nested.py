@@ -19,16 +19,16 @@ Coverage: 100% of the settable props on pptx table / table-row / table-cell
 must stay unique, so it's settable for round-trip fidelity but never set by hand.
 
 SDK twin of tables-nested.sh, mapped one-for-one (no batch):
-    officectrl.create(...)  ≈ create + open ;  doc.send({...}) ≈ one set/add ;  doc.close() ≈ close
+    cmd_op.create(...)  ≈ create + open ;  doc.send({...}) ≈ one set/add ;  doc.close() ≈ close
 
 Usage:
-  pip install officectrl-sdk
+  pip install cmd-op-sdk
   python3 tables-nested.py
 """
 
 import os
 import base64
-import officectrl  # pip install officectrl-sdk
+import cmd_op  # pip install cmd-op-sdk
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tables-nested.pptx")
 # 1x1 PNG for the cell image-fill demo (slide 3); image= needs a real file path.
@@ -38,14 +38,14 @@ with open(IMG, "wb") as fh:
         "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="))
 
 print(f"Building {FILE} ...")
-doc = officectrl.create(FILE, "--force")          # create the .pptx + start its resident
+doc = cmd_op.create(FILE, "--force")          # create the .pptx + start its resident
 
 
 def add(parent, type_, **props):
     doc.send({"command": "add", "parent": parent, "type": type_, "props": props})
 
 
-def setp(path, **props):                         # one `officectrl set`
+def setp(path, **props):                         # one `cmd_op set`
     doc.send({"command": "set", "path": path, "props": props})
 
 

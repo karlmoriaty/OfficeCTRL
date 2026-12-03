@@ -19,11 +19,11 @@ bash transitions-shapes.sh
 ### Slide 1 — Cover (no transition)
 
 ```bash
-officectrl add transitions-shapes.pptx / --type slide
-officectrl add transitions-shapes.pptx /slide[1] --type shape \
+cmd_op add transitions-shapes.pptx / --type slide
+cmd_op add transitions-shapes.pptx /slide[1] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=1F3864
-officectrl add transitions-shapes.pptx /slide[1] --type shape \
+cmd_op add transitions-shapes.pptx /slide[1] --type shape \
   --prop text="Shape Transitions" --prop size=44 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
@@ -35,15 +35,15 @@ The new slide reveals through a growing geometric shape. No in/out modifier is a
 
 ```bash
 for t in circle diamond plus wedge; do
-  officectrl add transitions-shapes.pptx / --type slide
-  officectrl add transitions-shapes.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-shapes.pptx / --type slide
+  cmd_op add transitions-shapes.pptx "/slide[N]" --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
     --prop fill=C00000
-  officectrl add transitions-shapes.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-shapes.pptx "/slide[N]" --type shape \
     --prop text="$t" --prop size=44 --prop bold=true \
     --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-  officectrl set transitions-shapes.pptx "/slide[N]" --prop transition="$t"
+  cmd_op set transitions-shapes.pptx "/slide[N]" --prop transition="$t"
 done
 ```
 
@@ -60,21 +60,21 @@ Use plain 'transition=circle'.
 
 ```bash
 for combo in zoom-in zoom-out box-in box-out; do
-  officectrl add transitions-shapes.pptx / --type slide
-  officectrl add transitions-shapes.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-shapes.pptx / --type slide
+  cmd_op add transitions-shapes.pptx "/slide[N]" --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
     --prop fill=2E75B6
-  officectrl add transitions-shapes.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-shapes.pptx "/slide[N]" --type shape \
     --prop text="$combo" --prop size=44 --prop bold=true \
     --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-  officectrl set transitions-shapes.pptx "/slide[N]" --prop transition="$combo"
+  cmd_op set transitions-shapes.pptx "/slide[N]" --prop transition="$combo"
 done
 ```
 
 The default is `-in`; bare `zoom`/`box` round-trip as `zoom`/`box`. `zoom-out`/`box-out` round-trip with the suffix intact.
 
-**Note:** `box` is a PowerPoint 2013+ "modern" transition. officectrl writes it with an inline fade fallback so pre-2013 PowerPoint plays a graceful fade instead of nothing.
+**Note:** `box` is a PowerPoint 2013+ "modern" transition. cmd_op writes it with an inline fade fallback so pre-2013 PowerPoint plays a graceful fade instead of nothing.
 
 **Features:** `transition=zoom-in`, `zoom-out`, `box-in`, `box-out`
 
@@ -84,15 +84,15 @@ The same rotating-spoke wipe animation with different spoke counts.
 
 ```bash
 for n_spokes in 1 2 3 4 8; do
-  officectrl add transitions-shapes.pptx / --type slide
-  officectrl add transitions-shapes.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-shapes.pptx / --type slide
+  cmd_op add transitions-shapes.pptx "/slide[N]" --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
     --prop fill=7030A0
-  officectrl add transitions-shapes.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-shapes.pptx "/slide[N]" --type shape \
     --prop text="wheel-$n_spokes ($n_spokes spokes)" --prop size=44 --prop bold=true \
     --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-  officectrl set transitions-shapes.pptx "/slide[N]" --prop transition="wheel-$n_spokes"
+  cmd_op set transitions-shapes.pptx "/slide[N]" --prop transition="wheel-$n_spokes"
 done
 ```
 
@@ -111,10 +111,10 @@ The integer suffix (1–32) is the spoke count, not a duration. To set both: `wh
 ## Inspect the Generated File
 
 ```bash
-officectrl query transitions-shapes.pptx slide
-officectrl get transitions-shapes.pptx /slide[2]
-officectrl get transitions-shapes.pptx /slide[7]
-officectrl get transitions-shapes.pptx /slide[12]
+cmd_op query transitions-shapes.pptx slide
+cmd_op get transitions-shapes.pptx /slide[2]
+cmd_op get transitions-shapes.pptx /slide[7]
+cmd_op get transitions-shapes.pptx /slide[12]
 ```
 
 ## Related

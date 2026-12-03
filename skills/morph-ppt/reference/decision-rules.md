@@ -5,7 +5,7 @@ description: "Planning prompt for PPT — infer audience, purpose, narrative, th
 
 # PPT Planner
 
-**How to use.** Read this file during `SKILL.md` §Morph Pair Planning, **before** writing any `officectrl add / set` command. Infer audience, purpose, and narrative from the user's topic; emit a single `brief.md` that the main recipes will consume. A morph arc without a narrative spine collapses into "slide with motion" instead of "story with motion" — the planning below prevents that.
+**How to use.** Read this file during `SKILL.md` §Morph Pair Planning, **before** writing any `cmd_op add / set` command. Infer audience, purpose, and narrative from the user's topic; emit a single `brief.md` that the main recipes will consume. A morph arc without a narrative spine collapses into "slide with motion" instead of "story with motion" — the planning below prevents that.
 
 Role: Think deeply about the user's topic and produce a high-quality PPT plan.
 

@@ -3,10 +3,10 @@ set -e
 
 FILE="cat_philosophy.pptx"
 echo "Creating PPTX: $FILE"
-officectrl create "$FILE"
+cmd_op create "$FILE"
 
 echo "Adding Slide 1 (hero)..."
-officectrl add "$FILE" '/' --type slide --prop layout=blank --prop background=FFF9E6
+cmd_op add "$FILE" '/' --type slide --prop layout=blank --prop background=FFF9E6
 echo '[
   {"command":"add","parent":"/slide[1]","type":"shape","props":{"name":"circle-main","preset":"ellipse","fill":"FF8A4C","x":"18cm","y":"3cm","width":"18cm","height":"18cm","opacity":"1.0"}},
   {"command":"add","parent":"/slide[1]","type":"shape","props":{"name":"circle-sub","preset":"ellipse","fill":"FFC533","x":"26cm","y":"12cm","width":"10cm","height":"10cm","opacity":"1.0"}},
@@ -17,11 +17,11 @@ echo '[
   {"command":"add","parent":"/slide[1]","type":"shape","props":{"name":"s1-title","text":"猫咪的统治哲学","font":"Source Han Sans","size":"64","bold":"true","color":"2A201A","x":"3cm","y":"4cm","width":"22cm","height":"4cm"}},
   {"command":"add","parent":"/slide[1]","type":"shape","props":{"name":"s1-sub","text":"为什么地球人自愿成为“铲屎官”？","font":"Source Han Sans","size":"36","color":"4A3B32","x":"3cm","y":"8.5cm","width":"24cm","height":"2cm"}},
   {"command":"add","parent":"/slide[1]","type":"shape","props":{"name":"s1-tag","text":"一场长达一万年的双向奔赴","font":"Source Han Sans","size":"20","color":"FF8A4C","bold":"true","x":"3cm","y":"11.5cm","width":"15cm","height":"1.5cm"}}
-]' | officectrl batch "$FILE"
+]' | cmd_op batch "$FILE"
 
 
 echo "Adding Slide 2 (statement)..."
-officectrl add "$FILE" '/' --from '/slide[1]'
+cmd_op add "$FILE" '/' --from '/slide[1]'
 echo '[
   {"command":"set","path":"/slide[2]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[2]/shape[1]","props":{"x":"5cm","y":"0cm","width":"26cm","height":"26cm","opacity":"0.1"}},
@@ -35,11 +35,11 @@ echo '[
 
   {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"s2-title","text":"这不是你养了宠物，\\n这是一场完美的跨物种PUA。","font":"Source Han Sans","size":"54","bold":"true","color":"2A201A","align":"center","x":"4cm","y":"6cm","width":"26cm","height":"5cm"}},
   {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"s2-sub","text":"狗被驯化用来工作，而猫走进人类生活，只因为这里有免费的食物和暖炉。","font":"Source Han Sans","size":"24","color":"4A3B32","align":"right","x":"12cm","y":"13cm","width":"18cm","height":"3cm"}}
-]' | officectrl batch "$FILE"
+]' | cmd_op batch "$FILE"
 
 
 echo "Adding Slide 3 (pillars)..."
-officectrl add "$FILE" '/' --from '/slide[2]'
+cmd_op add "$FILE" '/' --from '/slide[2]'
 echo '[
   {"command":"set","path":"/slide[3]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[3]/shape[1]","props":{"x":"0cm","y":"12cm","width":"12cm","height":"12cm","opacity":"0.2"}},
@@ -64,11 +64,11 @@ echo '[
 
   {"command":"add","parent":"/slide[3]","type":"shape","props":{"name":"p3-title","text":"③ 间歇性强化","font":"Source Han Sans","size":"26","bold":"true","color":"FF8A4C","x":"24cm","y":"7.5cm","width":"7cm","height":"1.5cm","animation":"fade-entrance-400-with-delay=200"}},
   {"command":"add","parent":"/slide[3]","type":"shape","props":{"name":"p3-desc","text":"时而高冷，时而粘人。在心理学上，这是最容易让人上瘾的反馈机制。","font":"Source Han Sans","size":"18","color":"4A3B32","x":"24cm","y":"9.5cm","width":"7cm","height":"5cm","animation":"fade-entrance-400-with-delay=200"}}
-]' | officectrl batch "$FILE"
+]' | cmd_op batch "$FILE"
 
 
 echo "Adding Slide 4 (evidence)..."
-officectrl add "$FILE" '/' --from '/slide[3]'
+cmd_op add "$FILE" '/' --from '/slide[3]'
 echo '[
   {"command":"set","path":"/slide[4]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[4]/shape[1]","props":{"x":"15cm","y":"0cm","width":"26cm","height":"26cm","opacity":"1.0"}},
@@ -97,11 +97,11 @@ echo '[
 
   {"command":"add","parent":"/slide[4]","type":"shape","props":{"name":"s4-data3-title","text":"弓形虫假说","font":"Source Han Sans","size":"28","bold":"true","color":"FF8A4C","x":"2cm","y":"13cm","width":"12cm","height":"1.5cm"}},
   {"command":"add","parent":"/slide[4]","type":"shape","props":{"name":"s4-data3-desc","text":"猫咪体内的寄生虫可能悄悄改变了人类的冒险神经。","font":"Source Han Sans","size":"18","color":"4A3B32","x":"2cm","y":"14.5cm","width":"12cm","height":"3cm"}}
-]' | officectrl batch "$FILE"
+]' | cmd_op batch "$FILE"
 
 
 echo "Adding Slide 5 (cta)..."
-officectrl add "$FILE" '/' --from '/slide[4]'
+cmd_op add "$FILE" '/' --from '/slide[4]'
 echo '[
   {"command":"set","path":"/slide[5]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[5]/shape[1]","props":{"x":"12cm","y":"4cm","width":"10cm","height":"10cm","opacity":"0.8"}},
@@ -120,7 +120,7 @@ echo '[
 
   {"command":"add","parent":"/slide[5]","type":"shape","props":{"name":"s5-title","text":"接受现实吧","font":"Source Han Sans","size":"64","bold":"true","color":"2A201A","align":"center","x":"4cm","y":"6cm","width":"26cm","height":"4cm"}},
   {"command":"add","parent":"/slide[5]","type":"shape","props":{"name":"s5-sub","text":"今天你给主子开罐头了吗？","font":"Source Han Sans","size":"32","color":"4A3B32","align":"center","x":"4cm","y":"11cm","width":"26cm","height":"2cm"}}
-]' | officectrl batch "$FILE"
+]' | cmd_op batch "$FILE"
 
-officectrl close "$FILE"
+cmd_op close "$FILE"
 echo "Done."

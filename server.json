@@ -1,20 +1,20 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.karlmoriaty/officectrl",
-  "title": "OfficeCTRL",
+  "name": "io.github.karlmoriaty/cmd_op",
+  "title": "cmd_op",
   "description": "The Office suite for AI agents: create, read, and edit Word, Excel, PowerPoint from one binary.",
-  "websiteUrl": "https://github.com/karlmoriaty/OfficeCTRL",
+  "websiteUrl": "https://github.com/karlmoriaty/office-command-operate",
   "repository": {
-    "url": "https://github.com/karlmoriaty/OfficeCTRL",
+    "url": "https://github.com/karlmoriaty/office-command-operate",
     "source": "github"
   },
-  "version": "1.3.1",
+  "version": "1.3.2",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "@officectrl/officectrl",
-      "version": "1.3.1",
+      "identifier": "cmd_op",
+      "version": "1.3.2",
       "transport": {
         "type": "stdio"
       },

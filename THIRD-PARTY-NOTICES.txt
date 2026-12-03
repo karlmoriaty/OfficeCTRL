@@ -1,4 +1,4 @@
-OfficeCTRL — Third-Party Notices
+cmd_op — Third-Party Notices
 
 This product bundles third-party components. Their copyright notices and
 license terms are reproduced below as required by their respective licenses.

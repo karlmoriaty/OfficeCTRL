@@ -17,26 +17,26 @@
 #   advanceClick=false   disable click-to-advance (default true, stripped from XML when true)
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 DIR="$(dirname "$0")"
 PPTX="$DIR/transitions-timing.pptx"
 
 rm -f "$PPTX"
-officectrl create "$PPTX"
-officectrl open "$PPTX"
+cmd_op create "$PPTX"
+cmd_op open "$PPTX"
 
 n=0
 add_demo_slide() {
     n=$((n+1))
     local trans=$1 title=$2 bg=$3
-    officectrl add "$PPTX" / --type slide
-    officectrl add "$PPTX" "/slide[$n]" --type shape \
+    cmd_op add "$PPTX" / --type slide
+    cmd_op add "$PPTX" "/slide[$n]" --type shape \
         --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm --prop fill="$bg"
-    officectrl add "$PPTX" "/slide[$n]" --type shape \
+    cmd_op add "$PPTX" "/slide[$n]" --type shape \
         --prop text="$title" --prop size=40 --prop bold=true --prop color=FFFFFF --prop align=center \
         --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-    if [ -n "$trans" ]; then officectrl set "$PPTX" "/slide[$n]" --prop transition="$trans"; fi
+    if [ -n "$trans" ]; then cmd_op set "$PPTX" "/slide[$n]" --prop transition="$trans"; fi
 }
 
 add_demo_slide ""           "Transition Timing"           "1F3864"
@@ -53,26 +53,26 @@ add_demo_slide "fade-3000"  "fade-3000ms"                 "404040"
 
 # Auto-advance: slide stays for 2 seconds then advances on its own
 n=$((n+1))
-officectrl add "$PPTX" / --type slide
-officectrl add "$PPTX" "/slide[$n]" --type shape \
+cmd_op add "$PPTX" / --type slide
+cmd_op add "$PPTX" "/slide[$n]" --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm --prop fill=BF8F00
-officectrl add "$PPTX" "/slide[$n]" --type shape \
+cmd_op add "$PPTX" "/slide[$n]" --type shape \
     --prop text="advanceTime=2000  (auto-advance after 2s)" --prop size=36 \
     --prop bold=true --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-officectrl set "$PPTX" "/slide[$n]" --prop transition=fade --prop advanceTime=2000
+cmd_op set "$PPTX" "/slide[$n]" --prop transition=fade --prop advanceTime=2000
 
 # Disable click-to-advance: this slide will only advance via auto-time or arrow keys
 n=$((n+1))
-officectrl add "$PPTX" / --type slide
-officectrl add "$PPTX" "/slide[$n]" --type shape \
+cmd_op add "$PPTX" / --type slide
+cmd_op add "$PPTX" "/slide[$n]" --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm --prop fill=2E5C8A
-officectrl add "$PPTX" "/slide[$n]" --type shape \
+cmd_op add "$PPTX" "/slide[$n]" --type shape \
     --prop text="advanceClick=false  (no click advance)" --prop size=36 \
     --prop bold=true --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-officectrl set "$PPTX" "/slide[$n]" --prop transition=fade --prop advanceClick=false
+cmd_op set "$PPTX" "/slide[$n]" --prop transition=fade --prop advanceClick=false
 
-officectrl close "$PPTX"
-officectrl validate "$PPTX"
+cmd_op close "$PPTX"
+cmd_op validate "$PPTX"
 echo "Created: $PPTX"

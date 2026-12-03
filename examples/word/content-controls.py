@@ -19,8 +19,8 @@ alias / tag / lock / placeholder; each variant then adds its own props:
 
 The document models a small employee-intake form.
 
-Like examples/word/document-formatting.py, this drives the officectrl Python SDK
-(`pip install officectrl-sdk`): one resident, writes shipped over the pipe.
+Like examples/word/document-formatting.py, this drives the cmd_op Python SDK
+(`pip install cmd-op-sdk`): one resident, writes shipped over the pipe.
 
 Usage:
   python3 content-controls.py
@@ -31,11 +31,11 @@ import sys
 import subprocess
 
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content-controls.docx")
 
@@ -53,7 +53,7 @@ print("\n==========================================")
 print(f"Generating content-controls showcase: {FILE}")
 print("==========================================")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ----------------------------------------------------------------------
     # Title + intro
@@ -183,7 +183,7 @@ with officectrl.create(FILE, "--force") as doc:
               f"tag={fmt.get('tag')} lock={fmt.get('lock', 'unlocked')}{checked}")
 
 print("\n--- Validate (fresh process, from disk) ---")
-r = subprocess.run(["officectrl", "validate", FILE], capture_output=True, text=True)
+r = subprocess.run(["cmd_op", "validate", FILE], capture_output=True, text=True)
 print(" ", (r.stdout or r.stderr).strip().split("\n")[0])
 
 print(f"\nCreated: {FILE}")

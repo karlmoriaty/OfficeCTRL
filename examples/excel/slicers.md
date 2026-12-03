@@ -2,9 +2,9 @@
 
 This demo consists of three files that work together:
 
-- **slicers.sh** — Shell script that calls `officectrl` commands to generate the workbook. Read this to learn the exact `officectrl add --type slicer --prop ...` syntax.
-- **slicers.py** — Python twin that drives the officectrl SDK to produce an equivalent `slicers.xlsx`. Each `add`/`set` is shown as a copyable shell command in the comments, then shipped over the named pipe.
-- **slicers.xlsx** — The generated workbook: a `Sheet1` source table and a `Dashboard` sheet holding one PivotTable with three slicers. Open in Excel to interact with the slicer buttons. Use `officectrl get` or `officectrl query` to inspect programmatically.
+- **slicers.sh** — Shell script that calls `cmd_op` commands to generate the workbook. Read this to learn the exact `cmd_op add --type slicer --prop ...` syntax.
+- **slicers.py** — Python twin that drives the cmd_op SDK to produce an equivalent `slicers.xlsx`. Each `add`/`set` is shown as a copyable shell command in the comments, then shipped over the named pipe.
+- **slicers.xlsx** — The generated workbook: a `Sheet1` source table and a `Dashboard` sheet holding one PivotTable with three slicers. Open in Excel to interact with the slicer buttons. Use `cmd_op get` or `cmd_op query` to inspect programmatically.
 - **slicers.md** — This file. Explains how slicers bind to their source and maps each slicer to the feature it demonstrates.
 
 ## Regenerate
@@ -46,7 +46,7 @@ fields.
 ## The PivotTable (slicer source)
 
 ```bash
-officectrl add slicers.xlsx /Dashboard --type pivottable \
+cmd_op add slicers.xlsx /Dashboard --type pivottable \
   --prop source=Sheet1!A1:D13 \
   --prop rows=Region \
   --prop cols=Quarter \
@@ -64,7 +64,7 @@ Named `SalesPivot` so the slicers can reference it by bare name.
 ### Slicer 1: Region
 
 ```bash
-officectrl add slicers.xlsx /Dashboard --type slicer \
+cmd_op add slicers.xlsx /Dashboard --type slicer \
   --prop pivotTable=/Dashboard/pivottable[1] \
   --prop field=Region \
   --prop caption='Filter by Region' \
@@ -78,7 +78,7 @@ officectrl add slicers.xlsx /Dashboard --type slicer \
 ### Slicer 2: Product
 
 ```bash
-officectrl add slicers.xlsx /Dashboard --type slicer \
+cmd_op add slicers.xlsx /Dashboard --type slicer \
   --prop pivotTable=SalesPivot \
   --prop field=Product \
   --prop caption='Filter by Product' \
@@ -91,7 +91,7 @@ officectrl add slicers.xlsx /Dashboard --type slicer \
 ### Slicer 3: Quarter
 
 ```bash
-officectrl add slicers.xlsx /Dashboard --type slicer \
+cmd_op add slicers.xlsx /Dashboard --type slicer \
   --prop pivotTable=SalesPivot \
   --prop field=Quarter \
   --prop columnCount=1 \
@@ -105,7 +105,7 @@ officectrl add slicers.xlsx /Dashboard --type slicer \
 `caption` and `columnCount` are settable after creation; `field` is add-time only.
 
 ```bash
-officectrl set slicers.xlsx /Dashboard/slicer[1] \
+cmd_op set slicers.xlsx /Dashboard/slicer[1] \
   --prop caption=Region --prop columnCount=1
 ```
 
@@ -131,11 +131,11 @@ officectrl set slicers.xlsx /Dashboard/slicer[1] \
 
 ```bash
 # List every slicer in the workbook
-officectrl query slicers.xlsx slicer
+cmd_op query slicers.xlsx slicer
 
 # Inspect one slicer (field / caption / columnCount / rowHeight round-trip)
-officectrl get slicers.xlsx '/Dashboard/slicer[1]'
+cmd_op get slicers.xlsx '/Dashboard/slicer[1]'
 
 # Validate the workbook (slicer + pivot XML is strictly checked)
-officectrl validate slicers.xlsx
+cmd_op validate slicers.xlsx
 ```

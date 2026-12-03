@@ -1,13 +1,13 @@
-# officectrl import
+# cmd_op import
 
-> Generated from `officectrl help import` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help import` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Import CSV/TSV data into an Excel sheet
 
 Usage:
-  officectrl import <file> <parent-path> [<source-file>] [options]
+  cmd_op import <file> <parent-path> [<source-file>] [options]
 
 Arguments:
   <file>         Target Excel file (.xlsx)

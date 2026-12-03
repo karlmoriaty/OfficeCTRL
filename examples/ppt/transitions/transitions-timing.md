@@ -19,11 +19,11 @@ bash transitions-timing.sh
 ### Slide 1 — Cover (no transition)
 
 ```bash
-officectrl add transitions-timing.pptx / --type slide
-officectrl add transitions-timing.pptx /slide[1] --type shape \
+cmd_op add transitions-timing.pptx / --type slide
+cmd_op add transitions-timing.pptx /slide[1] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=1F3864
-officectrl add transitions-timing.pptx /slide[1] --type shape \
+cmd_op add transitions-timing.pptx /slide[1] --type shape \
   --prop text="Transition Timing" --prop size=40 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
@@ -33,21 +33,21 @@ officectrl add transitions-timing.pptx /slide[1] --type shape \
 
 ```bash
 # fast — snappiest legacy speed
-officectrl add transitions-timing.pptx / --type slide
-officectrl add transitions-timing.pptx /slide[2] --type shape \
+cmd_op add transitions-timing.pptx / --type slide
+cmd_op add transitions-timing.pptx /slide[2] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=C00000
-officectrl add transitions-timing.pptx /slide[2] --type shape \
+cmd_op add transitions-timing.pptx /slide[2] --type shape \
   --prop text="fade-fast (legacy @spd)" --prop size=40 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-officectrl set transitions-timing.pptx /slide[2] --prop transition=fade-fast
+cmd_op set transitions-timing.pptx /slide[2] --prop transition=fade-fast
 
 # medium
-officectrl set transitions-timing.pptx /slide[3] --prop transition=fade-med
+cmd_op set transitions-timing.pptx /slide[3] --prop transition=fade-med
 
 # slow
-officectrl set transitions-timing.pptx /slide[4] --prop transition=fade-slow
+cmd_op set transitions-timing.pptx /slide[4] --prop transition=fade-slow
 ```
 
 `get` surfaces the value as the read-only `transitionSpeed` format key.
@@ -57,9 +57,9 @@ officectrl set transitions-timing.pptx /slide[4] --prop transition=fade-slow
 ### Slides 5–7 — Office 2010+ duration in milliseconds
 
 ```bash
-officectrl set transitions-timing.pptx /slide[5] --prop transition=fade-500    # 0.5 s
-officectrl set transitions-timing.pptx /slide[6] --prop transition=fade-1500   # 1.5 s
-officectrl set transitions-timing.pptx /slide[7] --prop transition=fade-3000   # 3.0 s
+cmd_op set transitions-timing.pptx /slide[5] --prop transition=fade-500    # 0.5 s
+cmd_op set transitions-timing.pptx /slide[6] --prop transition=fade-1500   # 1.5 s
+cmd_op set transitions-timing.pptx /slide[7] --prop transition=fade-3000   # 3.0 s
 ```
 
 `get` surfaces the value as the read-only `transitionDuration` key (ms integer). Specifying both speed and duration is allowed — newer PowerPoint honors `@dur`, older falls back to `@spd`.
@@ -71,19 +71,19 @@ officectrl set transitions-timing.pptx /slide[7] --prop transition=fade-3000   #
 The slide advances automatically after 2 seconds in Slide Show mode — no click required.
 
 ```bash
-officectrl add transitions-timing.pptx / --type slide
-officectrl add transitions-timing.pptx /slide[8] --type shape \
+cmd_op add transitions-timing.pptx / --type slide
+cmd_op add transitions-timing.pptx /slide[8] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=BF8F00
-officectrl add transitions-timing.pptx /slide[8] --type shape \
+cmd_op add transitions-timing.pptx /slide[8] --type shape \
   --prop text="advanceTime=2000  (auto-advance after 2s)" --prop size=36 \
   --prop bold=true --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-officectrl set transitions-timing.pptx /slide[8] \
+cmd_op set transitions-timing.pptx /slide[8] \
   --prop transition=fade --prop advanceTime=2000
 ```
 
-To clear later: `officectrl set ... --prop advanceTime=none`
+To clear later: `cmd_op set ... --prop advanceTime=none`
 
 **Features:** `advanceTime=<ms>`, `advanceTime=none` (clear)
 
@@ -92,15 +92,15 @@ To clear later: `officectrl set ... --prop advanceTime=none`
 This slide only advances via auto-time or arrow keys — clicks are ignored.
 
 ```bash
-officectrl add transitions-timing.pptx / --type slide
-officectrl add transitions-timing.pptx /slide[9] --type shape \
+cmd_op add transitions-timing.pptx / --type slide
+cmd_op add transitions-timing.pptx /slide[9] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=2E5C8A
-officectrl add transitions-timing.pptx /slide[9] --type shape \
+cmd_op add transitions-timing.pptx /slide[9] --type shape \
   --prop text="advanceClick=false  (no click advance)" --prop size=36 \
   --prop bold=true --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-officectrl set transitions-timing.pptx /slide[9] \
+cmd_op set transitions-timing.pptx /slide[9] \
   --prop transition=fade --prop advanceClick=false
 ```
 
@@ -124,10 +124,10 @@ officectrl set transitions-timing.pptx /slide[9] \
 ## Inspect the Generated File
 
 ```bash
-officectrl query transitions-timing.pptx slide
-officectrl get transitions-timing.pptx /slide[2]
-officectrl get transitions-timing.pptx /slide[8]
-officectrl get transitions-timing.pptx /slide[9]
+cmd_op query transitions-timing.pptx slide
+cmd_op get transitions-timing.pptx /slide[2]
+cmd_op get transitions-timing.pptx /slide[8]
+cmd_op get transitions-timing.pptx /slide[9]
 ```
 
 ## Related

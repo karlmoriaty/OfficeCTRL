@@ -9,11 +9,11 @@ different cells fails instead of reporting a win.
 cd sdk/node && npm install --ignore-scripts && npm run build && cd ../..
 
 # baseline: the shipped release binary
-node bench/bench.js --binary /path/to/officectrl.exe --label 1.2.4 --out bench/out/base.json
+node bench/bench.js --binary /path/to/cmd_op.exe --label 1.2.4 --out bench/out/base.json
 
 # candidate: a local publish
-dotnet publish src/officectrl/officectrl.csproj -c Release -r win-x64 -o bench/out/new
-node bench/bench.js --binary bench/out/new/officectrl.exe --label local --compare bench/out/base.json
+dotnet publish src/cmd_op/cmd_op.csproj -c Release -r win-x64 -o bench/out/new
+node bench/bench.js --binary bench/out/new/cmd_op.exe --label local --compare bench/out/base.json
 ```
 
 Scenarios (`--values`, `--formulas`, `--paras` set the corpus sizes):

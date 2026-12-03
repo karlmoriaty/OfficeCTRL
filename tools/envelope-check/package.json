@@ -1,14 +1,14 @@
 {
-  "name": "@officectrl/envelope-check",
+  "name": "@cmd_op/envelope-check",
   "version": "0.1.0",
   "private": true,
-  "description": "Black-box conformance runner for officectrl's JSON envelopes: drives the real binary with a scenario file, validates the envelope contract, and asserts on any value inside it.",
+  "description": "Black-box conformance runner for cmd_op's JSON envelopes: drives the real binary with a scenario file, validates the envelope contract, and asserts on any value inside it.",
   "license": "Apache-2.0",
   "author": "karlmoriaty",
-  "homepage": "https://github.com/karlmoriaty/OfficeCTRL/tree/main/tools/envelope-check",
+  "homepage": "https://github.com/karlmoriaty/office-command-operate/tree/main/tools/envelope-check",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/karlmoriaty/OfficeCTRL.git",
+    "url": "git+https://github.com/karlmoriaty/office-command-operate.git",
     "directory": "tools/envelope-check"
   },
   "type": "module",

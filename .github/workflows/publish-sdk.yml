@@ -1,7 +1,7 @@
 name: Publish SDK (npm)
 
-# Publishes @officectrl/sdk (sdk/node) on its OWN cadence — decoupled from the
-# CLI release. The SDK depends on @officectrl/officectrl via a semver range
+# Publishes cmd-op-sdk (sdk/node) on its OWN cadence — decoupled from the
+# CLI release. The SDK depends on cmd_op via a semver range
 # (^1.0.0), so a CLI version bump flows to users automatically (fresh installs
 # resolve the newest CLI; existing installs auto-update the bundled binary)
 # WITHOUT republishing the SDK. The SDK is republished only when its own source
@@ -11,12 +11,12 @@ name: Publish SDK (npm)
 # publish when that version is already on npm, so only a version bump actually
 # publishes — pushes that don't change the version are no-ops.
 #
-# The same SDK is published under two names (one canonical + one alias).
-# The version is shared (sdk/node/package.json); the name is swapped per leg.
+# The SDK is published as cmd-op-sdk (npm) and cmd-op-sdk (PyPI); the name is
+# set from sdk/node/package.json.
 #
 # Auth: npm Trusted Publishing (OIDC), no token. Configure a trusted publisher
-# for EACH of the two packages on npmjs.com:
-#   org/user: karlmoriaty repo: officectrl   workflow: publish-sdk.yml   action: npm publish
+# for the package on npmjs.com:
+#   org/user: karlmoriaty repo: office-command-operate   workflow: publish-sdk.yml   action: npm publish
 
 on:
   push:
@@ -38,8 +38,7 @@ jobs:
       fail-fast: false
       matrix:
         package:
-          - '@officectrl/sdk'
-          - '@officectrl/officectrl-sdk'
+          - 'cmd-op-sdk'
     steps:
       - uses: actions/checkout@v5
 
@@ -64,7 +63,7 @@ jobs:
           npm pkg set name='${{ matrix.package }}'
           # Only the package name differs per scope; links stay pointed at the repository.
           # Rewrite install/require examples to this package's name.
-          sed -i "s|@officectrl/sdk|${{ matrix.package }}|g" README.md
+          sed -i "s|cmd-op-sdk|${{ matrix.package }}|g" README.md
           VERSION=$(node -p "require('./package.json').version")
           # Release policy: n.n.n, each field a single digit 0-9.
           if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]\.[0-9]\.[0-9]$'; then

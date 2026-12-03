@@ -1,13 +1,13 @@
-# officectrl raw
+# cmd_op raw
 
-> Generated from `officectrl help raw` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help raw` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   View raw XML of a document part
 
 Usage:
-  officectrl raw <file> [<part>] [options]
+  cmd_op raw <file> [<part>] [options]
 
 Arguments:
   <file>  Office document path (required even with open/close mode)

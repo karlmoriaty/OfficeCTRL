@@ -2,7 +2,7 @@
 # Bubble Charts Showcase — generates charts-bubble.pptx exercising the pptx
 # `chart` element with chartType=bubble across the full styling surface.
 #
-# CLI twin of charts-bubble.py (officectrl Python SDK). Both produce an
+# CLI twin of charts-bubble.py (cmd_op Python SDK). Both produce an
 # equivalent charts-bubble.pptx.
 #
 #   Slide 1  bubbleScale            50 / 100 / 150 / 200 (% of default)
@@ -14,11 +14,11 @@
 #   Slide 7  Series styling         colors, gradient, transparency, outline, shadow
 #   Slide 8  Presets & per-series   preset bundles + chart-series Set
 #
-# Usage: ./charts-bubble.sh [officectrl path]
+# Usage: ./charts-bubble.sh [cmd_op path]
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/charts-bubble.pptx"
 
 # Quadrant boxes (reused on every slide).

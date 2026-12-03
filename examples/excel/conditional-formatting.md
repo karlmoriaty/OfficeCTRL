@@ -4,21 +4,21 @@ Exercises the full xlsx `conditionalformatting` rule family — the one major
 spreadsheet feature the other excel examples don't cover. Three files work
 together:
 
-- **conditional-formatting.py** — builds the workbook via the **officectrl Python SDK**.
+- **conditional-formatting.py** — builds the workbook via the **cmd_op Python SDK**.
 - **conditional-formatting.xlsx** — the generated 7-sheet workbook.
 - **conditional-formatting.md** — this file.
 
 ## Built on the SDK (not subprocess)
 
-Unlike the sibling `*.py` examples (which `subprocess.run("officectrl …")` once
-per command), this script drives the [`officectrl-sdk`](../../sdk/python) Python
+Unlike the sibling `*.py` examples (which `subprocess.run("cmd_op …")` once
+per command), this script drives the [`cmd-op-sdk`](../../sdk/python) Python
 client. One resident process is started; every rule is shipped over the named
 pipe; all the rules for a sheet go in a single `doc.batch(...)` round-trip:
 
 ```python
-import officectrl                      # pip install officectrl-sdk
+import cmd_op                      # pip install cmd-op-sdk
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     doc.batch([
         {"command": "set", "path": "/Sheet1/A2", "props": {"value": "58"}},
         {"command": "add", "parent": "/Sheet1", "type": "conditionalformatting",
@@ -27,15 +27,15 @@ with officectrl.create(FILE, "--force") as doc:
     ])
 ```
 
-The dict shape is identical to an `officectrl batch` list item — `command`,
+The dict shape is identical to an `cmd_op batch` list item — `command`,
 `path`/`parent`/`type`, and `props`. The script falls back to the in-repo SDK
-copy if `officectrl-sdk` isn't pip-installed, so it runs straight from a checkout.
+copy if `cmd-op-sdk` isn't pip-installed, so it runs straight from a checkout.
 
 ## Regenerate
 
 ```bash
 cd examples/excel
-pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
 python3 conditional-formatting.py
 # → conditional-formatting.xlsx
 ```
@@ -47,7 +47,7 @@ and `ref=` the target range. The match format (fill colour, bar, scale, icons)
 is carried by the remaining props:
 
 ```bash
-officectrl add file.xlsx /Sheet1 --type conditionalformatting \
+cmd_op add file.xlsx /Sheet1 --type conditionalformatting \
   --prop type=cellIs --prop ref=A2:A11 --prop operator=greaterThan \
   --prop value=80 --prop fill=C6EFCE
 ```
@@ -65,8 +65,8 @@ rule's differential fill is stored once in the workbook-level `<dxfs>` table
 `notBetween` use both `value` and `value2`.
 
 ```bash
-officectrl add file.xlsx /Sheet1 --type conditionalformatting --prop type=cellIs --prop ref=A2:A11 --prop operator=greaterThan --prop value=80 --prop fill=C6EFCE
-officectrl add file.xlsx /Sheet1 --type conditionalformatting --prop type=cellIs --prop ref=A2:A11 --prop operator=between --prop value=50 --prop value2=70 --prop fill=FFEB9C
+cmd_op add file.xlsx /Sheet1 --type conditionalformatting --prop type=cellIs --prop ref=A2:A11 --prop operator=greaterThan --prop value=80 --prop fill=C6EFCE
+cmd_op add file.xlsx /Sheet1 --type conditionalformatting --prop type=cellIs --prop ref=A2:A11 --prop operator=between --prop value=50 --prop value2=70 --prop fill=FFEB9C
 ```
 
 ### Sheet2 — Text rules
@@ -75,8 +75,8 @@ officectrl add file.xlsx /Sheet1 --type conditionalformatting --prop type=cellIs
 `text=`; the match fill is `fill=`.
 
 ```bash
-officectrl add file.xlsx /Text --type conditionalformatting --prop type=containsText --prop ref=A2:A9 --prop text=error --prop fill=FFC7CE
-officectrl add file.xlsx /Text --type conditionalformatting --prop type=beginsWith --prop ref=A2:A9 --prop text=Begins --prop fill=BDD7EE
+cmd_op add file.xlsx /Text --type conditionalformatting --prop type=containsText --prop ref=A2:A9 --prop text=error --prop fill=FFC7CE
+cmd_op add file.xlsx /Text --type conditionalformatting --prop type=beginsWith --prop ref=A2:A9 --prop text=Begins --prop fill=BDD7EE
 ```
 
 ### Sheet3 — Top / Bottom / Average
@@ -86,9 +86,9 @@ officectrl add file.xlsx /Text --type conditionalformatting --prop type=beginsWi
 `stdDev=` for an N-sigma band).
 
 ```bash
-officectrl add file.xlsx /TopBottom --type conditionalformatting --prop type=top10 --prop ref=A2:A13 --prop rank=3 --prop fill=C6EFCE
-officectrl add file.xlsx /TopBottom --type conditionalformatting --prop type=topPercent --prop ref=A2:A13 --prop rank=25 --prop percent=true --prop fill=63BE7B
-officectrl add file.xlsx /TopBottom --type conditionalformatting --prop type=aboveAverage --prop ref=A2:A13 --prop aboveAverage=true --prop stdDev=1 --prop fill=FFEB9C
+cmd_op add file.xlsx /TopBottom --type conditionalformatting --prop type=top10 --prop ref=A2:A13 --prop rank=3 --prop fill=C6EFCE
+cmd_op add file.xlsx /TopBottom --type conditionalformatting --prop type=topPercent --prop ref=A2:A13 --prop rank=25 --prop percent=true --prop fill=63BE7B
+cmd_op add file.xlsx /TopBottom --type conditionalformatting --prop type=aboveAverage --prop ref=A2:A13 --prop aboveAverage=true --prop stdDev=1 --prop fill=FFEB9C
 ```
 
 ### Sheet4 — Data bars
@@ -99,7 +99,7 @@ the default). The 2010+ extension adds `negativeColor`, `axisColor`, and
 in their own colour about a mid axis.
 
 ```bash
-officectrl add file.xlsx /DataBars --type conditionalformatting --prop type=dataBar --prop ref=A2:A11 \
+cmd_op add file.xlsx /DataBars --type conditionalformatting --prop type=dataBar --prop ref=A2:A11 \
   --prop color=638EC6 --prop min=auto --prop max=auto \
   --prop negativeColor=FF0000 --prop axisColor=000000 --prop axisPosition=middle --prop showValue=true
 ```
@@ -115,8 +115,8 @@ officectrl add file.xlsx /DataBars --type conditionalformatting --prop type=data
 `midPoint=`).
 
 ```bash
-officectrl add file.xlsx /ColorScales --type conditionalformatting --prop type=colorScale --prop ref=A2:A11 --prop minColor=FFFFFF --prop maxColor=63BE7B
-officectrl add file.xlsx /ColorScales --type conditionalformatting --prop type=colorScale --prop ref=B2:B11 --prop minColor=F8696B --prop midColor=FFEB84 --prop maxColor=63BE7B --prop midPoint=50
+cmd_op add file.xlsx /ColorScales --type conditionalformatting --prop type=colorScale --prop ref=A2:A11 --prop minColor=FFFFFF --prop maxColor=63BE7B
+cmd_op add file.xlsx /ColorScales --type conditionalformatting --prop type=colorScale --prop ref=B2:B11 --prop minColor=F8696B --prop midColor=FFEB84 --prop maxColor=63BE7B --prop midPoint=50
 ```
 
 ### Sheet6 — Icon sets
@@ -126,8 +126,8 @@ officectrl add file.xlsx /ColorScales --type conditionalformatting --prop type=c
 icon.
 
 ```bash
-officectrl add file.xlsx /IconSets --type conditionalformatting --prop type=iconSet --prop ref=A2:A11 --prop iconset=3TrafficLights1
-officectrl add file.xlsx /IconSets --type conditionalformatting --prop type=iconSet --prop ref=D2:D11 --prop iconset=3TrafficLights1 --prop reverse=true
+cmd_op add file.xlsx /IconSets --type conditionalformatting --prop type=iconSet --prop ref=A2:A11 --prop iconset=3TrafficLights1
+cmd_op add file.xlsx /IconSets --type conditionalformatting --prop type=iconSet --prop ref=D2:D11 --prop iconset=3TrafficLights1 --prop reverse=true
 ```
 
 ### Sheet7 — Formula, date, duplicate / unique
@@ -136,9 +136,9 @@ officectrl add file.xlsx /IconSets --type conditionalformatting --prop type=icon
 token), `duplicateValues`, `uniqueValues`.
 
 ```bash
-officectrl add file.xlsx /FormulaEtc --type conditionalformatting --prop type=formula --prop ref=A2:A11 --prop formula="ISODD(A2)" --prop fill=BDD7EE
-officectrl add file.xlsx /FormulaEtc --type conditionalformatting --prop type=duplicateValues --prop ref=A2:A11 --prop fill=FFC7CE
-officectrl add file.xlsx /FormulaEtc --type conditionalformatting --prop type=dateOccurring --prop ref=B2:B11 --prop period=thisMonth --prop fill=FFEB9C
+cmd_op add file.xlsx /FormulaEtc --type conditionalformatting --prop type=formula --prop ref=A2:A11 --prop formula="ISODD(A2)" --prop fill=BDD7EE
+cmd_op add file.xlsx /FormulaEtc --type conditionalformatting --prop type=duplicateValues --prop ref=A2:A11 --prop fill=FFC7CE
+cmd_op add file.xlsx /FormulaEtc --type conditionalformatting --prop type=dateOccurring --prop ref=B2:B11 --prop period=thisMonth --prop fill=FFEB9C
 ```
 
 ## Complete feature coverage
@@ -156,14 +156,14 @@ officectrl add file.xlsx /FormulaEtc --type conditionalformatting --prop type=da
 | Date | `dateOccurring` | `period`, `fill` | Sheet7 |
 | Dup/Unique | `duplicateValues` / `uniqueValues` | `fill` | Sheet7 |
 
-Full property list: `officectrl help xlsx conditionalformatting` (or
+Full property list: `cmd_op help xlsx conditionalformatting` (or
 `schemas/help/xlsx/conditionalformatting.json`).
 
 ## Read a rule back
 
 ```bash
-officectrl query conditional-formatting.xlsx conditionalformatting
-officectrl get conditional-formatting.xlsx "/Sheet1/cf[1]" --json
+cmd_op query conditional-formatting.xlsx conditionalformatting
+cmd_op get conditional-formatting.xlsx "/Sheet1/cf[1]" --json
 ```
 
 `get` normalizes on read: colours gain a `#` prefix (`#C6EFCE`), and the rule
@@ -175,5 +175,5 @@ A data-bar / colour-scale fill lives in the workbook `<dxfs>` table, so always
 validate the **saved** file from a fresh process:
 
 ```bash
-officectrl validate conditional-formatting.xlsx
+cmd_op validate conditional-formatting.xlsx
 ```

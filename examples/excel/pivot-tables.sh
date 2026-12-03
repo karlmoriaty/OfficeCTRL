@@ -1,13 +1,13 @@
 #!/bin/bash
 # Pivot Table Showcase — generates pivot-tables.xlsx with 17 pivot tables.
-# CLI twin of pivot-tables.py (officectrl Python SDK). Both produce an
+# CLI twin of pivot-tables.py (cmd_op Python SDK). Both produce an
 # equivalent pivot-tables.xlsx. See pivot-tables.md for a per-sheet guide.
 #
-# Usage: ./pivot-tables.sh [officectrl path]
+# Usage: ./pivot-tables.sh [cmd_op path]
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/pivot-tables.xlsx"
 
 rm -f "$FILE"

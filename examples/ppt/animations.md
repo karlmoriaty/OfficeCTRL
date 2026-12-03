@@ -3,8 +3,8 @@
 Demonstrates the first-class pptx **`animation` element** and its full property
 surface. Three files work together:
 
-- **animations.sh** — Shell script driving `officectrl create/open/add/set/close`.
-- **animations.py** — SDK twin (`officectrl-sdk`), same deck via `doc.batch(...)`.
+- **animations.sh** — Shell script driving `cmd_op create/open/add/set/close`.
+- **animations.py** — SDK twin (`cmd-op-sdk`), same deck via `doc.batch(...)`.
 - **animations.pptx** — The generated 7-slide deck.
 
 ## The animation element
@@ -12,7 +12,7 @@ surface. Three files work together:
 An animation is a child element of a **shape** (or **chart**):
 
 ```bash
-officectrl add animations.pptx /slide[N]/shape[M] --type animation \
+cmd_op add animations.pptx /slide[N]/shape[M] --type animation \
   --prop effect=fade --prop class=entrance --prop duration=800
 ```
 
@@ -25,7 +25,7 @@ On `get`, each facet is its own key — there is **no** composite `animation` ke
 in readback:
 
 ```bash
-officectrl get animations.pptx /slide[2]/shape[3]/animation[1]
+cmd_op get animations.pptx /slide[2]/shape[3]/animation[1]
 # → effect=fade class=entrance presetId=10 trigger=onClick duration=800
 ```
 
@@ -112,9 +112,9 @@ subtitle placeholders, `transition=fade`).
 Twelve entrance effects on a 4-column grid, each with its own `duration`.
 
 ```bash
-officectrl add animations.pptx /slide[2]/shape[2] --type animation \
+cmd_op add animations.pptx /slide[2]/shape[2] --type animation \
   --prop effect=appear --prop class=entrance --prop duration=400
-officectrl add animations.pptx /slide[2]/shape[3] --type animation \
+cmd_op add animations.pptx /slide[2]/shape[3] --type animation \
   --prop effect=fade --prop class=entrance --prop duration=800
 # … fly, zoom, wipe, bounce, float, swivel, split, wheel, box, circle
 ```
@@ -126,9 +126,9 @@ officectrl add animations.pptx /slide[2]/shape[3] --type animation \
 Ten exit effects; directional ones (`fly`, `wipe`) add `direction=`.
 
 ```bash
-officectrl add animations.pptx /slide[3]/shape[3] --type animation \
+cmd_op add animations.pptx /slide[3]/shape[3] --type animation \
   --prop effect=fly --prop class=exit --prop direction=down --prop duration=600
-officectrl add animations.pptx /slide[3]/shape[6] --type animation \
+cmd_op add animations.pptx /slide[3]/shape[6] --type animation \
   --prop effect=wipe --prop class=exit --prop direction=left --prop duration=600
 ```
 
@@ -140,9 +140,9 @@ Six emphasis effects on ellipses — motion (`spin`, `grow`, `wave`, `growShrink
 `teeter`) and `pulse`.
 
 ```bash
-officectrl add animations.pptx /slide[4]/shape[2] --type animation \
+cmd_op add animations.pptx /slide[4]/shape[2] --type animation \
   --prop effect=spin --prop class=emphasis --prop duration=1000
-officectrl add animations.pptx /slide[4]/shape[5] --type animation \
+cmd_op add animations.pptx /slide[4]/shape[5] --type animation \
   --prop effect=growShrink --prop class=emphasis --prop duration=800
 ```
 
@@ -153,10 +153,10 @@ officectrl add animations.pptx /slide[4]/shape[5] --type animation \
 Preset paths (`line`, `arc`, `circle`, `diamond`, `square`) plus a custom `d=`.
 
 ```bash
-officectrl add animations.pptx /slide[5]/shape[2] --type animation \
+cmd_op add animations.pptx /slide[5]/shape[2] --type animation \
   --prop class=motion --prop path=line --prop direction=right --prop duration=1000
 # Custom path — coords are 0..1 of the slide; a trailing 'E' is auto-appended
-officectrl add animations.pptx /slide[5]/shape[8] --type animation \
+cmd_op add animations.pptx /slide[5]/shape[8] --type animation \
   --prop class=motion --prop path=custom \
   --prop d='M 0 0 L 0.3 -0.1 L 0.6 0.1 E' --prop duration=1500
 ```
@@ -170,13 +170,13 @@ Five shapes chained into a self-playing sequence off one click, plus a `delay=`
 and a slow (2000ms) run.
 
 ```bash
-officectrl add animations.pptx /slide[6]/shape[2] --type animation \
+cmd_op add animations.pptx /slide[6]/shape[2] --type animation \
   --prop effect=fade --prop class=entrance --prop trigger=onClick --prop duration=500
-officectrl add animations.pptx /slide[6]/shape[3] --type animation \
+cmd_op add animations.pptx /slide[6]/shape[3] --type animation \
   --prop effect=fly --prop class=entrance --prop trigger=afterPrevious --prop duration=600
-officectrl add animations.pptx /slide[6]/shape[4] --type animation \
+cmd_op add animations.pptx /slide[6]/shape[4] --type animation \
   --prop effect=zoom --prop class=entrance --prop trigger=withPrevious --prop duration=600
-officectrl add animations.pptx /slide[6]/shape[5] --type animation \
+cmd_op add animations.pptx /slide[6]/shape[5] --type animation \
   --prop effect=wipe --prop class=entrance --prop trigger=afterPrevious \
   --prop delay=800 --prop duration=700
 ```
@@ -187,15 +187,15 @@ range (500–2000ms).
 ### Slide 7 — Repeat, autoReverse & Restart
 
 ```bash
-officectrl add animations.pptx /slide[7]/shape[2] --type animation \
+cmd_op add animations.pptx /slide[7]/shape[2] --type animation \
   --prop effect=spin --prop class=emphasis --prop repeat=3 --prop duration=800
-officectrl add animations.pptx /slide[7]/shape[3] --type animation \
+cmd_op add animations.pptx /slide[7]/shape[3] --type animation \
   --prop effect=pulse --prop class=emphasis --prop repeat=indefinite \
   --prop trigger=withPrevious --prop duration=600
-officectrl add animations.pptx /slide[7]/shape[4] --type animation \
+cmd_op add animations.pptx /slide[7]/shape[4] --type animation \
   --prop effect=grow --prop class=emphasis --prop autoReverse=true \
   --prop repeat=2 --prop duration=700
-officectrl add animations.pptx /slide[7]/shape[5] --type animation \
+cmd_op add animations.pptx /slide[7]/shape[5] --type animation \
   --prop effect=teeter --prop class=emphasis --prop restart=whenNotActive \
   --prop repeat=indefinite --prop duration=500
 ```
@@ -225,8 +225,8 @@ officectrl add animations.pptx /slide[7]/shape[5] --type animation \
 ## Inspect the generated file
 
 ```bash
-officectrl query animations.pptx animation
-officectrl get animations.pptx /slide[2]/shape[3]/animation[1]
-officectrl get animations.pptx /slide[6]/shape[5]/animation[1]
-officectrl get animations.pptx /slide[7]/shape[4]/animation[1]
+cmd_op query animations.pptx animation
+cmd_op get animations.pptx /slide[2]/shape[3]/animation[1]
+cmd_op get animations.pptx /slide[6]/shape[5]/animation[1]
+cmd_op get animations.pptx /slide[7]/shape[4]/animation[1]
 ```

@@ -17,7 +17,7 @@ there is no x/y and no poster (pptx-only). `add` returns the object path — a g
 (/body/group[N]) for native, an inline picture paragraph for image.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 diagram.py
 """
 
@@ -25,11 +25,11 @@ import os
 import sys
 
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, "diagram.docx")
@@ -113,7 +113,7 @@ with open(MMD, "w") as f:
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     def add(type_, **props):
         return doc.send({"command": "add", "parent": "/body", "type": type_,

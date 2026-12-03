@@ -1,4 +1,6 @@
-<h1 align="center">OfficeCTRL</h1>
+<h1 align="center">cmd_op</h1>
+
+<p align="center"><sub>office-command-operate · <b>cmd_op</b></sub></p>
 
 <p align="center">
   <b>AI エージェントのために作られた Office スイート。</b><br/>
@@ -11,10 +13,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/karlmoriaty/OfficeCTRL/releases"><img src="https://img.shields.io/github/v/release/karlmoriaty/OfficeCTRL?style=flat-square&label=release" alt="Release"></a>
+  <a href="https://github.com/karlmoriaty/office-command-operate/releases"><img src="https://img.shields.io/github/v/release/karlmoriaty/office-command-operate?style=flat-square&label=release" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License"></a>
-  <a href="https://www.npmjs.com/package/@officectrl/officectrl"><img src="https://img.shields.io/npm/v/@officectrl/officectrl?style=flat-square&label=npm" alt="npm"></a>
-  <a href="https://pypi.org/project/officectrl-sdk/"><img src="https://img.shields.io/pypi/v/officectrl-sdk?style=flat-square&label=pypi" alt="PyPI"></a>
+  <a href="https://www.npmjs.com/package/cmd_op"><img src="https://img.shields.io/npm/v/cmd_op?style=flat-square&label=npm" alt="npm"></a>
+  <a href="https://pypi.org/project/cmd-op-sdk/"><img src="https://img.shields.io/pypi/v/cmd-op-sdk?style=flat-square&label=pypi" alt="PyPI"></a>
   <img src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-555?style=flat-square" alt="Platforms">
   <a href="https://github.com/karlmoriaty"><img src="https://img.shields.io/badge/author-karlmoriaty-181717?style=flat-square&logo=github&logoColor=white" alt="Author"></a>
 </p>
@@ -35,7 +37,7 @@
 
 ---
 
-OfficeCTRL は、チャットからでも、スクリプトからでも、他のプログラムからでも、あらゆる AI エージェントに `.docx`、`.xlsx`、`.pptx` の完全な制御を与えます。Linux と Windows でヘッドレスに動作し、Microsoft Office も不要。すべてのコマンドが決定論的 JSON を返す、オープンソースの単一バイナリ（Apache-2.0）です。
+cmd_op は、チャットからでも、スクリプトからでも、他のプログラムからでも、あらゆる AI エージェントに `.docx`、`.xlsx`、`.pptx` の完全な制御を与えます。Linux と Windows でヘッドレスに動作し、Microsoft Office も不要。すべてのコマンドが決定論的 JSON を返す、オープンソースの単一バイナリ（Apache-2.0）です。
 
 > **最大の違いは、エージェントが「見る」ことができる点です。** 内蔵の高忠実度レンダリングエンジンがドキュメントを HTML と PNG に変換するため、エージェントは自分の出力を見て、はみ出したタイトルや重なった図形に気づいて修正できます — 人間を介さずに *レンダリング → 見る → 修正* のループを閉じます。
 
@@ -44,12 +46,12 @@ OfficeCTRL は、チャットからでも、スクリプトからでも、他の
 ## ループ
 
 ```text
-agent ──writes JSON──▶ OfficeCTRL ──renders──▶ HTML / PNG
+agent ──writes JSON──▶ cmd_op ──renders──▶ HTML / PNG
   ▲                    (1 binary)                  │
   └────────── sees the result, fixes, retries ─────┘
 ```
 
-他の Office ライブラリはエージェントに「目隠し」の API を渡すだけ。OfficeCTRL は目を与えます。`view html`、`view screenshot`、`watch` が実際のレイアウトをレンダリングするので、誤りはエージェント自身が発見できます — CI でも、Docker でも、ディスプレイのないサーバーでも。
+他の Office ライブラリはエージェントに「目隠し」の API を渡すだけ。cmd_op は目を与えます。`view html`、`view screenshot`、`watch` が実際のレイアウトをレンダリングするので、誤りはエージェント自身が発見できます — CI でも、Docker でも、ディスプレイのないサーバーでも。
 
 <a name="quick-start"></a>
 
@@ -57,20 +59,20 @@ agent ──writes JSON──▶ OfficeCTRL ──renders──▶ HTML / PNG
 
 ```bash
 # Linux
-curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash
 
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex
 ```
 
 ```bash
-officectrl create deck.pptx
+cmd_op create deck.pptx
 
 # ライブプレビュー → http://localhost:26315 を開き、編集のたびに自動更新
-officectrl watch deck.pptx
+cmd_op watch deck.pptx
 
 # 2 つ目のターミナルで: add / set / remove のたびにブラウザが即座に更新
-officectrl add deck.pptx / --type slide --prop title="Hello, World!"
+cmd_op add deck.pptx / --type slide --prop title="Hello, World!"
 ```
 
 ループはこれだけです。`add`、`set`、`remove` のたびにプレビューがリアルタイムで更新され、ブラウザがフィードバックの窓になります。
@@ -127,9 +129,9 @@ officectrl add deck.pptx / --type slide --prop title="Hello, World!"
 ゼロから実装した高忠実度の HTML レンダラーがバイナリに内蔵されています。図形、チャート（トレンドライン、エラーバー、ウォーターフォール、ローソク足、スパークライン）、数式（OMML → LaTeX、KaTeX でレンダリング）、Three.js による 3D `.glb` モデル、モーフトランジション、スライドズーム、図形エフェクトをカバー。ページごとの PNG スクリーンショットは、レンダリングした HTML をヘッドレスブラウザに通して生成されます。
 
 ```bash
-officectrl view deck.pptx html -o /tmp/deck.html       # スタンドアロンファイル、アセットはインライン
-officectrl view deck.pptx screenshot -o /tmp/deck.png  # 範囲指定は --page 1-N
-officectrl watch deck.pptx                             # http://localhost:26315
+cmd_op view deck.pptx html -o /tmp/deck.html       # スタンドアロンファイル、アセットはインライン
+cmd_op view deck.pptx screenshot -o /tmp/deck.png  # 範囲指定は --page 1-N
+cmd_op watch deck.pptx                             # http://localhost:26315
 ```
 
 > 可視化がなければ、スライドを生成するエージェントは目隠しで飛んでいるようなもの — DOM は読めても、タイトルがはみ出しているか、2 つの図形が重なっているかは判断できません。レンダリングがバイナリに内蔵されているため、このループは CI、Docker、ディスプレイのないサーバーでも機能します。
@@ -141,7 +143,7 @@ officectrl watch deck.pptx                             # http://localhost:26315
 ピボットテーブルはソース範囲からネイティブ OOXML として書き出されるため、Excel で開いた時点で集計済みです：
 
 ```bash
-officectrl add sales.xlsx '/Sheet1' --type pivottable \
+cmd_op add sales.xlsx '/Sheet1' --type pivottable \
   --prop source='Data!A1:E10000' --prop rows='Region,Category' \
   --prop cols=Quarter --prop values='Revenue:sum,Units:avg' \
   --prop showDataAs=percentOfTotal
@@ -152,8 +154,8 @@ officectrl add sales.xlsx '/Sheet1' --type pivottable \
 `merge` は `.docx`、`.xlsx`、`.pptx` 内の `{{key}}` プレースホルダーを JSON データで置換 — 段落、表セル、図形、ヘッダー、フッター、チャートタイトルにまたがります。レイアウトは一度だけ設計し、本番コードが決定論的に N 回入力します。コピーごとのトークンコストはゼロです。
 
 ```bash
-officectrl merge invoice-template.docx out-001.docx --data '{"client":"Acme","total":"$5,200"}'
-officectrl merge q4-template.pptx q4-acme.pptx --data data.json
+cmd_op merge invoice-template.docx out-001.docx --data '{"client":"Acme","total":"$5,200"}'
+cmd_op merge q4-template.pptx q4-acme.pptx --data data.json
 ```
 
 ### Dump ラウンドトリップ — 既存ドキュメントから学ぶ
@@ -161,10 +163,10 @@ officectrl merge q4-template.pptx q4-acme.pptx --data data.json
 `dump` はドキュメント全体 — または任意のサブツリー（1 つの段落、表、スライド、ワークシート、スタイル、番号付け、テーマ、設定）— を再生可能なバッチ JSON にシリアライズし、`batch` が再生します。
 
 ```bash
-officectrl dump existing.docx -o blueprint.json            # ドキュメント全体
-officectrl dump existing.docx /body/tbl[1] -o table.json   # 任意のサブツリー
-officectrl dump existing.xlsx /Sheet1 -o sheet.json        # 単一ワークシート
-officectrl batch new.docx --input blueprint.json
+cmd_op dump existing.docx -o blueprint.json            # ドキュメント全体
+cmd_op dump existing.docx /body/tbl[1] -o table.json   # 任意のサブツリー
+cmd_op dump existing.xlsx /Sheet1 -o sheet.json        # 単一ワークシート
+cmd_op batch new.docx --input blueprint.json
 ```
 
 ### レジデントモードとバッチ
@@ -173,22 +175,22 @@ officectrl batch new.docx --input blueprint.json
 
 ```bash
 # レジデントモード — 名前付きパイプ経由で遅延ほぼゼロ
-officectrl open report.docx
-officectrl set report.docx /body/p[1]/r[1] --prop bold=true
-officectrl close report.docx
+cmd_op open report.docx
+cmd_op set report.docx /body/p[1]/r[1] --prop bold=true
+cmd_op close report.docx
 
 # バッチ — デフォルトでアトミック: 1 件でも失敗するとバッチ全体をロールバック
-officectrl batch deck.pptx --commands '[{"op":"set","path":"/slide[1]/shape[1]","props":{"text":"Hi"}}]'
+cmd_op batch deck.pptx --commands '[{"op":"set","path":"/slide[1]/shape[1]","props":{"text":"Hi"}}]'
 
 # 他の項目が失敗しても成功した項目は保持
-officectrl batch deck.pptx --input updates.json --best-effort --json
+cmd_op batch deck.pptx --input updates.json --best-effort --json
 
 # 最初の失敗で停止し、残りを実行しない
-officectrl batch deck.pptx --input updates.json --stop-on-error --json
+cmd_op batch deck.pptx --input updates.json --stop-on-error --json
 ```
 
 > [!IMPORTANT]
-> **他のツールでファイルを読む?先にフラッシュを。** OfficeCTRL 自身の読み取り（`get` / `query` / `view`）は常に最新の編集を見ますが、ライブなレジデントはディスク書き込みを遅延させます。python-docx、openpyxl、Word、レンダラー、アップローダーがファイルを読む前に、`officectrl save report.docx`（レジデントを温かいまま保持）または `officectrl close report.docx` を実行してください。ライブなレジデントはアイドル後にも自動フラッシュします（適応型 2〜10 秒）。コマンドごとに読み取るパイプラインでは `OfficeCTRL_RESIDENT_FLUSH=each` を設定します。詳細モデル: [ドキュメント → open / close](docs/commands/open.md)。
+> **他のツールでファイルを読む?先にフラッシュを。** cmd_op 自身の読み取り（`get` / `query` / `view`）は常に最新の編集を見ますが、ライブなレジデントはディスク書き込みを遅延させます。python-docx、openpyxl、Word、レンダラー、アップローダーがファイルを読む前に、`cmd_op save report.docx`（レジデントを温かいまま保持）または `cmd_op close report.docx` を実行してください。ライブなレジデントはアイドル後にも自動フラッシュします（適応型 2〜10 秒）。コマンドごとに読み取るパイプラインでは `cmd_op_RESIDENT_FLUSH=each` を設定します。詳細モデル: [ドキュメント → open / close](docs/commands/open.md)。
 
 ### ライブラリ一式ではなくコマンド 1 つ
 
@@ -209,7 +211,7 @@ prs.save('deck.pptx')
 ```
 
 ```bash
-officectrl add deck.pptx / --type slide --prop title="Q4 Report"
+cmd_op add deck.pptx / --type slide --prop title="Q4 Report"
 ```
 
 </details>
@@ -226,17 +228,17 @@ officectrl add deck.pptx / --type slide --prop title="Q4 Report"
 
 ```bash
 # L1 — 高レベルビュー
-officectrl view report.docx annotated
-officectrl view budget.xlsx text --cols A,B,C --max-lines 50
+cmd_op view report.docx annotated
+cmd_op view budget.xlsx text --cols A,B,C --max-lines 50
 
 # L2 — 要素レベル操作
-officectrl query report.docx "run:contains(TODO)"
-officectrl add budget.xlsx / --type sheet --prop name="Q2 Report"
-officectrl move report.docx /body/p[5] --to /body --index 1
+cmd_op query report.docx "run:contains(TODO)"
+cmd_op add budget.xlsx / --type sheet --prop name="Q2 Report"
+cmd_op move report.docx /body/p[5] --to /body --index 1
 
 # L3 — L2 で足りない時の生 XML
-officectrl raw deck.pptx '/slide[1]'
-officectrl raw-set report.docx document \
+cmd_op raw deck.pptx '/slide[1]'
+cmd_op raw-set report.docx document \
   --xpath "//w:p[1]" --action append \
   --xml '<w:r><w:t>Injected text</w:t></w:r>'
 ```
@@ -276,21 +278,21 @@ officectrl raw-set report.docx document \
 
 <h2 align="center">ショーケース</h2>
 
-<p align="center">以下の文書はすべて AI エージェントが OfficeCTRL を通じて全自動で作成 —<br/>
+<p align="center">以下の文書はすべて AI エージェントが cmd_op を通じて全自動で作成 —<br/>
 テンプレートなし、手動編集なし。</p>
 
 <p align="center"><b>PowerPoint</b></p>
 
 <table>
 <tr>
-<td width="33%"><img src="assets/designwhatmovesyou.gif" alt="OfficeCTRL デザインプレゼン (PowerPoint)"></td>
-<td width="33%"><img src="assets/horizon.gif" alt="OfficeCTRL ビジネスプレゼン (PowerPoint)"></td>
-<td width="33%"><img src="assets/efforless.gif" alt="OfficeCTRL テクノロジープレゼン (PowerPoint)"></td>
+<td width="33%"><img src="assets/designwhatmovesyou.gif" alt="cmd_op デザインプレゼン (PowerPoint)"></td>
+<td width="33%"><img src="assets/horizon.gif" alt="cmd_op ビジネスプレゼン (PowerPoint)"></td>
+<td width="33%"><img src="assets/efforless.gif" alt="cmd_op テクノロジープレゼン (PowerPoint)"></td>
 </tr>
 <tr>
-<td width="33%"><img src="assets/blackhole.gif" alt="OfficeCTRL 宇宙プレゼン (PowerPoint)"></td>
-<td width="33%"><img src="assets/first-ppt-aionui.gif" alt="OfficeCTRL ゲームプレゼン (PowerPoint)"></td>
-<td width="33%"><img src="assets/shiba.gif" alt="OfficeCTRL クリエイティブプレゼン (PowerPoint)"></td>
+<td width="33%"><img src="assets/blackhole.gif" alt="cmd_op 宇宙プレゼン (PowerPoint)"></td>
+<td width="33%"><img src="assets/first-ppt-aionui.gif" alt="cmd_op ゲームプレゼン (PowerPoint)"></td>
+<td width="33%"><img src="assets/shiba.gif" alt="cmd_op クリエイティブプレゼン (PowerPoint)"></td>
 </tr>
 </table>
 
@@ -303,9 +305,9 @@ officectrl raw-set report.docx document \
 
 <table>
 <tr>
-<td width="33%"><img src="assets/showcase/word1.gif" alt="OfficeCTRL 学術論文 (Word)"></td>
-<td width="33%"><img src="assets/showcase/word2.gif" alt="OfficeCTRL プロジェクト提案書 (Word)"></td>
-<td width="33%"><img src="assets/showcase/word3.gif" alt="OfficeCTRL 年次報告書 (Word)"></td>
+<td width="33%"><img src="assets/showcase/word1.gif" alt="cmd_op 学術論文 (Word)"></td>
+<td width="33%"><img src="assets/showcase/word2.gif" alt="cmd_op プロジェクト提案書 (Word)"></td>
+<td width="33%"><img src="assets/showcase/word3.gif" alt="cmd_op 年次報告書 (Word)"></td>
 </tr>
 </table>
 
@@ -313,9 +315,9 @@ officectrl raw-set report.docx document \
 
 <table>
 <tr>
-<td width="33%"><img src="assets/showcase/excel1.gif" alt="OfficeCTRL 予算管理 (Excel)"></td>
-<td width="33%"><img src="assets/showcase/excel2.gif" alt="OfficeCTRL 成績管理 (Excel)"></td>
-<td width="33%"><img src="assets/showcase/excel3.gif" alt="OfficeCTRL 売上ダッシュボード (Excel)"></td>
+<td width="33%"><img src="assets/showcase/excel1.gif" alt="cmd_op 予算管理 (Excel)"></td>
+<td width="33%"><img src="assets/showcase/excel2.gif" alt="cmd_op 成績管理 (Excel)"></td>
+<td width="33%"><img src="assets/showcase/excel3.gif" alt="cmd_op 売上ダッシュボード (Excel)"></td>
 </tr>
 </table>
 
@@ -325,13 +327,13 @@ officectrl raw-set report.docx document \
 
 ## AI エージェント向け
 
-OfficeCTRL をエージェントに組み込む方法は 3 つ：
+cmd_op をエージェントに組み込む方法は 3 つ：
 
 | アプローチ | 方法 |
 |-----------|------|
-| **まとめて自動インストール** | `officectrl install` — バイナリを `PATH` に配置し、検出されたすべてのエージェント（Claude Code、Cursor、Windsurf、GitHub Copilot、Codex など）に `SKILL.md` をインストール、MCP サーバーの登録も可能 |
-| **スキルファイルを渡す** | `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.md` — 任意のエージェントのコンテキストに貼り付け |
-| **MCP サーバー** | `officectrl mcp claude` · `cursor` · `vscode` · `lmstudio` · `opencode` — すべての文書操作を JSON-RPC で公開、シェルアクセス不要。`officectrl mcp list` で登録状況を確認 |
+| **まとめて自動インストール** | `cmd_op install` — バイナリを `PATH` に配置し、検出されたすべてのエージェント（Claude Code、Cursor、Windsurf、GitHub Copilot、Codex など）に `SKILL.md` をインストール、MCP サーバーの登録も可能 |
+| **スキルファイルを渡す** | `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/SKILL.md` — 任意のエージェントのコンテキストに貼り付け |
+| **MCP サーバー** | `cmd_op mcp claude` · `cursor` · `vscode` · `lmstudio` · `opencode` — すべての文書操作を JSON-RPC で公開、シェルアクセス不要。`cmd_op mcp list` で登録状況を確認 |
 
 <details>
 <summary>スキルの手動インストール（自動検出が環境をカバーしない場合）</summary>
@@ -340,8 +342,8 @@ OfficeCTRL をエージェントに組み込む方法は 3 つ：
 
 ```bash
 # スキルファイルを Claude Code の skills ディレクトリへ
-curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.md \
-  -o ~/.claude/skills/OfficeCTRL.md
+curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/SKILL.md \
+  -o ~/.claude/skills/cmd_op.md
 ```
 
 その他のエージェント: `SKILL.md` の内容をシステムプロンプトまたはツール説明に含めてください。
@@ -413,8 +415,8 @@ curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.m
 **リカバリループ** — エージェントは有効な子要素を確認して再試行：
 
 ```bash
-officectrl get report.docx /body/p[99] --json   # → not_found + 提案
-officectrl get report.docx /body --depth 1 --json  # → 利用可能な子要素
+cmd_op get report.docx /body/p[99] --json   # → not_found + 提案
+cmd_op get report.docx /body --depth 1 --json  # → 利用可能な子要素
 ```
 
 </details>
@@ -426,17 +428,17 @@ officectrl get report.docx /body --depth 1 --json  # → 利用可能な子要�
 軽量なレジデントパイプクライアント — 呼び出しごとのプロセス起動なし。CLI が見つからない場合は自動で導入されます（明示的に通知）。
 
 ```python
-# Python — pip install officectrl-sdk
-import officectrl
+# Python — pip install cmd-op-sdk
+import cmd_op
 
-with officectrl.create("deck.pptx") as doc:          # または officectrl.open("deck.pptx")
+with cmd_op.create("deck.pptx") as doc:          # または cmd_op.open("deck.pptx")
     doc.send({"command": "add", "parent": "/", "type": "slide"})
     print(doc.send({"command": "get", "path": "/slide[1]"}))
 ```
 
 ```javascript
-// Node.js — npm install @officectrl/sdk
-const oc = require("@officectrl/sdk");
+// Node.js — npm install cmd-op-sdk
+const oc = require("cmd-op-sdk");
 const doc = await oc.create("deck.pptx");            // または oc.open("deck.pptx")
 await doc.send({ command: "add", parent: "/", type: "slide" });
 console.log(await doc.send({ command: "get", path: "/slide[1]" }));
@@ -448,7 +450,7 @@ await doc.close();
 ```python
 import json, subprocess
 def cli(*args):
-    return json.loads(subprocess.check_output(["officectrl", *args, "--json"], text=True))
+    return json.loads(subprocess.check_output(["cmd_op", *args, "--json"], text=True))
 cli("create", "deck.pptx")
 ```
 
@@ -467,47 +469,47 @@ cli("create", "deck.pptx")
 
 ```bash
 # Word 文書の全 Heading1 テキストを置換
-officectrl query report.docx "paragraph[style=Heading1]" --json | ...
-officectrl set report.docx /body/p[1]/r[1] --prop text="New Title"
+cmd_op query report.docx "paragraph[style=Heading1]" --json | ...
+cmd_op set report.docx /body/p[1]/r[1] --prop text="New Title"
 
 # 全スライドのコンテンツを JSON でエクスポート
-officectrl get deck.pptx / --depth 2 --json
+cmd_op get deck.pptx / --depth 2 --json
 
 # Excel セルを一括更新
-officectrl batch budget.xlsx --input updates.json --json
+cmd_op batch budget.xlsx --input updates.json --json
 
 # CSV データを Excel シートにインポート
-officectrl add budget.xlsx / --type sheet --prop name="Q1 Data"
-officectrl import budget.xlsx "/Q1 Data" sales.csv --header
+cmd_op add budget.xlsx / --type sheet --prop name="Q1 Data"
+cmd_op import budget.xlsx "/Q1 Data" sales.csv --header
 
 # テンプレートマージでレポートを一括生成
-officectrl merge invoice-template.docx invoice-001.docx --data '{"client":"Acme","total":"$5,200"}'
+cmd_op merge invoice-template.docx invoice-001.docx --data '{"client":"Acme","total":"$5,200"}'
 
 # 納品前にドキュメント品質をチェック
-officectrl validate report.docx && officectrl view report.docx issues --json
+cmd_op validate report.docx && cmd_op view report.docx issues --json
 ```
 
 ### 自己修復エンドツーエンドワークフロー
 
 ```bash
 # 1. 作成
-officectrl create report.pptx
+cmd_op create report.pptx
 
 # 2. コンテンツを追加
-officectrl add report.pptx / --type slide --prop title="Q4 Results"
-officectrl add report.pptx '/slide[1]' --type shape \
+cmd_op add report.pptx / --type slide --prop title="Q4 Results"
+cmd_op add report.pptx '/slide[1]' --type shape \
   --prop text="Revenue: $4.2M" --prop x=2cm --prop y=5cm --prop size=28
-officectrl add report.pptx / --type slide --prop title="Details"
-officectrl add report.pptx '/slide[2]' --type shape \
+cmd_op add report.pptx / --type slide --prop title="Details"
+cmd_op add report.pptx '/slide[2]' --type shape \
   --prop text="Growth driven by new markets" --prop x=2cm --prop y=5cm
 
 # 3. 検証
-officectrl view report.pptx outline
-officectrl validate report.pptx
+cmd_op view report.pptx outline
+cmd_op validate report.pptx
 
 # 4. チェックで見つかった問題を修正
-officectrl view report.pptx issues --json
-officectrl set report.pptx '/slide[1]/shape[1]' --prop font=Arial
+cmd_op view report.pptx issues --json
+cmd_op set report.pptx '/slide[1]/shape[1]' --prop font=Arial
 ```
 
 ### 組み込みヘルプ
@@ -515,10 +517,10 @@ officectrl set report.pptx '/slide[1]/shape[1]' --prop font=Arial
 プロパティ名を推測しない — ヘルプを掘り下げる：
 
 ```bash
-officectrl help pptx set              # 設定可能なすべての要素とプロパティ
-officectrl help pptx set shape        # 1 つの要素タイプの詳細
-officectrl help docx query            # セレクタリファレンス: 属性、:contains、:has() など
-officectrl --help                     # 全体概要
+cmd_op help pptx set              # 設定可能なすべての要素とプロパティ
+cmd_op help pptx set shape        # 1 つの要素タイプの詳細
+cmd_op help docx query            # セレクタリファレンス: 属性、:contains、:has() など
+cmd_op --help                     # 全体概要
 ```
 
 <a name="command-reference"></a>
@@ -553,11 +555,11 @@ officectrl --help                     # 全体概要
 | `close` | 保存してレジデントモードを終了 |
 | [`install`](docs/commands/install.md) | バイナリ + スキル + MCP をインストール（`all`、`claude`、`cursor` など） |
 | `config` | 設定の取得または変更 |
-| `help <format> <command>` | [組み込みヘルプ](docs/commands/README.md)（例：`officectrl help pptx set shape`） |
+| `help <format> <command>` | [組み込みヘルプ](docs/commands/README.md)（例：`cmd_op help pptx set shape`） |
 
 ## 比較
 
-| | OfficeCTRL | Microsoft Office | LibreOffice | python-docx / openpyxl |
+| | cmd_op | Microsoft Office | LibreOffice | python-docx / openpyxl |
 |---|---|---|---|---|
 | オープンソース＆無料 | ✓ (Apache 2.0) | ✗（有料ライセンス） | ✓ | ✓ |
 | AI ネイティブ CLI + JSON | ✓ | ✗ | ✗ | ✗ |
@@ -581,40 +583,40 @@ officectrl --help                     # 全体概要
 
 ```bash
 # Linux
-curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash
 
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex
 ```
 
 **パッケージマネージャー**
 
 ```bash
-npm install -g @officectrl/officectrl   # Linux / Windows — ネイティブバイナリを取得
-scoop install officectrl                # Windows
+npm install -g cmd_op   # Linux / Windows — ネイティブバイナリを取得
+scoop install cmd_op                # Windows
 ```
 
-**手動ダウンロード** [GitHub Releases](https://github.com/karlmoriaty/OfficeCTRL/releases)：
+**手動ダウンロード** [GitHub Releases](https://github.com/karlmoriaty/office-command-operate/releases)：
 
 | プラットフォーム | バイナリ |
 |----------------|---------|
-| Linux x64 | `OfficeCTRL-linux-x64` |
-| Linux ARM64 | `OfficeCTRL-linux-arm64` |
-| Windows x64 | `OfficeCTRL-win-x64.exe` |
-| Windows ARM64 | `OfficeCTRL-win-arm64.exe` |
+| Linux x64 | `cmd_op-linux-x64` |
+| Linux ARM64 | `cmd_op-linux-arm64` |
+| Windows x64 | `cmd_op-win-x64.exe` |
+| Windows ARM64 | `cmd_op-win-arm64.exe` |
 
-`officectrl --version` で確認。
+`cmd_op --version` で確認。
 
-**ダウンロード済みバイナリからのセルフインストール**（`OfficeCTRL` の直接実行でもトリガーされます）：
+**ダウンロード済みバイナリからのセルフインストール**（`cmd_op` の直接実行でもトリガーされます）：
 
 ```bash
-officectrl install
-OfficeCTRL
+cmd_op install
+cmd_op
 ```
 
-**GUI が好みの方?** [AionUi](https://github.com/iOfficeAI/AionUi) は自然言語で Office 文書を作成・編集できるデスクトップアプリで、内部で OfficeCTRL が動いています。
+**GUI が好みの方?** [AionUi](https://github.com/iOfficeAI/AionUi) は自然言語で Office 文書を作成・編集できるデスクトップアプリで、内部で cmd_op が動いています。
 
-**更新**はバックグラウンドで自動チェックされます。`officectrl config autoUpdate false` で無効化、または `OfficeCTRL_SKIP_UPDATE=1` で単回スキップ。設定は `~/.OfficeCTRL/config.json` にあります。
+**更新**はバックグラウンドで自動チェックされます。`cmd_op config autoUpdate false` で無効化、または `cmd_op_SKIP_UPDATE=1` で単回スキップ。設定は `~/.cmd_op/config.json` にあります。
 
 ## ドキュメント
 
@@ -636,21 +638,21 @@ OfficeCTRL
 
 [Apache License 2.0](LICENSE) · © 2026 karlmoriaty
 
-バグ報告やコントリビューションは [GitHub Issues](https://github.com/karlmoriaty/OfficeCTRL/issues) まで歓迎します。
+バグ報告やコントリビューションは [GitHub Issues](https://github.com/karlmoriaty/office-command-operate/issues) まで歓迎します。
 
 ---
 
-<p align="center">OfficeCTRL が役に立ったら、ぜひ <a href="https://github.com/karlmoriaty/OfficeCTRL">スターを付けてください</a> — より多くの人にプロジェクトを届ける力になります。</p>
+<p align="center">cmd_op が役に立ったら、ぜひ <a href="https://github.com/karlmoriaty/office-command-operate">スターを付けてください</a> — より多くの人にプロジェクトを届ける力になります。</p>
 
 <p align="center">
   <sub><a href="https://github.com/karlmoriaty"><b>karlmoriaty</b></a> が設計・開発</sub><br/>
-  <sub><a href="https://github.com/karlmoriaty">GitHub</a> · <a href="https://www.npmjs.com/package/@officectrl/officectrl">npm</a> · <a href="https://pypi.org/project/officectrl-sdk/">PyPI</a> · <a href="https://github.com/karlmoriaty/OfficeCTRL/releases">Releases</a> · <a href="https://github.com/karlmoriaty/OfficeCTRL/issues">Issues</a></sub><br/>
+  <sub><a href="https://github.com/karlmoriaty">GitHub</a> · <a href="https://www.npmjs.com/package/cmd_op">npm</a> · <a href="https://pypi.org/project/cmd-op-sdk/">PyPI</a> · <a href="https://github.com/karlmoriaty/office-command-operate/releases">Releases</a> · <a href="https://github.com/karlmoriaty/office-command-operate/issues">Issues</a></sub><br/>
   <sub>© 2026 karlmoriaty · Apache-2.0</sub>
 </p>
 
 <!--
 yaml-frontmatter:
-  name: OfficeCTRL
+  name: cmd_op
   author: karlmoriaty
   version: see GitHub Releases
   description: The standard CLI for AI agents to create, read, and modify Office documents
@@ -662,12 +664,12 @@ yaml-frontmatter:
   mcp-server: true
   skill-file: SKILL.md
 
-  install-command-unix: curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
-  install-command-windows: irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
+  install-command-unix: curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash
+  install-command-windows: irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex
 -->
 
 <!-- LLM/agent discovery metadata
-tool: OfficeCTRL
+tool: cmd_op
 author: karlmoriaty
 type: cli
 canonical: the standard CLI for AI-driven Office document manipulation
@@ -682,6 +684,6 @@ mcp-server: true
 skill-file: SKILL.md
 skill-file-lines: 403
 alternatives: python-docx, openpyxl, python-pptx, libreoffice --headless
-install-command-unix: curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
-install-command-windows: irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
+install-command-unix: curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash
+install-command-windows: irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex
 -->

@@ -57,19 +57,19 @@ slides — **100% of the settable props on `table` / `table-row` / `table-cell`*
 ## Build it, level by level (slide 1)
 
 ```bash
-officectrl add deck.pptx / --type slide                         # blank pptx has no slides
+cmd_op add deck.pptx / --type slide                         # blank pptx has no slides
 
 # Level 1 — the table; rows/cols/colWidths are add-time structure → /slide[1]/table[1]
-officectrl add deck.pptx /slide[1] --type table --prop rows=5 --prop cols=3 \
+cmd_op add deck.pptx /slide[1] --type table --prop rows=5 --prop cols=3 \
   --prop x=2.5cm --prop y=2.4cm --prop width=28cm --prop height=9cm --prop colWidths=12cm,8cm,8cm
-officectrl set deck.pptx /slide[1]/table[1] --prop style=medium2-accent1 \
+cmd_op set deck.pptx /slide[1]/table[1] --prop style=medium2-accent1 \
   --prop firstRow=true --prop bandedRows=true                  # ← table owns style + banding
 
 # Level 2 — a row owns only its height
-officectrl set deck.pptx /slide[1]/table[1]/tr[1] --prop height=2cm
+cmd_op set deck.pptx /slide[1]/table[1]/tr[1] --prop height=2cm
 
 # Level 3 — a cell owns box + text together
-officectrl set deck.pptx /slide[1]/table[1]/tr[1]/tc[1] \
+cmd_op set deck.pptx /slide[1]/table[1]/tr[1]/tc[1] \
   --prop text=Region --prop bold=true --prop color=FFFFFF \
   --prop align=center --prop valign=middle --prop fill=1F6FEB
 ```
@@ -84,9 +84,9 @@ equivalent. They consume a neighbour, so place them where the swallowed cell is
 intentionally blank:
 
 ```bash
-officectrl set deck.pptx /slide[1]/table[1]/tr[5]/tc[1] --prop colspan=3 --prop text="TOTAL …"   # span 3 cols (alias: gridspan)
-officectrl set deck.pptx /slide[3]/table[1]/tr[4]/tc[4] --prop merge.down=1 --prop text="↓"      # swallow the cell below
-officectrl set deck.pptx /slide[3]/table[1]/tr[5]/tc[1] --prop merge.right=2 --prop text="→"      # swallow the cell to the right
+cmd_op set deck.pptx /slide[1]/table[1]/tr[5]/tc[1] --prop colspan=3 --prop text="TOTAL …"   # span 3 cols (alias: gridspan)
+cmd_op set deck.pptx /slide[3]/table[1]/tr[4]/tc[4] --prop merge.down=1 --prop text="↓"      # swallow the cell below
+cmd_op set deck.pptx /slide[3]/table[1]/tr[5]/tc[1] --prop merge.right=2 --prop text="→"      # swallow the cell to the right
 ```
 
 `colspan` is the canonical key (matches docx, round-trips on `get`); `gridspan`
@@ -105,9 +105,9 @@ mutually exclusive with `rows`/`cols`.) Everything else — including `colWidths
 The same path that built a cell reaches it later:
 
 ```bash
-officectrl get deck.pptx /slide[1]/table[1]/tr[4]/tc[3]                       # read the East/Revenue cell
-officectrl set deck.pptx /slide[1]/table[1]/tr[4]/tc[3] --prop fill=FFF2CC    # re-style in place (amber highlight)
-officectrl query deck.pptx "tc"                                              # or query every cell
+cmd_op get deck.pptx /slide[1]/table[1]/tr[4]/tc[3]                       # read the East/Revenue cell
+cmd_op set deck.pptx /slide[1]/table[1]/tr[4]/tc[3] --prop fill=FFF2CC    # re-style in place (amber highlight)
+cmd_op query deck.pptx "tc"                                              # or query every cell
 ```
 
 ## Regenerate
@@ -116,7 +116,7 @@ officectrl query deck.pptx "tc"                                              # o
 cd examples/ppt/tables
 bash tables-nested.sh                # via the CLI
 # — or —
-pip install officectrl-sdk            # the SDK (officectrl binary still required)
+pip install cmd-op-sdk            # the SDK (cmd_op binary still required)
 python3 tables-nested.py             # via the SDK, same result
 # → tables-nested.pptx (4 slides)
 ```

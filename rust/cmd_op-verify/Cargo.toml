@@ -1,0 +1,8 @@
+[package]
+name = "cmd_op-verify"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Checksum and version verifier for cmd_op release assets"
+
+[dependencies]

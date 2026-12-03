@@ -4,18 +4,18 @@ Video Showcase — generates video.pptx exercising the pptx `video` element:
 an embedded MP4 (generated on the fly with imageio) with poster image,
 sizing, volume, autoplay, loop and trim props across four slides.
 
-SDK twin of video.sh (officectrl CLI). Both produce an equivalent video.pptx.
-This one drives the **officectrl Python SDK** (`pip install officectrl-sdk`):
+SDK twin of video.sh (cmd_op CLI). Both produce an equivalent video.pptx.
+This one drives the **cmd_op Python SDK** (`pip install cmd-op-sdk`):
 one resident is started and every slide / shape / video / chart is shipped
 over the named pipe in `doc.batch(...)` round-trips. Each item is the same
 `{"command","parent"/"path","type","props"}` dict you'd put in an
-`officectrl batch` list.
+`cmd_op batch` list.
 
 Requirements (for the generated media):
   pip install imageio imageio-ffmpeg numpy
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 video.py
 """
 
@@ -24,13 +24,13 @@ import sys
 import tempfile
 import shutil
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "video.pptx")
 
@@ -93,7 +93,7 @@ def generate_video(video_path, cover_path):
 
 def main():
     # Create temp files for video and cover
-    tmp_dir = tempfile.mkdtemp(prefix="officectrl_video_")
+    tmp_dir = tempfile.mkdtemp(prefix="cmd_op_video_")
     video_path = os.path.join(tmp_dir, "demo.mp4")
     cover_path = os.path.join(tmp_dir, "cover.png")
 
@@ -106,7 +106,7 @@ def main():
 
         # Step 2+3: Build the presentation over one resident.
         print(f"\n[2/3] Building presentation: {FILE}")
-        with officectrl.create(FILE, "--force") as doc:
+        with cmd_op.create(FILE, "--force") as doc:
             doc.batch([
                 # ---- Slide 1: Title slide with gradient background ----
                 {"command": "add", "parent": "/", "type": "slide",
@@ -116,7 +116,7 @@ def main():
                 {"command": "set", "path": "/slide[1]/placeholder[ctrTitle]",
                  "props": {"text": "Video Demo", "color": "FFFFFF", "size": "44"}},
                 {"command": "set", "path": "/slide[1]/placeholder[subTitle]",
-                 "props": {"text": "Embedded video with officectrl",
+                 "props": {"text": "Embedded video with cmd_op",
                            "color": "B4C7E7", "size": "20"}},
 
                 # ---- Slide 2: Video slide ----

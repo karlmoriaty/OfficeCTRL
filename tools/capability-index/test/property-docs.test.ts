@@ -15,13 +15,13 @@ import type { Capability, PropertySpec } from "../src/schema.js";
 const GUIDE = `# Guide
 
 \`\`\`bash
-officectrl set report.docx /body/p[1] --prop bold=true
-officectrl set report.docx /body/p[1] --prop font.color=red
-officectrl set report.docx /body/p[1] --prop front.size=14pt
-officectrl set report.docx /body/p[1] --prop 'find=(?i)error' --prop regex=true
-officectrl add deck.pptx / --type slide --prop title="Q4" \\
+cmd_op set report.docx /body/p[1] --prop bold=true
+cmd_op set report.docx /body/p[1] --prop font.color=red
+cmd_op set report.docx /body/p[1] --prop front.size=14pt
+cmd_op set report.docx /body/p[1] --prop 'find=(?i)error' --prop regex=true
+cmd_op add deck.pptx / --type slide --prop title="Q4" \\
   --prop background=1A1A2E
-officectrl set <file> / --prop titel=x
+cmd_op set <file> / --prop titel=x
 \`\`\`
 `;
 

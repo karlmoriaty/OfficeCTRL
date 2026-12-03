@@ -3,13 +3,13 @@
 version = 4
 
 [[package]]
-name = "officectrl-formula"
+name = "cmd_op-formula"
 version = "0.1.0"
 
 [[package]]
-name = "officectrl-ooxml"
+name = "cmd_op-ooxml"
 version = "0.1.0"
 
 [[package]]
-name = "officectrl-verify"
+name = "cmd_op-verify"
 version = "0.1.0"

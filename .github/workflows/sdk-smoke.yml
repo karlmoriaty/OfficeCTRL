@@ -1,6 +1,6 @@
 name: SDK smoke
 
-# End-to-end smoke for both SDKs on Unix and Windows. The runners have no officectrl
+# End-to-end smoke for both SDKs on Unix and Windows. The runners have no cmd_op
 # on PATH, and `npm ci --ignore-scripts` keeps the bundled dependency's vendor/
 # empty, so create() exercises the FULL auto-install path — install.sh on
 # unix, install.ps1 (irm | iex via PowerShell) on Windows — then a real pipe

@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **textboxes-advanced.sh** — Shell script that calls `officectrl` commands to generate the deck.
+- **textboxes-advanced.sh** — Shell script that calls `cmd_op` commands to generate the deck.
 - **textboxes-advanced.pptx** — The generated 6-slide deck (per-paragraph overrides, paragraph indents, per-paragraph styling, per-run typography, subscript/superscript aliases, textbox meta props).
 - **textboxes-advanced.md** — This file. Covers per-paragraph and per-run overrides not shown in textboxes-basic.
 
@@ -21,30 +21,30 @@ bash textboxes/textboxes-advanced.sh
 One textbox with five paragraphs; each paragraph overrides a different shape-level default.
 
 ```bash
-officectrl create textboxes-advanced.pptx
-officectrl open textboxes-advanced.pptx
-officectrl add textboxes-advanced.pptx / --type slide
+cmd_op create textboxes-advanced.pptx
+cmd_op open textboxes-advanced.pptx
+cmd_op add textboxes-advanced.pptx / --type slide
 
 LOREM='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum.'
 
 # Shape-level defaults: align=left, lineSpacing=1x
-officectrl add textboxes-advanced.pptx '/slide[1]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[1]' --type textbox \
   --prop x=0.5in --prop y=1.2in --prop width=13in --prop height=5.5in \
   --prop fill=F1FAEE --prop size=14 \
   --prop text="[shape default: align=left, single-spaced]  $LOREM"
 
 # Each paragraph below overrides one property independently
-officectrl add textboxes-advanced.pptx '/slide[1]/shape[2]' --type paragraph \
+cmd_op add textboxes-advanced.pptx '/slide[1]/shape[2]' --type paragraph \
   --prop text="[paragraph override: align=center]  $LOREM" --prop align=center
 
-officectrl add textboxes-advanced.pptx '/slide[1]/shape[2]' --type paragraph \
+cmd_op add textboxes-advanced.pptx '/slide[1]/shape[2]' --type paragraph \
   --prop text="[paragraph override: align=right]  $LOREM" --prop align=right
 
-officectrl add textboxes-advanced.pptx '/slide[1]/shape[2]' --type paragraph \
+cmd_op add textboxes-advanced.pptx '/slide[1]/shape[2]' --type paragraph \
   --prop text="[paragraph override: align=justify + lineSpacing=2x]  $LOREM $LOREM" \
   --prop align=justify --prop lineSpacing=2x
 
-officectrl add textboxes-advanced.pptx '/slide[1]/shape[2]' --type paragraph \
+cmd_op add textboxes-advanced.pptx '/slide[1]/shape[2]' --type paragraph \
   --prop text="[paragraph override: lineSpacing=18pt fixed]  $LOREM" \
   --prop lineSpacing=18pt
 ```
@@ -58,37 +58,37 @@ officectrl add textboxes-advanced.pptx '/slide[1]/shape[2]' --type paragraph \
 Five textboxes showing every paragraph-level indent form: left-aligned indent, first-line indent, hanging indent, and right margin.
 
 ```bash
-officectrl add textboxes-advanced.pptx / --type slide
+cmd_op add textboxes-advanced.pptx / --type slide
 
 # Reference — no indent
-officectrl add textboxes-advanced.pptx '/slide[2]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[2]' --type textbox \
   --prop x=0.5in --prop y=1.3in --prop width=13in --prop height=1in \
   --prop fill=F1FAEE --prop size=14 \
   --prop text="[default: no indent]  $LOREM $LOREM"
 
 # marginLeft — whole paragraph body shifted right
-officectrl add textboxes-advanced.pptx '/slide[2]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[2]' --type textbox \
   --prop x=0.5in --prop y=2.5in --prop width=13in --prop height=1in \
   --prop fill=A8DADC --prop size=14 \
   --prop text="[marginLeft=1in]  $LOREM $LOREM" \
   --prop marginLeft=1in
 
 # indent — first-line indent only (subsequent lines flush left)
-officectrl add textboxes-advanced.pptx '/slide[2]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[2]' --type textbox \
   --prop x=0.5in --prop y=3.7in --prop width=13in --prop height=1in \
   --prop fill=F4A261 --prop size=14 \
   --prop text="[indent=0.5in first-line]  $LOREM $LOREM" \
   --prop indent=0.5in
 
 # Hanging indent — negative indent + positive marginLeft (first line extends further left)
-officectrl add textboxes-advanced.pptx '/slide[2]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[2]' --type textbox \
   --prop x=0.5in --prop y=4.9in --prop width=13in --prop height=1in \
   --prop fill=A8DADC --prop size=14 \
   --prop text="[hanging: marginLeft=0.6in + indent=-0.5in]  $LOREM $LOREM" \
   --prop marginLeft=0.6in --prop indent=-0.5in
 
 # marginRight — text column narrowed from the right
-officectrl add textboxes-advanced.pptx '/slide[2]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[2]' --type textbox \
   --prop x=0.5in --prop y=6.1in --prop width=13in --prop height=1in \
   --prop fill=F4A261 --prop size=14 \
   --prop text="[marginRight=2in]  $LOREM $LOREM" \
@@ -104,32 +104,32 @@ officectrl add textboxes-advanced.pptx '/slide[2]' --type textbox \
 One textbox where each paragraph carries its own style without needing explicit runs.
 
 ```bash
-officectrl add textboxes-advanced.pptx / --type slide
+cmd_op add textboxes-advanced.pptx / --type slide
 
 # Shape default: 14pt black
-officectrl add textboxes-advanced.pptx '/slide[3]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[3]' --type textbox \
   --prop x=0.5in --prop y=1.2in --prop width=13in --prop height=5in \
   --prop fill=F1FAEE --prop size=14 \
   --prop text="[shape default: 14pt black]  Default paragraph styling."
 
 # Each appended paragraph has a single style override — no runs needed
-officectrl add textboxes-advanced.pptx '/slide[3]/shape[2]' --type paragraph \
+cmd_op add textboxes-advanced.pptx '/slide[3]/shape[2]' --type paragraph \
   --prop text="[bold=true at paragraph level]  Whole paragraph is bold." \
   --prop bold=true
 
-officectrl add textboxes-advanced.pptx '/slide[3]/shape[2]' --type paragraph \
+cmd_op add textboxes-advanced.pptx '/slide[3]/shape[2]' --type paragraph \
   --prop text="[italic=true at paragraph level]  Whole paragraph is italic." \
   --prop italic=true
 
-officectrl add textboxes-advanced.pptx '/slide[3]/shape[2]' --type paragraph \
+cmd_op add textboxes-advanced.pptx '/slide[3]/shape[2]' --type paragraph \
   --prop text="[color=E63946 at paragraph level]  Whole paragraph is red." \
   --prop color=E63946
 
-officectrl add textboxes-advanced.pptx '/slide[3]/shape[2]' --type paragraph \
+cmd_op add textboxes-advanced.pptx '/slide[3]/shape[2]' --type paragraph \
   --prop text="[size=22 at paragraph level]  Whole paragraph is 22pt." \
   --prop size=22
 
-officectrl add textboxes-advanced.pptx '/slide[3]/shape[2]' --type paragraph \
+cmd_op add textboxes-advanced.pptx '/slide[3]/shape[2]' --type paragraph \
   --prop text="[lang=fr-FR at paragraph level]  Lorem ipsum dolor sit amet." \
   --prop lang=fr-FR --prop color=2A9D8F
 ```
@@ -143,56 +143,56 @@ officectrl add textboxes-advanced.pptx '/slide[3]/shape[2]' --type paragraph \
 Four textboxes built run-by-run, demonstrating font mixing, character spacing, kerning, and per-run language tagging inside one paragraph.
 
 ```bash
-officectrl add textboxes-advanced.pptx / --type slide
+cmd_op add textboxes-advanced.pptx / --type slide
 
 # Font mixing — four fonts at different sizes in one paragraph
-officectrl add textboxes-advanced.pptx '/slide[4]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[4]' --type textbox \
   --prop x=0.5in --prop y=1.5in --prop width=13in --prop height=1in \
   --prop text="" --prop size=20
 
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[1]/p[1]' --type run \
   --prop text="Mix "
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[1]/p[1]' --type run \
   --prop text="Times " --prop font="Times New Roman" --prop size=24
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[1]/p[1]' --type run \
   --prop text="Courier " --prop font="Courier New" --prop size=18
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[1]/p[1]' --type run \
   --prop text="Georgia" --prop font="Georgia" --prop size=28 --prop bold=true
 
 # Per-run character spacing (1/100 pt; negative = tighter, positive = looser)
-officectrl add textboxes-advanced.pptx '/slide[4]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[4]' --type textbox \
   --prop x=0.5in --prop y=3in --prop width=13in --prop height=1in \
   --prop text="" --prop size=20 --prop bold=true
 
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[2]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[2]/p[1]' --type run \
   --prop text="Normal "
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[2]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[2]/p[1]' --type run \
   --prop text="TIGHTENED " --prop spacing=-1 --prop color=E63946
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[2]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[2]/p[1]' --type run \
   --prop text="LOOSENED " --prop spacing=4 --prop color=2A9D8F
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[2]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[2]/p[1]' --type run \
   --prop text="EXPANDED" --prop spacing=8 --prop color=1D3557
 
 # Per-run kerning threshold
-officectrl add textboxes-advanced.pptx '/slide[4]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[4]' --type textbox \
   --prop x=0.5in --prop y=4.3in --prop width=13in --prop height=1in \
   --prop text="" --prop size=20 --prop bold=true
 
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[3]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[3]/p[1]' --type run \
   --prop text="AV AT WA — kern=0  " --prop kern=0
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[3]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[3]/p[1]' --type run \
   --prop text="AV AT WA — kern=1" --prop kern=1 --prop color=E63946
 
 # Per-run lang tag — drives spellcheck for each run independently
-officectrl add textboxes-advanced.pptx '/slide[4]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[4]' --type textbox \
   --prop x=0.5in --prop y=5.6in --prop width=13in --prop height=1in \
   --prop text="" --prop size=20
 
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[4]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[4]/p[1]' --type run \
   --prop text="English: color  " --prop lang=en-US
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[4]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[4]/p[1]' --type run \
   --prop text="British: colour  " --prop lang=en-GB --prop color=2A9D8F
-officectrl add textboxes-advanced.pptx '/slide[4]/shape[4]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[4]/shape[4]/p[1]' --type run \
   --prop text="Français: couleur" --prop lang=fr-FR --prop color=E63946
 ```
 
@@ -205,60 +205,60 @@ officectrl add textboxes-advanced.pptx '/slide[4]/shape[4]/p[1]' --type run \
 `subscript=true` and `superscript=true` are convenience aliases. `baseline=` accepts any signed integer percent for custom vertical offset.
 
 ```bash
-officectrl add textboxes-advanced.pptx / --type slide
+cmd_op add textboxes-advanced.pptx / --type slide
 
 # Convenience aliases: subscript=true / superscript=true
-officectrl add textboxes-advanced.pptx '/slide[5]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[5]' --type textbox \
   --prop x=0.5in --prop y=1.5in --prop width=13in --prop height=1in \
   --prop text="" --prop size=24
 
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
   --prop text="H"
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
   --prop text="2" --prop subscript=true
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
   --prop text="SO"
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
   --prop text="4" --prop subscript=true
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
   --prop text="   x"
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
   --prop text="2" --prop superscript=true
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
   --prop text=" + y"
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
   --prop text="2" --prop superscript=true
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
   --prop text=" = r"
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[1]/p[1]' --type run \
   --prop text="2" --prop superscript=true
 
 # Custom baseline percent — neither alias supports this
-officectrl add textboxes-advanced.pptx '/slide[5]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[5]' --type textbox \
   --prop x=0.5in --prop y=3.7in --prop width=13in --prop height=1in \
   --prop text="" --prop size=24
 
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[3]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[3]/p[1]' --type run \
   --prop text="Custom: "
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[3]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[3]/p[1]' --type run \
   --prop text="50%" --prop baseline=50 --prop color=E63946
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[3]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[3]/p[1]' --type run \
   --prop text=" higher  /  "
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[3]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[3]/p[1]' --type run \
   --prop text="-40%" --prop baseline=-40 --prop color=2A9D8F
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[3]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[3]/p[1]' --type run \
   --prop text=" lower"
 
 # Per-run case: cap=small / cap=all / allCaps boolean alias
-officectrl add textboxes-advanced.pptx '/slide[5]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[5]' --type textbox \
   --prop x=0.5in --prop y=5.9in --prop width=13in --prop height=0.8in \
   --prop text="" --prop size=20 --prop bold=true
 
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[4]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[4]/p[1]' --type run \
   --prop text="default  "
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[4]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[4]/p[1]' --type run \
   --prop text="small caps  " --prop cap=small --prop color=2A9D8F
-officectrl add textboxes-advanced.pptx '/slide[5]/shape[4]/p[1]' --type run \
+cmd_op add textboxes-advanced.pptx '/slide[5]/shape[4]/p[1]' --type run \
   --prop text="ALL CAPS" --prop allCaps=true --prop color=E63946
 ```
 
@@ -271,29 +271,29 @@ officectrl add textboxes-advanced.pptx '/slide[5]/shape[4]/p[1]' --type run \
 Textbox identity, stacking, overflow, and complex-script typography.
 
 ```bash
-officectrl add textboxes-advanced.pptx / --type slide
+cmd_op add textboxes-advanced.pptx / --type slide
 
 # name= — stable @name address for later targeting
-officectrl add textboxes-advanced.pptx '/slide[6]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[6]' --type textbox \
   --prop x=0.5in --prop y=1.2in --prop width=5in --prop height=1.5in \
   --prop fill=F1FAEE --prop size=16 --prop bold=true \
   --prop text="This is intro-box." \
   --prop name="intro-box"
 
 # zorder= — three overlapping textboxes with explicit stack depth
-officectrl add textboxes-advanced.pptx '/slide[6]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[6]' --type textbox \
   --prop x=6in --prop y=1.2in --prop width=3in --prop height=2in \
   --prop fill=4472C4 --prop color=FFFFFF --prop bold=true --prop size=16 \
   --prop text="back (zorder=1)" \
   --prop name="tb-back" --prop zorder=1
 
-officectrl add textboxes-advanced.pptx '/slide[6]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[6]' --type textbox \
   --prop x=7in --prop y=1.6in --prop width=3in --prop height=2in \
   --prop fill=E63946 --prop color=FFFFFF --prop bold=true --prop size=16 \
   --prop text="mid (zorder=2)" \
   --prop name="tb-mid" --prop zorder=2
 
-officectrl add textboxes-advanced.pptx '/slide[6]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[6]' --type textbox \
   --prop x=8in --prop y=2.0in --prop width=3in --prop height=2in \
   --prop fill=2A9D8F --prop color=FFFFFF --prop bold=true --prop size=16 \
   --prop text="front (zorder=3)" \
@@ -301,21 +301,21 @@ officectrl add textboxes-advanced.pptx '/slide[6]' --type textbox \
 
 # autoFit=normal — text shrinks to fit a fixed-height box
 LONGTEXT='Vivamus lacinia odio vitae vestibulum vestibulum. Sed molestie augue sit amet leo consequat posuere.'
-officectrl add textboxes-advanced.pptx '/slide[6]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[6]' --type textbox \
   --prop x=0.5in --prop y=3.6in --prop width=3in --prop height=1.2in \
   --prop fill=FFE66D --prop size=16 --prop text="$LONGTEXT" \
   --prop autoFit=normal
 
 # direction=rtl + font.cs — RTL textbox with complex-script font
-officectrl add textboxes-advanced.pptx '/slide[6]' --type textbox \
+cmd_op add textboxes-advanced.pptx '/slide[6]' --type textbox \
   --prop x=0.5in --prop y=5.6in --prop width=5in --prop height=1.2in \
   --prop fill=A8DADC --prop size=20 --prop bold=true \
   --prop text="مرحبا بالعالم — 2026" \
   --prop direction=rtl --prop align=right \
   --prop font.cs="Arabic Typesetting"
 
-officectrl close textboxes-advanced.pptx
-officectrl validate textboxes-advanced.pptx
+cmd_op close textboxes-advanced.pptx
+cmd_op validate textboxes-advanced.pptx
 ```
 
 **Features:** `name` (stable identifier; addressable as `/slide[N]/shape[@name=...]`), `zorder` (integer stack depth; aliases: z-order, order), `autoFit` (normal — text shrinks), `direction` (rtl; aliases: dir, rtl), `font.cs` (complex-script font slot), `align=right` (combined with rtl for correct Arabic/Hebrew layout)
@@ -353,20 +353,20 @@ officectrl validate textboxes-advanced.pptx
 
 ```bash
 # Check per-paragraph overrides in the slide 1 textbox
-officectrl get textboxes-advanced.pptx '/slide[1]/shape[2]'
-officectrl query textboxes-advanced.pptx '/slide[1]/shape[2]/paragraph'
+cmd_op get textboxes-advanced.pptx '/slide[1]/shape[2]'
+cmd_op query textboxes-advanced.pptx '/slide[1]/shape[2]/paragraph'
 
 # Inspect indent values on slide 2
-officectrl get textboxes-advanced.pptx '/slide[2]/shape[3]'
-officectrl get textboxes-advanced.pptx '/slide[2]/shape[4]'
+cmd_op get textboxes-advanced.pptx '/slide[2]/shape[3]'
+cmd_op get textboxes-advanced.pptx '/slide[2]/shape[4]'
 
 # Get per-run font data on slide 4 shape 1
-officectrl query textboxes-advanced.pptx '/slide[4]/shape[1]/p[1]/run'
+cmd_op query textboxes-advanced.pptx '/slide[4]/shape[1]/p[1]/run'
 
 # Check baseline values on slide 5
-officectrl get textboxes-advanced.pptx '/slide[5]/shape[3]'
+cmd_op get textboxes-advanced.pptx '/slide[5]/shape[3]'
 
 # Verify name + zorder on slide 6
-officectrl get textboxes-advanced.pptx '/slide[6]/shape[@name=tb-back]'
-officectrl get textboxes-advanced.pptx '/slide[6]/shape[@name=tb-front]'
+cmd_op get textboxes-advanced.pptx '/slide[6]/shape[@name=tb-back]'
+cmd_op get textboxes-advanced.pptx '/slide[6]/shape[@name=tb-front]'
 ```

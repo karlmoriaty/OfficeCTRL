@@ -9,28 +9,28 @@ Each demo slide carries the transition that triggers AS THE SLIDE ENTERS
 (replacing the previous one). To experience them, open the .pptx and step
 through Slide Show mode — most differences only show in playback.
 
-SDK twin of transitions-basic.sh (officectrl CLI). Both produce an equivalent
-transitions-basic.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every slide, shape,
+SDK twin of transitions-basic.sh (cmd_op CLI). Both produce an equivalent
+transitions-basic.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every slide, shape,
 and transition is shipped over the named pipe in a single `doc.batch(...)`
 round-trip. Each item is the same `{"command","parent"/"path","type","props"}`
-dict you'd put in an `officectrl batch` list.
+dict you'd put in an `cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 transitions-basic.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "transitions-basic.pptx")
 
@@ -57,7 +57,7 @@ def demo_slide(n, trans, title, bg):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     items = []
     items += demo_slide(1, "",         "Basic Transitions",         "1F3864")
     items += demo_slide(2, "cut",      "cut — instant swap",        "C00000")

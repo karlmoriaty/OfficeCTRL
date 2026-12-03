@@ -4,7 +4,7 @@ Scatter Charts Showcase — scatter with all marker, trendline, error bar, and s
 
 Generates: charts-scatter.xlsx
 
-Every scatter chart feature officectrl supports is demonstrated at least once:
+Every scatter chart feature cmd_op supports is demonstrated at least once:
 scatter styles, marker types, smooth curves, trendlines (linear, polynomial,
 exponential, logarithmic, power, movingAvg), error bars, axis scaling,
 gridlines, data labels, legend, fills, shadows, borders, secondary axis,
@@ -19,28 +19,28 @@ reference lines, log scale, and color rules.
   5-Styling                4 charts — title/shadow, gradients, axis/grid, borders
   6-Advanced               4 charts — secondary axis, reference line, log scale, color rule
 
-SDK twin of charts-scatter.sh (officectrl CLI). Both produce an equivalent
-charts-scatter.xlsx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every sheet and
+SDK twin of charts-scatter.sh (cmd_op CLI). Both produce an equivalent
+charts-scatter.xlsx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every sheet and
 chart is shipped over the named pipe in a single `doc.batch(...)` round-trip.
 Each item is the same `{"command","parent","type","props"}` dict you'd put in
-an `officectrl batch` list.
+an `cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-scatter.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-scatter.xlsx")
 
@@ -57,7 +57,7 @@ def chart(parent, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     items = [
         # ==================================================================
         # Sheet: 1-Scatter Fundamentals

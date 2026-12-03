@@ -3,23 +3,23 @@
 Exercises the full xlsx `validation` (dataValidation) feature surface — the
 input-restriction rules Excel enforces on cell entry. Three files work together:
 
-- **data-validation.py** — builds the workbook via the **officectrl Python SDK**.
-- **data-validation.sh** — the CLI twin (`officectrl add … --type validation`).
+- **data-validation.py** — builds the workbook via the **cmd_op Python SDK**.
+- **data-validation.sh** — the CLI twin (`cmd_op add … --type validation`).
 - **data-validation.xlsx** — the generated 6-sheet workbook.
 - **data-validation.md** — this file.
 
 ## Built on the SDK (not subprocess)
 
-Unlike the sibling `*.py` examples (which `subprocess.run("officectrl …")` once
-per command), the Python twin drives the [`officectrl-sdk`](../../sdk/python)
+Unlike the sibling `*.py` examples (which `subprocess.run("cmd_op …")` once
+per command), the Python twin drives the [`cmd-op-sdk`](../../sdk/python)
 client. One resident process is started; every validation is shipped over the
 named pipe; all the validations for a sheet go in a single `doc.batch(...)`
 round-trip:
 
 ```python
-import officectrl                      # pip install officectrl-sdk
+import cmd_op                      # pip install cmd-op-sdk
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     doc.batch([
         {"command": "set", "path": "/Sheet1/A2", "props": {"value": "Draft"}},
         {"command": "add", "parent": "/Sheet1", "type": "validation",
@@ -28,9 +28,9 @@ with officectrl.create(FILE, "--force") as doc:
     ])
 ```
 
-The dict shape is identical to an `officectrl batch` list item — `command`,
+The dict shape is identical to an `cmd_op batch` list item — `command`,
 `path`/`parent`/`type`, and `props`. The script falls back to the in-repo SDK
-copy if `officectrl-sdk` isn't pip-installed, so it runs straight from a checkout.
+copy if `cmd-op-sdk` isn't pip-installed, so it runs straight from a checkout.
 
 ## Regenerate
 
@@ -38,7 +38,7 @@ copy if `officectrl-sdk` isn't pip-installed, so it runs straight from a checkou
 cd examples/excel
 bash data-validation.sh            # CLI twin → data-validation.xlsx
 # or:
-pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
 python3 data-validation.py         # SDK twin → equivalent data-validation.xlsx
 ```
 
@@ -48,7 +48,7 @@ Every rule is one `add --type validation` against the sheet, with `type=`
 selecting the rule kind and `ref=` (alias `sqref`) the target range:
 
 ```bash
-officectrl add file.xlsx /Sheet1 --type validation \
+cmd_op add file.xlsx /Sheet1 --type validation \
   --prop type=whole --prop ref=A2:A50 --prop operator=between \
   --prop formula1=1 --prop formula2=100
 ```
@@ -68,8 +68,8 @@ pointing at a helper column. `inCellDropdown=true` (default) shows the dropdown
 arrow; `inCellDropdown=false` hides it (the list still validates on typed input).
 
 ```bash
-officectrl add file.xlsx /Sheet1 --type validation --prop type=list --prop ref=A2:A20 --prop formula1="Draft,Review,Approved,Rejected"
-officectrl add file.xlsx /Sheet1 --type validation --prop type=list --prop sqref=B2:B20 --prop formula1==$H$2:$H$5 --prop inCellDropdown=false
+cmd_op add file.xlsx /Sheet1 --type validation --prop type=list --prop ref=A2:A20 --prop formula1="Draft,Review,Approved,Rejected"
+cmd_op add file.xlsx /Sheet1 --type validation --prop type=list --prop sqref=B2:B20 --prop formula1==$H$2:$H$5 --prop inCellDropdown=false
 ```
 
 ### Sheet2 — Number (whole / decimal)
@@ -80,9 +80,9 @@ officectrl add file.xlsx /Sheet1 --type validation --prop type=list --prop sqref
 both `formula1` (low) and `formula2` (high); the others use `formula1` only.
 
 ```bash
-officectrl add file.xlsx /Number --type validation --prop type=whole --prop ref=A2:A50 --prop operator=between --prop formula1=1 --prop formula2=100
-officectrl add file.xlsx /Number --type validation --prop type=decimal --prop ref=B2:B50 --prop operator=lessThanOrEqual --prop formula1=0.5
-officectrl add file.xlsx /Number --type validation --prop type=whole --prop ref=E2:E50 --prop operator=notEqual --prop formula1=13
+cmd_op add file.xlsx /Number --type validation --prop type=whole --prop ref=A2:A50 --prop operator=between --prop formula1=1 --prop formula2=100
+cmd_op add file.xlsx /Number --type validation --prop type=decimal --prop ref=B2:B50 --prop operator=lessThanOrEqual --prop formula1=0.5
+cmd_op add file.xlsx /Number --type validation --prop type=whole --prop ref=E2:E50 --prop operator=notEqual --prop formula1=13
 ```
 
 ### Sheet3 — Date & Time
@@ -93,9 +93,9 @@ officectrl add file.xlsx /Number --type validation --prop type=whole --prop ref=
 (`09:00:00` → `0.375`).
 
 ```bash
-officectrl add file.xlsx /DateTime --type validation --prop type=date --prop ref=A2:A50 --prop operator=between --prop formula1=2024-01-01 --prop formula2=2024-12-31
-officectrl add file.xlsx /DateTime --type validation --prop type=time --prop ref=B2:B50 --prop operator=between --prop formula1=09:00:00 --prop formula2=17:00:00
-officectrl add file.xlsx /DateTime --type validation --prop type=date --prop ref=C2:C50 --prop operator=equal --prop formula1=2024-12-31
+cmd_op add file.xlsx /DateTime --type validation --prop type=date --prop ref=A2:A50 --prop operator=between --prop formula1=2024-01-01 --prop formula2=2024-12-31
+cmd_op add file.xlsx /DateTime --type validation --prop type=time --prop ref=B2:B50 --prop operator=between --prop formula1=09:00:00 --prop formula2=17:00:00
+cmd_op add file.xlsx /DateTime --type validation --prop type=date --prop ref=C2:C50 --prop operator=equal --prop formula1=2024-12-31
 ```
 
 ### Sheet4 — Text length
@@ -105,8 +105,8 @@ counts. Handy for bounded (`between 3–16`), exact (`equal 2`), capped
 (`lessThanOrEqual 280`), or excluded-band (`notBetween 5–7`) lengths.
 
 ```bash
-officectrl add file.xlsx /TextLength --type validation --prop type=textLength --prop ref=A2:A50 --prop operator=between --prop formula1=3 --prop formula2=16
-officectrl add file.xlsx /TextLength --type validation --prop type=textLength --prop ref=C2:C50 --prop operator=lessThanOrEqual --prop formula1=280
+cmd_op add file.xlsx /TextLength --type validation --prop type=textLength --prop ref=A2:A50 --prop operator=between --prop formula1=3 --prop formula2=16
+cmd_op add file.xlsx /TextLength --type validation --prop type=textLength --prop ref=C2:C50 --prop operator=lessThanOrEqual --prop formula1=280
 ```
 
 ### Sheet5 — Custom formula
@@ -115,8 +115,8 @@ officectrl add file.xlsx /TextLength --type validation --prop type=textLength --
 cell of `ref`); the entry is valid when it evaluates `TRUE`. No `operator`.
 
 ```bash
-officectrl add file.xlsx /Custom --type validation --prop type=custom --prop ref=A2:A50 --prop formula1="ISNUMBER(A2)"
-officectrl add file.xlsx /Custom --type validation --prop type=custom --prop ref=B2:B50 --prop formula1="MOD(B2,2)=0"
+cmd_op add file.xlsx /Custom --type validation --prop type=custom --prop ref=A2:A50 --prop formula1="ISNUMBER(A2)"
+cmd_op add file.xlsx /Custom --type validation --prop type=custom --prop ref=B2:B50 --prop formula1="MOD(B2,2)=0"
 ```
 
 ### Sheet6 — Messages (prompt / error / errorStyle)
@@ -133,11 +133,11 @@ severity is `errorStyle`:
 `allowBlank=false` makes empty cells themselves invalid (default `true`).
 
 ```bash
-officectrl add file.xlsx /Messages --type validation --prop type=whole --prop ref=A2:A50 --prop operator=between --prop formula1=18 --prop formula2=120 \
+cmd_op add file.xlsx /Messages --type validation --prop type=whole --prop ref=A2:A50 --prop operator=between --prop formula1=18 --prop formula2=120 \
   --prop promptTitle="Enter age" --prop prompt="Age must be 18-120" \
   --prop errorTitle="Invalid age" --prop error="Please enter a whole number 18-120" --prop errorStyle=stop
-officectrl add file.xlsx /Messages --type validation --prop type=decimal --prop ref=B2:B50 --prop operator=lessThanOrEqual --prop formula1=10000 --prop errorStyle=warning ...
-officectrl add file.xlsx /Messages --type validation --prop type=whole --prop ref=D2:D50 --prop operator=greaterThan --prop formula1=0 --prop allowBlank=false --prop showInput=false
+cmd_op add file.xlsx /Messages --type validation --prop type=decimal --prop ref=B2:B50 --prop operator=lessThanOrEqual --prop formula1=10000 --prop errorStyle=warning ...
+cmd_op add file.xlsx /Messages --type validation --prop type=whole --prop ref=D2:D50 --prop operator=greaterThan --prop formula1=0 --prop allowBlank=false --prop showInput=false
 ```
 
 ## Complete feature coverage
@@ -160,14 +160,14 @@ Operators covered: `between`, `notBetween`, `equal`, `notEqual`,
 `greaterThan`, `greaterThanOrEqual`, `lessThan`, `lessThanOrEqual`.
 `errorStyle` covered: `stop`, `warning`, `information`.
 
-Full property list: `officectrl help xlsx validation` (or
+Full property list: `cmd_op help xlsx validation` (or
 `schemas/help/xlsx/validation.json`).
 
 ## Read a validation back
 
 ```bash
-officectrl query data-validation.xlsx validation
-officectrl get data-validation.xlsx "/Sheet1/dataValidation[1]" --json
+cmd_op query data-validation.xlsx validation
+cmd_op get data-validation.xlsx "/Sheet1/dataValidation[1]" --json
 ```
 
 `get` normalizes on read: `type`/`operator` come back as canonical tokens,
@@ -182,5 +182,5 @@ Validations live in each sheet's `<dataValidations>` block, so validate the
 saved file:
 
 ```bash
-officectrl validate data-validation.xlsx
+cmd_op validate data-validation.xlsx
 ```

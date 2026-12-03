@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-area.py** — Python script that calls `officectrl` commands to generate the deck.
+- **charts-area.py** — Python script that calls `cmd_op` commands to generate the deck.
 - **charts-area.pptx** — The generated 8-slide deck (4 charts per slide, 32 charts total).
 - **charts-area.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -19,26 +19,26 @@ python3 charts-area.py
 ### Slide 1 — Variants
 
 ```bash
-officectrl add charts-area.pptx /slide[1] --type chart \
+cmd_op add charts-area.pptx /slide[1] --type chart \
   --prop chartType=area --prop title="area" --prop legend=bottom \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55" \
   --prop x=0.3in --prop y=1.05in --prop width=6.1in --prop height=3in
 
-officectrl add charts-area.pptx /slide[1] --type chart \
+cmd_op add charts-area.pptx /slide[1] --type chart \
   --prop chartType=stackedArea --prop title="stackedArea" --prop legend=bottom \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55" \
   --prop x=6.95in --prop y=1.05in --prop width=6.1in --prop height=3in
 
-officectrl add charts-area.pptx /slide[1] --type chart \
+cmd_op add charts-area.pptx /slide[1] --type chart \
   --prop chartType=percentStackedArea --prop title="percentStackedArea" \
   --prop legend=bottom \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55" \
   --prop x=0.3in --prop y=4.25in --prop width=6.1in --prop height=3in
 
-officectrl add charts-area.pptx /slide[1] --type chart \
+cmd_op add charts-area.pptx /slide[1] --type chart \
   --prop chartType=area3d --prop title="area3d" --prop view3d="15,20,30" \
   --prop legend=bottom \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
@@ -51,7 +51,7 @@ officectrl add charts-area.pptx /slide[1] --type chart \
 ### Slide 2 — Title and Legend
 
 ```bash
-officectrl add charts-area.pptx /slide[2] --type chart \
+cmd_op add charts-area.pptx /slide[2] --type chart \
   --prop chartType=area --prop title="Styled title" \
   --prop title.font=Georgia --prop title.size=20 \
   --prop title.color=4472C4 --prop title.bold=true \
@@ -59,19 +59,19 @@ officectrl add charts-area.pptx /slide[2] --type chart \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55"
 
-officectrl add charts-area.pptx /slide[2] --type chart \
+cmd_op add charts-area.pptx /slide[2] --type chart \
   --prop chartType=area --prop title="legend=top + legendFont" \
   --prop legend=top --prop legendFont="10:333333:Calibri" \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55"
 
-officectrl add charts-area.pptx /slide[2] --type chart \
+cmd_op add charts-area.pptx /slide[2] --type chart \
   --prop chartType=area --prop title="legend.overlay=true" \
   --prop legend=topRight --prop legend.overlay=true \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55"
 
-officectrl add charts-area.pptx /slide[2] --type chart \
+cmd_op add charts-area.pptx /slide[2] --type chart \
   --prop chartType=area --prop autotitledeleted=true --prop legend=none \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55"
@@ -82,24 +82,24 @@ officectrl add charts-area.pptx /slide[2] --type chart \
 ### Slide 3 — Data Labels
 
 ```bash
-officectrl add charts-area.pptx /slide[3] --type chart \
+cmd_op add charts-area.pptx /slide[3] --type chart \
   --prop chartType=area --prop title="dataLabels=value" \
   --prop dataLabels=value --prop labelfont="10:333333:Calibri" --prop legend=none \
   --prop categories="Mon,Tue,Wed,Thu,Fri" --prop data="A:50,60,70,65,80"
 
-officectrl add charts-area.pptx /slide[3] --type chart \
+cmd_op add charts-area.pptx /slide[3] --type chart \
   --prop chartType=stackedArea --prop title="stacked + center labels" \
   --prop dataLabels=value --prop labelPos=center --prop legend=bottom \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55"
 
-officectrl add charts-area.pptx /slide[3] --type chart \
+cmd_op add charts-area.pptx /slide[3] --type chart \
   --prop chartType=area --prop title="value,category" \
   --prop dataLabels="value,category" --prop labelfont="9:333333:Calibri" \
   --prop legend=none \
   --prop categories="Mon,Tue,Wed,Thu,Fri" --prop data="A:50,60,70,65,80"
 
-officectrl add charts-area.pptx /slide[3] --type chart \
+cmd_op add charts-area.pptx /slide[3] --type chart \
   --prop chartType=area --prop title="dataLabels=none" \
   --prop dataLabels=none --prop legend=none \
   --prop categories="Mon,Tue,Wed,Thu,Fri" --prop data="A:50,60,70,65,80"
@@ -110,7 +110,7 @@ officectrl add charts-area.pptx /slide[3] --type chart \
 ### Slide 4 — Axes
 
 ```bash
-officectrl add charts-area.pptx /slide[4] --type chart \
+cmd_op add charts-area.pptx /slide[4] --type chart \
   --prop chartType=area --prop title="min/max + titles" --prop legend=none \
   --prop axismin=0 --prop axismax=100 --prop majorunit=25 \
   --prop axistitle="Value" --prop cattitle="Day" \
@@ -118,19 +118,19 @@ officectrl add charts-area.pptx /slide[4] --type chart \
   --prop axisnumfmt="#,##0" \
   --prop categories="Mon,Tue,Wed,Thu,Fri" --prop data="A:50,60,70,65,80"
 
-officectrl add charts-area.pptx /slide[4] --type chart \
+cmd_op add charts-area.pptx /slide[4] --type chart \
   --prop chartType=area --prop title="gridlines + ticks" --prop legend=none \
   --prop gridlines="E0E0E0:0.3" --prop minorGridlines="F0F0F0:0.25" \
   --prop majorTickMark=out --prop minorTickMark=in --prop tickLabelPos=nextTo \
   --prop categories="Mon,Tue,Wed,Thu,Fri" --prop data="A:50,60,70,65,80"
 
-officectrl add charts-area.pptx /slide[4] --type chart \
+cmd_op add charts-area.pptx /slide[4] --type chart \
   --prop chartType=area --prop title="labelrotation=-30" --prop legend=none \
   --prop labelrotation=-30 \
   --prop categories="January,February,March,April,May,June" \
   --prop data="A:60,90,140,180,160,210"
 
-officectrl add charts-area.pptx /slide[4] --type chart \
+cmd_op add charts-area.pptx /slide[4] --type chart \
   --prop chartType=area --prop title="dispunits=thousands" --prop legend=none \
   --prop dispunits=thousands \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
@@ -142,25 +142,25 @@ officectrl add charts-area.pptx /slide[4] --type chart \
 ### Slide 5 — Series Styling
 
 ```bash
-officectrl add charts-area.pptx /slide[5] --type chart \
+cmd_op add charts-area.pptx /slide[5] --type chart \
   --prop chartType=area --prop title="colors + seriesoutline" --prop legend=bottom \
   --prop colors="4472C4,ED7D31" --prop seriesoutline="000000:0.5" \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55"
 
-officectrl add charts-area.pptx /slide[5] --type chart \
+cmd_op add charts-area.pptx /slide[5] --type chart \
   --prop chartType=area --prop title="gradient + seriesshadow" --prop legend=none \
   --prop gradient="FF6600-FFCC00:90" --prop seriesshadow="000000-5-45-3-50" \
   --prop categories="Mon,Tue,Wed,Thu,Fri" --prop data="A:50,60,70,65,80"
 
-officectrl add charts-area.pptx /slide[5] --type chart \
+cmd_op add charts-area.pptx /slide[5] --type chart \
   --prop chartType=area --prop title="per-series gradients + transparency=30" \
   --prop gradients="FF0000-0000FF;00FF00-FFFF00" --prop transparency=30 \
   --prop legend=bottom \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55"
 
-officectrl add charts-area.pptx /slide[5] --type chart \
+cmd_op add charts-area.pptx /slide[5] --type chart \
   --prop chartType=area --prop title="single + transparency=50" \
   --prop transparency=50 --prop colors="4472C4" --prop legend=none \
   --prop categories="Mon,Tue,Wed,Thu,Fri" --prop data="A:50,60,70,65,80"
@@ -171,22 +171,22 @@ officectrl add charts-area.pptx /slide[5] --type chart \
 ### Slide 6 — Overlays
 
 ```bash
-officectrl add charts-area.pptx /slide[6] --type chart \
+cmd_op add charts-area.pptx /slide[6] --type chart \
   --prop chartType=area --prop title="referenceline=60" --prop legend=none \
   --prop referenceline="60:FF0000:Target" \
   --prop categories="Mon,Tue,Wed,Thu,Fri" --prop data="A:50,60,70,65,80"
 
-officectrl add charts-area.pptx /slide[6] --type chart \
+cmd_op add charts-area.pptx /slide[6] --type chart \
   --prop chartType=area --prop title="errbars=percentage:10" --prop legend=none \
   --prop errbars="percentage:10" \
   --prop categories="Mon,Tue,Wed,Thu,Fri" --prop data="A:50,60,70,65,80"
 
-officectrl add charts-area.pptx /slide[6] --type chart \
+cmd_op add charts-area.pptx /slide[6] --type chart \
   --prop chartType=area --prop title="trendline=linear" --prop legend=none \
   --prop trendline=linear \
   --prop categories="Mon,Tue,Wed,Thu,Fri" --prop data="A:50,60,70,65,80"
 
-officectrl add charts-area.pptx /slide[6] --type chart \
+cmd_op add charts-area.pptx /slide[6] --type chart \
   --prop chartType=area --prop title="trendline=movingAvg:3" --prop legend=none \
   --prop trendline="movingAvg:3" \
   --prop categories="Mon,Tue,Wed,Thu,Fri" --prop data="A:50,60,70,65,80"
@@ -197,7 +197,7 @@ officectrl add charts-area.pptx /slide[6] --type chart \
 ### Slide 7 — Backgrounds
 
 ```bash
-officectrl add charts-area.pptx /slide[7] --type chart \
+cmd_op add charts-area.pptx /slide[7] --type chart \
   --prop chartType=area --prop title="chartareafill + plotFill + borders" \
   --prop legend=bottom \
   --prop chartareafill=FFF8E7 --prop plotFill=FAFAFA \
@@ -205,18 +205,18 @@ officectrl add charts-area.pptx /slide[7] --type chart \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55"
 
-officectrl add charts-area.pptx /slide[7] --type chart \
+cmd_op add charts-area.pptx /slide[7] --type chart \
   --prop chartType=area --prop title="roundedcorners=true" \
   --prop roundedcorners=true --prop chartborder="4472C4:2" --prop legend=bottom \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55"
 
-officectrl add charts-area.pptx /slide[7] --type chart \
+cmd_op add charts-area.pptx /slide[7] --type chart \
   --prop chartType=area --prop title="plotFill=none" \
   --prop plotFill=none --prop gridlines=none --prop legend=none \
   --prop categories="Mon,Tue,Wed,Thu,Fri" --prop data="A:50,60,70,65,80"
 
-officectrl add charts-area.pptx /slide[7] --type chart \
+cmd_op add charts-area.pptx /slide[7] --type chart \
   --prop chartType=area --prop title="dataTable=true" \
   --prop dataTable=true --prop legend=bottom \
   --prop categories="Mon,Tue,Wed,Thu,Fri" \
@@ -229,13 +229,13 @@ officectrl add charts-area.pptx /slide[7] --type chart \
 
 ```bash
 for p in minimal dark corporate; do
-  officectrl add charts-area.pptx /slide[8] --type chart \
+  cmd_op add charts-area.pptx /slide[8] --type chart \
     --prop chartType=area --prop preset=$p --prop title="preset=$p" \
     --prop legend=bottom --prop categories="Mon,Tue,Wed,Thu,Fri" \
     --prop data="Web:50,60,70,65,80;Mobile:30,35,42,48,55"
 done
 
-officectrl add charts-area.pptx /slide[8] --type chart \
+cmd_op add charts-area.pptx /slide[8] --type chart \
   --prop chartType=area --prop title="seriesN.* + chart-series Set" \
   --prop legend=bottom --prop categories="Mon,Tue,Wed,Thu,Fri" \
   --prop series1.name="Web" --prop series1.values="50,60,70,65,80" \
@@ -243,7 +243,7 @@ officectrl add charts-area.pptx /slide[8] --type chart \
   --prop series2.name="Mobile" --prop series2.values="30,35,42,48,55" \
   --prop series2.color=ED7D31
 
-officectrl set charts-area.pptx "/slide[8]/chart[4]/series[1]" \
+cmd_op set charts-area.pptx "/slide[8]/chart[4]/series[1]" \
   --prop name="Renamed Web" --prop color=C00000
 ```
 
@@ -276,8 +276,8 @@ officectrl set charts-area.pptx "/slide[8]/chart[4]/series[1]" \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-area.pptx chart
-officectrl get charts-area.pptx "/slide[1]/chart[1]"
-officectrl get charts-area.pptx "/slide[5]/chart[1]"
-officectrl get charts-area.pptx "/slide[8]/chart[4]/series[1]"
+cmd_op query charts-area.pptx chart
+cmd_op get charts-area.pptx "/slide[1]/chart[1]"
+cmd_op get charts-area.pptx "/slide[5]/chart[1]"
+cmd_op get charts-area.pptx "/slide[8]/chart[4]/series[1]"
 ```

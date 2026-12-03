@@ -12,29 +12,29 @@ Doughnut Charts Showcase — generates charts-doughnut.pptx exercising the pptx
   Slide 7  Backgrounds            chartareafill, plotFill, chartborder, roundedcorners
   Slide 8  Presets & per-series   preset bundles + chart-series Set
 
-SDK twin of charts-doughnut.sh (officectrl CLI). Both produce an equivalent
-charts-doughnut.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every slide, title
+SDK twin of charts-doughnut.sh (cmd_op CLI). Both produce an equivalent
+charts-doughnut.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every slide, title
 shape and chart is shipped over the named pipe in `doc.batch(...)` round-trips.
 Each item is the same `{"command","parent","type","props"}` dict you'd put in an
-`officectrl batch` list. batch runs with force=True so a prop a future build
+`cmd_op batch` list. batch runs with force=True so a prop a future build
 doesn't yet support is skipped (forward-compat) rather than aborting the run.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-doughnut.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-doughnut.pptx")
 
@@ -69,7 +69,7 @@ def ch(n, box, props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ---- Slide 1: holeSize — 10 / 30 / 55 / 75 ----
     items = [slide(), title(1, "holeSize — 10 / 30 / 55 / 75")]
@@ -181,7 +181,7 @@ with officectrl.create(FILE, "--force") as doc:
 # Validate the SAVED file with a fresh one-shot process (from disk).
 import subprocess
 print("--- Validate (fresh process, from disk) ---")
-r = subprocess.run(["officectrl", "validate", FILE], capture_output=True, text=True)
+r = subprocess.run(["cmd_op", "validate", FILE], capture_output=True, text=True)
 print(" ", (r.stdout or r.stderr).strip().split("\n")[0])
 
 print(f"Generated: {FILE}")

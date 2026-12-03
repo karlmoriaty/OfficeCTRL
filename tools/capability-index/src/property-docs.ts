@@ -4,7 +4,7 @@ import type { Capability, Format } from "./schema.js";
 
 /**
  * Property-level drift check: the hand-written guides (README.md, SKILL.md)
- * show real `officectrl ... --prop key=value` commands, but those keys are not
+ * show real `cmd_op ... --prop key=value` commands, but those keys are not
  * generated from the schemas. This module harvests the keys used in examples
  * and reports ones that no element of the target format declares, catching
  * renames and typos that the element-tree check cannot see.
@@ -42,7 +42,7 @@ const MODIFIER_KEYS = new Set(["find", "replace", "regex", "note", "tofix"]);
 const MODIFIER_PREFIXES = ["revision.", "trackChange."];
 
 const FILE_TOKEN = /(?:^|\s)([^\s"'`]+\.(?:docx|xlsx|pptx))(?=\s|$)/i;
-const COMMAND = /\bofficectrl\s+(add|set)\b/;
+const COMMAND = /\bcmd_op\s+(add|set)\b/;
 const PROP = /--prop\s+(?:"([^"]*)"|'([^']*)'|(\S+))/g;
 
 /** Join `\`-continued shell lines so a multi-line example is one command. */

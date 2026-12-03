@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **tables-rows-cols.sh** — Shell script that calls `officectrl` commands to generate the deck.
+- **tables-rows-cols.sh** — Shell script that calls `cmd_op` commands to generate the deck.
 - **tables-rows-cols.pptx** — The generated 4-slide deck (grow a table, per-row/col sizing, uniform rowHeight, cell merging).
 - **tables-rows-cols.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -21,62 +21,62 @@ bash tables/tables-rows-cols.sh
 Two side-by-side tables start small and grow via `--type row` and `--type column`. The left table uses `style=medium2` (theme auto-inherits new cells); the right uses `headerFill/bodyFill` (per-cell stamp — new cells need manual fill).
 
 ```bash
-officectrl create tables-rows-cols.pptx
-officectrl open tables-rows-cols.pptx
-officectrl add tables-rows-cols.pptx /presentation/slides --type slide
+cmd_op create tables-rows-cols.pptx
+cmd_op open tables-rows-cols.pptx
+cmd_op add tables-rows-cols.pptx /presentation/slides --type slide
 
 # === LEFT: Table A — style=medium2 (auto-inherits new rows/columns) ===
-officectrl add tables-rows-cols.pptx '/slide[1]' --type table \
+cmd_op add tables-rows-cols.pptx '/slide[1]' --type table \
   --prop x=0.5in --prop y=1.5in --prop width=2in --prop height=1.5in \
   --prop style=medium2 --prop firstRow=true --prop bandedRows=true --prop lastCol=true \
   --prop data="Name,H1;Alice,220"
 
 # Append rows — theme styling inherits automatically
-officectrl add tables-rows-cols.pptx '/slide[1]/table[1]' --type row \
+cmd_op add tables-rows-cols.pptx '/slide[1]/table[1]' --type row \
   --prop c1=Bob --prop c2=205
-officectrl add tables-rows-cols.pptx '/slide[1]/table[1]' --type row \
+cmd_op add tables-rows-cols.pptx '/slide[1]/table[1]' --type row \
   --prop c1=Carol --prop c2=275
 
 # Append columns — text= seeds the header cell
-officectrl add tables-rows-cols.pptx '/slide[1]/table[1]' --type column \
+cmd_op add tables-rows-cols.pptx '/slide[1]/table[1]' --type column \
   --prop width=1in --prop text="H2"
-officectrl add tables-rows-cols.pptx '/slide[1]/table[1]' --type column \
+cmd_op add tables-rows-cols.pptx '/slide[1]/table[1]' --type column \
   --prop width=1in --prop text="Total"
 
 # Fill in body cells for the new columns
-officectrl set tables-rows-cols.pptx '/slide[1]/table[1]/tr[2]/tc[3]' --prop text="245"
-officectrl set tables-rows-cols.pptx '/slide[1]/table[1]/tr[3]/tc[3]' --prop text="225"
-officectrl set tables-rows-cols.pptx '/slide[1]/table[1]/tr[4]/tc[3]' --prop text="335"
-officectrl set tables-rows-cols.pptx '/slide[1]/table[1]/tr[2]/tc[4]' --prop text="465" --prop bold=true
-officectrl set tables-rows-cols.pptx '/slide[1]/table[1]/tr[3]/tc[4]' --prop text="430" --prop bold=true
-officectrl set tables-rows-cols.pptx '/slide[1]/table[1]/tr[4]/tc[4]' --prop text="610" --prop bold=true
+cmd_op set tables-rows-cols.pptx '/slide[1]/table[1]/tr[2]/tc[3]' --prop text="245"
+cmd_op set tables-rows-cols.pptx '/slide[1]/table[1]/tr[3]/tc[3]' --prop text="225"
+cmd_op set tables-rows-cols.pptx '/slide[1]/table[1]/tr[4]/tc[3]' --prop text="335"
+cmd_op set tables-rows-cols.pptx '/slide[1]/table[1]/tr[2]/tc[4]' --prop text="465" --prop bold=true
+cmd_op set tables-rows-cols.pptx '/slide[1]/table[1]/tr[3]/tc[4]' --prop text="430" --prop bold=true
+cmd_op set tables-rows-cols.pptx '/slide[1]/table[1]/tr[4]/tc[4]' --prop text="610" --prop bold=true
 
 # === RIGHT: Table B — headerFill/bodyFill (per-cell stamp; must top-up manually) ===
-officectrl add tables-rows-cols.pptx '/slide[1]' --type table \
+cmd_op add tables-rows-cols.pptx '/slide[1]' --type table \
   --prop x=7in --prop y=1.5in --prop width=2in --prop height=1.5in \
   --prop headerFill=4472C4 --prop bodyFill=DEEAF6 \
   --prop data="Name,H1;Alice,220"
 
-officectrl add tables-rows-cols.pptx '/slide[1]/table[2]' --type row \
+cmd_op add tables-rows-cols.pptx '/slide[1]/table[2]' --type row \
   --prop c1=Bob --prop c2=205
-officectrl add tables-rows-cols.pptx '/slide[1]/table[2]' --type row \
+cmd_op add tables-rows-cols.pptx '/slide[1]/table[2]' --type row \
   --prop c1=Carol --prop c2=275
-officectrl add tables-rows-cols.pptx '/slide[1]/table[2]' --type column \
+cmd_op add tables-rows-cols.pptx '/slide[1]/table[2]' --type column \
   --prop width=1in --prop text="H2"
-officectrl add tables-rows-cols.pptx '/slide[1]/table[2]' --type column \
+cmd_op add tables-rows-cols.pptx '/slide[1]/table[2]' --type column \
   --prop width=1in --prop text="Total"
 
 # Must manually stamp fill on all new cells — headerFill/bodyFill is a one-shot
 HDR=4472C4; BODY=DEEAF6; SUM=B4C7E7
-officectrl set tables-rows-cols.pptx '/slide[1]/table[2]/tr[1]/tc[3]' \
+cmd_op set tables-rows-cols.pptx '/slide[1]/table[2]/tr[1]/tc[3]' \
   --prop fill=$HDR --prop color=FFFFFF --prop bold=true
 for r in 2 3 4; do
-  officectrl set tables-rows-cols.pptx "/slide[1]/table[2]/tr[$r]/tc[3]" --prop fill=$BODY
+  cmd_op set tables-rows-cols.pptx "/slide[1]/table[2]/tr[$r]/tc[3]" --prop fill=$BODY
 done
-officectrl set tables-rows-cols.pptx '/slide[1]/table[2]/tr[1]/tc[4]' \
+cmd_op set tables-rows-cols.pptx '/slide[1]/table[2]/tr[1]/tc[4]' \
   --prop fill=$HDR --prop color=FFFFFF --prop bold=true
 for r in 2 3 4; do
-  officectrl set tables-rows-cols.pptx "/slide[1]/table[2]/tr[$r]/tc[4]" \
+  cmd_op set tables-rows-cols.pptx "/slide[1]/table[2]/tr[$r]/tc[4]" \
     --prop fill=$SUM --prop bold=true
 done
 ```
@@ -90,32 +90,32 @@ done
 Individual rows and columns resized after table creation using `set /tr[N]` and `set /col[N]`.
 
 ```bash
-officectrl add tables-rows-cols.pptx /presentation/slides --type slide
+cmd_op add tables-rows-cols.pptx /presentation/slides --type slide
 
-officectrl add tables-rows-cols.pptx '/slide[2]' --type table \
+cmd_op add tables-rows-cols.pptx '/slide[2]' --type table \
   --prop x=0.5in --prop y=1.2in --prop width=12in --prop height=4in \
   --prop rows=4 --prop cols=4 --prop headerFill=2E75B6
 
 # Set per-column widths (total ~12in)
-officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/col[1]' --prop width=2in
-officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/col[2]' --prop width=1.5in
-officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/col[3]' --prop width=7in
-officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/col[4]' --prop width=1.5in
+cmd_op set tables-rows-cols.pptx '/slide[2]/table[1]/col[1]' --prop width=2in
+cmd_op set tables-rows-cols.pptx '/slide[2]/table[1]/col[2]' --prop width=1.5in
+cmd_op set tables-rows-cols.pptx '/slide[2]/table[1]/col[3]' --prop width=7in
+cmd_op set tables-rows-cols.pptx '/slide[2]/table[1]/col[4]' --prop width=1.5in
 
 # Set per-row heights
-officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/tr[1]' --prop height=0.5in
-officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/tr[2]' --prop height=0.6in
-officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/tr[3]' --prop height=1in
-officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/tr[4]' --prop height=1.5in
+cmd_op set tables-rows-cols.pptx '/slide[2]/table[1]/tr[1]' --prop height=0.5in
+cmd_op set tables-rows-cols.pptx '/slide[2]/table[1]/tr[2]' --prop height=0.6in
+cmd_op set tables-rows-cols.pptx '/slide[2]/table[1]/tr[3]' --prop height=1in
+cmd_op set tables-rows-cols.pptx '/slide[2]/table[1]/tr[4]' --prop height=1.5in
 
 # Fill in cells (abbreviated)
-officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/tr[1]/tc[1]' \
+cmd_op set tables-rows-cols.pptx '/slide[2]/table[1]/tr[1]/tc[1]' \
   --prop text="Field" --prop bold=true --prop color=FFFFFF
-officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/tr[2]/tc[3]' \
+cmd_op set tables-rows-cols.pptx '/slide[2]/table[1]/tr[2]/tc[3]' \
   --prop text="Standard row height (0.6in)"
-officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/tr[3]/tc[3]' \
+cmd_op set tables-rows-cols.pptx '/slide[2]/table[1]/tr[3]/tc[3]' \
   --prop text="Taller row (1in) for emphasis"
-officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/tr[4]/tc[3]' \
+cmd_op set tables-rows-cols.pptx '/slide[2]/table[1]/tr[4]/tc[3]' \
   --prop text="Tallest row (1.5in) — multi-line content"
 ```
 
@@ -128,10 +128,10 @@ officectrl set tables-rows-cols.pptx '/slide[2]/table[1]/tr[4]/tc[3]' \
 Setting `rowHeight=` at table creation time stamps every row at once — no per-row set commands needed.
 
 ```bash
-officectrl add tables-rows-cols.pptx /presentation/slides --type slide
+cmd_op add tables-rows-cols.pptx /presentation/slides --type slide
 
 # rowHeight= at add-table time → every row gets this height
-officectrl add tables-rows-cols.pptx '/slide[3]' --type table \
+cmd_op add tables-rows-cols.pptx '/slide[3]' --type table \
   --prop x=0.5in --prop y=1.2in --prop width=12in \
   --prop rows=5 --prop cols=3 --prop rowHeight=0.8in \
   --prop headerFill=1F4E79 --prop bodyFill=F2F2F2 \
@@ -147,37 +147,37 @@ officectrl add tables-rows-cols.pptx '/slide[3]' --type table \
 Two tables demonstrating both axes of merging in OOXML tables.
 
 ```bash
-officectrl add tables-rows-cols.pptx /presentation/slides --type slide
+cmd_op add tables-rows-cols.pptx /presentation/slides --type slide
 
 # === TOP TABLE: gridSpan=N — full-width footnote row ===
-officectrl add tables-rows-cols.pptx '/slide[4]' --type table \
+cmd_op add tables-rows-cols.pptx '/slide[4]' --type table \
   --prop x=0.5in --prop y=1.5in --prop width=12in --prop height=1.5in \
   --prop headerFill=2E75B6 \
   --prop data="Q1,Q2,Q3,Q4;100,120,135,150"
 
 # Append a normal row, then merge all 4 cells via gridSpan on tc[1]
-officectrl add tables-rows-cols.pptx '/slide[4]/table[1]' --type row \
+cmd_op add tables-rows-cols.pptx '/slide[4]/table[1]' --type row \
   --prop c1="Footnote: figures in thousands USD, unaudited."
-officectrl set tables-rows-cols.pptx '/slide[4]/table[1]/tr[3]/tc[1]' \
+cmd_op set tables-rows-cols.pptx '/slide[4]/table[1]/tr[3]/tc[1]' \
   --prop gridSpan=4 --prop fill=F2F2F2 --prop bold=true
 
 # === BOTTOM TABLE: merge.down=N — grouped row labels ===
 # merge.down=N makes a cell span N+1 rows total (anchor + N continuation rows).
-officectrl add tables-rows-cols.pptx '/slide[4]' --type table \
+cmd_op add tables-rows-cols.pptx '/slide[4]' --type table \
   --prop x=0.5in --prop y=3.8in --prop width=12in --prop height=3in \
   --prop headerFill=2E75B6 --prop rowHeight=0.5in \
   --prop data="Region,Month,Sales,Notes;North,Jan,120,;North,Feb,135,;North,Mar,142,;South,Jan,98,;South,Feb,110,"
 
 # "North" label spans rows 2..4 (merge.down=2 = anchor row + 2 continuations)
-officectrl set tables-rows-cols.pptx '/slide[4]/table[2]/tr[2]/tc[1]' \
+cmd_op set tables-rows-cols.pptx '/slide[4]/table[2]/tr[2]/tc[1]' \
   --prop merge.down=2 --prop bold=true --prop fill=DEEAF6 --prop valign=middle
 
 # "South" label spans rows 5..6 (merge.down=1 = anchor + 1 continuation)
-officectrl set tables-rows-cols.pptx '/slide[4]/table[2]/tr[5]/tc[1]' \
+cmd_op set tables-rows-cols.pptx '/slide[4]/table[2]/tr[5]/tc[1]' \
   --prop merge.down=1 --prop bold=true --prop fill=DEEAF6 --prop valign=middle
 
-officectrl close tables-rows-cols.pptx
-officectrl validate tables-rows-cols.pptx
+cmd_op close tables-rows-cols.pptx
+cmd_op validate tables-rows-cols.pptx
 ```
 
 **Features:** `gridSpan=N` (horizontal merge — anchor spans N columns; continuation cells skipped), `merge.down=N` (vertical merge — anchor spans N+1 rows total via OOXML `rowSpan` + `vMerge`), `valign=middle` (center text vertically in merged cell)
@@ -206,22 +206,22 @@ officectrl validate tables-rows-cols.pptx
 
 ```bash
 # List tables on each slide
-officectrl query tables-rows-cols.pptx '/slide[1]/table'
-officectrl query tables-rows-cols.pptx '/slide[4]/table'
+cmd_op query tables-rows-cols.pptx '/slide[1]/table'
+cmd_op query tables-rows-cols.pptx '/slide[4]/table'
 
 # Compare the two table styles after grow on slide 1
-officectrl get tables-rows-cols.pptx '/slide[1]/table[1]'
-officectrl get tables-rows-cols.pptx '/slide[1]/table[2]'
+cmd_op get tables-rows-cols.pptx '/slide[1]/table[1]'
+cmd_op get tables-rows-cols.pptx '/slide[1]/table[2]'
 
 # Check per-column widths on slide 2
-officectrl get tables-rows-cols.pptx '/slide[2]/table[1]/col[3]'
+cmd_op get tables-rows-cols.pptx '/slide[2]/table[1]/col[3]'
 
 # Check per-row heights on slide 2
-officectrl get tables-rows-cols.pptx '/slide[2]/table[1]/tr[4]'
+cmd_op get tables-rows-cols.pptx '/slide[2]/table[1]/tr[4]'
 
 # Verify gridSpan on the footnote cell (slide 4 top table)
-officectrl get tables-rows-cols.pptx '/slide[4]/table[1]/tr[3]/tc[1]'
+cmd_op get tables-rows-cols.pptx '/slide[4]/table[1]/tr[3]/tc[1]'
 
 # Verify merge.down on "North" grouped label (slide 4 bottom table)
-officectrl get tables-rows-cols.pptx '/slide[4]/table[2]/tr[2]/tc[1]'
+cmd_op get tables-rows-cols.pptx '/slide[4]/table[2]/tr[2]/tc[1]'
 ```

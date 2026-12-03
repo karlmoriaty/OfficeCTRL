@@ -19,11 +19,11 @@ bash transitions-bands.sh
 ### Slide 1 — Cover (no transition)
 
 ```bash
-officectrl add transitions-bands.pptx / --type slide
-officectrl add transitions-bands.pptx /slide[1] --type shape \
+cmd_op add transitions-bands.pptx / --type slide
+cmd_op add transitions-bands.pptx /slide[1] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=1F3864
-officectrl add transitions-bands.pptx /slide[1] --type shape \
+cmd_op add transitions-bands.pptx /slide[1] --type shape \
   --prop text="Band Transitions" --prop size=40 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
@@ -38,15 +38,15 @@ for combo in blinds-horizontal blinds-vertical \
              checker-horizontal checker-vertical \
              comb-horizontal comb-vertical \
              bars-horizontal bars-vertical; do
-  officectrl add transitions-bands.pptx / --type slide
-  officectrl add transitions-bands.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-bands.pptx / --type slide
+  cmd_op add transitions-bands.pptx "/slide[N]" --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
     --prop fill=2E5C8A
-  officectrl add transitions-bands.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-bands.pptx "/slide[N]" --type shape \
     --prop text="$combo" --prop size=40 --prop bold=true \
     --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-  officectrl set transitions-bands.pptx "/slide[N]" --prop transition="$combo"
+  cmd_op set transitions-bands.pptx "/slide[N]" --prop transition="$combo"
 done
 ```
 
@@ -60,7 +60,7 @@ Diagonal strip reveal from a specified corner.
 
 ```bash
 for d in leftup rightup leftdown rightdown; do
-  officectrl set transitions-bands.pptx "/slide[N]" --prop transition="strips-$d"
+  cmd_op set transitions-bands.pptx "/slide[N]" --prop transition="strips-$d"
 done
 ```
 
@@ -73,7 +73,7 @@ done
 ```bash
 for orient in horizontal vertical; do
   for io in in out; do
-    officectrl set transitions-bands.pptx "/slide[N]" --prop transition="split-$orient-$io"
+    cmd_op set transitions-bands.pptx "/slide[N]" --prop transition="split-$orient-$io"
   done
 done
 ```
@@ -87,16 +87,16 @@ done
 These four slides show that alias tokens produce identical OOXML as their canonical counterparts.
 
 ```bash
-officectrl set transitions-bands.pptx "/slide[18]" --prop transition=venetian-vertical
+cmd_op set transitions-bands.pptx "/slide[18]" --prop transition=venetian-vertical
 # → canonical readback: blinds-vertical
 
-officectrl set transitions-bands.pptx "/slide[19]" --prop transition=checkerboard-vertical
+cmd_op set transitions-bands.pptx "/slide[19]" --prop transition=checkerboard-vertical
 # → canonical readback: checker-vertical
 
-officectrl set transitions-bands.pptx "/slide[20]" --prop transition=randombar-vertical
+cmd_op set transitions-bands.pptx "/slide[20]" --prop transition=randombar-vertical
 # → canonical readback: bars-vertical
 
-officectrl set transitions-bands.pptx "/slide[21]" --prop transition=diagonal-leftdown
+cmd_op set transitions-bands.pptx "/slide[21]" --prop transition=diagonal-leftdown
 # → canonical readback: strips-leftdown
 ```
 
@@ -123,10 +123,10 @@ officectrl set transitions-bands.pptx "/slide[21]" --prop transition=diagonal-le
 ## Inspect the Generated File
 
 ```bash
-officectrl query transitions-bands.pptx slide
-officectrl get transitions-bands.pptx /slide[2]
-officectrl get transitions-bands.pptx /slide[14]
-officectrl get transitions-bands.pptx /slide[18]
+cmd_op query transitions-bands.pptx slide
+cmd_op get transitions-bands.pptx /slide[2]
+cmd_op get transitions-bands.pptx /slide[14]
+cmd_op get transitions-bands.pptx /slide[18]
 ```
 
 ## Related

@@ -1,10 +1,10 @@
 # Excel Shapes Gallery
 
-Exercises the xlsx `shape` property surface (`officectrl help xlsx shape`) — the
+Exercises the xlsx `shape` property surface (`cmd_op help xlsx shape`) — the
 drawing layer that floats above the grid. Three files work together:
 
-- **shapes.sh** — Bash script that drives `officectrl` (CLI) to build the workbook.
-- **shapes.py** — Python script that drives the officectrl **SDK** to build an equivalent workbook.
+- **shapes.sh** — Bash script that drives `cmd_op` (CLI) to build the workbook.
+- **shapes.py** — Python script that drives the cmd_op **SDK** to build an equivalent workbook.
 - **shapes.xlsx** — The generated single-sheet shape gallery (20 shapes).
 
 ## Regenerate
@@ -27,7 +27,7 @@ Excel shapes are **cell-anchored**, not point/inch-positioned. The `x` / `y` /
 *not* lengths:
 
 ```bash
-officectrl add file.xlsx /Sheet1 --type shape --prop geometry=rect \
+cmd_op add file.xlsx /Sheet1 --type shape --prop geometry=rect \
   --prop x=0 --prop y=4 --prop width=2 --prop height=3
 ```
 
@@ -38,7 +38,7 @@ The `anchor` prop is an **add-only** convenience that takes a cell range and is
 normalized to `x/y/width/height` on readback (there is no `anchor` key in `Get`):
 
 ```bash
-officectrl add file.xlsx /Sheet1 --type shape --prop anchor=K25:L28 ...
+cmd_op add file.xlsx /Sheet1 --type shape --prop anchor=K25:L28 ...
 # Get → x=10 y=24 width=1 height=3
 ```
 
@@ -82,26 +82,26 @@ under a bold label cell:
 
 ```bash
 # A geometry preset with solid fill + centered white text
-officectrl add shapes.xlsx /Sheet1 --type shape --prop geometry=roundRect \
+cmd_op add shapes.xlsx /Sheet1 --type shape --prop geometry=roundRect \
   --prop x=3 --prop y=4 --prop width=2 --prop height=3 \
   --prop fill=2A9D8F --prop text="roundRect" --prop color=FFFFFF --prop bold=true
 
 # Flip + rotation
-officectrl add shapes.xlsx /Sheet1 --type shape --prop geometry=rightArrow \
+cmd_op add shapes.xlsx /Sheet1 --type shape --prop geometry=rightArrow \
   --prop x=0 --prop y=14 --prop width=2 --prop height=3 --prop fill=4472C4 --prop flipH=true
-officectrl add shapes.xlsx /Sheet1 --type shape --prop geometry=rightArrow \
+cmd_op add shapes.xlsx /Sheet1 --type shape --prop geometry=rightArrow \
   --prop x=9 --prop y=14 --prop width=2 --prop height=3 --prop fill=E9C46A --prop rotation=30
 
 # Effects
-officectrl add shapes.xlsx /Sheet1 --type shape --prop geometry=ellipse \
+cmd_op add shapes.xlsx /Sheet1 --type shape --prop geometry=ellipse \
   --prop x=0 --prop y=19 --prop width=2 --prop height=3 --prop fill=2A9D8F --prop glow=FFD700
-officectrl add shapes.xlsx /Sheet1 --type shape --prop geometry=roundRect \
+cmd_op add shapes.xlsx /Sheet1 --type shape --prop geometry=roundRect \
   --prop x=3 --prop y=19 --prop width=2 --prop height=3 --prop gradientFill=FF6B6B-4ECDC4:45
-officectrl add shapes.xlsx /Sheet1 --type shape --prop geometry=rect \
+cmd_op add shapes.xlsx /Sheet1 --type shape --prop geometry=rect \
   --prop x=9 --prop y=19 --prop width=2 --prop height=3 --prop fill=8E44AD --prop shadow=000000 --prop softEdge=4
 
 # Styled text inside a shape
-officectrl add shapes.xlsx /Sheet1 --type shape --prop geometry=roundRect \
+cmd_op add shapes.xlsx /Sheet1 --type shape --prop geometry=roundRect \
   --prop x=3 --prop y=24 --prop width=2 --prop height=3 --prop fill=E9C46A \
   --prop text="Georgia italic center-top" \
   --prop font=Georgia --prop size=12 --prop italic=true --prop align=center --prop valign=top --prop margin=6
@@ -140,7 +140,7 @@ all read back under the single `flip` key.
 ## Inspect the Generated File
 
 ```bash
-officectrl query shapes.xlsx shape                 # list all 20 shapes
-officectrl get   shapes.xlsx "/Sheet1/shape[8]"    # the named star5
-officectrl get   shapes.xlsx "/Sheet1/shape[18]"   # styled-text shape
+cmd_op query shapes.xlsx shape                 # list all 20 shapes
+cmd_op get   shapes.xlsx "/Sheet1/shape[8]"    # the named star5
+cmd_op get   shapes.xlsx "/Sheet1/shape[18]"   # styled-text shape
 ```

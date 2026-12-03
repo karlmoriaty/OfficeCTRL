@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 
-// Performance harness for the officectrl node SDK hot paths.
+// Performance harness for the cmd_op node SDK hot paths.
 //
-//   node bench/bench.js --binary bench/out/new/officectrl.exe [--label new]
+//   node bench/bench.js --binary bench/out/new/cmd_op.exe [--label new]
 //   node bench/bench.js --binary <baseline> --out bench/base.json
 //   node bench/bench.js --binary <new> --compare bench/base.json
 //
@@ -28,7 +28,7 @@ function flag(name) {
 
 const BINARY = arg('binary');
 if (!BINARY) {
-  console.error('usage: node bench/bench.js --binary <path-to-officectrl> [--values N] [--formulas N] [--paras N] [--runs N] [--label L] [--out F] [--compare F]');
+  console.error('usage: node bench/bench.js --binary <path-to-cmd_op> [--values N] [--formulas N] [--paras N] [--runs N] [--label L] [--out F] [--compare F]');
   process.exit(2);
 }
 const N_VALUES = parseInt(arg('values', '10000'), 10);

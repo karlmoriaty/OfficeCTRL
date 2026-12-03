@@ -14,18 +14,18 @@ bash transitions-modern.sh
 # → transitions-modern.pptx
 ```
 
-These transitions require PowerPoint 2013 or later. officectrl writes each one inside an `mc:AlternateContent` wrapper with an inline fade fallback, so pre-2013 PowerPoint plays a graceful fade instead of nothing.
+These transitions require PowerPoint 2013 or later. cmd_op writes each one inside an `mc:AlternateContent` wrapper with an inline fade fallback, so pre-2013 PowerPoint plays a graceful fade instead of nothing.
 
 ## Slides
 
 ### Slide 1 — Cover (no transition)
 
 ```bash
-officectrl add transitions-modern.pptx / --type slide
-officectrl add transitions-modern.pptx /slide[1] --type shape \
+cmd_op add transitions-modern.pptx / --type slide
+cmd_op add transitions-modern.pptx /slide[1] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=1F3864
-officectrl add transitions-modern.pptx /slide[1] --type shape \
+cmd_op add transitions-modern.pptx /slide[1] --type shape \
   --prop text="Modern (p15) Transitions" --prop size=40 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
@@ -36,15 +36,15 @@ officectrl add transitions-modern.pptx /slide[1] --type shape \
 ```bash
 for t in fallOver drape curtains wind prestige fracture crush peelOff \
          pageCurlDouble pageCurlSingle airplane origami; do
-  officectrl add transitions-modern.pptx / --type slide
-  officectrl add transitions-modern.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-modern.pptx / --type slide
+  cmd_op add transitions-modern.pptx "/slide[N]" --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
     --prop fill=2E5C8A
-  officectrl add transitions-modern.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-modern.pptx "/slide[N]" --type shape \
     --prop text="$t" --prop size=40 --prop bold=true \
     --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-  officectrl set transitions-modern.pptx "/slide[N]" --prop transition="$t"
+  cmd_op set transitions-modern.pptx "/slide[N]" --prop transition="$t"
 done
 ```
 
@@ -54,15 +54,15 @@ done
 
 ```bash
 for t in wind peelOff pageCurlDouble airplane origami fallOver; do
-  officectrl add transitions-modern.pptx / --type slide
-  officectrl add transitions-modern.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-modern.pptx / --type slide
+  cmd_op add transitions-modern.pptx "/slide[N]" --type shape \
     --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
     --prop fill=8A5A2B
-  officectrl add transitions-modern.pptx "/slide[N]" --type shape \
+  cmd_op add transitions-modern.pptx "/slide[N]" --type shape \
     --prop text="$t-out" --prop size=40 --prop bold=true \
     --prop color=FFFFFF --prop align=center \
     --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-  officectrl set transitions-modern.pptx "/slide[N]" --prop transition="$t-out"
+  cmd_op set transitions-modern.pptx "/slide[N]" --prop transition="$t-out"
 done
 ```
 
@@ -108,9 +108,9 @@ Error: Transition 'fallOver' only accepts -in or -out (got '-up').
 ## Inspect the Generated File
 
 ```bash
-officectrl query transitions-modern.pptx slide
-officectrl get transitions-modern.pptx /slide[2]
-officectrl get transitions-modern.pptx /slide[14]
+cmd_op query transitions-modern.pptx slide
+cmd_op get transitions-modern.pptx /slide[2]
+cmd_op get transitions-modern.pptx /slide[14]
 ```
 
 ## Related

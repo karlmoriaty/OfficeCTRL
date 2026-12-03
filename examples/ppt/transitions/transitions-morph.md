@@ -21,22 +21,22 @@ bash transitions-morph.sh
 The entry point. A named yellow `morphBall` ellipse is placed at bottom-left, small.
 
 ```bash
-officectrl add transitions-morph.pptx / --type slide
+cmd_op add transitions-morph.pptx / --type slide
 
 # Full-bleed dark background
-officectrl add transitions-morph.pptx '/slide[1]' --type shape \
+cmd_op add transitions-morph.pptx '/slide[1]' --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=1F3864
 
 # Title label
-officectrl add transitions-morph.pptx '/slide[1]' --type shape \
+cmd_op add transitions-morph.pptx '/slide[1]' --type shape \
   --prop text="Morph" --prop size=72 --prop bold=true --prop color=FFFFFF \
   --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
 
 # Named morph target — small circle at bottom-left
 # name= is the pairing key: same name on slides 1-4 → PowerPoint tweens it
-officectrl add transitions-morph.pptx '/slide[1]' --type shape \
+cmd_op add transitions-morph.pptx '/slide[1]' --type shape \
   --prop shape=ellipse --prop fill=FFC000 --prop name=morphBall \
   --prop x=2cm --prop y=14cm --prop width=3cm --prop height=3cm
 ```
@@ -48,19 +48,19 @@ officectrl add transitions-morph.pptx '/slide[1]' --type shape \
 Ball grows and moves to center. The shape `name=morphBall` on both slides triggers Morph to tween the geometry.
 
 ```bash
-officectrl add transitions-morph.pptx / --type slide
-officectrl set transitions-morph.pptx '/slide[2]' --prop transition=morph
+cmd_op add transitions-morph.pptx / --type slide
+cmd_op set transitions-morph.pptx '/slide[2]' --prop transition=morph
 
-officectrl add transitions-morph.pptx '/slide[2]' --type shape \
+cmd_op add transitions-morph.pptx '/slide[2]' --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=2E5C8A
-officectrl add transitions-morph.pptx '/slide[2]' --type shape \
+cmd_op add transitions-morph.pptx '/slide[2]' --type shape \
   --prop text="morph (byobject — default)" --prop size=44 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=2cm --prop width=29.87cm --prop height=3cm
 
 # Same name, larger and centered → ball grows + moves via morph
-officectrl add transitions-morph.pptx '/slide[2]' --type shape \
+cmd_op add transitions-morph.pptx '/slide[2]' --type shape \
   --prop shape=ellipse --prop fill=FFC000 --prop name=morphBall \
   --prop x=15cm --prop y=10cm --prop width=6cm --prop height=6cm
 ```
@@ -72,19 +72,19 @@ officectrl add transitions-morph.pptx '/slide[2]' --type shape \
 Text bodies are recomposed word-by-word.
 
 ```bash
-officectrl add transitions-morph.pptx / --type slide
-officectrl set transitions-morph.pptx '/slide[3]' --prop transition=morph-byword
+cmd_op add transitions-morph.pptx / --type slide
+cmd_op set transitions-morph.pptx '/slide[3]' --prop transition=morph-byword
 
-officectrl add transitions-morph.pptx '/slide[3]' --type shape \
+cmd_op add transitions-morph.pptx '/slide[3]' --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=4F7C3A
-officectrl add transitions-morph.pptx '/slide[3]' --type shape \
+cmd_op add transitions-morph.pptx '/slide[3]' --type shape \
   --prop text="morph byword tweens words" --prop size=44 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=2cm --prop width=29.87cm --prop height=3cm
 
 # Ball continues moving — now at right, small again
-officectrl add transitions-morph.pptx '/slide[3]' --type shape \
+cmd_op add transitions-morph.pptx '/slide[3]' --type shape \
   --prop shape=ellipse --prop fill=FFC000 --prop name=morphBall \
   --prop x=27cm --prop y=14cm --prop width=3cm --prop height=3cm
 ```
@@ -96,19 +96,19 @@ officectrl add transitions-morph.pptx '/slide[3]' --type shape \
 Text bodies are recomposed character-by-character.
 
 ```bash
-officectrl add transitions-morph.pptx / --type slide
-officectrl set transitions-morph.pptx '/slide[4]' --prop transition=morph-bychar
+cmd_op add transitions-morph.pptx / --type slide
+cmd_op set transitions-morph.pptx '/slide[4]' --prop transition=morph-bychar
 
-officectrl add transitions-morph.pptx '/slide[4]' --type shape \
+cmd_op add transitions-morph.pptx '/slide[4]' --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=8A5A2B
-officectrl add transitions-morph.pptx '/slide[4]' --type shape \
+cmd_op add transitions-morph.pptx '/slide[4]' --type shape \
   --prop text="bychar tweens letters" --prop size=44 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=2cm --prop width=29.87cm --prop height=3cm
 
 # Ball at center, medium size
-officectrl add transitions-morph.pptx '/slide[4]' --type shape \
+cmd_op add transitions-morph.pptx '/slide[4]' --type shape \
   --prop shape=ellipse --prop fill=FFC000 --prop name=morphBall \
   --prop x=14cm --prop y=14cm --prop width=4cm --prop height=4cm
 ```
@@ -131,28 +131,28 @@ Same `name=` on adjacent slides → PowerPoint pairs the shapes and tweens geome
 
 ```bash
 # Shape on slide N: small, bottom-left
-officectrl add deck.pptx /slide[1] --type shape \
+cmd_op add deck.pptx /slide[1] --type shape \
   --prop shape=ellipse --prop name=morphBall \
   --prop x=2cm --prop y=14cm --prop width=3cm --prop height=3cm
 
 # Shape on slide N+1: larger, centered → morph animates the change
-officectrl set deck.pptx /slide[2] --prop transition=morph
-officectrl add deck.pptx /slide[2] --type shape \
+cmd_op set deck.pptx /slide[2] --prop transition=morph
+cmd_op add deck.pptx /slide[2] --type shape \
   --prop shape=ellipse --prop name=morphBall \
   --prop x=15cm --prop y=10cm --prop width=6cm --prop height=6cm
 ```
 
 ## Backwards Compatibility
 
-officectrl writes morph with an inline fade fallback baked in. Pre-2016 PowerPoint plays the fallback fade — the deck remains openable everywhere.
+cmd_op writes morph with an inline fade fallback baked in. Pre-2016 PowerPoint plays the fallback fade — the deck remains openable everywhere.
 
 ## Inspect the Generated File
 
 ```bash
-officectrl query transitions-morph.pptx slide
-officectrl get transitions-morph.pptx /slide[1]
-officectrl get transitions-morph.pptx /slide[2]
-officectrl get transitions-morph.pptx "/slide[2]/shape[3]"
+cmd_op query transitions-morph.pptx slide
+cmd_op get transitions-morph.pptx /slide[1]
+cmd_op get transitions-morph.pptx /slide[2]
+cmd_op get transitions-morph.pptx "/slide[2]/shape[3]"
 ```
 
 ## Related

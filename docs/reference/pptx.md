@@ -1,13 +1,13 @@
 # PowerPoint (.pptx) reference
 
-Index of every element the schema exposes for `.pptx` documents. Generated from `officectrl help pptx` (v1.3.1) - regenerate after CLI changes.
+Index of every element the schema exposes for `.pptx` documents. Generated from `cmd_op help pptx` (v1.3.2) - regenerate after CLI changes.
 
 ## Usage
 
-- `officectrl help pptx` - list all elements (tree below).
-- `officectrl help pptx <element>` - full property reference for one element (add/set/get/query/remove surfaces).
-- `officectrl help pptx <element> --json` - the same reference as raw schema JSON.
-- `officectrl help all --jsonl` - one JSON object per (format, element, property).
+- `cmd_op help pptx` - list all elements (tree below).
+- `cmd_op help pptx <element>` - full property reference for one element (add/set/get/query/remove surfaces).
+- `cmd_op help pptx <element> --json` - the same reference as raw schema JSON.
+- `cmd_op help all --jsonl` - one JSON object per (format, element, property).
 
 Element details are intentionally not duplicated here: the binary ships a version-matched schema, so the authoritative reference never drifts.
 
@@ -50,7 +50,7 @@ Elements for pptx:
   transition
   zoom
 
-Run 'officectrl help pptx <element>' for detail.
+Run 'cmd_op help pptx <element>' for detail.
 ```
 
 ## Related

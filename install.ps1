@@ -1,11 +1,11 @@
-$repo = "karlmoriaty/OfficeCTRL"
+$repo = "karlmoriaty/office-command-operate"
 # Select the native asset for the machine architecture. PROCESSOR_ARCHITECTURE
 # reports the *current process* arch (x86/AMD64 when an emulated 32/64-bit
 # PowerShell runs on ARM64); PROCESSOR_ARCHITEW6432 then reveals the real ARM64
 # host, so prefer it when present.
 $arch = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
-$asset = if ($arch -eq "ARM64") { "officectrl-win-arm64.exe" } else { "officectrl-win-x64.exe" }
-$binary = "officectrl.exe"
+$asset = if ($arch -eq "ARM64") { "cmd_op-win-arm64.exe" } else { "cmd_op-win-x64.exe" }
+$binary = "cmd_op.exe"
 
 # GitHub Releases is the only download source. There is no project mirror:
 # a second host doubled the number of places a release could silently rot,
@@ -68,11 +68,11 @@ if ($version) {
 
 # Step 1: Download the release asset + its checksum
 $tempFile = "$env:TEMP\$binary"
-Write-Host "Downloading OfficeCTRL..."
+Write-Host "Downloading cmd_op..."
 if (Fetch "$assetBase/$asset" $tempFile) {
     # Verify checksum if available
     $checksumOk = $false
-    $checksumFile = "$env:TEMP\officectrl-SHA256SUMS"
+    $checksumFile = "$env:TEMP\cmd_op-SHA256SUMS"
     if (Fetch "$assetBase/SHA256SUMS" $checksumFile) {
         $checksumContent = Get-Content $checksumFile
         # Match the filename column EXACTLY (not a regex/substring): `-match` is
@@ -104,7 +104,7 @@ if (Fetch "$assetBase/$asset" $tempFile) {
         $source = $tempFile
         Write-Host "Download verified."
     } else {
-        Write-Host "Downloaded file is not a valid OfficeCTRL binary."
+        Write-Host "Downloaded file is not a valid cmd_op binary."
         Remove-Item -Force $tempFile -ErrorAction SilentlyContinue
     }
 } else {
@@ -128,7 +128,7 @@ if (-not $source) {
 }
 
 if (-not $source) {
-    Write-Host "Error: Could not find a valid OfficeCTRL binary."
+    Write-Host "Error: Could not find a valid cmd_op binary."
     Write-Host "Download manually from: https://github.com/$repo/releases"
     exit 1
 }
@@ -139,7 +139,7 @@ if ($existing) {
     $installDir = Split-Path $existing.Source
     Write-Host "Found existing installation at $($existing.Source), upgrading..."
 } else {
-    $installDir = "$env:LOCALAPPDATA\OfficeCTRL"
+    $installDir = "$env:LOCALAPPDATA\cmd_op"
 }
 
 New-Item -ItemType Directory -Force -Path $installDir | Out-Null
@@ -155,7 +155,7 @@ if ($currentPath -notlike "*$installDir*") {
 }
 
 # Step 4: Install AI agent skills (first install only)
-$skillMarker = "$installDir\.officectrl-skills-installed"
+$skillMarker = "$installDir\.cmd_op-skills-installed"
 if (-not (Test-Path $skillMarker)) {
     $skillTargets = @()
     $tools = @{
@@ -172,14 +172,14 @@ if (-not (Test-Path $skillMarker)) {
     }
     foreach ($dir in $tools.Keys) {
         if (Test-Path $dir) {
-            $skillTargets += "$dir\skills\officectrl"
+            $skillTargets += "$dir\skills\cmd_op"
             Write-Host "$($tools[$dir]) detected."
         }
     }
 
     if ($skillTargets.Count -gt 0) {
-        Write-Host "Downloading officectrl skill..."
-        $tempSkill = "$env:TEMP\officectrl-skill.md"
+        Write-Host "Downloading cmd_op skill..."
+        $tempSkill = "$env:TEMP\cmd_op-skill.md"
         if (Fetch "$githubRawBase/SKILL.md" $tempSkill) {
             foreach ($target in $skillTargets) {
                 New-Item -ItemType Directory -Force -Path $target | Out-Null
@@ -192,5 +192,5 @@ if (-not (Test-Path $skillMarker)) {
     New-Item -ItemType File -Force -Path $skillMarker | Out-Null
 }
 
-Write-Host "OfficeCTRL installed successfully!"
-Write-Host "Run 'officectrl --help' to get started."
+Write-Host "cmd_op installed successfully!"
+Write-Host "Run 'cmd_op --help' to get started."

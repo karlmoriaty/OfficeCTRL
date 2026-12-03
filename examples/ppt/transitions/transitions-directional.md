@@ -19,11 +19,11 @@ bash transitions-directional.sh
 ### Slide 1 — Cover (no transition)
 
 ```bash
-officectrl add transitions-directional.pptx / --type slide
-officectrl add transitions-directional.pptx /slide[1] --type shape \
+cmd_op add transitions-directional.pptx / --type slide
+cmd_op add transitions-directional.pptx /slide[1] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=1F3864
-officectrl add transitions-directional.pptx /slide[1] --type shape \
+cmd_op add transitions-directional.pptx /slide[1] --type shape \
   --prop text="Directional Transitions" --prop size=44 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
@@ -35,9 +35,9 @@ New slide pushes old slide off screen in the specified direction.
 
 ```bash
 for d in up down left right; do
-  officectrl add transitions-directional.pptx / --type slide
+  cmd_op add transitions-directional.pptx / --type slide
   # (background + label shapes added identically)
-  officectrl set transitions-directional.pptx "/slide[N]" --prop transition="push-$d"
+  cmd_op set transitions-directional.pptx "/slide[N]" --prop transition="push-$d"
 done
 ```
 
@@ -49,7 +49,7 @@ A revealing edge wipes across the slide in the specified direction.
 
 ```bash
 for d in up down left right; do
-  officectrl set transitions-directional.pptx "/slide[N]" --prop transition="wipe-$d"
+  cmd_op set transitions-directional.pptx "/slide[N]" --prop transition="wipe-$d"
 done
 ```
 
@@ -61,7 +61,7 @@ The new slide covers the old slide by sliding in from the given direction or cor
 
 ```bash
 for d in up down left right leftup rightup leftdown rightdown; do
-  officectrl set transitions-directional.pptx "/slide[N]" --prop transition="cover-$d"
+  cmd_op set transitions-directional.pptx "/slide[N]" --prop transition="cover-$d"
 done
 ```
 
@@ -73,7 +73,7 @@ The old slide uncovers (slides off) to reveal the new slide beneath.
 
 ```bash
 for d in up down left right leftup rightup leftdown rightdown; do
-  officectrl set transitions-directional.pptx "/slide[N]" --prop transition="uncover-$d"
+  cmd_op set transitions-directional.pptx "/slide[N]" --prop transition="uncover-$d"
 done
 ```
 
@@ -109,10 +109,10 @@ Error: Invalid slide direction: 'leftup'. Valid values: left, right, up, down.
 The compound input syntax is `TYPE[-DIR][-SPEED|DUR]`:
 
 ```bash
-officectrl set deck.pptx /slide[2] --prop transition=push-right
-officectrl set deck.pptx /slide[2] --prop transition=cover-leftdown
-officectrl set deck.pptx /slide[2] --prop transition=wipe-up-slow
-officectrl set deck.pptx /slide[2] --prop transition=push-right-1500
+cmd_op set deck.pptx /slide[2] --prop transition=push-right
+cmd_op set deck.pptx /slide[2] --prop transition=cover-leftdown
+cmd_op set deck.pptx /slide[2] --prop transition=wipe-up-slow
+cmd_op set deck.pptx /slide[2] --prop transition=push-right-1500
 ```
 
 `Get` returns the canonical full-word form: `push-right`, not `push-r`. Single-letter direction abbreviations (`l`/`r`/`u`/`d`) are accepted on input but always expand on readback.
@@ -125,8 +125,8 @@ officectrl set deck.pptx /slide[2] --prop transition=push-right-1500
 ## Inspect the Generated File
 
 ```bash
-officectrl query transitions-directional.pptx slide
-officectrl get transitions-directional.pptx /slide[2]
-officectrl get transitions-directional.pptx /slide[10]
-officectrl get transitions-directional.pptx /slide[18]
+cmd_op query transitions-directional.pptx slide
+cmd_op get transitions-directional.pptx /slide[2]
+cmd_op get transitions-directional.pptx /slide[10]
+cmd_op get transitions-directional.pptx /slide[18]
 ```

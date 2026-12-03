@@ -8,30 +8,30 @@ always binds to an existing PivotTable via `pivotTable=` + `field=`. This
 script builds the prerequisites first (source data → PivotTable), then adds
 several slicers on different fields of that pivot.
 
-SDK twin of slicers.sh (officectrl CLI). Both produce an equivalent slicers.xlsx.
-This one drives the **officectrl Python SDK** (`pip install officectrl-sdk`): one
+SDK twin of slicers.sh (cmd_op CLI). Both produce an equivalent slicers.xlsx.
+This one drives the **cmd_op Python SDK** (`pip install cmd-op-sdk`): one
 resident is started, the source-data cell writes ship in a single `doc.batch(...)`
 round-trip, and each pivot/slicer is one `add` item shipped over the named pipe.
 Each item is the same `{"command","parent","type","props"}` dict you'd put in an
-`officectrl batch` list.
+`cmd_op batch` list.
 
 See slicers.md for a per-slicer guide.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 slicers.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "slicers.xlsx")
 
@@ -43,7 +43,7 @@ def slicer(sheet, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ==========================================================================
     # Source data — a realistic sales table: Region / Product / Quarter / Sales.
@@ -81,7 +81,7 @@ with officectrl.create(FILE, "--force") as doc:
     # The slicer SOURCE — a PivotTable. Slicers anchor to this pivot's cache
     # fields.
     #
-    # officectrl add slicers.xlsx /Dashboard --type pivottable \
+    # cmd_op add slicers.xlsx /Dashboard --type pivottable \
     #   --prop source=Sheet1!A1:D13 \
     #   --prop rows=Region \
     #   --prop cols=Quarter \
@@ -107,7 +107,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Slicer 1: Region
     #
-    # officectrl add slicers.xlsx /Dashboard --type slicer \
+    # cmd_op add slicers.xlsx /Dashboard --type slicer \
     #   --prop pivotTable=/Dashboard/pivottable[1] \
     #   --prop field=Region \
     #   --prop caption='Filter by Region' \
@@ -130,7 +130,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Slicer 2: Product
     #
-    # officectrl add slicers.xlsx /Dashboard --type slicer \
+    # cmd_op add slicers.xlsx /Dashboard --type slicer \
     #   --prop pivotTable=SalesPivot \
     #   --prop field=Product \
     #   --prop caption='Filter by Product' \
@@ -151,7 +151,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Slicer 3: Quarter
     #
-    # officectrl add slicers.xlsx /Dashboard --type slicer \
+    # cmd_op add slicers.xlsx /Dashboard --type slicer \
     #   --prop pivotTable=SalesPivot \
     #   --prop field=Quarter \
     #   --prop columnCount=1 \
@@ -171,7 +171,7 @@ with officectrl.create(FILE, "--force") as doc:
     # Modify an existing slicer with `set` (caption + columnCount are settable;
     # `field` is add-time only and Set intentionally ignores it).
     #
-    # officectrl set slicers.xlsx /Dashboard/slicer[1] \
+    # cmd_op set slicers.xlsx /Dashboard/slicer[1] \
     #   --prop caption=Region --prop columnCount=1
     # ==========================================================================
     print("\n--- Set: slicer[1] caption + columnCount ---")

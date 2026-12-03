@@ -13,8 +13,8 @@ echo "Building: mixed--duotone-split (Duotone Split)"
 rm -f "$DECK"
 
 # Create deck + slide 1
-officectrl create "$DECK"
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=FFFFFF
+cmd_op create "$DECK"
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=FFFFFF
 
 ###############################################################################
 # SLIDE 1 — hero: 50/50 left-right split
@@ -95,13 +95,13 @@ echo '[
     "name":"!!cta-text","text":"","font":"Segoe UI Black",
     "size":"48","color":"FFFFFF",
     "x":"38cm","y":"11cm","width":"0.1cm","height":"0.1cm","fill":"none"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 # Clone slide 1 four times for slides 2-5
-officectrl add "$DECK" '/' --from '/slide[1]' && \
-officectrl add "$DECK" '/' --from '/slide[1]' && \
-officectrl add "$DECK" '/' --from '/slide[1]' && \
-officectrl add "$DECK" '/' --from '/slide[1]'
+cmd_op add "$DECK" '/' --from '/slide[1]' && \
+cmd_op add "$DECK" '/' --from '/slide[1]' && \
+cmd_op add "$DECK" '/' --from '/slide[1]' && \
+cmd_op add "$DECK" '/' --from '/slide[1]'
 
 # Set morph transitions on slides 2-5
 echo '[
@@ -109,7 +109,7 @@ echo '[
   {"command":"set","path":"/slide[3]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[4]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[5]","props":{"transition":"morph"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 ###############################################################################
 # SLIDE 2 — statement: 70/30 top-bottom
@@ -137,7 +137,7 @@ echo '[
   {"command":"set","path":"/slide[2]/shape[7]/paragraph[1]","props":{"align":"center"}},
   {"command":"set","path":"/slide[2]/shape[8]","props":{
     "text":"","x":"36cm","y":"2cm","width":"0.1cm","height":"0.1cm"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 ###############################################################################
 # SLIDE 3 — pillars: Dark shrinks to left 30%, warm expands right 70%
@@ -175,7 +175,7 @@ echo '[
   {"command":"set","path":"/slide[3]/shape[18]","props":{
     "text":"Live","size":"28","color":"FFFFFF",
     "x":"12cm","y":"11.5cm","width":"10cm","height":"3cm"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 ###############################################################################
 # SLIDE 4 — evidence/diagonal: Dark rotated covers top-left, warm bottom-right
@@ -220,7 +220,7 @@ echo '[
   {"command":"set","path":"/slide[4]/shape[15]","props":{
     "text":"Pritzker Nominations","size":"18","color":"FFFFFF",
     "x":"20cm","y":"13cm","width":"10cm","height":"1.5cm"}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 ###############################################################################
 # SLIDE 5 — cta: Dark expands 80% as full backdrop, warm = small accent bar bottom
@@ -263,7 +263,7 @@ echo '[
   {"command":"set","path":"/slide[5]/shape[16]","props":{"x":"38cm","y":"2cm","text":""}},
   {"command":"set","path":"/slide[5]/shape[17]","props":{"x":"38cm","y":"5cm","text":""}},
   {"command":"set","path":"/slide[5]/shape[18]","props":{"x":"38cm","y":"8cm","text":""}}
-]' | officectrl batch "$DECK"
+]' | cmd_op batch "$DECK"
 
 # Validate and review
 echo "Validating..."

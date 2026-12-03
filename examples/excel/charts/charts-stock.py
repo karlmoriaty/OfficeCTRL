@@ -5,12 +5,12 @@ Stock Charts Showcase — generates charts-stock.xlsx exercising the xlsx
 hi-low lines, up-down bars, axis/title/legend styling, data labels,
 reference lines, borders, and number formats.
 
-SDK twin of charts-stock.sh (officectrl CLI). Both produce an equivalent
-charts-stock.xlsx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every sheet and
+SDK twin of charts-stock.sh (cmd_op CLI). Both produce an equivalent
+charts-stock.xlsx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every sheet and
 chart is shipped over the named pipe in `doc.batch(...)` round-trips. Each
 item is the same `{"command","parent","type","props"}` dict you'd put in an
-`officectrl batch` list.
+`cmd_op batch` list.
 
 3 chart sheets, 12 stock charts total:
   1-Stock Fundamentals — basic OHLC, gridlines+axisfont, hiLowLines, updownbars
@@ -18,20 +18,20 @@ item is the same `{"command","parent","type","props"}` dict you'd put in an
   3-Stock Advanced     — data labels, reference line, borders, number format
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-stock.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-stock.xlsx")
 
@@ -48,7 +48,7 @@ def chart(sheet, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ======================================================================
     # Sheet: 1-Stock Fundamentals

@@ -48,4 +48,4 @@ Sophisticated architecture and professional services design with navy gradient b
 
 ## Reference Script
 
-Complete build script available in `build.py` (Python with officectrl).
+Complete build script available in `build.py` (Python with cmd_op).

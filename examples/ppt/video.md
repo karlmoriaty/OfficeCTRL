@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **video.py** — Python build script that generates a synthetic MP4 video using `imageio`, then builds a 4-slide PPTX with the video embedded. Each `officectrl` call is logged to stdout.
+- **video.py** — Python build script that generates a synthetic MP4 video using `imageio`, then builds a 4-slide PPTX with the video embedded. Each `cmd_op` call is logged to stdout.
 - **video.pptx** — The generated 4-slide deck: title, embedded video, video stats with a chart, and loop/trim demo.
 - **video.md** — This file. Maps each slide to the video-embedding features it demonstrates.
 
@@ -24,12 +24,12 @@ The script generates a 3-second 640×360 MP4 (animated gradient + moving circle)
 Radial gradient background applied to a `layout=title` slide with title and subtitle placeholders.
 
 ```bash
-officectrl add video.pptx / --type slide --prop layout=title
-officectrl set video.pptx /slide[1] --prop background=radial:1B2838-4472C4-bl
-officectrl set video.pptx /slide[1]/placeholder[ctrTitle] \
+cmd_op add video.pptx / --type slide --prop layout=title
+cmd_op set video.pptx /slide[1] --prop background=radial:1B2838-4472C4-bl
+cmd_op set video.pptx /slide[1]/placeholder[ctrTitle] \
   --prop text="Video Demo" --prop color=FFFFFF --prop size=44
-officectrl set video.pptx /slide[1]/placeholder[subTitle] \
-  --prop text="Embedded video with officectrl" --prop color=B4C7E7 --prop size=20
+cmd_op set video.pptx /slide[1]/placeholder[subTitle] \
+  --prop text="Embedded video with cmd_op" --prop color=B4C7E7 --prop size=20
 ```
 
 **Features:** `layout=title`, `background=radial:color1-color2-corner`, `placeholder[ctrTitle]`/`[subTitle]`, `color=`, `size=`
@@ -39,11 +39,11 @@ officectrl set video.pptx /slide[1]/placeholder[subTitle] \
 The primary video demo. The MP4 is embedded with a cover image (poster), positioned to fill most of the slide, with autoplay enabled.
 
 ```bash
-officectrl add video.pptx / --type slide --prop title="Animated Video"
-officectrl set video.pptx /slide[2] --prop background=0D1B2A
-officectrl set video.pptx /slide[2]/shape[1] --prop color=FFFFFF
+cmd_op add video.pptx / --type slide --prop title="Animated Video"
+cmd_op set video.pptx /slide[2] --prop background=0D1B2A
+cmd_op set video.pptx /slide[2]/shape[1] --prop color=FFFFFF
 
-officectrl add video.pptx /slide[2] --type video \
+cmd_op add video.pptx /slide[2] --type video \
   --prop src="/path/to/demo.mp4" \
   --prop poster="/path/to/cover.png" \
   --prop x=2cm --prop y=4cm --prop width=22cm --prop height=12.5cm \
@@ -60,19 +60,19 @@ officectrl add video.pptx /slide[2] --type video \
 Demonstrates a text info box and a bar chart on the same slide as the embedded video.
 
 ```bash
-officectrl add video.pptx / --type slide --prop title="Video Properties"
-officectrl set video.pptx /slide[3] --prop background=1B2838
-officectrl set video.pptx /slide[3]/shape[1] --prop color=FFFFFF
+cmd_op add video.pptx / --type slide --prop title="Video Properties"
+cmd_op set video.pptx /slide[3] --prop background=1B2838
+cmd_op set video.pptx /slide[3]/shape[1] --prop color=FFFFFF
 
 # Info box: multi-line text with code-like font
-officectrl add video.pptx /slide[3] --type shape \
+cmd_op add video.pptx /slide[3] --type shape \
   --prop text="Resolution: 640x360\nFPS: 30\nDuration: 3s\nFormat: MP4" \
   --prop font=Consolas --prop size=16 --prop color=B4C7E7 \
   --prop x=1cm --prop y=4cm --prop width=10cm --prop height=6cm \
   --prop fill=0D1B2A --prop line=4472C4 --prop linewidth=1pt
 
 # Bar chart — frame color analysis
-officectrl add video.pptx /slide[3] --type chart \
+cmd_op add video.pptx /slide[3] --type chart \
   --prop chartType=bar \
   --prop title="Frame Colors" \
   --prop categories="Red,Green,Blue" \
@@ -89,11 +89,11 @@ officectrl add video.pptx /slide[3] --type chart \
 Demonstrates playback control: the video loops continuously over a sub-range of the source (0–2 seconds out of a 3-second video).
 
 ```bash
-officectrl add video.pptx / --type slide --prop title="loop / trimStart / trimEnd"
-officectrl set video.pptx /slide[4] --prop background=0D1B2A
-officectrl set video.pptx /slide[4]/shape[1] --prop color=FFFFFF
+cmd_op add video.pptx / --type slide --prop title="loop / trimStart / trimEnd"
+cmd_op set video.pptx /slide[4] --prop background=0D1B2A
+cmd_op set video.pptx /slide[4]/shape[1] --prop color=FFFFFF
 
-officectrl add video.pptx /slide[4] --type video \
+cmd_op add video.pptx /slide[4] --type video \
   --prop src="/path/to/demo.mp4" \
   --prop poster="/path/to/cover.png" \
   --prop x=2cm --prop y=4cm --prop width=22cm --prop height=12.5cm \
@@ -104,7 +104,7 @@ officectrl add video.pptx /slide[4] --type video \
   --prop trimEnd=2
 
 # Annotation label
-officectrl add video.pptx /slide[4] --type shape \
+cmd_op add video.pptx /slide[4] --type shape \
   --prop text="loop=true  trimStart=0  trimEnd=2\nVideo loops continuously; playback is clipped to the 0–2s range." \
   --prop size=14 --prop color=B4C7E7 \
   --prop x=1cm --prop y=17cm --prop width=24cm --prop height=2cm
@@ -145,8 +145,8 @@ officectrl add video.pptx /slide[4] --type shape \
 ## Inspect the Generated File
 
 ```bash
-officectrl query video.pptx slide
-officectrl get video.pptx /slide[2]
-officectrl get video.pptx "/slide[2]/video[1]"
-officectrl get video.pptx "/slide[4]/video[1]"
+cmd_op query video.pptx slide
+cmd_op get video.pptx /slide[2]
+cmd_op get video.pptx "/slide[2]/video[1]"
+cmd_op get video.pptx "/slide[4]/video[1]"
 ```

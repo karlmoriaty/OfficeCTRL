@@ -26,5 +26,5 @@ Markdown walkthrough.
 
 ## Schema
 
-`officectrl help docx diagram` and `officectrl help pptx diagram` list the
+`cmd_op help docx diagram` and `cmd_op help pptx diagram` list the
 supported properties (`mermaid=`, `text=`, `dsl=`, `src=`, `render=`, sizing).

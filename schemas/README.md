@@ -1,8 +1,8 @@
 # schemas/
 
-Agent-facing capability schemas for officectrl. Single source of truth for what the CLI supports, consumed in three places:
+Agent-facing capability schemas for cmd_op. Single source of truth for what the CLI supports, consumed in three places:
 
-1. **`officectrl <format> <op> <element> --help --json`** — runtime output for agents. Schemas are embedded into the binary at build time, so runtime does not depend on filesystem paths or network access.
+1. **`cmd_op <format> <op> <element> --help --json`** — runtime output for agents. Schemas are embedded into the binary at build time, so runtime does not depend on filesystem paths or network access.
 2. **Contract tests** — every schema claim (`add`, `set`, `get`, `readback`) is verified against the real handler implementation. Properties marked `enforcement: strict` break CI on drift; `report` only log.
 3. **Release-time wiki generation** (future) — wiki markdown is generated/diffed from schemas before publishing. During development, wiki is not touched; agents read schemas directly.
 

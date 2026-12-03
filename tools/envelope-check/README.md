@@ -1,6 +1,6 @@
 # envelope-check
 
-Black-box conformance runner for officectrl's `--json` envelopes. It drives the
+Black-box conformance runner for cmd_op's `--json` envelopes. It drives the
 **real binary** with a scenario file, checks the envelope contract, and
 asserts on any value inside it — no SDK, no mocks, no knowledge of the CLI
 internals.
@@ -10,10 +10,10 @@ npm ci
 npm run build
 
 # against a downloaded release
-node dist/src/cli.js run scenarios --cli ./officectrl-win-x64.exe --timings
+node dist/src/cli.js run scenarios --cli ./cmd_op-win-x64.exe --timings
 
-# or from the repo root, using OFFICECTRL_BIN
-OFFICECTRL_BIN=./officectrl node tools/envelope-check/dist/src/cli.js run scenarios
+# or from the repo root, using CMD_OP_BIN
+CMD_OP_BIN=./cmd_op node tools/envelope-check/dist/src/cli.js run scenarios
 ```
 
 Exit codes: `0` all scenarios passed, `1` a step failed, `2` usage error or an
@@ -28,7 +28,7 @@ Every `--json` command prints one object:
 { "success": false, "error": { "code": "not_found", "error": "..." } }
 ```
 
-OfficeCTRL puts the human-readable failure text in `error.error`;
+cmd_op puts the human-readable failure text in `error.error`;
 a generic `error.message` is accepted too. `batch` is the one documented
 exception: a failed batch reports per-item outcomes in `data.results` and
 carries no envelope-level `error`, so that shape is accepted as well.
@@ -121,6 +121,6 @@ envelope-check version
 `npm test` runs the unit suite (`node --test`) against a scripted invoker plus
 one real `SpawnInvoker` call using the current Node binary, so argument
 handling, exit-code capture and envelope parsing are exercised without needing
-an officectrl build. The published-release check lives in CI
+a cmd_op build. The published-release check lives in CI
 (`.github/workflows/envelope-check.yml`), which downloads the latest asset and
 runs `scenarios/` on Linux and Windows.

@@ -4,8 +4,8 @@ Embed whole Office files (a .xlsx workbook, a .docx document) *inside* a slide
 as OLE objects. Double-clicking the object in PowerPoint opens the embedded
 payload in-place. This demo consists of four files that work together:
 
-- **ole-embed.sh** — CLI script. Builds two source payloads (`data.xlsx`, `data.docx`) with `officectrl`, synthesizes two preview thumbnails, then embeds them into the deck via `add --type ole`.
-- **ole-embed.py** — Python SDK twin. Same output via the officectrl Python SDK.
+- **ole-embed.sh** — CLI script. Builds two source payloads (`data.xlsx`, `data.docx`) with `cmd_op`, synthesizes two preview thumbnails, then embeds them into the deck via `add --type ole`.
+- **ole-embed.py** — Python SDK twin. Same output via the cmd_op Python SDK.
 - **ole-embed.pptx** — The generated 2-slide deck.
 - **ole-embed.md** — This file.
 
@@ -13,7 +13,7 @@ The two payloads (`data.xlsx`, `data.docx`) and the thumbnails (`thumb-xlsx.png`
 `thumb-docx.png`) are the demo inputs the embed step consumes; they are kept
 in-dir next to the deck.
 
-> **You must supply `preview=` to see anything.** officectrl does **not**
+> **You must supply `preview=` to see anything.** cmd_op does **not**
 > auto-generate the Office live-preview image for an embedded OLE object.
 > Without `preview=`, the object embeds and validates correctly, but real
 > PowerPoint renders it as a **blank rectangle** in static / print view — it
@@ -32,23 +32,23 @@ bash ole-embed.sh
 ## Build the payloads first
 
 An OLE embed needs a real source file. Build a tiny spreadsheet and a tiny
-Word memo with officectrl, then embed them.
+Word memo with cmd_op, then embed them.
 
 ```bash
 # A tiny .xlsx payload
-officectrl create data.xlsx
-officectrl open data.xlsx
-officectrl set data.xlsx '/sheet[1]/A1' --prop value="Q1 Revenue"
-officectrl set data.xlsx '/sheet[1]/A2' --prop value="North"
-officectrl set data.xlsx '/sheet[1]/B2' --prop value="1200"
-officectrl close data.xlsx
+cmd_op create data.xlsx
+cmd_op open data.xlsx
+cmd_op set data.xlsx '/sheet[1]/A1' --prop value="Q1 Revenue"
+cmd_op set data.xlsx '/sheet[1]/A2' --prop value="North"
+cmd_op set data.xlsx '/sheet[1]/B2' --prop value="1200"
+cmd_op close data.xlsx
 
 # A tiny .docx payload
-officectrl create data.docx
-officectrl open data.docx
-officectrl add data.docx /body --type paragraph --prop text="Quarterly Memo" --prop bold=true --prop size=16
-officectrl add data.docx /body --type paragraph --prop text="Revenue is up 12% quarter over quarter."
-officectrl close data.docx
+cmd_op create data.docx
+cmd_op open data.docx
+cmd_op add data.docx /body --type paragraph --prop text="Quarterly Memo" --prop bold=true --prop size=16
+cmd_op add data.docx /body --type paragraph --prop text="Revenue is up 12% quarter over quarter."
+cmd_op close data.docx
 ```
 
 ## Slides
@@ -62,19 +62,19 @@ tells PowerPoint which application owns the object (usually inferred from the
 a blank box.
 
 ```bash
-officectrl create ole-embed.pptx
-officectrl open ole-embed.pptx
-officectrl add ole-embed.pptx / --type slide
+cmd_op create ole-embed.pptx
+cmd_op open ole-embed.pptx
+cmd_op add ole-embed.pptx / --type slide
 
 # Embed the spreadsheet — progId=Excel.Sheet.12 (modern .xlsx package)
-officectrl add ole-embed.pptx '/slide[1]' --type ole \
+cmd_op add ole-embed.pptx '/slide[1]' --type ole \
   --prop src=data.xlsx \
   --prop progId=Excel.Sheet.12 \
   --prop preview=thumb-xlsx.png \
   --prop x=1.5in --prop y=1.8in --prop width=3.5in --prop height=2.5in
 
 # Embed the Word memo — progId=Word.Document.12 (modern .docx)
-officectrl add ole-embed.pptx '/slide[1]' --type ole \
+cmd_op add ole-embed.pptx '/slide[1]' --type ole \
   --prop src=data.docx \
   --prop progId=Word.Document.12 \
   --prop preview=thumb-docx.png \
@@ -94,23 +94,23 @@ validates fine but renders **blank** in static view until it is activated in
 PowerPoint.
 
 ```bash
-officectrl add ole-embed.pptx / --type slide
+cmd_op add ole-embed.pptx / --type slide
 
 # WITH an explicit preview thumbnail — renders visibly
-officectrl add ole-embed.pptx '/slide[2]' --type ole \
+cmd_op add ole-embed.pptx '/slide[2]' --type ole \
   --prop src=data.xlsx \
   --prop progId=Excel.Sheet.12 \
   --prop preview=thumb-xlsx.png \
   --prop x=1.5in --prop y=1.8in --prop width=3.5in --prop height=2.5in
 
 # WITHOUT preview — embeds + validates, but blank until opened in PowerPoint
-officectrl add ole-embed.pptx '/slide[2]' --type ole \
+cmd_op add ole-embed.pptx '/slide[2]' --type ole \
   --prop src=data.xlsx \
   --prop progId=Excel.Sheet.12 \
   --prop x=6.5in --prop y=1.8in --prop width=3.5in --prop height=2.5in
 
-officectrl close ole-embed.pptx
-officectrl validate ole-embed.pptx
+cmd_op close ole-embed.pptx
+cmd_op validate ole-embed.pptx
 ```
 
 **Features:** `preview` (thumbnail image source; add-time only — `set` ignores it). Without it, the object is present and valid but shows blank in static / print view until double-clicked to activate.
@@ -136,11 +136,11 @@ echoed by `Get` — the embedded relationship is exposed under `relId` instead.
 
 ```bash
 # List every OLE object across all slides
-officectrl query ole-embed.pptx ole
+cmd_op query ole-embed.pptx ole
 
 # Full readback — progId / contentType / fileSize / relId / position
-officectrl get ole-embed.pptx '/slide[1]/ole[1]'   # the .xlsx
-officectrl get ole-embed.pptx '/slide[1]/ole[2]'   # the .docx
+cmd_op get ole-embed.pptx '/slide[1]/ole[1]'   # the .xlsx
+cmd_op get ole-embed.pptx '/slide[1]/ole[2]'   # the .docx
 ```
 
 Example readback for the embedded .xlsx:

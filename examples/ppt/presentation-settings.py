@@ -10,17 +10,17 @@ groups: metadata, slide setup, print, slideshow, privacy, theme.
 
 SDK twin of presentation-settings.sh, mapped one-for-one:
 
-    officectrl.create(...)          ≈  officectrl create + open
-    doc.send({...})                ≈  one officectrl set/add  (one call each, no batch)
-    doc.close()                    ≈  officectrl close
+    cmd_op.create(...)          ≈  cmd_op create + open
+    doc.send({...})                ≈  one cmd_op set/add  (one call each, no batch)
+    doc.close()                    ≈  cmd_op close
 
 Usage:
-  pip install officectrl-sdk
+  pip install cmd-op-sdk
   python3 presentation-settings.py
 """
 
 import os
-import officectrl  # pip install officectrl-sdk
+import cmd_op  # pip install cmd-op-sdk
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "presentation-settings.pptx")
 
@@ -28,14 +28,14 @@ print("\n==========================================")
 print(f"Generating presentation-settings showcase: {FILE}")
 print("==========================================")
 
-doc = officectrl.create(FILE, "--force")      # create the .pptx + start its resident
+doc = cmd_op.create(FILE, "--force")      # create the .pptx + start its resident
 
 
 def pres(**props):                           # one presentation-container `set`
     doc.send({"command": "set", "path": "/", "props": props})
 
 
-def add(parent, type_, **props):             # one `officectrl add`
+def add(parent, type_, **props):             # one `cmd_op add`
     doc.send({"command": "add", "parent": parent, "type": type_, "props": props})
 
 

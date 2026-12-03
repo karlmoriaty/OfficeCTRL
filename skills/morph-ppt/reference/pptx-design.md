@@ -5,7 +5,7 @@ description: Morph-specific design notes — color + typography floor for deep-s
 
 # Morph Design Essentials
 
-`skills/officectrl-pptx/SKILL.md` §Requirements / §Design Principles / §Visual delivery floor is the **source of truth for type hierarchy, contrast, and palette picking** in every pptx, morph or not. This file narrows that floor to the **stage-feel register** a morph deck typically shoots for: darker backgrounds, larger hero type, deeper opacity range for scene actors, and per-slide text-width generosity that survives `#sN-*` ghost churn. Where pptx SKILL.md already states a rule, the guidance here is an additive override **only if the slide is actively in a morph pair** — otherwise defer upward.
+`skills/cmd_op-pptx/SKILL.md` §Requirements / §Design Principles / §Visual delivery floor is the **source of truth for type hierarchy, contrast, and palette picking** in every pptx, morph or not. This file narrows that floor to the **stage-feel register** a morph deck typically shoots for: darker backgrounds, larger hero type, deeper opacity range for scene actors, and per-slide text-width generosity that survives `#sN-*` ghost churn. Where pptx SKILL.md already states a rule, the guidance here is an additive override **only if the slide is actively in a morph pair** — otherwise defer upward.
 
 ---
 
@@ -129,7 +129,7 @@ Define 6-8 actors on Slide 1 if the deck tells a continuous-visual story:
 - **Medium** (2-4cm): Supporting elements (metric cards, accent rings)
 - **Small** (1-2cm): Accents and details (dots, dashes, icons)
 
-**Shape types** available via `--prop preset=`: `ellipse | rect | roundRect | triangle | diamond | star5 | hexagon`. Full list: `officectrl help pptx shape`.
+**Shape types** available via `--prop preset=`: `ellipse | rect | roundRect | triangle | diamond | star5 | hexagon`. Full list: `cmd_op help pptx shape`.
 
 ### Naming (SKILL.md is authoritative)
 
@@ -213,7 +213,7 @@ Slide 3: Clone (10) → Ghost content (shape[9-10]) → Add new (shape[11+])
 
 **Formula:** Next slide's first new shape index = Previous slide's total shape count + 1.
 
-**Debugging:** `officectrl get $FILE '/slide[N]' --depth 1` to inspect actual indices.
+**Debugging:** `cmd_op get $FILE '/slide[N]' --depth 1` to inspect actual indices.
 
 ---
 
@@ -221,7 +221,7 @@ Slide 3: Clone (10) → Ghost content (shape[9-10]) → Add new (shape[11+])
 
 ### Minimum requirements
 
-1. Slides 2+ must have `transition=morph` (`officectrl set /slide[N] --prop transition=morph`).
+1. Slides 2+ must have `transition=morph` (`cmd_op set /slide[N] --prop transition=morph`).
 2. Scene actors must have identical `name=` across slides.
 3. Previous per-slide content must be ghosted (`x=36cm`) before adding new content.
 4. Adjacent slides should have different spatial layouts (displacement ≥ 5cm OR rotation ≥ 15° OR size delta ≥ 30% on ≥ 3 shapes).
@@ -245,7 +245,7 @@ Morph handles shape transitions automatically — entrance animations are usuall
 animation=fade-entrance-300-with
 ```
 
-Format: `EFFECT[-DIRECTION][-DURATION][-TRIGGER]`. See `officectrl help pptx animation` for preset list.
+Format: `EFFECT[-DIRECTION][-DURATION][-TRIGGER]`. See `cmd_op help pptx animation` for preset list.
 
 ---
 

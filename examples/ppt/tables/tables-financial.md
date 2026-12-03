@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **tables-financial.sh** — Shell script that calls `officectrl` commands to generate the deck.
+- **tables-financial.sh** — Shell script that calls `cmd_op` commands to generate the deck.
 - **tables-financial.pptx** — The generated 4-slide deck (title, Quarterly P&L with section spans, Risk Register with traffic-light fills, KPI summary).
 - **tables-financial.md** — This file. Shows how to combine style presets, gridSpan section headers, per-cell fill, alignment, and totals rows in a real presentation.
 
@@ -21,21 +21,21 @@ bash tables/tables-financial.sh
 A plain title slide with no table — just two text shapes.
 
 ```bash
-officectrl create tables-financial.pptx
-officectrl open tables-financial.pptx
+cmd_op create tables-financial.pptx
+cmd_op open tables-financial.pptx
 
 NAVY=1F3864; STEEL=2E75B6; PALE=DEEAF6
 GREEN=00B050; AMBER=FFC000; RED=C00000
 
-officectrl add tables-financial.pptx /presentation/slides --type slide
+cmd_op add tables-financial.pptx /presentation/slides --type slide
 
-officectrl add tables-financial.pptx '/slide[1]' --type shape \
+cmd_op add tables-financial.pptx '/slide[1]' --type shape \
   --prop text="Q4 2025 Financial Review" \
   --prop size=44 --prop bold=true --prop color="$NAVY" \
   --prop x=1in --prop y=2.5in --prop width=11in --prop height=1.2in \
   --prop align=center
 
-officectrl add tables-financial.pptx '/slide[1]' --type shape \
+cmd_op add tables-financial.pptx '/slide[1]' --type shape \
   --prop text="Revenue · Expenses · Margin · Forecast" \
   --prop size=22 --prop color=595959 \
   --prop x=1in --prop y=4in --prop width=11in --prop height=0.8in \
@@ -49,57 +49,57 @@ officectrl add tables-financial.pptx '/slide[1]' --type shape \
 An 11-row × 6-column P&L with two section header rows (REVENUE, EXPENSES) each spanning all 6 columns via `gridSpan=6`, a subtotal row with highlighted fill, and a NET INCOME row with green fill.
 
 ```bash
-officectrl add tables-financial.pptx /presentation/slides --type slide
+cmd_op add tables-financial.pptx /presentation/slides --type slide
 
-officectrl add tables-financial.pptx '/slide[2]' --type table \
+cmd_op add tables-financial.pptx '/slide[2]' --type table \
   --prop x=0.5in --prop y=1.2in --prop width=12in --prop height=5.5in \
   --prop rows=11 --prop cols=6
 
 # Column header row
 for entry in "1:Line Item" "2:Q1" "3:Q2" "4:Q3" "5:Q4" "6:FY Total"; do
   c="${entry%%:*}"; t="${entry#*:}"
-  officectrl set tables-financial.pptx "/slide[2]/table[1]/tr[1]/tc[$c]" \
+  cmd_op set tables-financial.pptx "/slide[2]/table[1]/tr[1]/tc[$c]" \
     --prop text="$t" --prop bold=true --prop color=FFFFFF \
     --prop fill="$NAVY" --prop align=center
 done
 
 # REVENUE section header — spans all 6 columns
-officectrl set tables-financial.pptx '/slide[2]/table[1]/tr[2]/tc[1]' \
+cmd_op set tables-financial.pptx '/slide[2]/table[1]/tr[2]/tc[1]' \
   --prop text="REVENUE" --prop bold=true \
   --prop fill="$STEEL" --prop color=FFFFFF \
   --prop gridSpan=6
 
 # Revenue body rows (right-aligned numbers, bold FY Total)
-officectrl set tables-financial.pptx '/slide[2]/table[1]/tr[3]/tc[1]' \
+cmd_op set tables-financial.pptx '/slide[2]/table[1]/tr[3]/tc[1]' \
   --prop text="  Product Sales"
-officectrl set tables-financial.pptx '/slide[2]/table[1]/tr[3]/tc[2]' \
+cmd_op set tables-financial.pptx '/slide[2]/table[1]/tr[3]/tc[2]' \
   --prop text="1,200" --prop align=right
 # … fill tc[3]..tc[5] similarly
-officectrl set tables-financial.pptx '/slide[2]/table[1]/tr[3]/tc[6]' \
+cmd_op set tables-financial.pptx '/slide[2]/table[1]/tr[3]/tc[6]' \
   --prop text="5,750" --prop align=right --prop bold=true
 
 # Subtotal row with pale highlight fill
-officectrl set tables-financial.pptx '/slide[2]/table[1]/tr[6]/tc[1]' \
+cmd_op set tables-financial.pptx '/slide[2]/table[1]/tr[6]/tc[1]' \
   --prop text="  Subtotal" --prop fill="$PALE"
 for c in 2 3 4 5 6; do
-  officectrl set tables-financial.pptx "/slide[2]/table[1]/tr[6]/tc[$c]" \
+  cmd_op set tables-financial.pptx "/slide[2]/table[1]/tr[6]/tc[$c]" \
     --prop align=right --prop fill="$PALE"
 done
-officectrl set tables-financial.pptx '/slide[2]/table[1]/tr[6]/tc[6]' \
+cmd_op set tables-financial.pptx '/slide[2]/table[1]/tr[6]/tc[6]' \
   --prop text="8,600" --prop align=right --prop bold=true --prop fill="$PALE"
 
 # EXPENSES section header — same pattern as REVENUE
-officectrl set tables-financial.pptx '/slide[2]/table[1]/tr[7]/tc[1]' \
+cmd_op set tables-financial.pptx '/slide[2]/table[1]/tr[7]/tc[1]' \
   --prop text="EXPENSES" --prop bold=true \
   --prop fill="$STEEL" --prop color=FFFFFF \
   --prop gridSpan=6
 
 # NET INCOME row — all cells green
-officectrl set tables-financial.pptx '/slide[2]/table[1]/tr[11]/tc[1]' \
+cmd_op set tables-financial.pptx '/slide[2]/table[1]/tr[11]/tc[1]' \
   --prop text="NET INCOME" --prop bold=true \
   --prop fill="$GREEN" --prop color=FFFFFF
 for c in 2 3 4 5 6; do
-  officectrl set tables-financial.pptx "/slide[2]/table[1]/tr[11]/tc[$c]" \
+  cmd_op set tables-financial.pptx "/slide[2]/table[1]/tr[11]/tc[$c]" \
     --prop align=right --prop bold=true \
     --prop fill="$GREEN" --prop color=FFFFFF
 done
@@ -114,23 +114,23 @@ done
 A 6-row risk register using `style=medium2` + `bandedRows=true`, with the Status column cells overridden with traffic-light fills (green/amber/red).
 
 ```bash
-officectrl add tables-financial.pptx /presentation/slides --type slide
+cmd_op add tables-financial.pptx /presentation/slides --type slide
 
-officectrl add tables-financial.pptx '/slide[3]' --type table \
+cmd_op add tables-financial.pptx '/slide[3]' --type table \
   --prop x=0.5in --prop y=1.2in --prop width=12in --prop height=4in \
   --prop style=medium2 --prop firstRow=true --prop bandedRows=true \
   --prop data="Risk,Impact,Likelihood,Owner,Status;FX volatility,High,Medium,CFO,At risk;Supply chain,Medium,Low,COO,On track;Talent attrition,High,High,CPO,Critical;Reg compliance,Medium,Medium,GC,On track;Cybersecurity,High,Low,CTO,On track"
 
 # Override Status column (col 5) per-cell with traffic-light fills
-officectrl set tables-financial.pptx '/slide[3]/table[1]/tr[2]/tc[5]' \
+cmd_op set tables-financial.pptx '/slide[3]/table[1]/tr[2]/tc[5]' \
   --prop text="At risk" --prop fill="$AMBER" --prop bold=true --prop align=center
-officectrl set tables-financial.pptx '/slide[3]/table[1]/tr[3]/tc[5]' \
+cmd_op set tables-financial.pptx '/slide[3]/table[1]/tr[3]/tc[5]' \
   --prop text="On track" --prop fill="$GREEN" --prop color=FFFFFF --prop bold=true --prop align=center
-officectrl set tables-financial.pptx '/slide[3]/table[1]/tr[4]/tc[5]' \
+cmd_op set tables-financial.pptx '/slide[3]/table[1]/tr[4]/tc[5]' \
   --prop text="Critical" --prop fill="$RED" --prop color=FFFFFF --prop bold=true --prop align=center
-officectrl set tables-financial.pptx '/slide[3]/table[1]/tr[5]/tc[5]' \
+cmd_op set tables-financial.pptx '/slide[3]/table[1]/tr[5]/tc[5]' \
   --prop text="On track" --prop fill="$GREEN" --prop color=FFFFFF --prop bold=true --prop align=center
-officectrl set tables-financial.pptx '/slide[3]/table[1]/tr[6]/tc[5]' \
+cmd_op set tables-financial.pptx '/slide[3]/table[1]/tr[6]/tc[5]' \
   --prop text="On track" --prop fill="$GREEN" --prop color=FFFFFF --prop bold=true --prop align=center
 ```
 
@@ -143,16 +143,16 @@ officectrl set tables-financial.pptx '/slide[3]/table[1]/tr[6]/tc[5]' \
 A 5-row × 4-column KPI table using `style=medium4` with `firstRow + firstCol + lastRow` flags for maximum header/totals emphasis.
 
 ```bash
-officectrl add tables-financial.pptx /presentation/slides --type slide
+cmd_op add tables-financial.pptx /presentation/slides --type slide
 
-officectrl add tables-financial.pptx '/slide[4]' --type table \
+cmd_op add tables-financial.pptx '/slide[4]' --type table \
   --prop x=2in --prop y=1.5in --prop width=9in --prop height=3.5in \
   --prop style=medium4 \
   --prop firstRow=true --prop firstCol=true --prop lastRow=true \
   --prop data="Metric,Target,Actual,Variance;Revenue (\$M),8.0,8.6,+7.5%;Gross Margin,38%,40.1%,+2.1pp;Op Margin,18%,19.8%,+1.8pp;CAC Payback,14 mo,12 mo,-2 mo;Total,—,—,Beat"
 
-officectrl close tables-financial.pptx
-officectrl validate tables-financial.pptx
+cmd_op close tables-financial.pptx
+cmd_op validate tables-financial.pptx
 ```
 
 **Features:** `style=medium4`, `firstRow=true` (header highlight), `firstCol=true` (row label highlight), `lastRow=true` (total row highlight), `data=` CSV with all content inline
@@ -179,19 +179,19 @@ officectrl validate tables-financial.pptx
 
 ```bash
 # List tables on each slide
-officectrl query tables-financial.pptx '/slide[2]/table'
-officectrl query tables-financial.pptx '/slide[3]/table'
+cmd_op query tables-financial.pptx '/slide[2]/table'
+cmd_op query tables-financial.pptx '/slide[3]/table'
 
 # Inspect the REVENUE section header (gridSpan)
-officectrl get tables-financial.pptx '/slide[2]/table[1]/tr[2]/tc[1]'
+cmd_op get tables-financial.pptx '/slide[2]/table[1]/tr[2]/tc[1]'
 
 # Check subtotal row fill
-officectrl get tables-financial.pptx '/slide[2]/table[1]/tr[6]/tc[1]'
+cmd_op get tables-financial.pptx '/slide[2]/table[1]/tr[6]/tc[1]'
 
 # Inspect traffic-light cells on slide 3
-officectrl get tables-financial.pptx '/slide[3]/table[1]/tr[2]/tc[5]'
-officectrl get tables-financial.pptx '/slide[3]/table[1]/tr[4]/tc[5]'
+cmd_op get tables-financial.pptx '/slide[3]/table[1]/tr[2]/tc[5]'
+cmd_op get tables-financial.pptx '/slide[3]/table[1]/tr[4]/tc[5]'
 
 # Get KPI table properties on slide 4
-officectrl get tables-financial.pptx '/slide[4]/table[1]'
+cmd_op get tables-financial.pptx '/slide[4]/table[1]'
 ```

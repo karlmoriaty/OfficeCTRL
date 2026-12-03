@@ -1,12 +1,12 @@
-# officectrl Plugin Protocol
+# cmd_op Plugin Protocol
 
 **Status**: v1 — final draft. No backward-compatibility goal; all plugins are
 pre-release and re-align with this document.
-**Audience**: Plugin authors and officectrl contributors.
+**Audience**: Plugin authors and cmd_op contributors.
 
 ## 1. Motivation
 
-officectrl's main repo focuses on three universal Office formats (`.docx`, `.xlsx`,
+cmd_op's main repo focuses on three universal Office formats (`.docx`, `.xlsx`,
 `.pptx`). To extend format support without bloating the main binary or coupling
 external implementations to the main repo's license, format support is delivered
 through **plugins** — independent sidecar processes discovered and invoked by the
@@ -27,7 +27,7 @@ Concrete drivers:
 A plugin declares its **kind** in its manifest. Each kind has a fixed
 responsibility, lifecycle, and IPC pattern. v1 defines three kinds.
 
-### 2.1 `dump-reader` — read a foreign format, emit officectrl commands
+### 2.1 `dump-reader` — read a foreign format, emit cmd_op commands
 
 Used to **migrate** a foreign format into one of main's native formats
 (`.docx`/`.xlsx`/`.pptx`). The output format is declared by the plugin's
@@ -80,7 +80,7 @@ file (e.g. `.pdf`). Single-direction, no editing.
 Flow:
 
 1. User invokes a view mode that targets a foreign format (e.g.
-   `officectrl view <file> pdf --out <path>`). The mode name maps to the
+   `cmd_op view <file> pdf --out <path>`). The mode name maps to the
    target extension.
 2. Main resolves the `(from, to)` pair to a plugin
 3. Main spawns the plugin with the source path and target path
@@ -136,14 +136,14 @@ also a dump-reader). See §4.
 When main needs a plugin for `(kind, ext)`, it searches in this fixed order. The
 first match wins.
 
-1. **Environment variable**: `$officectrl_PLUGIN_<KIND>_<EXT>` (absolute path to
-   the plugin executable). Example: `$officectrl_PLUGIN_DUMP_READER_DOC`.
+1. **Environment variable**: `$cmd_op_PLUGIN_<KIND>_<EXT>` (absolute path to
+   the plugin executable). Example: `$cmd_op_PLUGIN_DUMP_READER_DOC`.
 2. **User plugins directory**:
-   `~/.officectrl/plugins/<kind>/<ext>/plugin(.exe)`
+   `~/.cmd_op/plugins/<kind>/<ext>/plugin(.exe)`
 3. **Bundled plugins directory** (next to the main executable):
    `<dir>/plugins/<kind>/<ext>/plugin(.exe)`
-4. **PATH lookup**: an executable named `officectrl-<kind>-<ext>` or
-   `officectrl-<ext>` (in that priority).
+4. **PATH lookup**: an executable named `cmd_op-<kind>-<ext>` or
+   `cmd_op-<ext>` (in that priority).
 
 Path conventions:
 
@@ -164,7 +164,7 @@ to stdout and exiting 0. The object describes the plugin to the main binary.
 
 | Field | Type | Description |
 |---|---|---|
-| `name` | string | Stable identifier, kebab-case (e.g. `officectrl-doc`) |
+| `name` | string | Stable identifier, kebab-case (e.g. `cmd_op-doc`) |
 | `version` | string | SemVer of the plugin (e.g. `1.0.0`) |
 | `protocol` | integer | Protocol major version this plugin implements. v1 plugins MUST set `1`. Main refuses to load a mismatched plugin: the open fails with error code `protocol_mismatch` (§6.6) and main's usual exit code 1. (Exit code 5 in §6.5 is what a plugin *process* returns.) |
 | `kinds` | array | One or more declared kinds (see §2). Common case: `["dump-reader"]` |
@@ -199,14 +199,14 @@ Rules:
 - `default` is mandatory (positive integer)
 - `verbs` is optional; entries override `default` for that verb
 - `0` is **not allowed in the manifest** (avoids silent never-kill). Users
-  can opt out at runtime via the `officectrl_PLUGIN_IDLE_TIMEOUT_SECONDS`
+  can opt out at runtime via the `cmd_op_PLUGIN_IDLE_TIMEOUT_SECONDS`
   environment variable (see below)
 - Recommended defaults (informative, not normative):
   - `dump-reader.dump` — 30s (streaming emit keeps idle low)
   - `exporter.export` — 60s (long jobs should heartbeat; see §5.6)
   - `format-handler` per-verb — 30s for reads, 60s for mutations/save
 
-**User override**: set `officectrl_PLUGIN_IDLE_TIMEOUT_SECONDS=<n>` in the
+**User override**: set `cmd_op_PLUGIN_IDLE_TIMEOUT_SECONDS=<n>` in the
 host environment to override the manifest budget for every verb in that
 invocation (`0` disables the watchdog entirely). The override is for the
 human user debugging a hung plugin — plugins themselves do not see this
@@ -253,10 +253,10 @@ follows the project-wide "handler-as-truth" principle.
 
 ### 4.5 Example manifests
 
-`officectrl-doc` (dump-reader):
+`cmd_op-doc` (dump-reader):
 ```json
 {
-  "name": "officectrl-doc",
+  "name": "cmd_op-doc",
   "version": "1.0.0",
   "protocol": 1,
   "kinds": ["dump-reader"],
@@ -269,10 +269,10 @@ follows the project-wide "handler-as-truth" principle.
 }
 ```
 
-`officectrl-pdf` (exporter):
+`cmd_op-pdf` (exporter):
 ```json
 {
-  "name": "officectrl-pdf",
+  "name": "cmd_op-pdf",
   "version": "0.1.0",
   "protocol": 1,
   "kinds": ["exporter"],
@@ -283,10 +283,10 @@ follows the project-wide "handler-as-truth" principle.
 }
 ```
 
-`officectrl-hwpx` (format-handler):
+`cmd_op-hwpx` (format-handler):
 ```json
 {
-  "name": "officectrl-hwpx",
+  "name": "cmd_op-hwpx",
   "version": "0.9.0",
   "protocol": 1,
   "kinds": ["format-handler"],
@@ -315,14 +315,14 @@ Beyond `--info`, each kind has its own subcommand surface.
 - `--media-dir`: optional scratch directory the plugin may use for transient
   files (e.g. extracted images referenced by command paths)
 
-Main sets the `officectrl_BIN` environment variable to the path of the running
-officectrl binary, so plugins that produce an intermediate `.docx` (e.g. via an
-external converter) can shell out to `officectrl dump <converted.docx>` and pipe
+Main sets the `cmd_op_BIN` environment variable to the path of the running
+cmd_op binary, so plugins that produce an intermediate `.docx` (e.g. via an
+external converter) can shell out to `cmd_op dump <converted.docx>` and pipe
 its output to stdout. Plugins that don't need this can ignore the variable.
 
 **Output format**: JSONL — one JSON object per line, terminated by `\n`,
 each line `flush`ed individually. Schema per line matches one entry of
-`officectrl batch --commands`:
+`cmd_op batch --commands`:
 
 ```jsonl
 {"command":"add","parent":"/body","type":"paragraph","props":{"text":"Hello"}}
@@ -457,7 +457,7 @@ Each plugin subcommand SHOULD accept:
 - `--quiet`: suppress non-error output
 
 These are plugin-side conventions. The host's own idle-watchdog override is
-the `officectrl_PLUGIN_IDLE_TIMEOUT_SECONDS` env var (§4.2) — host does not
+the `cmd_op_PLUGIN_IDLE_TIMEOUT_SECONDS` env var (§4.2) — host does not
 forward CLI flags into the plugin process for timeout purposes.
 
 ### 5.5 Cross-runtime conventions
@@ -481,7 +481,7 @@ Main runs a watchdog thread for every spawned plugin process:
   heartbeat line is consumed by the watchdog and not surfaced to the user
 - When `now - last_activity > idle_timeout`, main `Kill(entire_process_tree)`
   and reports `plugin_idle_timeout` (exit code 6)
-- `officectrl_PLUGIN_IDLE_TIMEOUT_SECONDS=0` in the host environment disables the watchdog (§4.2); manifest cannot disable
+- `cmd_op_PLUGIN_IDLE_TIMEOUT_SECONDS=0` in the host environment disables the watchdog (§4.2); manifest cannot disable
 
 Long opaque operations (exporter rendering, format-handler `save` on large
 files) SHOULD emit periodic heartbeats. Plugins that stream output
@@ -667,10 +667,10 @@ plugin executable ends up at one of the discovery paths (§3), it works.
 
 Common installation channels:
 
-- **Manual**: download a release archive, extract to `~/.officectrl/plugins/...`
+- **Manual**: download a release archive, extract to `~/.cmd_op/plugins/...`
 - **Bundled distribution**: main's release archive includes a `plugins/`
   directory next to the executable
-- **Built-in installer** (recommended for users): `officectrl plugins install <name>`
+- **Built-in installer** (recommended for users): `cmd_op plugins install <name>`
 - **Package managers**: `dotnet tool install`, `winget`, `brew`, `apt`, `scoop`
 - **Enterprise deployment**: place binaries via IT distribution
 
@@ -688,7 +688,7 @@ using System.Text.Json;
 
 if (args[0] == "--info") {
     Console.WriteLine(JsonSerializer.Serialize(new {
-        name = "officectrl-doc-minimal",
+        name = "cmd_op-doc-minimal",
         version = "0.0.1",
         protocol = 1,
         kinds = new[] { "dump-reader" },
@@ -732,7 +732,7 @@ import (
 func main() {
     if len(os.Args) > 1 && os.Args[1] == "--info" {
         json.NewEncoder(os.Stdout).Encode(map[string]any{
-            "name":       "officectrl-pdf-min",
+            "name":       "cmd_op-pdf-min",
             "version":    "0.0.1",
             "protocol":   1,
             "kinds":      []string{"exporter"},
@@ -765,7 +765,7 @@ func main() {
     }()
 
     cmd := exec.Command("soffice", "--headless", "--convert-to", "pdf",
-        "--outdir", "/tmp/officectrl-pdf", source)
+        "--outdir", "/tmp/cmd_op-pdf", source)
     if err := cmd.Run(); err != nil {
         fmt.Fprintln(os.Stderr, err)
         os.Exit(3)
@@ -851,7 +851,7 @@ Plugin authors should:
 **Q: Can plugins be in any language?**
 A: Yes. The protocol is JSONL over stdin/stdout. Any language with
 subprocess and standard-stream support works. .NET plugins can optionally use the
-`officectrl.Contracts` NuGet package for type-safe types.
+`cmd_op.Contracts` NuGet package for type-safe types.
 
 **Q: How does main know which plugin to use when several are installed?**
 A: Discovery order (§3) is fixed and first-match-wins. For multiple installed
@@ -877,7 +877,7 @@ export of large workbooks can take hours. A wall-clock cap punishes correct
 behavior. Idle timeout catches actual hangs without false positives.
 
 **Q: How does this differ from MCP?**
-A: MCP exposes officectrl to AI clients; plugins extend officectrl's format
+A: MCP exposes cmd_op to AI clients; plugins extend cmd_op's format
 support. The two are complementary.
 
 ## 12. Versioning
@@ -888,7 +888,7 @@ This document tracks **protocol** version, distinct from main repo version.
   error codes). Backward-compatible.
 - v2.x: Breaking changes (removed/renamed fields, changed semantics).
 
-Main repo declares supported protocol version(s) via `officectrl --version`.
+Main repo declares supported protocol version(s) via `cmd_op --version`.
 Plugins declare their target protocol in manifest. Main rejects plugins
 whose major protocol version differs from main's supported version, exiting
 the plugin process with code 5 and surfacing `protocol_mismatch` to the user.
@@ -905,6 +905,6 @@ the plugin process with code 5 and surfacing `protocol_mismatch` to the user.
 
 ---
 
-*This document is the source of truth for the officectrl Plugin Protocol v1.
+*This document is the source of truth for the cmd_op Plugin Protocol v1.
 Pre-release plugins re-align with this document; post-ratification changes
 follow §10 and §12.*

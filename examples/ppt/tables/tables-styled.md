@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **tables-styled.sh** — Shell script that calls `officectrl` commands to generate the deck.
+- **tables-styled.sh** — Shell script that calls `cmd_op` commands to generate the deck.
 - **tables-styled.pptx** — The generated 11-slide deck (9 style presets + banding flag combinations + rowHeight/name addressing).
 - **tables-styled.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -21,39 +21,39 @@ bash tables/tables-styled.sh
 Each slide adds a single table with one of the 9 built-in style presets and `firstRow=true + bandedRows=true`.
 
 ```bash
-officectrl create tables-styled.pptx
-officectrl open tables-styled.pptx
+cmd_op create tables-styled.pptx
+cmd_op open tables-styled.pptx
 
 DATA="Region,Q1,Q2,Q3,Q4;North,120,135,142,168;South,98,110,121,140;East,165,178,190,205;West,140,155,168,182"
 
 # Slide 1: style=medium1
-officectrl add tables-styled.pptx /presentation/slides --type slide
-officectrl add tables-styled.pptx '/slide[1]' --type shape \
+cmd_op add tables-styled.pptx /presentation/slides --type slide
+cmd_op add tables-styled.pptx '/slide[1]' --type shape \
   --prop text="style=medium1" --prop size=28 --prop bold=true \
   --prop x=0.5in --prop y=0.3in --prop width=12in --prop height=0.6in
-officectrl add tables-styled.pptx '/slide[1]' --type table \
+cmd_op add tables-styled.pptx '/slide[1]' --type table \
   --prop x=0.5in --prop y=1.2in --prop width=12in --prop height=3in \
   --prop style=medium1 \
   --prop firstRow=true --prop bandedRows=true \
   --prop data="$DATA"
 
 # Slide 2: style=medium2  (repeat pattern for medium3, medium4)
-officectrl add tables-styled.pptx /presentation/slides --type slide
-officectrl add tables-styled.pptx '/slide[2]' --type table \
+cmd_op add tables-styled.pptx /presentation/slides --type slide
+cmd_op add tables-styled.pptx '/slide[2]' --type table \
   --prop x=0.5in --prop y=1.2in --prop width=12in --prop height=3in \
   --prop style=medium2 --prop firstRow=true --prop bandedRows=true \
   --prop data="$DATA"
 
 # Slide 5: style=light1  (repeat pattern for light2, light3)
-officectrl add tables-styled.pptx /presentation/slides --type slide
-officectrl add tables-styled.pptx '/slide[5]' --type table \
+cmd_op add tables-styled.pptx /presentation/slides --type slide
+cmd_op add tables-styled.pptx '/slide[5]' --type table \
   --prop x=0.5in --prop y=1.2in --prop width=12in --prop height=3in \
   --prop style=light1 --prop firstRow=true --prop bandedRows=true \
   --prop data="$DATA"
 
 # Slide 8: style=dark1  (repeat for dark2)
-officectrl add tables-styled.pptx /presentation/slides --type slide
-officectrl add tables-styled.pptx '/slide[8]' --type table \
+cmd_op add tables-styled.pptx /presentation/slides --type slide
+cmd_op add tables-styled.pptx '/slide[8]' --type table \
   --prop x=0.5in --prop y=1.2in --prop width=12in --prop height=3in \
   --prop style=dark1 --prop firstRow=true --prop bandedRows=true \
   --prop data="$DATA"
@@ -68,28 +68,28 @@ officectrl add tables-styled.pptx '/slide[8]' --type table \
 Four tables on one slide demonstrating every banding flag combination using `style=medium2`.
 
 ```bash
-officectrl add tables-styled.pptx /presentation/slides --type slide
+cmd_op add tables-styled.pptx /presentation/slides --type slide
 
 # firstRow + bandedRows — typical: highlighted header + alternating body
-officectrl add tables-styled.pptx '/slide[10]' --type table \
+cmd_op add tables-styled.pptx '/slide[10]' --type table \
   --prop x=0.5in --prop y=1.4in --prop width=6in --prop height=2.5in \
   --prop style=medium2 --prop firstRow=true --prop bandedRows=true \
   --prop data="$DATA"
 
 # firstCol + bandedCols — vertical emphasis with alternating column shading
-officectrl add tables-styled.pptx '/slide[10]' --type table \
+cmd_op add tables-styled.pptx '/slide[10]' --type table \
   --prop x=7in --prop y=1.4in --prop width=6in --prop height=2.5in \
   --prop style=medium2 --prop firstCol=true --prop bandedCols=true \
   --prop data="$DATA"
 
 # firstRow + lastRow — header + total row emphasis
-officectrl add tables-styled.pptx '/slide[10]' --type table \
+cmd_op add tables-styled.pptx '/slide[10]' --type table \
   --prop x=0.5in --prop y=4.7in --prop width=6in --prop height=2.5in \
   --prop style=medium2 --prop firstRow=true --prop lastRow=true \
   --prop data="$DATA;Total,523,578,621,695"
 
 # style=none with manual border — fallback for unstyled tables
-officectrl add tables-styled.pptx '/slide[10]' --type table \
+cmd_op add tables-styled.pptx '/slide[10]' --type table \
   --prop x=7in --prop y=4.7in --prop width=6in --prop height=2.5in \
   --prop style=none --prop border.all="1pt solid 808080" \
   --prop data="$DATA"
@@ -104,10 +104,10 @@ officectrl add tables-styled.pptx '/slide[10]' --type table \
 Demonstrates uniform `rowHeight=` at table creation time and stable `@name` addressing for later cell updates.
 
 ```bash
-officectrl add tables-styled.pptx /presentation/slides --type slide
+cmd_op add tables-styled.pptx /presentation/slides --type slide
 
 # rowHeight= stamps every row at creation — no need to set each row individually
-officectrl add tables-styled.pptx '/slide[11]' --type table \
+cmd_op add tables-styled.pptx '/slide[11]' --type table \
   --prop x=0.5in --prop y=2in --prop width=12in \
   --prop rows=5 --prop cols=4 --prop rowHeight=1cm \
   --prop name=SalesData --prop style=medium2 --prop firstRow=true \
@@ -115,11 +115,11 @@ officectrl add tables-styled.pptx '/slide[11]' --type table \
 
 # name= enables stable @name addressing — use instead of positional table[N]
 # Handy when slides are reordered or tables inserted/removed later.
-officectrl set tables-styled.pptx '/slide[11]/table[@name=SalesData]/tr[2]/tc[2]' \
+cmd_op set tables-styled.pptx '/slide[11]/table[@name=SalesData]/tr[2]/tc[2]' \
   --prop text="120 ▲" --prop bold=true --prop fill=C6E0B4
 
-officectrl close tables-styled.pptx
-officectrl validate tables-styled.pptx
+cmd_op close tables-styled.pptx
+cmd_op validate tables-styled.pptx
 ```
 
 **Features:** `rowHeight` (uniform row height at table-creation time; accepts in, cm, pt), `name` (stable table identifier; addressable as `/table[@name=...]` instead of positional `/table[N]`)
@@ -145,18 +145,18 @@ officectrl validate tables-styled.pptx
 
 ```bash
 # List all tables across slides
-officectrl query tables-styled.pptx '/slide[1]/table'
-officectrl query tables-styled.pptx '/slide[10]/table'
+cmd_op query tables-styled.pptx '/slide[1]/table'
+cmd_op query tables-styled.pptx '/slide[10]/table'
 
 # Get style properties on a specific table
-officectrl get tables-styled.pptx '/slide[1]/table[1]'
-officectrl get tables-styled.pptx '/slide[8]/table[1]'
+cmd_op get tables-styled.pptx '/slide[1]/table[1]'
+cmd_op get tables-styled.pptx '/slide[8]/table[1]'
 
 # Inspect banding flags on slide 10
-officectrl get tables-styled.pptx '/slide[10]/table[1]'
-officectrl get tables-styled.pptx '/slide[10]/table[2]'
+cmd_op get tables-styled.pptx '/slide[10]/table[1]'
+cmd_op get tables-styled.pptx '/slide[10]/table[2]'
 
 # Read back the named table and the modified cell
-officectrl get tables-styled.pptx '/slide[11]/table[@name=SalesData]'
-officectrl get tables-styled.pptx '/slide[11]/table[@name=SalesData]/tr[2]/tc[2]'
+cmd_op get tables-styled.pptx '/slide[11]/table[@name=SalesData]'
+cmd_op get tables-styled.pptx '/slide[11]/table[@name=SalesData]/tr[2]/tc[2]'
 ```

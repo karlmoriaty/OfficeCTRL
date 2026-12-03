@@ -9,103 +9,103 @@
 # back on the paragraph; `markRPr.bold` formats only the paragraph mark and is
 # distinct. Both are settable + gettable.
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 DOCX="$(dirname "$0")/paragraph-formatting.docx"
 echo "Building $DOCX ..."
 rm -f "$DOCX"
-officectrl create "$DOCX"
+cmd_op create "$DOCX"
 
-heading() { officectrl add "$DOCX" /body --type paragraph --prop "text=$1" --prop bold=true --prop size=14 --prop color=1F4E79 --prop spaceBefore=10pt; }
+heading() { cmd_op add "$DOCX" /body --type paragraph --prop "text=$1" --prop bold=true --prop size=14 --prop color=1F4E79 --prop spaceBefore=10pt; }
 
-officectrl add "$DOCX" /body --type paragraph --prop "text=Paragraph Formatting Showcase" --prop align=center --prop bold=true --prop size=20
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Paragraph Formatting Showcase" --prop align=center --prop bold=true --prop size=20
 
 # --- alignment ---
 heading "Alignment"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Left aligned (default)" --prop align=left
-officectrl add "$DOCX" /body --type paragraph --prop "text=Center aligned" --prop align=center
-officectrl add "$DOCX" /body --type paragraph --prop "text=Right aligned" --prop align=right
-officectrl add "$DOCX" /body --type paragraph --prop "text=Justified text stretched edge to edge across the full measure of the line so both margins align." --prop align=both
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Left aligned (default)" --prop align=left
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Center aligned" --prop align=center
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Right aligned" --prop align=right
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Justified text stretched edge to edge across the full measure of the line so both margins align." --prop align=both
 
 # --- indentation ---
 heading "Indentation"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Left indent 1cm" --prop indent=1cm
-officectrl add "$DOCX" /body --type paragraph --prop "text=Right indent 2cm so the right edge pulls in." --prop rightIndent=2cm
-officectrl add "$DOCX" /body --type paragraph --prop "text=First-line indent — only the first line is pushed in from the left margin." --prop firstLineIndent=1cm
-officectrl add "$DOCX" /body --type paragraph --prop "text=Hanging indent — the first line hangs left while the rest of the paragraph is indented." --prop indent=1cm --prop hangingIndent=1cm
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Left indent 1cm" --prop indent=1cm
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Right indent 2cm so the right edge pulls in." --prop rightIndent=2cm
+cmd_op add "$DOCX" /body --type paragraph --prop "text=First-line indent — only the first line is pushed in from the left margin." --prop firstLineIndent=1cm
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Hanging indent — the first line hangs left while the rest of the paragraph is indented." --prop indent=1cm --prop hangingIndent=1cm
 
 # --- spacing ---
 heading "Spacing"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Space before 18pt, after 6pt" --prop spaceBefore=18pt --prop spaceAfter=6pt
-officectrl add "$DOCX" /body --type paragraph --prop "text=Line spacing 1.5x across a longer paragraph that wraps so the extra leading between wrapped lines is visible." --prop lineSpacing=1.5x
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Space before 18pt, after 6pt" --prop spaceBefore=18pt --prop spaceAfter=6pt
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Line spacing 1.5x across a longer paragraph that wraps so the extra leading between wrapped lines is visible." --prop lineSpacing=1.5x
 
 # --- pagination flags ---
 heading "Pagination flags"
-officectrl add "$DOCX" /body --type paragraph --prop "text=keepNext — stays with the following paragraph" --prop keepNext=true
-officectrl add "$DOCX" /body --type paragraph --prop "text=keepLines — lines stay together, never split across pages" --prop keepLines=true
-officectrl add "$DOCX" /body --type paragraph --prop "text=widowControl on" --prop widowControl=true
+cmd_op add "$DOCX" /body --type paragraph --prop "text=keepNext — stays with the following paragraph" --prop keepNext=true
+cmd_op add "$DOCX" /body --type paragraph --prop "text=keepLines — lines stay together, never split across pages" --prop keepLines=true
+cmd_op add "$DOCX" /body --type paragraph --prop "text=widowControl on" --prop widowControl=true
 
 # --- paragraph-level run formatting (applies to all runs) ---
 heading "Paragraph-level run formatting"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Whole paragraph bold + red + 13pt" --prop bold=true --prop color=C00000 --prop size=13
-officectrl add "$DOCX" /body --type paragraph --prop "text=Whole paragraph italic + highlighted" --prop italic=true --prop highlight=yellow
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Whole paragraph bold + red + 13pt" --prop bold=true --prop color=C00000 --prop size=13
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Whole paragraph italic + highlighted" --prop italic=true --prop highlight=yellow
 
 # --- shading ---
 heading "Shading"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Light gray paragraph shading" --prop shading.fill=D9D9D9
-officectrl add "$DOCX" /body --type paragraph --prop "text=Pale blue shading" --prop shading.fill=DDEBF7
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Light gray paragraph shading" --prop shading.fill=D9D9D9
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Pale blue shading" --prop shading.fill=DDEBF7
 
 # --- paragraph-mark run props (the pilcrow itself) ---
 heading "Paragraph-mark formatting (markRPr)"
-officectrl add "$DOCX" /body --type paragraph --prop "text=The mark glyph is bold+red (distinct from run text)" --prop markRPr.bold=true --prop markRPr.color=C00000
+cmd_op add "$DOCX" /body --type paragraph --prop "text=The mark glyph is bold+red (distinct from run text)" --prop markRPr.bold=true --prop markRPr.color=C00000
 
 # --- outline level ---
 heading "Outline level"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Outline level 1 (shows in document map)" --prop outlineLvl=1
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Outline level 1 (shows in document map)" --prop outlineLvl=1
 
 # --- paragraph-level run formatting: strike / underline ---
 heading "Paragraph strike & underline"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Whole paragraph struck out" --prop strike=true
-officectrl add "$DOCX" /body --type paragraph --prop "text=Underlined paragraph (red wave)" --prop underline=wave --prop underline.color=#FF0000
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Whole paragraph struck out" --prop strike=true
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Underlined paragraph (red wave)" --prop underline=wave --prop underline.color=#FF0000
 
 # --- complex-script run props on the paragraph ---
 heading "Complex-script (cs)"
-officectrl add "$DOCX" /body --type paragraph --prop "text=cs bold/italic/14pt + RTL" --prop bold.cs=true --prop italic.cs=true --prop size.cs=14pt --prop direction=rtl
+cmd_op add "$DOCX" /body --type paragraph --prop "text=cs bold/italic/14pt + RTL" --prop bold.cs=true --prop italic.cs=true --prop size.cs=14pt --prop direction=rtl
 
 # --- spacing & pagination extras ---
 heading "Spacing & pagination extras"
-officectrl add "$DOCX" /body --type paragraph --prop "text=contextualSpacing (collapse between same-style paras)" --prop contextualSpacing=true
-officectrl add "$DOCX" /body --type paragraph --prop "text=lineSpacing 14pt, lineRule=atLeast" --prop lineSpacing=14pt --prop lineRule=atLeast
-officectrl add "$DOCX" /body --type paragraph --prop "text=pageBreakBefore" --prop pageBreakBefore=true
-officectrl add "$DOCX" /body --type paragraph --prop "text=wordWrap off (break long URLs anywhere)" --prop wordWrap=false
+cmd_op add "$DOCX" /body --type paragraph --prop "text=contextualSpacing (collapse between same-style paras)" --prop contextualSpacing=true
+cmd_op add "$DOCX" /body --type paragraph --prop "text=lineSpacing 14pt, lineRule=atLeast" --prop lineSpacing=14pt --prop lineRule=atLeast
+cmd_op add "$DOCX" /body --type paragraph --prop "text=pageBreakBefore" --prop pageBreakBefore=true
+cmd_op add "$DOCX" /body --type paragraph --prop "text=wordWrap off (break long URLs anywhere)" --prop wordWrap=false
 
 # --- chars-based indentation (CJK 1/100-char units) ---
 heading "Chars-based indent"
-officectrl add "$DOCX" /body --type paragraph --prop "text=first-line 200 chars, hanging 100 chars" --prop firstLineChars=200 --prop hangingChars=100
+cmd_op add "$DOCX" /body --type paragraph --prop "text=first-line 200 chars, hanging 100 chars" --prop firstLineChars=200 --prop hangingChars=100
 
 # --- fonts: explicit per-script + theme references ---
 heading "Fonts (explicit & theme)"
-officectrl add "$DOCX" /body --type paragraph --prop "text=font shorthand Times New Roman" --prop font="Times New Roman"
-officectrl add "$DOCX" /body --type paragraph --prop "text=per-script latin/ea/cs" --prop font.latin=Calibri --prop font.ea=SimSun --prop font.cs=Arial
-officectrl add "$DOCX" /body --type paragraph --prop "text=theme fonts" --prop font.asciiTheme=minorHAnsi --prop font.hAnsiTheme=minorHAnsi --prop font.eaTheme=minorEastAsia --prop font.csTheme=minorBidi
+cmd_op add "$DOCX" /body --type paragraph --prop "text=font shorthand Times New Roman" --prop font="Times New Roman"
+cmd_op add "$DOCX" /body --type paragraph --prop "text=per-script latin/ea/cs" --prop font.latin=Calibri --prop font.ea=SimSun --prop font.cs=Arial
+cmd_op add "$DOCX" /body --type paragraph --prop "text=theme fonts" --prop font.asciiTheme=minorHAnsi --prop font.hAnsiTheme=minorHAnsi --prop font.eaTheme=minorEastAsia --prop font.csTheme=minorBidi
 
 # --- styles ---
 heading "Styles"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Paragraph style Heading1" --prop style=Heading1
-officectrl add "$DOCX" /body --type paragraph --prop "text=Character style on the run" --prop rStyle=Emphasis
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Paragraph style Heading1" --prop style=Heading1
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Character style on the run" --prop rStyle=Emphasis
 
 # --- shading variants (shd shorthand + decomposed val/color) ---
 heading "Shading variants"
-officectrl add "$DOCX" /body --type paragraph --prop "text=shd shorthand (yellow)" --prop shd=FFFF00
-officectrl add "$DOCX" /body --type paragraph --prop "text=pct15 pattern, blue fill, red pattern color" --prop shading.val=pct15 --prop shading.fill=DDEBF7 --prop shading.color=C00000
+cmd_op add "$DOCX" /body --type paragraph --prop "text=shd shorthand (yellow)" --prop shd=FFFF00
+cmd_op add "$DOCX" /body --type paragraph --prop "text=pct15 pattern, blue fill, red pattern color" --prop shading.val=pct15 --prop shading.fill=DDEBF7 --prop shading.color=C00000
 
 # --- tab stops ---
 heading "Tab stops"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Tabs at 720 and 1440 twips" --prop tabs=720,1440
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Tabs at 720 and 1440 twips" --prop tabs=720,1440
 
 # --- paragraph-mark run props (full markRPr set) ---
 heading "Paragraph-mark formatting (full markRPr)"
-officectrl add "$DOCX" /body --type paragraph --prop "text=mark: italic/strike/underline/size/highlight/fonts" \
+cmd_op add "$DOCX" /body --type paragraph --prop "text=mark: italic/strike/underline/size/highlight/fonts" \
     --prop markRPr.italic=true --prop markRPr.strike=true --prop markRPr.underline=single \
     --prop markRPr.size=14pt --prop markRPr.highlight=yellow \
     --prop markRPr.font.latin=Georgia --prop markRPr.font.ea=SimSun --prop markRPr.font.cs=Arial
@@ -114,7 +114,7 @@ officectrl add "$DOCX" /body --type paragraph --prop "text=mark: italic/strike/u
 # A framed paragraph floats in its own box (twips for w/h/hSpace/vSpace);
 # wrap=around lets body text flow around it, anchored to the margin.
 heading "Text frame (framePr)"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Framed paragraph — floats in a 3-inch box with text wrapping around it, anchored to the margin." \
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Framed paragraph — floats in a 3-inch box with text wrapping around it, anchored to the margin." \
     --prop framePr.w=4320 --prop framePr.h=720 --prop framePr.wrap=around \
     --prop framePr.hAnchor=margin --prop framePr.vAnchor=text \
     --prop framePr.hSpace=180 --prop framePr.vSpace=180
@@ -124,35 +124,35 @@ officectrl add "$DOCX" /body --type paragraph --prop "text=Framed paragraph — 
 # (`border.top`/`border.bottom`/`border.left`/`border.right`) are also supported
 # and take the same `style;size;color` value — mix them for a partial box.
 heading "Paragraph borders (pBdr)"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Box border, all sides (single)" --prop border=single
-officectrl add "$DOCX" /body --type paragraph --prop "text=Red 1pt box (style;size;color)" --prop "border=single;8;FF0000"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Per-side: top + bottom only (rule above and below)" --prop "border.top=single;8;0070C0" --prop "border.bottom=single;8;0070C0"
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Box border, all sides (single)" --prop border=single
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Red 1pt box (style;size;color)" --prop "border=single;8;FF0000"
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Per-side: top + bottom only (rule above and below)" --prop "border.top=single;8;0070C0" --prop "border.bottom=single;8;0070C0"
 
 # --- vertical text alignment within the line ---
 heading "Vertical text alignment"
-officectrl add "$DOCX" /body --type paragraph --prop "text=textAlignment=center (glyphs centered on the line box)" --prop textAlignment=center
-officectrl add "$DOCX" /body --type paragraph --prop "text=textAlignment=top" --prop textAlignment=top
+cmd_op add "$DOCX" /body --type paragraph --prop "text=textAlignment=center (glyphs centered on the line box)" --prop textAlignment=center
+cmd_op add "$DOCX" /body --type paragraph --prop "text=textAlignment=top" --prop textAlignment=top
 
 # --- EastAsian typography toggles (handled via the generic fallback) ---
 heading "EastAsian typography"
-officectrl add "$DOCX" /body --type paragraph --prop "text=kinsoku off — permit breaks at forbidden CJK chars" --prop kinsoku=false
-officectrl add "$DOCX" /body --type paragraph --prop "text=autoSpace off — no auto gap between CJK and Latin/digits" --prop autoSpaceDE=false --prop autoSpaceDN=false
-officectrl add "$DOCX" /body --type paragraph --prop "text=overflowPunct + topLinePunct on" --prop overflowPunct=true --prop topLinePunct=true
+cmd_op add "$DOCX" /body --type paragraph --prop "text=kinsoku off — permit breaks at forbidden CJK chars" --prop kinsoku=false
+cmd_op add "$DOCX" /body --type paragraph --prop "text=autoSpace off — no auto gap between CJK and Latin/digits" --prop autoSpaceDE=false --prop autoSpaceDN=false
+cmd_op add "$DOCX" /body --type paragraph --prop "text=overflowPunct + topLinePunct on" --prop overflowPunct=true --prop topLinePunct=true
 
 # --- line / hyphenation / indent flags ---
 heading "Line & indent flags"
-officectrl add "$DOCX" /body --type paragraph --prop "text=suppressLineNumbers + suppressAutoHyphens" --prop suppressLineNumbers=true --prop suppressAutoHyphens=true
-officectrl add "$DOCX" /body --type paragraph --prop "text=mirrorIndents on, adjustRightInd off, snapToGrid off" --prop mirrorIndents=true --prop adjustRightInd=false --prop snapToGrid=false
+cmd_op add "$DOCX" /body --type paragraph --prop "text=suppressLineNumbers + suppressAutoHyphens" --prop suppressLineNumbers=true --prop suppressAutoHyphens=true
+cmd_op add "$DOCX" /body --type paragraph --prop "text=mirrorIndents on, adjustRightInd off, snapToGrid off" --prop mirrorIndents=true --prop adjustRightInd=false --prop snapToGrid=false
 
 # --- web / textbox layout hints ---
 heading "Web / textbox hints"
-officectrl add "$DOCX" /body --type paragraph --prop "text=divId (web division id) + textboxTightWrap=allLines" --prop divId=123456 --prop textboxTightWrap=allLines
+cmd_op add "$DOCX" /body --type paragraph --prop "text=divId (web division id) + textboxTightWrap=allLines" --prop divId=123456 --prop textboxTightWrap=allLines
 
 # --- list numbering (auto-created via listStyle; numId/numLevel reference it) ---
 heading "List numbering"
-officectrl add "$DOCX" /body --type paragraph --prop "text=Bulleted item" --prop listStyle=bullet
-officectrl add "$DOCX" /body --type paragraph --prop "text=Ordered item starting at 5" --prop listStyle=ordered --prop start=5
-officectrl add "$DOCX" /body --type paragraph --prop "text=Explicit numId=1 level 0" --prop numId=1 --prop numLevel=0
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Bulleted item" --prop listStyle=bullet
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Ordered item starting at 5" --prop listStyle=ordered --prop start=5
+cmd_op add "$DOCX" /body --type paragraph --prop "text=Explicit numId=1 level 0" --prop numId=1 --prop numLevel=0
 
-officectrl validate "$DOCX"
+cmd_op validate "$DOCX"
 echo "Created: $DOCX"

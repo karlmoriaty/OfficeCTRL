@@ -4,8 +4,8 @@ set -e
 FILE="aura_coffee.pptx"
 
 echo "Creating PPT..."
-officectrl create "$FILE"
-officectrl add "$FILE" '/' --type slide --prop layout=blank --prop background=F9F6F0
+cmd_op create "$FILE"
+cmd_op add "$FILE" '/' --type slide --prop layout=blank --prop background=F9F6F0
 
 echo "Building Slide 1..."
 cat << 'JSON_EOF' > s1.json
@@ -52,10 +52,10 @@ cat << 'JSON_EOF' > s1.json
   {"command":"add","parent":"/slide[1]","type":"shape","props":{"name":"!!cta-email","text":"partner@auracoffee.com","font":"Montserrat","size":"20","color":"8B6F47","x":"36cm","y":"12cm","width":"26cm","height":"1.5cm","align":"center","line":"none","fill":"none"}}
 ]
 JSON_EOF
-officectrl batch "$FILE" < s1.json
+cmd_op batch "$FILE" < s1.json
 
 echo "Building Slide 2..."
-officectrl add "$FILE" '/' --from '/slide[1]'
+cmd_op add "$FILE" '/' --from '/slide[1]'
 cat << 'JSON_EOF' > s2.json
 [
   {"command":"set","path":"/slide[2]","props":{"transition":"morph"}},
@@ -69,10 +69,10 @@ cat << 'JSON_EOF' > s2.json
   {"command":"set","path":"/slide[2]/shape[11]","props":{"x":"5cm","y":"11cm"}}
 ]
 JSON_EOF
-officectrl batch "$FILE" < s2.json
+cmd_op batch "$FILE" < s2.json
 
 echo "Building Slide 3..."
-officectrl add "$FILE" '/' --from '/slide[1]'
+cmd_op add "$FILE" '/' --from '/slide[1]'
 cat << 'JSON_EOF' > s3.json
 [
   {"command":"set","path":"/slide[3]","props":{"transition":"morph"}},
@@ -98,10 +98,10 @@ cat << 'JSON_EOF' > s3.json
   {"command":"set","path":"/slide[3]/shape[21]","props":{"x":"23cm","y":"11cm"}}
 ]
 JSON_EOF
-officectrl batch "$FILE" < s3.json
+cmd_op batch "$FILE" < s3.json
 
 echo "Building Slide 4..."
-officectrl add "$FILE" '/' --from '/slide[1]'
+cmd_op add "$FILE" '/' --from '/slide[1]'
 cat << 'JSON_EOF' > s4.json
 [
   {"command":"set","path":"/slide[4]","props":{"transition":"morph"}},
@@ -124,10 +124,10 @@ cat << 'JSON_EOF' > s4.json
   {"command":"set","path":"/slide[4]/shape[28]","props":{"x":"23cm","y":"13.2cm"}}
 ]
 JSON_EOF
-officectrl batch "$FILE" < s4.json
+cmd_op batch "$FILE" < s4.json
 
 echo "Building Slide 5..."
-officectrl add "$FILE" '/' --from '/slide[1]'
+cmd_op add "$FILE" '/' --from '/slide[1]'
 cat << 'JSON_EOF' > s5.json
 [
   {"command":"set","path":"/slide[5]","props":{"transition":"morph"}},
@@ -143,9 +143,9 @@ cat << 'JSON_EOF' > s5.json
   {"command":"set","path":"/slide[5]/shape[31]","props":{"x":"4cm","y":"15cm"}}
 ]
 JSON_EOF
-officectrl batch "$FILE" < s5.json
+cmd_op batch "$FILE" < s5.json
 
-officectrl close "$FILE"
+cmd_op close "$FILE"
 echo "Validating PPT..."
-officectrl validate "$FILE"
-officectrl view "$FILE" outline
+cmd_op validate "$FILE"
+cmd_op view "$FILE" outline

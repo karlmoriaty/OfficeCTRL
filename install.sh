@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
 
-REPO="karlmoriaty/OfficeCTRL"
-BINARY_NAME="officectrl"
+REPO="karlmoriaty/office-command-operate"
+BINARY_NAME="cmd_op"
 
 # GitHub Releases is the only download source. There is no project mirror:
 # a second host doubled the number of places a release could silently rot,
@@ -49,16 +49,16 @@ case "$OS" in
         case "$ARCH" in
             x86_64)
                 if [ "$LIBC" = "musl" ]; then
-                    ASSET="officectrl-linux-alpine-x64"
+                    ASSET="cmd_op-linux-alpine-x64"
                 else
-                    ASSET="officectrl-linux-x64"
+                    ASSET="cmd_op-linux-x64"
                 fi
                 ;;
             aarch64|arm64)
                 if [ "$LIBC" = "musl" ]; then
-                    ASSET="officectrl-linux-alpine-arm64"
+                    ASSET="cmd_op-linux-alpine-arm64"
                 else
-                    ASSET="officectrl-linux-arm64"
+                    ASSET="cmd_op-linux-arm64"
                 fi
                 ;;
             *) echo "Unsupported architecture: $ARCH"; exit 1 ;;
@@ -90,17 +90,17 @@ else
 fi
 
 # Step 1: Download the release asset + its checksum
-echo "Downloading OfficeCTRL ($ASSET)..."
+echo "Downloading cmd_op ($ASSET)..."
 if fetch "$ASSET_BASE/$ASSET" "/tmp/$BINARY_NAME"; then
     # Verify checksum if available
     CHECKSUM_OK=false
-    if fetch "$ASSET_BASE/SHA256SUMS" "/tmp/officectrl-SHA256SUMS"; then
+    if fetch "$ASSET_BASE/SHA256SUMS" "/tmp/cmd_op-SHA256SUMS"; then
         # Match the filename column EXACTLY (field 2), not a substring: a
         # `grep "$ASSET"` could match several lines if one asset name is a
         # substring of another, yielding a multi-line EXPECTED that can never
         # equal ACTUAL — failing an otherwise-valid update. Mirrors the C#
         # self-updater's MatchChecksumManifest (exact filename column).
-        EXPECTED=$(awk -v a="$ASSET" '$2 == a { print $1; exit }' "/tmp/officectrl-SHA256SUMS")
+        EXPECTED=$(awk -v a="$ASSET" '$2 == a { print $1; exit }' "/tmp/cmd_op-SHA256SUMS")
         if [ -n "$EXPECTED" ]; then
             if command -v sha256sum >/dev/null 2>&1; then
                 ACTUAL=$(sha256sum "/tmp/$BINARY_NAME" | awk '{print $1}')
@@ -112,11 +112,11 @@ if fetch "$ASSET_BASE/$ASSET" "/tmp/$BINARY_NAME"; then
                 echo "Checksum verified."
             else
                 echo "Checksum mismatch! Expected: $EXPECTED, Got: $ACTUAL"
-                rm -f "/tmp/$BINARY_NAME" "/tmp/officectrl-SHA256SUMS"
+                rm -f "/tmp/$BINARY_NAME" "/tmp/cmd_op-SHA256SUMS"
                 exit 1
             fi
         fi
-        rm -f "/tmp/officectrl-SHA256SUMS"
+        rm -f "/tmp/cmd_op-SHA256SUMS"
     fi
     if [ "$CHECKSUM_OK" = false ]; then
         echo "Checksum file not available, skipping verification."
@@ -145,7 +145,7 @@ if [ -z "$SOURCE" ]; then
 fi
 
 if [ -z "$SOURCE" ]; then
-    echo "Error: Could not find a valid OfficeCTRL binary."
+    echo "Error: Could not find a valid cmd_op binary."
     echo "Download manually from: https://github.com/$REPO/releases"
     exit 1
 fi
@@ -161,7 +161,7 @@ fi
 
 mkdir -p "$INSTALL_DIR"
 # Atomic replace: stage as .new alongside the target, then rename.
-# Overwriting the binary in place fails with ETXTBSY while an officectrl
+# Overwriting the binary in place fails with ETXTBSY while an cmd_op
 # process is running; rename swaps the inode instead.
 cp "$SOURCE" "$INSTALL_DIR/$BINARY_NAME.new"
 chmod +x "$INSTALL_DIR/$BINARY_NAME.new"
@@ -190,31 +190,31 @@ esac
 rm -f "/tmp/$BINARY_NAME"
 
 # Step 4: Install AI agent skills (first install only)
-SKILL_MARKER="$INSTALL_DIR/.officectrl-skills-installed"
+SKILL_MARKER="$INSTALL_DIR/.cmd_op-skills-installed"
 if [ ! -f "$SKILL_MARKER" ]; then
     SKILL_TARGETS=""
     for tool_dir in "$HOME/.claude:Claude Code" "$HOME/.copilot:GitHub Copilot" "$HOME/.agents:Codex CLI" "$HOME/.cursor:Cursor" "$HOME/.windsurf:Windsurf" "$HOME/.minimax:MiniMax CLI" "$HOME/.openclaw:OpenClaw" "$HOME/.nanobot/workspace:NanoBot" "$HOME/.zeroclaw/workspace:ZeroClaw" "$HOME/.hermes:Hermes Agent"; do
         dir="${tool_dir%%:*}"
         name="${tool_dir##*:}"
         if [ -d "$dir" ]; then
-            SKILL_TARGETS="$SKILL_TARGETS $dir/skills/officectrl"
+            SKILL_TARGETS="$SKILL_TARGETS $dir/skills/cmd_op"
             echo "$name detected."
         fi
     done
 
     if [ -n "$SKILL_TARGETS" ]; then
-        echo "Downloading officectrl skill..."
-        if fetch "$GITHUB_RAW_BASE/SKILL.md" "/tmp/officectrl-skill.md"; then
+        echo "Downloading cmd_op skill..."
+        if fetch "$GITHUB_RAW_BASE/SKILL.md" "/tmp/cmd_op-skill.md"; then
             for target in $SKILL_TARGETS; do
                 mkdir -p "$target"
-                cp "/tmp/officectrl-skill.md" "$target/SKILL.md"
+                cp "/tmp/cmd_op-skill.md" "$target/SKILL.md"
                 echo "  Installed: $target/SKILL.md"
             done
-            rm -f "/tmp/officectrl-skill.md"
+            rm -f "/tmp/cmd_op-skill.md"
         fi
     fi
     touch "$SKILL_MARKER"
 fi
 
-echo "OfficeCTRL installed successfully!"
-echo "Run 'officectrl --help' to get started."
+echo "cmd_op installed successfully!"
+echo "Run 'cmd_op --help' to get started."

@@ -1,13 +1,13 @@
-# officectrl swap
+# cmd_op swap
 
-> Generated from `officectrl help swap` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help swap` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Swap two elements in the document
 
 Usage:
-  officectrl swap <file> <path1> <path2> [options]
+  cmd_op swap <file> <path1> <path2> [options]
 
 Arguments:
   <file>   Office document path

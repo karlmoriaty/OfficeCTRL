@@ -2,9 +2,9 @@
 
 This demo consists of four files that work together:
 
-- **charts.sh** — CLI script that calls `officectrl` to build the document. Each
+- **charts.sh** — CLI script that calls `cmd_op` to build the document. Each
   chart is preceded by a `# Features:` comment listing the properties it exercises.
-- **charts.py** — Python SDK twin (`officectrl-sdk`). One resident, all paragraphs
+- **charts.py** — Python SDK twin (`cmd-op-sdk`). One resident, all paragraphs
   and charts shipped over the named pipe in a single `doc.batch(...)`.
 - **charts.docx** — the generated document: 14 inline charts, each under its own
   heading.
@@ -17,7 +17,7 @@ chart is an **inline DrawingML object anchored on a paragraph**, and it carries
 its data **inline**:
 
 ```bash
-officectrl add file.docx /body/p[N] --type chart \
+cmd_op add file.docx /body/p[N] --type chart \
   --prop chartType=column \
   --prop 'data=East:120,135,148;West:110,118,130' \
   --prop categories="Q1,Q2,Q3"
@@ -39,10 +39,10 @@ chart is addressed **document-globally** as `/chart[M]` for `get` / `set` /
 `query` — *not* `/body/p[N]/chart[M]`:
 
 ```bash
-officectrl add   file.docx /body/p[4] --type chart --prop chartType=pie ...
-officectrl query file.docx chart              # lists /chart[1], /chart[2], ...
-officectrl get   file.docx '/chart[1]'        # read one chart back
-officectrl set   file.docx '/chart[1]' --prop title="New Title"
+cmd_op add   file.docx /body/p[4] --type chart --prop chartType=pie ...
+cmd_op query file.docx chart              # lists /chart[1], /chart[2], ...
+cmd_op get   file.docx '/chart[1]'        # read one chart back
+cmd_op set   file.docx '/chart[1]' --prop title="New Title"
 ```
 
 ## Regenerate
@@ -64,7 +64,7 @@ DrawingML `c:chart` types.
 ### 1. Column — axis titles, scaling & gridlines
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=column \
   --prop 'data=East:120,135,148,162;West:110,118,130,145;South:95,108,115,128' \
   --prop categories="Q1,Q2,Q3,Q4" \
@@ -82,7 +82,7 @@ officectrl add charts.docx /body/p[N] --type chart \
 ### 2. Bar — gap width & data labels
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=bar \
   --prop 'data=Units:320,280,410,190,360' \
   --prop categories="Laptop,Phone,Tablet,Watch,Buds" \
@@ -97,7 +97,7 @@ officectrl add charts.docx /body/p[N] --type chart \
 ### 3. Line — markers, smoothing & drop lines
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=line \
   --prop 'data=2023:120,180,210,250,280,310;2024:150,220,260,300,340,380' \
   --prop categories="Jan,Feb,Mar,Apr,May,Jun" \
@@ -111,7 +111,7 @@ officectrl add charts.docx /body/p[N] --type chart \
 ### 4. Pie — percent labels & slice explosion
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=pie \
   --prop 'data=Share:42,28,18,12' \
   --prop categories="Alpha,Beta,Gamma,Other" \
@@ -128,7 +128,7 @@ officectrl add charts.docx /body/p[N] --type chart \
 (`c1-c2[:angle]`) applied to every series shape. Readback surfaces as `gradient`.
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=area \
   --prop 'data=Visits:20,35,30,55,48,70,65' \
   --prop categories="Mon,Tue,Wed,Thu,Fri,Sat,Sun" \
@@ -141,7 +141,7 @@ officectrl add charts.docx /body/p[N] --type chart \
 ### 6. Scatter — smoothMarker style
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=scatter \
   --prop series1="Latency:12,18,27,41,60,88" \
   --prop categories="10,20,40,80,160,320" \
@@ -158,7 +158,7 @@ officectrl add charts.docx /body/p[N] --type chart \
 (`standard`/`marker`/`filled`).
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=radar \
   --prop 'data=Model A:4,5,3,4,5;Model B:5,3,4,5,3' \
   --prop categories="Speed,Battery,Camera,Price,Display" \
@@ -171,7 +171,7 @@ officectrl add charts.docx /body/p[N] --type chart \
 ### 8. Doughnut — hole size & percent labels
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=doughnut \
   --prop 'data=Budget:35,25,20,20' \
   --prop categories="R&D,Sales,Ops,Admin" \
@@ -186,7 +186,7 @@ The three ordered series map to High, Low, Close. `hilowlines` connects the
 high/low extremes.
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=stock \
   --prop series1="High:32,35,34,38,37" \
   --prop series2="Low:28,29,30,32,33" \
@@ -199,7 +199,7 @@ officectrl add charts.docx /body/p[N] --type chart \
 ### 10. Combo — column + line on secondary axis
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=combo \
   --prop series1="Revenue:120,180,250,310,380" \
   --prop series2="Growth %:50,33,39,24,23" \
@@ -214,7 +214,7 @@ officectrl add charts.docx /body/p[N] --type chart \
 ### 11. Column — display units & rounded corners
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=column \
   --prop 'data=Revenue:12000,18500,22000,31000,45000' \
   --prop categories="2021,2022,2023,2024,2025" \
@@ -230,7 +230,7 @@ officectrl add charts.docx /body/p[N] --type chart \
 ### 12. Funnel — extended (cx) chart
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=funnel \
   --prop 'data=Stage:1000,720,430,210,95' \
   --prop categories="Visitors,Leads,MQL,SQL,Won"
@@ -241,7 +241,7 @@ officectrl add charts.docx /body/p[N] --type chart \
 ### 13. Treemap — extended (cx) chart
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=treemap \
   --prop 'data=Size:420,310,180,90,45' \
   --prop categories="Video,Images,Docs,Audio,Other"
@@ -252,7 +252,7 @@ officectrl add charts.docx /body/p[N] --type chart \
 ### 14. Waterfall — increase / decrease / total colors
 
 ```bash
-officectrl add charts.docx /body/p[N] --type chart \
+cmd_op add charts.docx /body/p[N] --type chart \
   --prop chartType=waterfall \
   --prop 'data=Cash:100,-30,50,-20,80' \
   --prop categories="Start,Q1,Q2,Q3,End" \
@@ -289,8 +289,8 @@ officectrl add charts.docx /body/p[N] --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts.docx chart              # list all 14 charts
-officectrl get   charts.docx '/chart[1]'        # full column chart props
-officectrl get   charts.docx '/chart[5]'        # area chart — areafill → gradient
-officectrl get   charts.docx '/chart[14]'       # waterfall — increase/decrease/total colors
+cmd_op query charts.docx chart              # list all 14 charts
+cmd_op get   charts.docx '/chart[1]'        # full column chart props
+cmd_op get   charts.docx '/chart[5]'        # area chart — areafill → gradient
+cmd_op get   charts.docx '/chart[14]'       # waterfall — increase/decrease/total colors
 ```

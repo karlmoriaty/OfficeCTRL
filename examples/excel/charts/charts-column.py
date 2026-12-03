@@ -4,14 +4,14 @@ Column & Bar Charts Showcase — column, columnStacked, columnPercentStacked, an
 
 Generates: charts-column.xlsx
 
-SDK twin of charts-column.sh (officectrl CLI). Both produce an equivalent
-charts-column.xlsx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started, the shared source data
+SDK twin of charts-column.sh (cmd_op CLI). Both produce an equivalent
+charts-column.xlsx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started, the shared source data
 and every chart are shipped over the named pipe, and each sheet's charts are
 applied in `doc.batch(...)` round-trips. Each item is the same
-`{"command","parent","type","props"}` dict you'd put in an `officectrl batch` list.
+`{"command","parent","type","props"}` dict you'd put in an `cmd_op batch` list.
 
-Every column chart feature officectrl supports is demonstrated at least once:
+Every column chart feature cmd_op supports is demonstrated at least once:
 gap width, overlap, bar shapes, axis scaling, gridlines, data labels,
 legend positioning, reference lines, secondary axis, gradients,
 transparency, shadows, manual layout, and 3D rotation.
@@ -27,20 +27,20 @@ transparency, shadows, manual layout, and 3D rotation.
   7-Bar Shape & Gap       4 charts — gapwidth, overlap, 3D shapes (cylinder, cone, pyramid)
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-column.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-column.xlsx")
 
@@ -62,7 +62,7 @@ def chart(sheet, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ======================================================================
     # Source data — shared across all charts (Sheet1)

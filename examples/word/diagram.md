@@ -15,7 +15,7 @@ The same `--type diagram` element as PowerPoint, targeting a `.docx` body. Rende
 
 This demo ships four files:
 
-- **diagram.sh** — CLI build script (`officectrl add report.docx /body --type diagram`).
+- **diagram.sh** — CLI build script (`cmd_op add report.docx /body --type diagram`).
 - **diagram.py** — SDK twin, regenerates the same document.
 - **diagram.docx** — the generated document.
 - **diagram.md** — this file.
@@ -51,9 +51,9 @@ bash diagram.sh          # or: python3 diagram.py
 
 ```bash
 # flowchart — full node-shape vocabulary; page break isolates the floating group
-officectrl add diagram.docx /body --type paragraph \
+cmd_op add diagram.docx /body --type paragraph \
   --prop text="render=native — flowchart" --prop bold=true --prop size=16 --prop pageBreakBefore=true
-officectrl add diagram.docx /body --type diagram \
+cmd_op add diagram.docx /body --type diagram \
   --prop render=native \
   --prop mermaid="flowchart TD
   A([Start]) --> B{Decision}
@@ -63,7 +63,7 @@ officectrl add diagram.docx /body --type diagram \
   --prop width=12cm
 
 # sequenceDiagram (text= is an alias of mermaid=)
-officectrl add diagram.docx /body --type diagram \
+cmd_op add diagram.docx /body --type diagram \
   --prop render=native \
   --prop text="sequenceDiagram
   participant U as User
@@ -84,7 +84,7 @@ officectrl add diagram.docx /body --type diagram \
 
 ```bash
 # Same flowchart as a PNG (dsl= alias). Inline, so it flows after the paragraph.
-officectrl add diagram.docx /body --type diagram \
+cmd_op add diagram.docx /body --type diagram \
   --prop render=image --prop dsl="flowchart TD; A([Start]) --> B{Decision} --> C[Process]" \
   --prop width=14cm
 
@@ -94,7 +94,7 @@ pie showData title Traffic Sources
     "Organic Search" : 45
     "Direct" : 30
 EOF
-officectrl add diagram.docx /body --type diagram \
+cmd_op add diagram.docx /body --type diagram \
   --prop render=image --prop src=pie.mmd --prop width=10cm
 ```
 
@@ -126,9 +126,9 @@ The rest of the gallery passes the source inline with `text=`:
 `add` returns the group path for a native diagram:
 
 ```bash
-officectrl get diagram.docx '/body/group[1]'                  # read the box back
-officectrl set diagram.docx '/body/group[1]' --prop width=8cm  # resize (fonts re-bake)
-officectrl remove diagram.docx '/body/group[1]'               # delete group + children
+cmd_op get diagram.docx '/body/group[1]'                  # read the box back
+cmd_op set diagram.docx '/body/group[1]' --prop width=8cm  # resize (fonts re-bake)
+cmd_op remove diagram.docx '/body/group[1]'               # delete group + children
 ```
 
 An image diagram is an inline picture in a paragraph — address it like any picture.
@@ -136,6 +136,6 @@ An image diagram is an inline picture in a paragraph — address it like any pic
 ## Inspect the Generated File
 
 ```bash
-officectrl view diagram.docx outline
-officectrl get diagram.docx '/body/group[1]'      # native flowchart — editable shapes
+cmd_op view diagram.docx outline
+cmd_op get diagram.docx '/body/group[1]'      # native flowchart — editable shapes
 ```

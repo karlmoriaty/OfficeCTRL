@@ -9,11 +9,11 @@ echo "Building $FILENAME..."
 [ -f "$FILENAME" ] && rm "$FILENAME"
 
 # Create new presentation
-officectrl create "$FILENAME"
+cmd_op create "$FILENAME"
 
 # ===== Slide 1: Hero - 封面页 =====
 echo "Creating Slide 1: Hero..."
-cat << 'BATCH_EOF' | officectrl batch "$FILENAME"
+cat << 'BATCH_EOF' | cmd_op batch "$FILENAME"
 [
   {"command":"add","parent":"/","type":"slide","props":{"layout":"blank","background":"0A0E27"}},
   {"command":"add","parent":"/slide[1]","type":"shape","props":{"name":"planet-main","preset":"ellipse","fill":"1E3A5F","opacity":"0.3","width":"12cm","height":"12cm","x":"24cm","y":"8cm"}},
@@ -53,8 +53,8 @@ BATCH_EOF
 
 # ===== Slide 2: Statement - 仰望星空 =====
 echo "Creating Slide 2: Statement..."
-officectrl add "$FILENAME" '/' --from '/slide[1]'
-cat << 'BATCH_EOF' | officectrl batch "$FILENAME"
+cmd_op add "$FILENAME" '/' --from '/slide[1]'
+cat << 'BATCH_EOF' | cmd_op batch "$FILENAME"
 [
   {"command":"set","path":"/slide[2]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[2]/shape[1]","props":{"x":"2cm","y":"2cm","width":"8cm","height":"8cm"}},
@@ -73,8 +73,8 @@ BATCH_EOF
 
 # ===== Slide 3: Pillars - 突破大气层 =====
 echo "Creating Slide 3: Pillars..."
-officectrl add "$FILENAME" '/' --from '/slide[1]'
-cat << 'BATCH_EOF' | officectrl batch "$FILENAME"
+cmd_op add "$FILENAME" '/' --from '/slide[1]'
+cat << 'BATCH_EOF' | cmd_op batch "$FILENAME"
 [
   {"command":"set","path":"/slide[3]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[3]/shape[1]","props":{"preset":"roundRect","fill":"2A4A6F","opacity":"0.12","width":"8cm","height":"11cm","x":"2.5cm","y":"5cm"}},
@@ -103,8 +103,8 @@ BATCH_EOF
 
 # ===== Slide 4: Showcase - 月球征程 =====
 echo "Creating Slide 4: Showcase..."
-officectrl add "$FILENAME" '/' --from '/slide[1]'
-cat << 'BATCH_EOF' | officectrl batch "$FILENAME"
+cmd_op add "$FILENAME" '/' --from '/slide[1]'
+cat << 'BATCH_EOF' | cmd_op batch "$FILENAME"
 [
   {"command":"set","path":"/slide[4]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[4]/shape[1]","props":{"preset":"ellipse","fill":"F5A623","opacity":"0.15","width":"14cm","height":"14cm","x":"20cm","y":"6cm"}},
@@ -137,8 +137,8 @@ BATCH_EOF
 
 # ===== Slide 5: Pillars - 空间站时代 =====
 echo "Creating Slide 5: Pillars..."
-officectrl add "$FILENAME" '/' --from '/slide[1]'
-cat << 'BATCH_EOF' | officectrl batch "$FILENAME"
+cmd_op add "$FILENAME" '/' --from '/slide[1]'
+cat << 'BATCH_EOF' | cmd_op batch "$FILENAME"
 [
   {"command":"set","path":"/slide[5]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[5]/shape[1]","props":{"preset":"rect","fill":"00D9FF","opacity":"0.08","width":"9cm","height":"10cm","x":"2cm","y":"5.5cm"}},
@@ -167,8 +167,8 @@ BATCH_EOF
 
 # ===== Slide 6: Evidence - 火星梦想 =====
 echo "Creating Slide 6: Evidence..."
-officectrl add "$FILENAME" '/' --from '/slide[1]'
-cat << 'BATCH_EOF' | officectrl batch "$FILENAME"
+cmd_op add "$FILENAME" '/' --from '/slide[1]'
+cat << 'BATCH_EOF' | cmd_op batch "$FILENAME"
 [
   {"command":"set","path":"/slide[6]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[6]/shape[1]","props":{"preset":"ellipse","fill":"D84315","opacity":"0.5","width":"18cm","height":"18cm","x":"18cm","y":"2cm"}},
@@ -208,8 +208,8 @@ BATCH_EOF
 
 # ===== Slide 7: CTA - 征途未完 =====
 echo "Creating Slide 7: CTA..."
-officectrl add "$FILENAME" '/' --from '/slide[1]'
-cat << 'BATCH_EOF' | officectrl batch "$FILENAME"
+cmd_op add "$FILENAME" '/' --from '/slide[1]'
+cat << 'BATCH_EOF' | cmd_op batch "$FILENAME"
 [
   {"command":"set","path":"/slide[7]","props":{"transition":"morph"}},
   {"command":"set","path":"/slide[7]/shape[1]","props":{"preset":"ellipse","fill":"1E3A5F","opacity":"0.2","width":"16cm","height":"16cm","x":"10cm","y":"3cm"}},
@@ -248,9 +248,9 @@ cat << 'BATCH_EOF' | officectrl batch "$FILENAME"
 BATCH_EOF
 
 # ===== Validate =====
-officectrl close "$FILENAME"
+cmd_op close "$FILENAME"
 echo "Validating..."
-officectrl validate "$FILENAME"
+cmd_op validate "$FILENAME"
 
 echo "Build complete: $FILENAME"
 echo "Total slides: 7"

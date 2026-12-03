@@ -6,7 +6,7 @@ OUTPUT="$SCRIPT_DIR/dark__editorial_story.pptx"
 
 echo "Building: dark--editorial-story (Editorial Magazine)"
 rm -f "$OUTPUT"
-officectrl create "$OUTPUT"
+cmd_op create "$OUTPUT"
 
 # Colors
 BG=FFFFFF
@@ -25,42 +25,42 @@ OFFSCREEN=36cm
 # ============================================
 echo "Building Slide 1: Hero..."
 
-officectrl add "$OUTPUT" '/' --type slide --prop layout=blank --prop background=$BG
+cmd_op add "$OUTPUT" '/' --type slide --prop layout=blank --prop background=$BG
 
 # Scene actors (8 shapes: shape[1-8])
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=!!ellipse-1' \
   --prop preset=ellipse \
   --prop fill=$RED \
   --prop opacity=0.08 \
   --prop x=24cm --prop y=8cm --prop width=8cm --prop height=8cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=!!ellipse-2' \
   --prop preset=ellipse \
   --prop fill=$DARK \
   --prop opacity=0.05 \
   --prop x=3cm --prop y=12cm --prop width=5cm --prop height=5cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=!!top-bar' \
   --prop preset=rect \
   --prop fill=$DARK \
   --prop x=0cm --prop y=0cm --prop width=33.87cm --prop height=0.8cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=!!bottom-bar' \
   --prop preset=rect \
   --prop fill=$DARK \
   --prop x=0cm --prop y=18.25cm --prop width=33.87cm --prop height=0.8cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=!!left-accent' \
   --prop preset=rect \
   --prop fill=$RED \
   --prop x=1cm --prop y=3cm --prop width=0.3cm --prop height=12cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=!!frame-border' \
   --prop preset=rect \
   --prop fill=none \
@@ -68,13 +68,13 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop lineWidth=2pt \
   --prop x=0.5cm --prop y=0.5cm --prop width=32.87cm --prop height=18.05cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=!!bg-panel' \
   --prop preset=rect \
   --prop fill=$GRAY_BG \
   --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=!!ellipse-3' \
   --prop preset=ellipse \
   --prop fill=$RED \
@@ -82,13 +82,13 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop x=26cm --prop y=10cm --prop width=6cm --prop height=6cm
 
 # Slide 1 content (11 shapes: shape[9-19])
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s1-label-bg' \
   --prop preset=rect \
   --prop fill=$RED \
   --prop x=26cm --prop y=2cm --prop width=5cm --prop height=1.2cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s1-label-text' \
   --prop text='VOL.06' \
   --prop font='Arial Black' \
@@ -98,7 +98,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=26cm --prop y=2.3cm --prop width=5cm --prop height=0.8cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s1-title-cn' \
   --prop text='编辑故事' \
   --prop font='Microsoft YaHei' \
@@ -109,7 +109,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=3cm --prop y=5cm --prop width=20cm --prop height=3cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s1-title-en' \
   --prop text='EDITORIAL STORY' \
   --prop font='Georgia' \
@@ -119,13 +119,13 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=3cm --prop y=8.5cm --prop width=18cm --prop height=1.5cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s1-divider' \
   --prop preset=rect \
   --prop fill=$DARK \
   --prop x=3cm --prop y=11cm --prop width=12cm --prop height=0.1cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s1-subtitle-cn' \
   --prop text='探索故事的力量' \
   --prop font='Microsoft YaHei' \
@@ -135,7 +135,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=3cm --prop y=11.5cm --prop width=12cm --prop height=1cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s1-subtitle-en' \
   --prop text='The Power of Storytelling' \
   --prop font='Georgia' \
@@ -145,19 +145,19 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=3cm --prop y=12.8cm --prop width=15cm --prop height=0.8cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s1-image-bg' \
   --prop preset=roundRect \
   --prop fill=$GRAY_BG \
   --prop x=20cm --prop y=4cm --prop width=12cm --prop height=10cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s1-image-line' \
   --prop preset=rect \
   --prop fill=$DARK \
   --prop x=20cm --prop y=4cm --prop width=0.2cm --prop height=10cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s1-image-text' \
   --prop text='图片区域' \
   --prop font='Microsoft YaHei' \
@@ -167,7 +167,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=20cm --prop y=8.5cm --prop width=12cm --prop height=1cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s1-date' \
   --prop text='2026年3月刊' \
   --prop font='Microsoft YaHei' \
@@ -178,13 +178,13 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop x=3cm --prop y=16cm --prop width=6cm --prop height=0.6cm
 
 # Slide 2 content off-canvas (11 shapes: shape[20-30])
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s2-chapter-bg' \
   --prop preset=rect \
   --prop fill=$RED \
   --prop x=$OFFSCREEN --prop y=1.5cm --prop width=3cm --prop height=0.8cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s2-chapter-text' \
   --prop text='CHAPTER 01' \
   --prop font='Arial Black' \
@@ -194,20 +194,20 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=1.65cm --prop width=3cm --prop height=0.5cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s2-image-bg' \
   --prop preset=roundRect \
   --prop fill=$BG \
   --prop opacity=0.95 \
   --prop x=$OFFSCREEN --prop y=2.5cm --prop width=15cm --prop height=14cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s2-image-line' \
   --prop preset=rect \
   --prop fill=$DARK \
   --prop x=$OFFSCREEN --prop y=2.5cm --prop width=15cm --prop height=0.2cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s2-image-text' \
   --prop text='配图区域' \
   --prop font='Microsoft YaHei' \
@@ -217,7 +217,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=9cm --prop width=15cm --prop height=1cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s2-title-cn' \
   --prop text='一个改变世界的故事' \
   --prop font='Microsoft YaHei' \
@@ -228,7 +228,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=3cm --prop width=14cm --prop height=2.5cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s2-title-en' \
   --prop text='A Story That Changed The World' \
   --prop font='Georgia' \
@@ -238,13 +238,13 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=5.5cm --prop width=14cm --prop height=1cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s2-divider' \
   --prop preset=rect \
   --prop fill=$RED \
   --prop x=$OFFSCREEN --prop y=7cm --prop width=6cm --prop height=0.1cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s2-body-1' \
   --prop text='在这个充满变革的时代，故事的力量从未如此重要。每一个伟大的想法背后，都有一个令人动容的故事。' \
   --prop font='Microsoft YaHei' \
@@ -254,7 +254,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=8cm --prop width=14cm --prop height=2cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s2-body-2' \
   --prop text='我们相信，好的故事能够跨越时空，连接人心，创造无限可能。' \
   --prop font='Microsoft YaHei' \
@@ -264,7 +264,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=10.5cm --prop width=14cm --prop height=2cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s2-body-3' \
   --prop text='无论是品牌的成长历程，还是产品的诞生故事，每一个细节都值得被讲述、被铭记。' \
   --prop font='Microsoft YaHei' \
@@ -277,7 +277,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
 # Note: Total shapes so far = 8 + 11 + 11 = 30
 
 # Slide 3 content off-canvas (10 shapes: shape[31-40])
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s3-quote-mark' \
   --prop text='"' \
   --prop font='Georgia' \
@@ -288,7 +288,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=0cm --prop width=10cm --prop height=10cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s3-quote-cn' \
   --prop text='好的设计是诚实的。' \
   --prop font='Microsoft YaHei' \
@@ -299,7 +299,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=6cm --prop width=24cm --prop height=2.5cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s3-quote-en' \
   --prop text='Good design is honest.' \
   --prop font='Georgia' \
@@ -309,32 +309,32 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=9cm --prop width=20cm --prop height=1.5cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s3-divider' \
   --prop preset=rect \
   --prop fill=$RED \
   --prop x=$OFFSCREEN --prop y=11cm --prop width=6cm --prop height=0.1cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s3-author-card' \
   --prop preset=roundRect \
   --prop fill=$BG \
   --prop opacity=0.95 \
   --prop x=$OFFSCREEN --prop y=12.5cm --prop width=14cm --prop height=4cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s3-author-line' \
   --prop preset=rect \
   --prop fill=$DARK \
   --prop x=$OFFSCREEN --prop y=12.5cm --prop width=14cm --prop height=0.12cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s3-author-avatar' \
   --prop preset=ellipse \
   --prop fill=$DARK \
   --prop x=$OFFSCREEN --prop y=13.5cm --prop width=1.5cm --prop height=1.5cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s3-author-name-cn' \
   --prop text='迪特·拉姆斯' \
   --prop font='Microsoft YaHei' \
@@ -345,7 +345,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=13.8cm --prop width=10cm --prop height=1cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s3-author-name-en' \
   --prop text='Dieter Rams' \
   --prop font='Georgia' \
@@ -355,7 +355,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=15cm --prop width=10cm --prop height=0.8cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s3-author-title' \
   --prop text='德国工业设计大师' \
   --prop font='Microsoft YaHei' \
@@ -374,7 +374,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
 # Skip for now
 
 # Slide 6 content off-canvas (6 shapes: shape[41-46])
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s6-thanks-cn' \
   --prop text='感谢阅读' \
   --prop font='Microsoft YaHei' \
@@ -385,7 +385,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=5cm --prop width=15cm --prop height=3cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s6-thanks-en' \
   --prop text='THANK YOU FOR READING' \
   --prop font='Georgia' \
@@ -395,13 +395,13 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=8.5cm --prop width=15cm --prop height=1.2cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s6-divider' \
   --prop preset=rect \
   --prop fill=$RED \
   --prop x=$OFFSCREEN --prop y=10.5cm --prop width=8cm --prop height=0.15cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s6-contact-label' \
   --prop text='联系我们' \
   --prop font='Microsoft YaHei' \
@@ -411,7 +411,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=12cm --prop width=6cm --prop height=0.6cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s6-email' \
   --prop text='editorial@story.com' \
   --prop font='Georgia' \
@@ -421,7 +421,7 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
   --prop fill=none \
   --prop x=$OFFSCREEN --prop y=13cm --prop width=12cm --prop height=0.8cm
 
-officectrl add "$OUTPUT" '/slide[1]' --type shape \
+cmd_op add "$OUTPUT" '/slide[1]' --type shape \
   --prop 'name=#s6-website' \
   --prop text='www.editorialstory.com' \
   --prop font='Georgia' \
@@ -438,154 +438,154 @@ officectrl add "$OUTPUT" '/slide[1]' --type shape \
 # ============================================
 echo "Building Slide 2: Story..."
 
-officectrl add "$OUTPUT" '/' --from '/slide[1]'
-officectrl set "$OUTPUT" '/slide[2]' --prop transition=morph
+cmd_op add "$OUTPUT" '/' --from '/slide[1]'
+cmd_op set "$OUTPUT" '/slide[2]' --prop transition=morph
 
 # Morph scene actors
-officectrl set "$OUTPUT" '/slide[2]/shape[1]' --prop x=26cm --prop y=10cm --prop width=6cm --prop height=6cm --prop opacity=0.06
-officectrl set "$OUTPUT" '/slide[2]/shape[2]' --prop x=3cm --prop y=14cm --prop width=4cm --prop height=4cm --prop opacity=0.04
-officectrl set "$OUTPUT" '/slide[2]/shape[3]' --prop height=0.5cm
-officectrl set "$OUTPUT" '/slide[2]/shape[4]' --prop y=18.55cm --prop height=0.5cm
-officectrl set "$OUTPUT" '/slide[2]/shape[5]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[2]/shape[6]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[2]/shape[7]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[2]/shape[8]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[1]' --prop x=26cm --prop y=10cm --prop width=6cm --prop height=6cm --prop opacity=0.06
+cmd_op set "$OUTPUT" '/slide[2]/shape[2]' --prop x=3cm --prop y=14cm --prop width=4cm --prop height=4cm --prop opacity=0.04
+cmd_op set "$OUTPUT" '/slide[2]/shape[3]' --prop height=0.5cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[4]' --prop y=18.55cm --prop height=0.5cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[5]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[6]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[7]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[8]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
 
 # Hide slide 1 content
 for i in {9..19}; do
-  officectrl set "$OUTPUT" "/slide[2]/shape[$i]" --prop x=$OFFSCREEN
+  cmd_op set "$OUTPUT" "/slide[2]/shape[$i]" --prop x=$OFFSCREEN
 done
 
 # Show slide 2 content
-officectrl set "$OUTPUT" '/slide[2]/shape[20]' --prop x=2cm
-officectrl set "$OUTPUT" '/slide[2]/shape[21]' --prop x=2cm
-officectrl set "$OUTPUT" '/slide[2]/shape[22]' --prop x=1cm
-officectrl set "$OUTPUT" '/slide[2]/shape[23]' --prop x=1cm
-officectrl set "$OUTPUT" '/slide[2]/shape[24]' --prop x=1cm
-officectrl set "$OUTPUT" '/slide[2]/shape[25]' --prop x=18cm
-officectrl set "$OUTPUT" '/slide[2]/shape[26]' --prop x=18cm
-officectrl set "$OUTPUT" '/slide[2]/shape[27]' --prop x=18cm
-officectrl set "$OUTPUT" '/slide[2]/shape[28]' --prop x=18cm
-officectrl set "$OUTPUT" '/slide[2]/shape[29]' --prop x=18cm
-officectrl set "$OUTPUT" '/slide[2]/shape[30]' --prop x=18cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[20]' --prop x=2cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[21]' --prop x=2cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[22]' --prop x=1cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[23]' --prop x=1cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[24]' --prop x=1cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[25]' --prop x=18cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[26]' --prop x=18cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[27]' --prop x=18cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[28]' --prop x=18cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[29]' --prop x=18cm
+cmd_op set "$OUTPUT" '/slide[2]/shape[30]' --prop x=18cm
 
 # ============================================
 # SLIDE 3 - QUOTE
 # ============================================
 echo "Building Slide 3: Quote..."
 
-officectrl add "$OUTPUT" '/' --from '/slide[1]'
-officectrl set "$OUTPUT" '/slide[3]' --prop transition=morph
+cmd_op add "$OUTPUT" '/' --from '/slide[1]'
+cmd_op set "$OUTPUT" '/slide[3]' --prop transition=morph
 
 # Morph scene actors
-officectrl set "$OUTPUT" '/slide[3]/shape[1]' --prop x=26cm --prop y=12cm --prop width=6cm --prop height=6cm --prop opacity=0.06
-officectrl set "$OUTPUT" '/slide[3]/shape[2]' --prop x=5cm --prop y=12cm --prop width=4cm --prop height=4cm --prop opacity=0.1
-officectrl set "$OUTPUT" '/slide[3]/shape[3]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[3]/shape[4]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[3]/shape[5]' --prop x=0cm --prop y=0cm --prop width=1.5cm --prop height=19.05cm
-officectrl set "$OUTPUT" '/slide[3]/shape[6]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[3]/shape[7]' --prop x=0cm --prop y=0cm --prop width=33.87cm --prop height=19.05cm --prop fill=$GRAY_BG
-officectrl set "$OUTPUT" '/slide[3]/shape[8]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[1]' --prop x=26cm --prop y=12cm --prop width=6cm --prop height=6cm --prop opacity=0.06
+cmd_op set "$OUTPUT" '/slide[3]/shape[2]' --prop x=5cm --prop y=12cm --prop width=4cm --prop height=4cm --prop opacity=0.1
+cmd_op set "$OUTPUT" '/slide[3]/shape[3]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[4]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[5]' --prop x=0cm --prop y=0cm --prop width=1.5cm --prop height=19.05cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[6]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[7]' --prop x=0cm --prop y=0cm --prop width=33.87cm --prop height=19.05cm --prop fill=$GRAY_BG
+cmd_op set "$OUTPUT" '/slide[3]/shape[8]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
 
 # Hide previous content
 for i in {9..30}; do
-  officectrl set "$OUTPUT" "/slide[3]/shape[$i]" --prop x=$OFFSCREEN
+  cmd_op set "$OUTPUT" "/slide[3]/shape[$i]" --prop x=$OFFSCREEN
 done
 
 # Show slide 3 content
-officectrl set "$OUTPUT" '/slide[3]/shape[31]' --prop x=3cm
-officectrl set "$OUTPUT" '/slide[3]/shape[32]' --prop x=5cm
-officectrl set "$OUTPUT" '/slide[3]/shape[33]' --prop x=5cm
-officectrl set "$OUTPUT" '/slide[3]/shape[34]' --prop x=5cm
-officectrl set "$OUTPUT" '/slide[3]/shape[35]' --prop x=5cm
-officectrl set "$OUTPUT" '/slide[3]/shape[36]' --prop x=5cm
-officectrl set "$OUTPUT" '/slide[3]/shape[37]' --prop x=6cm
-officectrl set "$OUTPUT" '/slide[3]/shape[38]' --prop x=8cm
-officectrl set "$OUTPUT" '/slide[3]/shape[39]' --prop x=8cm
-officectrl set "$OUTPUT" '/slide[3]/shape[40]' --prop x=8cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[31]' --prop x=3cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[32]' --prop x=5cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[33]' --prop x=5cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[34]' --prop x=5cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[35]' --prop x=5cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[36]' --prop x=5cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[37]' --prop x=6cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[38]' --prop x=8cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[39]' --prop x=8cm
+cmd_op set "$OUTPUT" '/slide[3]/shape[40]' --prop x=8cm
 
 # ============================================
 # SLIDE 4 - SIMPLIFIED
 # ============================================
 echo "Building Slide 4: Team (simplified)..."
 
-officectrl add "$OUTPUT" '/' --from '/slide[1]'
-officectrl set "$OUTPUT" '/slide[4]' --prop transition=morph
+cmd_op add "$OUTPUT" '/' --from '/slide[1]'
+cmd_op set "$OUTPUT" '/slide[4]' --prop transition=morph
 
 # Morph scene actors back
-officectrl set "$OUTPUT" '/slide[4]/shape[1]' --prop x=28cm --prop y=2cm --prop width=4cm --prop height=4cm --prop opacity=0.06
-officectrl set "$OUTPUT" '/slide[4]/shape[2]' --prop x=3cm --prop y=14cm --prop width=4cm --prop height=4cm --prop opacity=0.04
-officectrl set "$OUTPUT" '/slide[4]/shape[3]' --prop height=0.5cm
-officectrl set "$OUTPUT" '/slide[4]/shape[4]' --prop y=18.55cm --prop height=0.5cm
-officectrl set "$OUTPUT" '/slide[4]/shape[5]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[4]/shape[6]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[4]/shape[7]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[4]/shape[8]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[4]/shape[1]' --prop x=28cm --prop y=2cm --prop width=4cm --prop height=4cm --prop opacity=0.06
+cmd_op set "$OUTPUT" '/slide[4]/shape[2]' --prop x=3cm --prop y=14cm --prop width=4cm --prop height=4cm --prop opacity=0.04
+cmd_op set "$OUTPUT" '/slide[4]/shape[3]' --prop height=0.5cm
+cmd_op set "$OUTPUT" '/slide[4]/shape[4]' --prop y=18.55cm --prop height=0.5cm
+cmd_op set "$OUTPUT" '/slide[4]/shape[5]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[4]/shape[6]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[4]/shape[7]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[4]/shape[8]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
 
 # Hide all content
 for i in {9..40}; do
-  officectrl set "$OUTPUT" "/slide[4]/shape[$i]" --prop x=$OFFSCREEN
+  cmd_op set "$OUTPUT" "/slide[4]/shape[$i]" --prop x=$OFFSCREEN
 done
 
 # Reuse slide 2 title as placeholder
-officectrl set "$OUTPUT" '/slide[4]/shape[25]' --prop x=3cm --prop y=7cm --prop text='编辑团队'
+cmd_op set "$OUTPUT" '/slide[4]/shape[25]' --prop x=3cm --prop y=7cm --prop text='编辑团队'
 
 # ============================================
 # SLIDE 5 - SIMPLIFIED
 # ============================================
 echo "Building Slide 5: Data (simplified)..."
 
-officectrl add "$OUTPUT" '/' --from '/slide[1]'
-officectrl set "$OUTPUT" '/slide[5]' --prop transition=morph
+cmd_op add "$OUTPUT" '/' --from '/slide[1]'
+cmd_op set "$OUTPUT" '/slide[5]' --prop transition=morph
 
 # Morph scene actors
-officectrl set "$OUTPUT" '/slide[5]/shape[1]' --prop x=26cm --prop y=10cm --prop width=5cm --prop height=5cm --prop opacity=0.06
-officectrl set "$OUTPUT" '/slide[5]/shape[2]' --prop x=3cm --prop y=14cm --prop width=4cm --prop height=4cm --prop opacity=0.04
-officectrl set "$OUTPUT" '/slide[5]/shape[3]' --prop height=0.5cm
-officectrl set "$OUTPUT" '/slide[5]/shape[4]' --prop y=18.55cm --prop height=0.5cm
-officectrl set "$OUTPUT" '/slide[5]/shape[5]' --prop x=1cm --prop y=2cm --prop width=0.2cm --prop height=14cm
-officectrl set "$OUTPUT" '/slide[5]/shape[6]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[5]/shape[7]' --prop x=0cm --prop y=0.5cm --prop width=8cm --prop height=18.55cm --prop fill=$GRAY_BG
-officectrl set "$OUTPUT" '/slide[5]/shape[8]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[5]/shape[1]' --prop x=26cm --prop y=10cm --prop width=5cm --prop height=5cm --prop opacity=0.06
+cmd_op set "$OUTPUT" '/slide[5]/shape[2]' --prop x=3cm --prop y=14cm --prop width=4cm --prop height=4cm --prop opacity=0.04
+cmd_op set "$OUTPUT" '/slide[5]/shape[3]' --prop height=0.5cm
+cmd_op set "$OUTPUT" '/slide[5]/shape[4]' --prop y=18.55cm --prop height=0.5cm
+cmd_op set "$OUTPUT" '/slide[5]/shape[5]' --prop x=1cm --prop y=2cm --prop width=0.2cm --prop height=14cm
+cmd_op set "$OUTPUT" '/slide[5]/shape[6]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[5]/shape[7]' --prop x=0cm --prop y=0.5cm --prop width=8cm --prop height=18.55cm --prop fill=$GRAY_BG
+cmd_op set "$OUTPUT" '/slide[5]/shape[8]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
 
 # Hide all content
 for i in {9..40}; do
-  officectrl set "$OUTPUT" "/slide[5]/shape[$i]" --prop x=$OFFSCREEN
+  cmd_op set "$OUTPUT" "/slide[5]/shape[$i]" --prop x=$OFFSCREEN
 done
 
 # Reuse slide 2 title as placeholder
-officectrl set "$OUTPUT" '/slide[5]/shape[25]' --prop x=10cm --prop y=2cm --prop text='数据洞察'
+cmd_op set "$OUTPUT" '/slide[5]/shape[25]' --prop x=10cm --prop y=2cm --prop text='数据洞察'
 
 # ============================================
 # SLIDE 6 - THANKS
 # ============================================
 echo "Building Slide 6: Thanks..."
 
-officectrl add "$OUTPUT" '/' --from '/slide[1]'
-officectrl set "$OUTPUT" '/slide[6]' --prop transition=morph
+cmd_op add "$OUTPUT" '/' --from '/slide[1]'
+cmd_op set "$OUTPUT" '/slide[6]' --prop transition=morph
 
 # Morph scene actors
-officectrl set "$OUTPUT" '/slide[6]/shape[1]' --prop x=5cm --prop y=12cm --prop width=4cm --prop height=4cm --prop opacity=0.1
-officectrl set "$OUTPUT" '/slide[6]/shape[2]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[6]/shape[3]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[6]/shape[4]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[6]/shape[5]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[6]/shape[6]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
-officectrl set "$OUTPUT" '/slide[6]/shape[7]' --prop x=0cm --prop y=0cm --prop width=20cm --prop height=19.05cm --prop fill=$DARK
-officectrl set "$OUTPUT" '/slide[6]/shape[8]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[6]/shape[1]' --prop x=5cm --prop y=12cm --prop width=4cm --prop height=4cm --prop opacity=0.1
+cmd_op set "$OUTPUT" '/slide[6]/shape[2]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[6]/shape[3]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[6]/shape[4]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[6]/shape[5]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[6]/shape[6]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
+cmd_op set "$OUTPUT" '/slide[6]/shape[7]' --prop x=0cm --prop y=0cm --prop width=20cm --prop height=19.05cm --prop fill=$DARK
+cmd_op set "$OUTPUT" '/slide[6]/shape[8]' --prop x=0cm --prop y=0cm --prop width=0.1cm --prop height=0.1cm
 
 # Hide all previous content
 for i in {9..40}; do
-  officectrl set "$OUTPUT" "/slide[6]/shape[$i]" --prop x=$OFFSCREEN
+  cmd_op set "$OUTPUT" "/slide[6]/shape[$i]" --prop x=$OFFSCREEN
 done
 
 # Show slide 6 content
-officectrl set "$OUTPUT" '/slide[6]/shape[41]' --prop x=3cm
-officectrl set "$OUTPUT" '/slide[6]/shape[42]' --prop x=3cm
-officectrl set "$OUTPUT" '/slide[6]/shape[43]' --prop x=3cm
-officectrl set "$OUTPUT" '/slide[6]/shape[44]' --prop x=3cm
-officectrl set "$OUTPUT" '/slide[6]/shape[45]' --prop x=3cm
-officectrl set "$OUTPUT" '/slide[6]/shape[46]' --prop x=3cm
+cmd_op set "$OUTPUT" '/slide[6]/shape[41]' --prop x=3cm
+cmd_op set "$OUTPUT" '/slide[6]/shape[42]' --prop x=3cm
+cmd_op set "$OUTPUT" '/slide[6]/shape[43]' --prop x=3cm
+cmd_op set "$OUTPUT" '/slide[6]/shape[44]' --prop x=3cm
+cmd_op set "$OUTPUT" '/slide[6]/shape[45]' --prop x=3cm
+cmd_op set "$OUTPUT" '/slide[6]/shape[46]' --prop x=3cm
 
 # ============================================
 # VALIDATE & COMPLETE

@@ -55,7 +55,7 @@ def _find_nested(data, key):
 
 
 def _has_morph_transition(json_str):
-    """Check whether JSON output from officectrl contains transition=morph."""
+    """Check whether JSON output from cmd_op contains transition=morph."""
     if '"transition": "morph"' in json_str:
         return True
     try:
@@ -88,18 +88,18 @@ def morph_clone_slide(deck, from_slide, to_slide):
     from_slide, to_slide = int(from_slide), int(to_slide)
 
     print(f"{BLUE}Cloning slide {from_slide} -> {to_slide}...{NC}")
-    _run("officectrl", "add", deck, "/", "--from", f"/slide[{from_slide}]")
+    _run("cmd_op", "add", deck, "/", "--from", f"/slide[{from_slide}]")
 
     print(f"{BLUE}Setting morph transition...{NC}")
-    _run("officectrl", "set", deck, f"/slide[{to_slide}]", "--prop", "transition=morph")
+    _run("cmd_op", "set", deck, f"/slide[{to_slide}]", "--prop", "transition=morph")
 
     print(f"{BLUE}Listing shapes for ghosting reference:{NC}")
-    rc, out, _ = _run("officectrl", "get", deck, f"/slide[{to_slide}]", "--depth", "1")
+    rc, out, _ = _run("cmd_op", "get", deck, f"/slide[{to_slide}]", "--depth", "1")
     print(out)
 
     # Verify
     print(f"{BLUE}Verifying transition...{NC}")
-    rc, out, _ = _run("officectrl", "get", deck, f"/slide[{to_slide}]", "--json")
+    rc, out, _ = _run("cmd_op", "get", deck, f"/slide[{to_slide}]", "--json")
     if not _has_morph_transition(out):
         print(f"{RED}ERROR: Transition not set on slide {to_slide}!{NC}")
         print(f"{RED}   This slide will not have morph animation.{NC}")
@@ -130,7 +130,7 @@ def morph_ghost_content(deck, slide, *shapes):
 
     print(f"{BLUE}Ghosting {len(shapes)} content shape(s) on slide {slide}...{NC}")
     for idx in shapes:
-        rc, _, _ = _run("officectrl", "set", deck, f"/slide[{slide}]/shape[{idx}]", "--prop", "x=36cm")
+        rc, _, _ = _run("cmd_op", "set", deck, f"/slide[{slide}]/shape[{idx}]", "--prop", "x=36cm")
         if rc == 0:
             print(f"{GREEN}  Ghosted shape[{idx}]{NC}")
         else:
@@ -227,7 +227,7 @@ def morph_verify_slide(deck, slide):
     has_error = False
 
     # --- Check transition ---
-    rc, out, _ = _run("officectrl", "get", deck, f"/slide[{slide}]", "--json")
+    rc, out, _ = _run("cmd_op", "get", deck, f"/slide[{slide}]", "--json")
     curr_json_str = out
 
     if not _has_morph_transition(curr_json_str):
@@ -259,7 +259,7 @@ def morph_verify_slide(deck, slide):
 
         # Method 2: duplicate text/position detection (backup for missing # prefix)
         try:
-            rc2, out2, _ = _run("officectrl", "get", deck, f"/slide[{prev_slide}]", "--json")
+            rc2, out2, _ = _run("cmd_op", "get", deck, f"/slide[{prev_slide}]", "--json")
             prev_data = json.loads(out2).get("data", {})
             curr_data = json.loads(curr_json_str).get("data", {})
 
@@ -304,7 +304,7 @@ def morph_final_check(deck):
     print(f"{BLUE}Final deck verification...{NC}")
     print()
 
-    rc, out, _ = _run("officectrl", "view", deck, "outline")
+    rc, out, _ = _run("cmd_op", "view", deck, "outline")
     total_slides = 0
     first_line = out.split("\n")[0] if out else ""
     match = re.search(r"(\d+)\s+slides", first_line)
@@ -320,7 +320,7 @@ def morph_final_check(deck):
 
     # --- New: Check for M-2 ghost accumulation ---
     print(f"{BLUE}Checking ghost accumulation (M-2)...{NC}")
-    rc, out, _ = _run("officectrl", "query", deck, "shape[x>=34cm]", "--json")
+    rc, out, _ = _run("cmd_op", "query", deck, "shape[x>=34cm]", "--json")
     try:
         data = json.loads(out).get("data", {})
         ghost_count = len(data.get("results", []))
@@ -370,7 +370,7 @@ def clean_ghost_accumulation(deck, threshold=50):
     """
     print(f"{BLUE}Cleaning ghost accumulation...{NC}")
 
-    rc, out, _ = _run("officectrl", "query", deck, "shape[x>=34cm]", "--json")
+    rc, out, _ = _run("cmd_op", "query", deck, "shape[x>=34cm]", "--json")
     try:
         data = json.loads(out).get("data", {})
         results = data.get("results", [])
@@ -388,7 +388,7 @@ def clean_ghost_accumulation(deck, threshold=50):
             shape_id = shape.get("format", {}).get("id")
             shape_name = shape.get("format", {}).get("name", "?")
             if shape_id:
-                _run("officectrl", "remove", deck, f"/shape[@id={shape_id}]")
+                _run("cmd_op", "remove", deck, f"/shape[@id={shape_id}]")
                 print(f"     Removed: {shape_name} ({shape_id})")
 
         print(f"{GREEN}  Cleaned {len(to_delete)} shapes. Verify with: final-check{NC}")

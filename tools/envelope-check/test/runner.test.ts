@@ -66,7 +66,7 @@ test("expectExit honours the documented failure path", async () => {
 test("non-JSON output fails in strict mode and passes in ignore mode", async () => {
   const strict = await runScenario(
     scenario({ args: ["--version"], expectExit: 0, assert: [] }),
-    new ScriptedInvoker([result("officectrl 1.2.5")]),
+    new ScriptedInvoker([result("cmd_op 1.2.5")]),
   );
   assert.equal(strict.ok, false);
   assert.match(strict.steps[0]?.failures[0]?.detail ?? "", /not JSON/);
@@ -76,9 +76,9 @@ test("non-JSON output fails in strict mode and passes in ignore mode", async () 
       args: ["--version"],
       expectExit: 0,
       envelope: "ignore",
-      assert: [{ path: "$stdout", matches: "^officectrl \\d+\\.\\d+\\.\\d+" }],
+      assert: [{ path: "$stdout", matches: "^cmd_op \\d+\\.\\d+\\.\\d+" }],
     }),
-    new ScriptedInvoker([result("officectrl 1.2.5\n")]),
+    new ScriptedInvoker([result("cmd_op 1.2.5\n")]),
   );
   assert.equal(ignored.ok, true);
 });

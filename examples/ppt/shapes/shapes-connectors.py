@@ -4,11 +4,11 @@ Connectors and groups — generates shapes-connectors.pptx exercising the pptx
 `connector` element (straight / elbow / curve presets, head/tail arrowheads,
 lineJoin / miterLimit) and the `group` element (comma-separated shape indices).
 
-SDK twin of shapes-connectors.sh (officectrl CLI). Both produce an equivalent
-shapes-connectors.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every command is
+SDK twin of shapes-connectors.sh (cmd_op CLI). Both produce an equivalent
+shapes-connectors.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every command is
 shipped over the named pipe. Each item is the same
-`{"command","parent","type","props"}` dict you'd put in an `officectrl batch`
+`{"command","parent","type","props"}` dict you'd put in an `cmd_op batch`
 list.
 
 Connectors attach to shapes via from=/to= shape *paths*, and a group is built
@@ -18,26 +18,26 @@ that: it `send`s one add and parses the path out of the response envelope
 ("Added shape at /slide[N]/shape[@id=M]" → the last whitespace-delimited token).
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 shapes-connectors.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shapes-connectors.pptx")
 
 
 def _path_from_add(resp):
-    """officectrl prints "Added shape at /slide[N]/shape[@id=M]"; the path is the
+    """cmd_op prints "Added shape at /slide[N]/shape[@id=M]"; the path is the
     last whitespace-delimited token of the response's data/message string."""
     msg = ""
     if isinstance(resp, dict):
@@ -49,7 +49,7 @@ def _path_from_add(resp):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     def add(parent, type_, **props):
         """Send one `add` and return the parsed envelope."""

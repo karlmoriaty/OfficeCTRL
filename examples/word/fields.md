@@ -4,7 +4,7 @@ Exercises the docx `field` and `toc` element surface — Word's computed values
 (page numbers, dates, cross-references, conditionals) and the automatic table of
 contents that indexes the document's headings. Three files work together:
 
-- **fields.py** — builds the doc via the **officectrl Python SDK**.
+- **fields.py** — builds the doc via the **cmd_op Python SDK**.
 - **fields.docx** — the generated document.
 - **fields.md** — this file.
 
@@ -12,25 +12,25 @@ contents that indexes the document's headings. Three files work together:
 
 A Word FIELD is a *complex field*: a run sequence of field characters —
 `begin` / `instrText` (the code) / `separate` / `result` (the cached value) /
-`end`. officectrl addresses the whole thing as one node at `/field[N]`:
+`end`. cmd_op addresses the whole thing as one node at `/field[N]`:
 
 ```bash
-officectrl add file.docx /body --type field --prop fieldType=date --prop format="yyyy-MM-dd"
-officectrl get file.docx /field[1]      # → instruction=DATE \@ "yyyy-MM-dd" fieldType=date
-officectrl query file.docx field        # list every field
+cmd_op add file.docx /body --type field --prop fieldType=date --prop format="yyyy-MM-dd"
+cmd_op get file.docx /field[1]      # → instruction=DATE \@ "yyyy-MM-dd" fieldType=date
+cmd_op query file.docx field        # list every field
 ```
 
 Addressing `/body/p[N]/r[M]` returns the inner fieldChar *run*, not the field —
 use `/field[N]`.
 
-> **Fields show their cached result until Word updates them (F9).** officectrl
+> **Fields show their cached result until Word updates them (F9).** cmd_op
 > writes the field **code** correctly; the live value is computed by Word on
 > open, or when you select the field and press **F9** / *Update
 > Field*. That is why a freshly built `PAGE` reads back `"1"`, a `TOC` reads back
 > `"Update field to see table of contents"`, and a `TITLE` reads back empty. The
 > codes are what matter — the values are Word's job.
 
-Built on the [`officectrl-sdk`](../../sdk/python) (one resident, writes shipped
+Built on the [`cmd-op-sdk`](../../sdk/python) (one resident, writes shipped
 over the pipe); falls back to the in-repo SDK copy when the package isn't
 pip-installed.
 
@@ -38,12 +38,12 @@ pip-installed.
 
 ```bash
 cd examples/word
-pip install officectrl-sdk
+pip install cmd-op-sdk
 python3 fields.py
 # → fields.docx
 ```
 
-The CLI twin, `fields.sh`, builds the same document with `officectrl` directly.
+The CLI twin, `fields.sh`, builds the same document with `cmd_op` directly.
 
 ## Field codes demonstrated
 
@@ -67,8 +67,8 @@ the instruction for you; `instruction` lets you write any raw code.
 `\@ "..."` switch. Do **not** pass the `\@` yourself:
 
 ```bash
-officectrl add file.docx /body --type field --prop fieldType=date --prop format="yyyy-MM-dd"
-officectrl add file.docx /body --type field --prop fieldType=time --prop format="HH:mm"
+cmd_op add file.docx /body --type field --prop fieldType=date --prop format="yyyy-MM-dd"
+cmd_op add file.docx /body --type field --prop fieldType=time --prop format="HH:mm"
 # numeric fields take a numeric picture, e.g. format="0.00%"
 ```
 
@@ -79,8 +79,8 @@ switch so the inserted reference is a clickable link to the target. Bookmark
 first, then reference it:
 
 ```bash
-officectrl add file.docx /body --type bookmark --prop name=IntroSection --prop text="Introduction"
-officectrl add file.docx /body --type field --prop fieldType=ref \
+cmd_op add file.docx /body --type bookmark --prop name=IntroSection --prop text="Introduction"
+cmd_op add file.docx /body --type field --prop fieldType=ref \
   --prop bookmarkName=IntroSection --prop hyperlink=true
 ```
 
@@ -94,7 +94,7 @@ officectrl add file.docx /body --type field --prop fieldType=ref \
 keys:
 
 ```bash
-officectrl add file.docx /body --type field --prop fieldType=if \
+cmd_op add file.docx /body --type field --prop fieldType=if \
   --prop expression='1 = 1' \
   --prop trueText="Condition is TRUE" --prop falseText="Condition is FALSE"
 # → IF 1 = 1 "Condition is TRUE" "Condition is FALSE"
@@ -106,7 +106,7 @@ For codes without a typed shortcut (e.g. HYPERLINK's URL form), pass the whole
 instruction:
 
 ```bash
-officectrl add file.docx /body --type field \
+cmd_op add file.docx /body --type field \
   --prop instruction=' HYPERLINK "https://example.com" \o "Visit example.com" '
 ```
 
@@ -116,7 +116,7 @@ officectrl add file.docx /body --type field \
 field on F9 / recalc — the cached result stays put:
 
 ```bash
-officectrl add file.docx /body --type field --prop fieldType=page --prop fldLock=true
+cmd_op add file.docx /body --type field --prop fieldType=page --prop fldLock=true
 ```
 
 > **Round-trip note:** `fldLock=true` is consumed by Add, **persists in the
@@ -131,10 +131,10 @@ A single `add` supports at most one text + one field. For a composite footer
 joining run to its paragraph one by one:
 
 ```bash
-officectrl add file.docx / --type footer --prop text="Page " --prop align=center
-officectrl add file.docx "/footer[1]/p[1]" --type field --prop fieldType=page
-officectrl add file.docx "/footer[1]/p[1]" --type run --prop text=" of "
-officectrl add file.docx "/footer[1]/p[1]" --type field --prop fieldType=numpages
+cmd_op add file.docx / --type footer --prop text="Page " --prop align=center
+cmd_op add file.docx "/footer[1]/p[1]" --type field --prop fieldType=page
+cmd_op add file.docx "/footer[1]/p[1]" --type run --prop text=" of "
+cmd_op add file.docx "/footer[1]/p[1]" --type field --prop fieldType=numpages
 ```
 
 ## Table of contents (`toc`)
@@ -149,19 +149,19 @@ element type with friendly props.
 > explicit `outlineLvl` (`0` = Heading 1):
 >
 > ```bash
-> officectrl add file.docx /styles --type style \
+> cmd_op add file.docx /styles --type style \
 >   --prop id=Heading1 --prop name="heading 1" --prop type=paragraph --prop outlineLvl=0
-> officectrl add file.docx /styles --type style \
+> cmd_op add file.docx /styles --type style \
 >   --prop id=Heading2 --prop name="heading 2" --prop type=paragraph --prop outlineLvl=1
 > ```
 
 Then add `Heading1`/`Heading2` paragraphs and insert the TOC:
 
 ```bash
-officectrl add file.docx /body --type toc \
+cmd_op add file.docx /body --type toc \
   --prop title="Contents" --prop levels=1-3 \
   --prop hyperlinks=true --prop pageNumbers=true
-officectrl get file.docx /toc[1]
+cmd_op get file.docx /toc[1]
 # → levels=1-3 hyperlinks=true pageNumbers=true title=Contents
 ```
 
@@ -173,10 +173,10 @@ officectrl get file.docx /toc[1]
 | `title` | optional caption above the TOC | — |
 
 > Word **rebuilds the rendered entries on open**. This example sets document
-> `updateFields=true` (`officectrl set file.docx / --prop updateFields=true`), so
+> `updateFields=true` (`cmd_op set file.docx / --prop updateFields=true`), so
 > Word recomputes the TOC — and every other field — the moment the document
 > opens: the entries fill in with real page numbers and dot leaders, no manual
-> F9 needed. officectrl's own `get`/`query` still report the write-time cache
+> F9 needed. cmd_op's own `get`/`query` still report the write-time cache
 > (the TOC reads back its "Update field to see..." placeholder) — that is
 > expected; the field *codes* are correct and Word renders the live values.
 
@@ -187,8 +187,8 @@ document it is `/field[1]`, so the first typed field (DATE) is `/field[2]`.
 
 | Element | Keys | Notes |
 |---|---|---|
-| `field` | `fieldType`, `format`, `instruction`, `name`/`bookmarkName`, `expression`, `trueText`, `falseText`, `hyperlink`, `fldLock`, `id`, `vertAlign` | `fieldType` values: page, numpages, date, time, ref, if, title, mergefield, seq, styleref, docproperty, … (`officectrl help docx field`) |
-| `toc` | `levels`, `title`, `hyperlinks`, `pageNumbers` | `officectrl help docx toc` |
+| `field` | `fieldType`, `format`, `instruction`, `name`/`bookmarkName`, `expression`, `trueText`, `falseText`, `hyperlink`, `fldLock`, `id`, `vertAlign` | `fieldType` values: page, numpages, date, time, ref, if, title, mergefield, seq, styleref, docproperty, … (`cmd_op help docx field`) |
+| `toc` | `levels`, `title`, `hyperlinks`, `pageNumbers` | `cmd_op help docx toc` |
 
 ## Set → Get round-trip
 

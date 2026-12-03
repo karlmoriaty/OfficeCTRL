@@ -11,7 +11,7 @@ import { checkPropertyDocs, formatPropertyDocs, loadPropertyGuides } from "./pro
 import type { Capability, Format } from "./schema.js";
 
 const VERSION = "0.1.0";
-const USAGE = `capability-index — typed catalog for the officectrl capability schemas.
+const USAGE = `capability-index — typed catalog for the cmd_op capability schemas.
 
 usage:
   capability-index generate [--root <schemas/help>] [--out <file>]

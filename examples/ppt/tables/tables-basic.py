@@ -7,16 +7,16 @@ theme, gradient, none), cell typography (italic / underline / strike / font /
 wrap / spacing) and cell layout (padding / opacity / image fill / textdirection /
 direction / merge.right / bevel / per-cell border).
 
-SDK twin of tables-basic.sh (officectrl CLI). Both produce an equivalent
-tables-basic.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every shape, table,
+SDK twin of tables-basic.sh (cmd_op CLI). Both produce an equivalent
+tables-basic.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every shape, table,
 and per-cell set is shipped over the named pipe — one `doc.batch(...)`
 round-trip per slide. Each item is the same `{"command","parent","type",
 "props"}` (add) or `{"command","path","props"}` (set) dict you'd put in an
-`officectrl batch` list.
+`cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 tables-basic.py
 """
 
@@ -26,13 +26,13 @@ import struct
 import zlib
 import tempfile
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tables-basic.pptx")
 
@@ -88,7 +88,7 @@ print(f"Building {FILE} ...")
 
 imgfile = _make_checkerboard_png()
 try:
-    with officectrl.create(FILE, "--force") as doc:
+    with cmd_op.create(FILE, "--force") as doc:
 
         # --- Slide 1: minimal 3x3 table seeded inline ---
         doc.batch([

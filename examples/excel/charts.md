@@ -1,13 +1,13 @@
 # charts — Master chart showcase
 
 Generates **charts.xlsx**: eight chart types across four data sheets, built with
-the high-level `officectrl add --type chart` command (one `add` per chart). Each
+the high-level `cmd_op add --type chart` command (one `add` per chart). Each
 chart references its sheet data by cell range (`dataRange`) — or, where the source
 cells aren't contiguous, inline `series`/`categories`.
 
 Three files (the usual four-set, minus a hand-written `.xlsx` — it's generated):
 
-- **charts.sh** — CLI script (`officectrl add --type chart …`).
+- **charts.sh** — CLI script (`cmd_op add --type chart …`).
 - **charts.py** — SDK twin (same commands over one resident).
 - **charts.xlsx** — generated output.
 
@@ -48,8 +48,8 @@ uses the high-level command.
 ## Inspect
 
 ```bash
-officectrl validate charts.xlsx
-officectrl view charts.xlsx outline
-officectrl query charts.xlsx chart          # list all chart parts
-officectrl get charts.xlsx '/Sheet1/chart[1]'
+cmd_op validate charts.xlsx
+cmd_op view charts.xlsx outline
+cmd_op query charts.xlsx chart          # list all chart parts
+cmd_op get charts.xlsx '/Sheet1/chart[1]'
 ```

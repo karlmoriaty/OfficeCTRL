@@ -79,7 +79,7 @@ Dramatic tech-creative design simulating CRT monitor chromatic aberration effect
 
 ## Reference Script
 
-Complete build script available in `build.py` (Python with officectrl).
+Complete build script available in `build.py` (Python with cmd_op).
 
 **Recommended slides to read for core techniques**:
 

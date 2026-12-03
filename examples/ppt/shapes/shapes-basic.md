@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **shapes-basic.sh** — Shell script that calls `officectrl` commands to generate the deck. Each slide's commands are shown as copyable blocks below.
+- **shapes-basic.sh** — Shell script that calls `cmd_op` commands to generate the deck. Each slide's commands are shown as copyable blocks below.
 - **shapes-basic.pptx** — The generated 5-slide deck (8 geometry presets, 8 fill types, 6 outline variants, 8 rotation angles, 3 effects, 6 stroke-geometry variants).
 - **shapes-basic.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -23,38 +23,38 @@ Every supported schema-declared preset appears exactly once.
 
 ```bash
 # Create the file and open a resident session
-officectrl create shapes-basic.pptx
-officectrl open shapes-basic.pptx
+cmd_op create shapes-basic.pptx
+cmd_op open shapes-basic.pptx
 
 # Add the slide
-officectrl add shapes-basic.pptx / --type slide
+cmd_op add shapes-basic.pptx / --type slide
 
 # Title label
-officectrl add shapes-basic.pptx '/slide[1]' --type shape \
+cmd_op add shapes-basic.pptx '/slide[1]' --type shape \
   --prop text="Geometry Presets" --prop size=28 --prop bold=true \
   --prop x=0.5in --prop y=0.3in --prop width=12in --prop height=0.6in
 
 # One shape per preset — loop adds all 8 at columns 0..7
-officectrl add shapes-basic.pptx '/slide[1]' --type shape \
+cmd_op add shapes-basic.pptx '/slide[1]' --type shape \
   --prop geometry=rect \
   --prop x=0.5in --prop y=1.5in --prop width=1.3in --prop height=1.3in \
   --prop fill=4472C4 --prop color=FFFFFF \
   --prop text="rect" --prop size=11 --prop bold=true
 
-officectrl add shapes-basic.pptx '/slide[1]' --type shape \
+cmd_op add shapes-basic.pptx '/slide[1]' --type shape \
   --prop geometry=roundRect \
   --prop x=2.05in --prop y=1.5in --prop width=1.3in --prop height=1.3in \
   --prop fill=4472C4 --prop color=FFFFFF \
   --prop text="roundRect" --prop size=11 --prop bold=true
 
-officectrl add shapes-basic.pptx '/slide[1]' --type shape \
+cmd_op add shapes-basic.pptx '/slide[1]' --type shape \
   --prop geometry=ellipse \
   --prop x=3.6in --prop y=1.5in --prop width=1.3in --prop height=1.3in \
   --prop fill=4472C4 --prop color=FFFFFF \
   --prop text="ellipse" --prop size=11 --prop bold=true
 
 # … triangle, diamond, parallelogram, rightArrow, star5 follow the same pattern
-officectrl add shapes-basic.pptx '/slide[1]' --type shape \
+cmd_op add shapes-basic.pptx '/slide[1]' --type shape \
   --prop geometry=star5 \
   --prop x=11.35in --prop y=1.5in --prop width=1.3in --prop height=1.3in \
   --prop fill=4472C4 --prop color=FFFFFF \
@@ -70,52 +70,52 @@ officectrl add shapes-basic.pptx '/slide[1]' --type shape \
 Eight `roundRect` shapes on one slide — every fill syntax demonstrated side by side.
 
 ```bash
-officectrl add shapes-basic.pptx / --type slide
+cmd_op add shapes-basic.pptx / --type slide
 
 # Solid hex fill
-officectrl add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
   --prop x=0.5in --prop y=1.3in --prop width=2.5in --prop height=1.5in \
   --prop fill=E63946 --prop color=FFFFFF --prop bold=true \
   --prop text='fill=E63946'
 
 # Theme color (accent2 follows the deck's color theme)
-officectrl add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
   --prop x=3.3in --prop y=1.3in --prop width=2.5in --prop height=1.5in \
   --prop fill=accent2 --prop color=FFFFFF --prop bold=true \
   --prop text='fill=accent2'
 
 # Linear gradient: COLOR1-COLOR2-ANGLE
-officectrl add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
   --prop x=6.1in --prop y=1.3in --prop width=2.5in --prop height=1.5in \
   --prop gradient="FF6B6B-4ECDC4-45" --prop color=FFFFFF --prop bold=true \
   --prop text='gradient linear 45°'
 
 # Radial gradient: radial:CENTER-COLOR1-COLOR2
-officectrl add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
   --prop x=8.9in --prop y=1.3in --prop width=2.5in --prop height=1.5in \
   --prop gradient="radial:FFE66D-FF6B35-center" --prop color=000000 --prop bold=true \
   --prop text='gradient radial'
 
 # Pattern fill: preset:foreground:background
-officectrl add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
   --prop x=0.5in --prop y=3.1in --prop width=2.5in --prop height=1.5in \
   --prop pattern="diagBrick:1D3557:F1FAEE" --prop color=FFFFFF --prop bold=true \
   --prop text='pattern diagBrick'
 
 # Solid + opacity (opacity requires fill)
-officectrl add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
   --prop x=3.3in --prop y=3.1in --prop width=2.5in --prop height=1.5in \
   --prop fill=2A9D8F --prop opacity=0.4 --prop color=000000 --prop bold=true \
   --prop text='fill + opacity=0.4'
 
 # No fill — outline only
-officectrl add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
   --prop x=6.1in --prop y=3.1in --prop width=2.5in --prop height=1.5in \
   --prop fill=none --prop line="264653:2.5:solid" --prop color=264653 --prop bold=true \
   --prop text='fill=none + outline'
 
 # Per-stop gradient: COLOR@POSITION (0..100%)
-officectrl add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundRect \
   --prop x=8.9in --prop y=3.1in --prop width=2.5in --prop height=1.5in \
   --prop gradient="FF0000@0-FFD700@40-0000FF@100" --prop color=FFFFFF --prop bold=true \
   --prop text='gradient per-stop'
@@ -130,49 +130,49 @@ officectrl add shapes-basic.pptx '/slide[2]' --type shape --prop geometry=roundR
 Six shapes demonstrating both the compound and per-attribute line forms, compound strokes, and arrowhead endpoints.
 
 ```bash
-officectrl add shapes-basic.pptx / --type slide
+cmd_op add shapes-basic.pptx / --type slide
 
 # Compound line form: "color:widthPt:dash"
-officectrl add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=rect \
+cmd_op add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=rect \
   --prop x=0.5in --prop y=1.3in --prop width=3in --prop height=1.2in \
   --prop fill=none --prop line="E63946:3:solid" \
   --prop text='line="E63946:3:solid"' --prop size=12
 
-officectrl add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=rect \
+cmd_op add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=rect \
   --prop x=4in --prop y=1.3in --prop width=3in --prop height=1.2in \
   --prop fill=none --prop line="1D3557:2:dash" \
   --prop text='line="1D3557:2:dash"' --prop size=12
 
-officectrl add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=rect \
+cmd_op add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=rect \
   --prop x=7.5in --prop y=1.3in --prop width=3in --prop height=1.2in \
   --prop fill=none --prop line="2A9D8F:2.5:dashDot" \
   --prop text='line="2A9D8F:2.5:dashDot"' --prop size=12
 
 # Per-attribute form: lineColor + lineWidth + lineDash separately
-officectrl add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=ellipse \
+cmd_op add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=ellipse \
   --prop x=0.5in --prop y=2.9in --prop width=3in --prop height=1.4in \
   --prop fill=FFE66D --prop lineColor=E63946 --prop lineWidth=4pt --prop lineDash=solid \
   --prop text='separate lineColor/lineWidth/lineDash' --prop size=11
 
 # Compound stroke: cmpd=dbl (double line)
-officectrl add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=ellipse \
+cmd_op add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=ellipse \
   --prop x=4in --prop y=2.9in --prop width=3in --prop height=1.4in \
   --prop fill=A8DADC --prop lineColor=1D3557 --prop lineWidth=6pt --prop cmpd=dbl \
   --prop text='cmpd=dbl (double stroke)' --prop size=11
 
 # Compound stroke: cmpd=tri (triple line)
-officectrl add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=ellipse \
+cmd_op add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=ellipse \
   --prop x=7.5in --prop y=2.9in --prop width=3in --prop height=1.4in \
   --prop fill=A8DADC --prop lineColor=1D3557 --prop lineWidth=8pt --prop cmpd=tri \
   --prop text='cmpd=tri (triple stroke)' --prop size=11
 
 # Arrowheads on shape outlines (headEnd / tailEnd)
-officectrl add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=rect \
+cmd_op add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=rect \
   --prop x=0.5in --prop y=5.2in --prop width=4in --prop height=0.05in \
   --prop fill=none --prop lineColor=000000 --prop lineWidth=2pt \
   --prop headEnd=triangle --prop tailEnd=arrow
 
-officectrl add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=rect \
+cmd_op add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=rect \
   --prop x=5in --prop y=5.2in --prop width=4in --prop height=0.05in \
   --prop fill=none --prop lineColor=000000 --prop lineWidth=2pt \
   --prop headEnd=diamond --prop tailEnd=oval
@@ -187,15 +187,15 @@ officectrl add shapes-basic.pptx '/slide[3]' --type shape --prop geometry=rect \
 Eight right-arrow shapes show `rotation=0..270`. Three `roundRect` shapes demonstrate shadow, glow, and reflection effects.
 
 ```bash
-officectrl add shapes-basic.pptx / --type slide
+cmd_op add shapes-basic.pptx / --type slide
 
 # Rotation — degrees clockwise (0..360); each shape shows its angle as text
-officectrl add shapes-basic.pptx '/slide[4]' --type shape --prop geometry=rightArrow \
+cmd_op add shapes-basic.pptx '/slide[4]' --type shape --prop geometry=rightArrow \
   --prop x=0.5in --prop y=1.3in --prop width=1.4in --prop height=0.8in \
   --prop fill=4472C4 --prop color=FFFFFF --prop bold=true \
   --prop rotation=0 --prop text="0°" --prop size=11
 
-officectrl add shapes-basic.pptx '/slide[4]' --type shape --prop geometry=rightArrow \
+cmd_op add shapes-basic.pptx '/slide[4]' --type shape --prop geometry=rightArrow \
   --prop x=2.05in --prop y=1.3in --prop width=1.4in --prop height=0.8in \
   --prop fill=4472C4 --prop color=FFFFFF --prop bold=true \
   --prop rotation=30 --prop text="30°" --prop size=11
@@ -203,21 +203,21 @@ officectrl add shapes-basic.pptx '/slide[4]' --type shape --prop geometry=rightA
 # … continues for 60, 90, 135, 180, 225, 270
 
 # Shadow effect — color only; handler fills in blur/offset/direction defaults
-officectrl add shapes-basic.pptx '/slide[4]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-basic.pptx '/slide[4]' --type shape --prop geometry=roundRect \
   --prop x=1in --prop y=3in --prop width=3.5in --prop height=1.8in \
   --prop fill=E63946 --prop color=FFFFFF --prop bold=true --prop size=14 \
   --prop text='shadow=000000' \
   --prop shadow=000000
 
 # Glow effect — color; handler applies default radius
-officectrl add shapes-basic.pptx '/slide[4]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-basic.pptx '/slide[4]' --type shape --prop geometry=roundRect \
   --prop x=5.5in --prop y=3in --prop width=3.5in --prop height=1.8in \
   --prop fill=2A9D8F --prop color=FFFFFF --prop bold=true --prop size=14 \
   --prop text='glow=FFD700' \
   --prop glow=FFD700
 
 # Reflection effect — preset name
-officectrl add shapes-basic.pptx '/slide[4]' --type shape --prop geometry=roundRect \
+cmd_op add shapes-basic.pptx '/slide[4]' --type shape --prop geometry=roundRect \
   --prop x=10in --prop y=3in --prop width=3in --prop height=1.8in \
   --prop fill=F4A261 --prop color=000000 --prop bold=true --prop size=14 \
   --prop text='reflection=tight' \
@@ -233,62 +233,62 @@ officectrl add shapes-basic.pptx '/slide[4]' --type shape --prop geometry=roundR
 Six shapes demonstrating `lineCap`, `lineJoin` (incl. miterLimit), and `lineAlign`.
 
 ```bash
-officectrl add shapes-basic.pptx / --type slide
+cmd_op add shapes-basic.pptx / --type slide
 
 # lineCap — how stroke terminates at endpoints / dash gaps
 # Thick dashed stroke makes the difference visible: round/square extend past
 # the endpoint, flat cuts exactly at it.
-officectrl add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=0.5in --prop y=1.5in --prop width=4in --prop height=0.05in \
   --prop fill=none --prop lineColor=1D3557 --prop lineWidth=10pt \
   --prop lineDash=dash --prop lineCap=flat
 
-officectrl add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=4.8in --prop y=1.5in --prop width=4in --prop height=0.05in \
   --prop fill=none --prop lineColor=1D3557 --prop lineWidth=10pt \
   --prop lineDash=dash --prop lineCap=round
 
-officectrl add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=9.1in --prop y=1.5in --prop width=4in --prop height=0.05in \
   --prop fill=none --prop lineColor=1D3557 --prop lineWidth=10pt \
   --prop lineDash=dash --prop lineCap=square
 
 # lineJoin — corner style on a stroked shape (thick triangle makes it obvious)
-officectrl add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=triangle \
+cmd_op add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=triangle \
   --prop x=0.5in --prop y=2.8in --prop width=2.5in --prop height=2in \
   --prop fill=A8DADC --prop lineColor=E63946 --prop lineWidth=12pt \
   --prop lineJoin=round
 
-officectrl add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=triangle \
+cmd_op add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=triangle \
   --prop x=3.5in --prop y=2.8in --prop width=2.5in --prop height=2in \
   --prop fill=A8DADC --prop lineColor=E63946 --prop lineWidth=12pt \
   --prop lineJoin=bevel
 
-officectrl add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=triangle \
+cmd_op add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=triangle \
   --prop x=6.5in --prop y=2.8in --prop width=2.5in --prop height=2in \
   --prop fill=A8DADC --prop lineColor=E63946 --prop lineWidth=12pt \
   --prop lineJoin=miter
 
 # miterLimit — compound form sets join style + limit together
 # Expressed in 1/1000ths of a percent; 800000 = 800%
-officectrl add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=triangle \
+cmd_op add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=triangle \
   --prop x=0.5in --prop y=5.5in --prop width=2.5in --prop height=1.8in \
   --prop fill=A8DADC --prop lineColor=E63946 --prop lineWidth=8pt \
   --prop lineJoin="miter:800000"
 
 # lineAlign — stroke alignment: ctr (centered on path) vs in (fully inset)
-officectrl add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=9in --prop y=2.8in --prop width=2in --prop height=2in \
   --prop fill=F4A261 --prop lineColor=1D3557 --prop lineWidth=12pt \
   --prop lineAlign=ctr
 
-officectrl add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=rect \
+cmd_op add shapes-basic.pptx '/slide[5]' --type shape --prop geometry=rect \
   --prop x=11.5in --prop y=2.8in --prop width=2in --prop height=2in \
   --prop fill=F4A261 --prop lineColor=1D3557 --prop lineWidth=12pt \
   --prop lineAlign=in
 
-officectrl close shapes-basic.pptx
-officectrl validate shapes-basic.pptx
+cmd_op close shapes-basic.pptx
+cmd_op validate shapes-basic.pptx
 ```
 
 **Features:** `lineCap` (flat, round, square), `lineJoin` (round, bevel, miter), `lineJoin="miter:N"` (compound form sets join + miterLimit in one prop), `lineAlign` (ctr, in)
@@ -328,21 +328,21 @@ officectrl validate shapes-basic.pptx
 
 ```bash
 # List all shapes on slide 1
-officectrl query shapes-basic.pptx '/slide[1]/shape'
+cmd_op query shapes-basic.pptx '/slide[1]/shape'
 
 # Get the full property set for the ellipse (shape[3])
-officectrl get shapes-basic.pptx '/slide[1]/shape[3]'
+cmd_op get shapes-basic.pptx '/slide[1]/shape[3]'
 
 # Check the fill and gradient on slide 2 shape[3] (linear gradient)
-officectrl get shapes-basic.pptx '/slide[2]/shape[3]'
+cmd_op get shapes-basic.pptx '/slide[2]/shape[3]'
 
 # Inspect outline properties on slide 3 shape[2]
-officectrl get shapes-basic.pptx '/slide[3]/shape[2]'
+cmd_op get shapes-basic.pptx '/slide[3]/shape[2]'
 
 # Check effects on the shadow shape (slide 4 shape[9])
-officectrl get shapes-basic.pptx '/slide[4]/shape[9]'
+cmd_op get shapes-basic.pptx '/slide[4]/shape[9]'
 
 # Inspect stroke geometry on slide 5
-officectrl get shapes-basic.pptx '/slide[5]/shape[1]'
-officectrl get shapes-basic.pptx '/slide[5]/shape[4]'
+cmd_op get shapes-basic.pptx '/slide[5]/shape[1]'
+cmd_op get shapes-basic.pptx '/slide[5]/shape[4]'
 ```

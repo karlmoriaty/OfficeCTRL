@@ -5,7 +5,7 @@ import * as path from 'node:path';
 import * as oc from './index';
 
 async function main(): Promise<void> {
-  const file = process.argv[2] || path.join(os.tmpdir(), `officectrl-demo-${process.pid}.xlsx`);
+  const file = process.argv[2] || path.join(os.tmpdir(), `cmd_op-demo-${process.pid}.xlsx`);
 
   // create() makes the file and binds to the resident it auto-starts.
   const doc = await oc.create(file, ['--force']);

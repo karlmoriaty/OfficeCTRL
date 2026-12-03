@@ -20,12 +20,12 @@ DECK="$SCRIPT_DIR/dark__spotlight_stage.pptx"
 
 # Clean & create
 rm -f "$DECK"
-officectrl create "$DECK"
+cmd_op create "$DECK"
 
 # ===================== SLIDE 1: hero =====================
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=0A0A0A
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=0A0A0A
 
-cat <<'BATCH' | officectrl batch "$DECK"
+cat <<'BATCH' | cmd_op batch "$DECK"
 [
   {"command":"add","parent":"/slide[1]","type":"shape","props":{
     "name":"spotlight","preset":"ellipse","fill":"FFFFFF","opacity":"0.12",
@@ -68,9 +68,9 @@ cat <<'BATCH' | officectrl batch "$DECK"
 BATCH
 
 # ===================== SLIDE 2: statement =====================
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=0A0A0A --prop transition=morph
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=0A0A0A --prop transition=morph
 
-cat <<'BATCH' | officectrl batch "$DECK"
+cat <<'BATCH' | cmd_op batch "$DECK"
 [
   {"command":"add","parent":"/slide[2]","type":"shape","props":{
     "name":"spotlight","preset":"ellipse","fill":"FFFFFF","opacity":"0.12",
@@ -109,9 +109,9 @@ cat <<'BATCH' | officectrl batch "$DECK"
 BATCH
 
 # ===================== SLIDE 3: pillars =====================
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=0A0A0A --prop transition=morph
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=0A0A0A --prop transition=morph
 
-cat <<'BATCH' | officectrl batch "$DECK"
+cat <<'BATCH' | cmd_op batch "$DECK"
 [
   {"command":"add","parent":"/slide[3]","type":"shape","props":{
     "name":"spotlight","preset":"ellipse","fill":"FFFFFF","opacity":"0.12",
@@ -185,9 +185,9 @@ cat <<'BATCH' | officectrl batch "$DECK"
 BATCH
 
 # ===================== SLIDE 4: evidence =====================
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=0A0A0A --prop transition=morph
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=0A0A0A --prop transition=morph
 
-cat <<'BATCH' | officectrl batch "$DECK"
+cat <<'BATCH' | cmd_op batch "$DECK"
 [
   {"command":"add","parent":"/slide[4]","type":"shape","props":{
     "name":"spotlight","preset":"ellipse","fill":"FFFFFF","opacity":"0.12",
@@ -255,9 +255,9 @@ cat <<'BATCH' | officectrl batch "$DECK"
 BATCH
 
 # ===================== SLIDE 5: cta =====================
-officectrl add "$DECK" '/' --type slide --prop layout=blank --prop background=0A0A0A --prop transition=morph
+cmd_op add "$DECK" '/' --type slide --prop layout=blank --prop background=0A0A0A --prop transition=morph
 
-cat <<'BATCH' | officectrl batch "$DECK"
+cat <<'BATCH' | cmd_op batch "$DECK"
 [
   {"command":"add","parent":"/slide[5]","type":"shape","props":{
     "name":"spotlight","preset":"ellipse","fill":"FFFFFF","opacity":"0.12",
@@ -296,5 +296,5 @@ cat <<'BATCH' | officectrl batch "$DECK"
 BATCH
 
 # ===================== VALIDATE =====================
-officectrl validate "$DECK"
-officectrl view "$DECK" outline
+cmd_op validate "$DECK"
+cmd_op view "$DECK" outline

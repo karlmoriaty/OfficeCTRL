@@ -13,33 +13,33 @@ Generates: charts-scatter.pptx
   Slide 7  Overlays               trendline (linear/poly/exp/log/power/movingAvg), errbars, referenceline
   Slide 8  Per-series Set         lineWidth/lineDash/marker/markerSize/color/smooth + presets
 
-SDK twin of charts-scatter.sh (officectrl CLI). Both produce an equivalent
-charts-scatter.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every slide, shape,
+SDK twin of charts-scatter.sh (cmd_op CLI). Both produce an equivalent
+charts-scatter.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every slide, shape,
 chart and per-series Set is shipped over the named pipe in `doc.batch(...)`
 round-trips. Each item is the same `{"command","parent"/"path","type","props"}`
-dict you'd put in an `officectrl batch` list.
+dict you'd put in an `cmd_op batch` list.
 
-Forward-compat: a chart prop that this officectrl build doesn't yet support is
+Forward-compat: a chart prop that this cmd_op build doesn't yet support is
 reported by the resident as an `unsupported_property` warning inside the batch
 envelope (not a hard failure); we surface those so silent gaps stay visible,
 mirroring the .sh twin's UNSUPPORTED-skip behaviour.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-scatter.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-scatter.pptx")
 
@@ -88,7 +88,7 @@ def warn_unsupported(env, label):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # --- Slide 1: scatterstyle variants ---
     items = new_slide("scatterstyle — line / lineMarker / marker / smooth / smoothMarker")

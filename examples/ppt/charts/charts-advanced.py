@@ -17,21 +17,21 @@ Coverage of the long tail of chart properties (cross-handler / niche / axis-leve
   Slide 7  chart-axis Set        dispUnits, logBase, minorUnit, visible, labelRotation (per-axis)
   Slide 8  chart-series mutation values=, categories= (per-series range), + get-readback round-trip
 
-SDK twin of charts-advanced.sh (officectrl CLI). Both produce an equivalent
-charts-advanced.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every add/set is
+SDK twin of charts-advanced.sh (cmd_op CLI). Both produce an equivalent
+charts-advanced.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every add/set is
 shipped over the named pipe. The bulk of the deck goes in a single
 `doc.batch(...)` round-trip (items applied in order, so an Add followed by a
 Set on the same chart works); the two get-readback round-trips that feed text
 back onto slide 8 use `doc.send(...)` so their JSON can be captured mid-stream.
 
 Each item is the same `{"command","parent","type","props"}` dict you'd put in
-an `officectrl batch` list. batch is run with force=True so a prop the running
+an `cmd_op batch` list. batch is run with force=True so a prop the running
 binary doesn't yet support is skipped (forward-compat) rather than aborting the
 deck — per-item failures are surfaced afterwards so silent gaps stay visible.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-advanced.py
 """
 
@@ -39,13 +39,13 @@ import os
 import sys
 import json
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-advanced.pptx")
 
@@ -105,7 +105,7 @@ def _fmt_from(envelope):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     items = []
 
     # -----------------------------------------------------------------------

@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-bubble.py** — Python script that calls `officectrl` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
+- **charts-bubble.py** — Python script that calls `cmd_op` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
 - **charts-bubble.xlsx** — The generated workbook with 4 sheets (4 chart sheets, 14 charts total).
 - **charts-bubble.md** — This file. Maps each sheet to the features it demonstrates.
 
@@ -22,25 +22,25 @@ Four bubble charts covering basic rendering, bubble scale, size representation, 
 
 ```bash
 # Basic bubble with 2 series (X,Y,Size triplets separated by semicolons)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bubble \
   --prop series1="Enterprise:50,12,80;120,8,45;200,15,60" \
   --prop series2="Consumer:30,25,50;80,18,35;150,22,70" \
   --prop catTitle=Market Size ($M) --prop axisTitle=Growth Rate (%)
 
 # bubbleScale=100 with center data labels
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bubble \
   --prop bubbleScale=100 \
   --prop dataLabels=true --prop labelPos=center
 
 # Small bubbles with bubbleScale=50
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bubble \
   --prop bubbleScale=50
 
 # Size proportional to diameter (width) instead of area
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bubble \
   --prop sizeRepresents=width
 ```
@@ -53,26 +53,26 @@ Four styled bubble charts with title fonts, transparency, grid styling, and shad
 
 ```bash
 # Title and legend styling
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bubble \
   --prop title.font=Georgia --prop title.size=16 \
   --prop title.color=1F4E79 --prop title.bold=true \
   --prop legend=right --prop legendfont=10:333333:Calibri
 
 # Transparent overlapping bubbles (ARGB with alpha)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bubble \
   --prop colors=804472C4,80ED7D31 \
   --prop bubbleScale=120
 
 # Grid and axis line styling
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bubble \
   --prop gridlines=D9D9D9:0.5 --prop axisfont=9:666666 \
   --prop axisLine=333333-1
 
 # Shadow and fill effects
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bubble \
   --prop plotFill=F0F4F8 --prop chartFill=FAFAFA \
   --prop series.shadow=000000-4-315-2-30
@@ -86,23 +86,23 @@ Four advanced bubble charts with secondary axis, reference lines, log scale, and
 
 ```bash
 # Secondary axis for second series
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bubble \
   --prop secondaryAxis=2
 
 # Reference line (growth threshold)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bubble \
   --prop referenceLine=18:Target Growth:C00000
 
 # Logarithmic scale with axis range
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bubble \
   --prop axisMin=1 --prop axisMax=50 \
   --prop logBase=10
 
 # Borders and trendline
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bubble \
   --prop chartArea.border=333333-1.5 \
   --prop plotArea.border=999999-0.75 \
@@ -117,7 +117,7 @@ Two charts demonstrating bubble-series-specific data properties: negative bubble
 
 ```bash
 # shownegbubbles — render bubbles whose size value is negative
-officectrl add charts-bubble.xlsx "/4-Bubble Series Data" --type chart \
+cmd_op add charts-bubble.xlsx "/4-Bubble Series Data" --type chart \
   --prop chartType=bubble \
   --prop title="shownegbubbles — negative sizes visible" \
   --prop series1="Data:60,30,90" \
@@ -129,10 +129,10 @@ officectrl add charts-bubble.xlsx "/4-Bubble Series Data" --type chart \
 
 # series1.bubbleSize — link bubble sizes to worksheet cells
 # First populate size data in cells A1:A3, then reference it:
-officectrl add charts-bubble.xlsx "/4-Bubble Series Data" --type cell --prop ref=A1 --prop value=10
-officectrl add charts-bubble.xlsx "/4-Bubble Series Data" --type cell --prop ref=A2 --prop value=25
-officectrl add charts-bubble.xlsx "/4-Bubble Series Data" --type cell --prop ref=A3 --prop value=40
-officectrl add charts-bubble.xlsx "/4-Bubble Series Data" --type chart \
+cmd_op add charts-bubble.xlsx "/4-Bubble Series Data" --type cell --prop ref=A1 --prop value=10
+cmd_op add charts-bubble.xlsx "/4-Bubble Series Data" --type cell --prop ref=A2 --prop value=25
+cmd_op add charts-bubble.xlsx "/4-Bubble Series Data" --type cell --prop ref=A3 --prop value=40
+cmd_op add charts-bubble.xlsx "/4-Bubble Series Data" --type chart \
   --prop chartType=bubble \
   --prop title="series1.bubbleSize — range ref" \
   --prop series1="Sizes:80,45,60" \
@@ -169,6 +169,6 @@ officectrl add charts-bubble.xlsx "/4-Bubble Series Data" --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-bubble.xlsx chart
-officectrl get charts-bubble.xlsx "/1-Bubble Fundamentals/chart[1]"
+cmd_op query charts-bubble.xlsx chart
+cmd_op get charts-bubble.xlsx "/1-Bubble Fundamentals/chart[1]"
 ```

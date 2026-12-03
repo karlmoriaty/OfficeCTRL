@@ -8,20 +8,20 @@ workbook-level settings with no per-cell or per-sheet equivalent.
 remove it, only `set`/`get`. Four groups: metadata, calc engine,
 protection/display, theme.
 
-SDK twin of workbook-settings.sh. Drives the officectrl Python SDK
-(`pip install officectrl-sdk`) and maps onto the shell script one-for-one:
+SDK twin of workbook-settings.sh. Drives the cmd_op Python SDK
+(`pip install cmd-op-sdk`) and maps onto the shell script one-for-one:
 
-    officectrl.create(...)          ≈  officectrl create + open  (file + resident)
-    doc.send({...})                ≈  one officectrl set/add    (one call each, no batch)
-    doc.close()                    ≈  officectrl close          (flush to disk)
+    cmd_op.create(...)          ≈  cmd_op create + open  (file + resident)
+    doc.send({...})                ≈  one cmd_op set/add    (one call each, no batch)
+    doc.close()                    ≈  cmd_op close          (flush to disk)
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 workbook-settings.py
 """
 
 import os
-import officectrl  # pip install officectrl-sdk
+import cmd_op  # pip install cmd-op-sdk
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "workbook-settings.xlsx")
 
@@ -29,10 +29,10 @@ print("\n==========================================")
 print(f"Generating workbook-settings showcase: {FILE}")
 print("==========================================")
 
-doc = officectrl.create(FILE, "--force")      # create the .xlsx + start its resident
+doc = cmd_op.create(FILE, "--force")      # create the .xlsx + start its resident
 
 
-def cell(path, **props):                     # one cell write = one `officectrl set`
+def cell(path, **props):                     # one cell write = one `cmd_op set`
     doc.send({"command": "set", "path": path, "props": props})
 
 

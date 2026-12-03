@@ -1,8 +1,8 @@
 #!/bin/bash
 # Excel Shapes Gallery — generates shapes.xlsx exercising the xlsx `shape`
-# property surface (officectrl help xlsx shape).
+# property surface (cmd_op help xlsx shape).
 #
-# CLI twin of shapes.py (officectrl Python SDK). Both produce an equivalent
+# CLI twin of shapes.py (cmd_op Python SDK). Both produce an equivalent
 # shapes.xlsx: a single "Gallery" sheet laid out as a shape gallery — each
 # demo shape sits in a readable grid with a label cell above it.
 #
@@ -10,11 +10,11 @@
 # column/row indices — NOT points/inches). Get reads position back as those
 # same integer indices.
 #
-# Usage: ./shapes.sh [officectrl path]
+# Usage: ./shapes.sh [cmd_op path]
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/shapes.xlsx"
 
 rm -f "$FILE"

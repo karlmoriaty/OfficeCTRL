@@ -7,18 +7,18 @@ multi-ring (nested) doughnut. 4 data sheets feed them: monthly sales (Sheet1),
 spend/sales analysis (Analysis), OHLC stock data (StockData), and capability
 assessment (Assessment).
 
-SDK twin of charts.sh (officectrl CLI). Both produce an equivalent charts.xlsx.
-This one drives the **officectrl Python SDK** (`pip install officectrl-sdk`): one
+SDK twin of charts.sh (cmd_op CLI). Both produce an equivalent charts.xlsx.
+This one drives the **cmd_op Python SDK** (`pip install cmd-op-sdk`): one
 resident is started and every command is shipped over the named pipe. Cell data
 goes out per-sheet in a single `doc.batch(...)` round-trip; seven of the charts
 are then a single high-level `add --type chart` send each (chartType + dataRange
 or inline data + styling props). The bubble (Chart 5) stays on raw-set — the
 high-level command can't map a dataRange to a single x/y/size series — so it uses
 `add-part` (relId captured into the anchor) + two `raw-set` calls. Each item is
-the same `{"command",...,"props"}` dict you'd put in an `officectrl batch` list.
+the same `{"command",...,"props"}` dict you'd put in an `cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts.py
 """
 
@@ -26,13 +26,13 @@ import os
 import re
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts.xlsx")
 
@@ -151,7 +151,7 @@ print("\n==========================================")
 print(f"Generating beautiful charts document: {FILE}")
 print("==========================================")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ======================================================================
     # Sheet1: Monthly sales data

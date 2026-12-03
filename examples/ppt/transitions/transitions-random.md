@@ -19,11 +19,11 @@ bash transitions-random.sh
 ### Slide 1 — Cover (no transition)
 
 ```bash
-officectrl add transitions-random.pptx / --type slide
-officectrl add transitions-random.pptx /slide[1] --type shape \
+cmd_op add transitions-random.pptx / --type slide
+cmd_op add transitions-random.pptx /slide[1] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=1F3864
-officectrl add transitions-random.pptx /slide[1] --type shape \
+cmd_op add transitions-random.pptx /slide[1] --type shape \
   --prop text="Random Transitions" --prop size=44 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
@@ -34,15 +34,15 @@ officectrl add transitions-random.pptx /slide[1] --type shape \
 A fixed legacy animation: the new slide spins inward newspaper-style. Pre-2010 OOXML element — no compatibility wrapper needed.
 
 ```bash
-officectrl add transitions-random.pptx / --type slide
-officectrl add transitions-random.pptx /slide[2] --type shape \
+cmd_op add transitions-random.pptx / --type slide
+cmd_op add transitions-random.pptx /slide[2] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=C00000
-officectrl add transitions-random.pptx /slide[2] --type shape \
+cmd_op add transitions-random.pptx /slide[2] --type shape \
   --prop text="newsflash" --prop size=44 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-officectrl set transitions-random.pptx /slide[2] --prop transition=newsflash
+cmd_op set transitions-random.pptx /slide[2] --prop transition=newsflash
 ```
 
 **Features:** `transition=newsflash` — spin-and-zoom newspaper reveal, fixed animation
@@ -53,25 +53,25 @@ PowerPoint picks a random transition at render time. The `.pptx` captures the in
 
 ```bash
 # Run Slide Show twice — slides 3 and 4 animate differently each pass
-officectrl add transitions-random.pptx / --type slide
-officectrl add transitions-random.pptx /slide[3] --type shape \
+cmd_op add transitions-random.pptx / --type slide
+cmd_op add transitions-random.pptx /slide[3] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=2E75B6
-officectrl add transitions-random.pptx /slide[3] --type shape \
+cmd_op add transitions-random.pptx /slide[3] --type shape \
   --prop text="random (re-rolls each play)" --prop size=44 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-officectrl set transitions-random.pptx /slide[3] --prop transition=random
+cmd_op set transitions-random.pptx /slide[3] --prop transition=random
 
-officectrl add transitions-random.pptx / --type slide
-officectrl add transitions-random.pptx /slide[4] --type shape \
+cmd_op add transitions-random.pptx / --type slide
+cmd_op add transitions-random.pptx /slide[4] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=7030A0
-officectrl add transitions-random.pptx /slide[4] --type shape \
+cmd_op add transitions-random.pptx /slide[4] --type shape \
   --prop text="random (different again)" --prop size=44 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-officectrl set transitions-random.pptx /slide[4] --prop transition=random
+cmd_op set transitions-random.pptx /slide[4] --prop transition=random
 ```
 
 **Features:** `transition=random` — intent stored in PPTX, animation chosen by PowerPoint at runtime (different each Slide Show pass)
@@ -88,9 +88,9 @@ To experience the randomness: open `transitions-random.pptx`, run Slide Show, ex
 ## Inspect the Generated File
 
 ```bash
-officectrl query transitions-random.pptx slide
-officectrl get transitions-random.pptx /slide[2]
-officectrl get transitions-random.pptx /slide[3]
+cmd_op query transitions-random.pptx slide
+cmd_op get transitions-random.pptx /slide[2]
+cmd_op get transitions-random.pptx /slide[3]
 ```
 
 ## Related

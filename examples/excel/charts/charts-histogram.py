@@ -3,18 +3,18 @@
 Histogram Charts — Grand Showcase
 ==================================
 
-The most thorough, most visually polished histogram demo officectrl can
+The most thorough, most visually polished histogram demo cmd_op can
 produce. Every binning knob, every styling vocabulary, every canonical
 distribution shape, six design themes on one dataset, four font type
 specimens, and a cohesive production-grade ML dashboard — all driven by
-the real officectrl Python SDK.
+the real cmd_op Python SDK.
 
-SDK twin of charts-histogram.sh (officectrl CLI). Both produce an equivalent
-charts-histogram.xlsx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every sheet and
+SDK twin of charts-histogram.sh (cmd_op CLI). Both produce an equivalent
+charts-histogram.xlsx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every sheet and
 chart is shipped over the named pipe in `doc.batch(...)` round-trips. Each
 item is the same `{"command","parent","type","props"}` dict you'd put in an
-`officectrl batch` list.
+`cmd_op batch` list.
 
 Generates: charts-histogram.xlsx (6 sheets, 29 histograms)
 
@@ -26,7 +26,7 @@ Generates: charts-histogram.xlsx (6 sheets, 29 histograms)
   5-ML Dashboard         6-chart "Production ML Model Report" dashboard
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-histogram.py
 """
 
@@ -35,19 +35,19 @@ import sys
 import random
 import math
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-histogram.xlsx")
 
 
 # --------------------------------------------------------------------------
-# Batch-item helpers — each returns one dict you'd put in an `officectrl batch`
+# Batch-item helpers — each returns one dict you'd put in an `cmd_op batch`
 # list. The SDK ships the whole list in a single named-pipe round-trip.
 # --------------------------------------------------------------------------
 def add_sheet(name):
@@ -133,7 +133,7 @@ COST_CSV = csv(COST_REQ)
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ======================================================================
     # Sheet 0: "0-Hero" — the full-bleed magazine hero poster

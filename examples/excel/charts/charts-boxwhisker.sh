@@ -1,27 +1,27 @@
 #!/bin/bash
 # Box-Whisker Chart Showcase — generates charts-boxwhisker.xlsx exercising the
 # full xlsx boxWhisker chart property surface across 8 charts on 2 sheets.
-# CLI twin of charts-boxwhisker.py (officectrl Python SDK).
+# CLI twin of charts-boxwhisker.py (cmd_op Python SDK).
 # Usage: ./charts-boxwhisker.sh
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/charts-boxwhisker.xlsx"
 rm -f "$FILE"
 
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # ==========================================================================
 # Sheet 1: Basics & Quartile Methods
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="1-Basics & Quartile"
+cmd_op add "$FILE" / --type sheet --prop name="1-Basics & Quartile"
 
 # --------------------------------------------------------------------------
 # Chart 1: Basic single-series with exclusive quartile and data labels
 # Features: single series, quartileMethod=exclusive, dataLabels
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/1-Basics & Quartile" --type chart \
+cmd_op add "$FILE" "/1-Basics & Quartile" --type chart \
   --prop chartType=boxWhisker \
   --prop title="Test Score Distribution" \
   --prop "series1=Scores:45,52,58,61,63,65,67,68,70,72,75,78,82,85,90,95,99" \
@@ -33,7 +33,7 @@ officectrl add "$FILE" "/1-Basics & Quartile" --type chart \
 # Chart 2: Multi-series with inclusive quartile, legend at bottom
 # Features: 3 series, quartileMethod=inclusive, legend=bottom
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/1-Basics & Quartile" --type chart \
+cmd_op add "$FILE" "/1-Basics & Quartile" --type chart \
   --prop chartType=boxWhisker \
   --prop title="Salary by Department (\$k)" \
   --prop "series1=Engineering:85,92,95,98,102,105,108,112,118,125,135,150,180" \
@@ -47,7 +47,7 @@ officectrl add "$FILE" "/1-Basics & Quartile" --type chart \
 # Chart 3: Title styling — color, size, bold, font, shadow
 # Features: title.color, title.size, title.bold, title.font, title.shadow
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/1-Basics & Quartile" --type chart \
+cmd_op add "$FILE" "/1-Basics & Quartile" --type chart \
   --prop chartType=boxWhisker \
   --prop title="Styled Title Demo" \
   --prop title.color=1B2838 \
@@ -62,7 +62,7 @@ officectrl add "$FILE" "/1-Basics & Quartile" --type chart \
 # Chart 4: Series colors — fill, colors (per-series), series.shadow
 # Features: colors (per-series hex), series.shadow
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/1-Basics & Quartile" --type chart \
+cmd_op add "$FILE" "/1-Basics & Quartile" --type chart \
   --prop chartType=boxWhisker \
   --prop title="Custom Series Colors" \
   --prop "series1=GroupA:30,38,45,52,58,62,65,68,71,74,78,85,92" \
@@ -74,14 +74,14 @@ officectrl add "$FILE" "/1-Basics & Quartile" --type chart \
 # ==========================================================================
 # Sheet 2: Axes & Styling
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="2-Axes & Styling"
+cmd_op add "$FILE" / --type sheet --prop name="2-Axes & Styling"
 
 # --------------------------------------------------------------------------
 # Chart 5: Axis scaling + axis titles + axis title styling + axis font
 # Features: axismin, axismax, majorunit, minorunit, xAxisTitle, yAxisTitle,
 #   axisTitle.color/.size/.bold/.font, axisfont
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/2-Axes & Styling" --type chart \
+cmd_op add "$FILE" "/2-Axes & Styling" --type chart \
   --prop chartType=boxWhisker \
   --prop title="Response Time (ms)" \
   --prop "series1=API:12,18,22,25,28,30,32,35,38,40,42,45,55,62,78,95,120" \
@@ -101,7 +101,7 @@ officectrl add "$FILE" "/2-Axes & Styling" --type chart \
 # Features: cataxis.visible=false, valaxis.line, gridlines, gridlineColor,
 #   xGridlines, xGridlineColor
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/2-Axes & Styling" --type chart \
+cmd_op add "$FILE" "/2-Axes & Styling" --type chart \
   --prop chartType=boxWhisker \
   --prop title="Axis & Gridline Control" \
   --prop "series1=Temp:15,18,20,22,24,26,28,30,32,35,38,40,42" \
@@ -118,7 +118,7 @@ officectrl add "$FILE" "/2-Axes & Styling" --type chart \
 # Features: fill (single color), gapWidth, tickLabels=false, gridlines=false,
 #   plotareafill, plotarea.border, chartareafill, chartarea.border
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/2-Axes & Styling" --type chart \
+cmd_op add "$FILE" "/2-Axes & Styling" --type chart \
   --prop chartType=boxWhisker \
   --prop title="Card Style" \
   --prop "series1=Weight:50,55,58,60,62,64,66,68,70,72,75,78,82,88,95" \
@@ -139,7 +139,7 @@ officectrl add "$FILE" "/2-Axes & Styling" --type chart \
 #   gridlineColor, dataLabels + numfmt, legend + overlay + legendfont,
 #   plot/chart area fill + border
 # --------------------------------------------------------------------------
-officectrl add "$FILE" "/2-Axes & Styling" --type chart \
+cmd_op add "$FILE" "/2-Axes & Styling" --type chart \
   --prop chartType=boxWhisker \
   --prop title="Server Latency Dashboard" \
   --prop title.color=0F172A \
@@ -175,9 +175,9 @@ officectrl add "$FILE" "/2-Axes & Styling" --type chart \
   --prop x=14 --prop y=19 --prop width=16 --prop height=22
 
 # Remove blank default Sheet1
-officectrl remove "$FILE" /Sheet1
+cmd_op remove "$FILE" /Sheet1
 
-officectrl close "$FILE"
+cmd_op close "$FILE"
 
-officectrl validate "$FILE"
+cmd_op validate "$FILE"
 echo "Generated: $FILE"

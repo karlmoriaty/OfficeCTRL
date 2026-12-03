@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **presentation.sh** — Shell script that calls `officectrl raw-set` to build all slides. Raw XML is injected per-element for full design control.
+- **presentation.sh** — Shell script that calls `cmd_op raw-set` to build all slides. Raw XML is injected per-element for full design control.
 - **presentation.pptx** — The generated 6-slide deck: title, pillars, data, quote, process, closing.
 - **presentation.md** — This file. Maps each slide to the techniques it demonstrates.
 
@@ -21,10 +21,10 @@ bash presentation.sh
 Full-bleed 3-stop dark gradient background, two decorative semi-transparent circles, a gradient accent line, main title, two-paragraph subtitle, and a tiny rotated diamond.
 
 ```bash
-officectrl add presentation.pptx /presentation --type slide
+cmd_op add presentation.pptx /presentation --type slide
 
 # 3-stop vertical gradient background (dark navy)
-officectrl raw-set presentation.pptx /slide[1] \
+cmd_op raw-set presentation.pptx /slide[1] \
   --xpath "//p:cSld" --action prepend --xml '
 <p:bg><p:bgPr>
   <a:gradFill rotWithShape="0">
@@ -38,7 +38,7 @@ officectrl raw-set presentation.pptx /slide[1] \
 </p:bgPr></p:bg>'
 
 # Decorative teal ellipse, top-right (alpha=8000 ≈ 31% opacity)
-officectrl raw-set presentation.pptx /slide[1] \
+cmd_op raw-set presentation.pptx /slide[1] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="100" name="Deco Circle 1"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
@@ -52,7 +52,7 @@ officectrl raw-set presentation.pptx /slide[1] \
 </p:sp>'
 
 # Gradient accent line (teal → lavender, horizontal)
-officectrl raw-set presentation.pptx /slide[1] \
+cmd_op raw-set presentation.pptx /slide[1] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="102" name="Accent Line"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
@@ -73,7 +73,7 @@ officectrl raw-set presentation.pptx /slide[1] \
 </p:sp>'
 
 # Main title: sz=5400 bold white, Segoe UI, anchor=b
-officectrl raw-set presentation.pptx /slide[1] \
+cmd_op raw-set presentation.pptx /slide[1] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="103" name="Title"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
@@ -99,7 +99,7 @@ officectrl raw-set presentation.pptx /slide[1] \
 </p:sp>'
 
 # Subtitle: paragraph 1 = sz=2000 cyan; paragraph 2 = sz=1400 grey, spc=600
-officectrl raw-set presentation.pptx /slide[1] \
+cmd_op raw-set presentation.pptx /slide[1] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="104" name="Subtitle"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
@@ -135,7 +135,7 @@ officectrl raw-set presentation.pptx /slide[1] \
 </p:sp>'
 
 # Diamond accent: rot=2700000 (45°) tiny rect, teal fill
-officectrl raw-set presentation.pptx /slide[1] \
+cmd_op raw-set presentation.pptx /slide[1] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="105" name="Diamond"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
@@ -156,10 +156,10 @@ officectrl raw-set presentation.pptx /slide[1] \
 Dark solid background with three rounded-rectangle cards side by side, each containing a Unicode symbol icon, bold title, and body text.
 
 ```bash
-officectrl add presentation.pptx /presentation --type slide
+cmd_op add presentation.pptx /presentation --type slide
 
 # Solid background
-officectrl raw-set presentation.pptx /slide[2] \
+cmd_op raw-set presentation.pptx /slide[2] \
   --xpath "//p:cSld" --action prepend --xml '
 <p:bg><p:bgPr>
   <a:solidFill><a:srgbClr val="0D1B2A"/></a:solidFill>
@@ -168,12 +168,12 @@ officectrl raw-set presentation.pptx /slide[2] \
 
 # Section title: sz=3200 bold white centered
 # Sub-line: sz=1400 grey centered
-officectrl raw-set presentation.pptx /slide[2] \
+cmd_op raw-set presentation.pptx /slide[2] \
   --xpath "//p:cSld/p:spTree" --action append --xml '...'
 
 # Card 1 — Simplicity: roundRect adj=8000, solidFill 152238, ln 1E3A5F
 # Icon: sz=4800 teal ○; Title: sz=2400 bold white; Body: sz=1200 grey
-officectrl raw-set presentation.pptx /slide[2] \
+cmd_op raw-set presentation.pptx /slide[2] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="210" name="Card1"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
@@ -206,10 +206,10 @@ officectrl raw-set presentation.pptx /slide[2] \
 Left-to-right gradient background, title, thin gradient accent bar, three stat cards with gradient borders.
 
 ```bash
-officectrl add presentation.pptx /presentation --type slide
+cmd_op add presentation.pptx /presentation --type slide
 
 # 2-stop diagonal gradient background
-officectrl raw-set presentation.pptx /slide[3] \
+cmd_op raw-set presentation.pptx /slide[3] \
   --xpath "//p:cSld" --action prepend --xml '
 <p:bg><p:bgPr>
   <a:gradFill rotWithShape="0">
@@ -222,7 +222,7 @@ officectrl raw-set presentation.pptx /slide[3] \
 </p:bgPr></p:bg>'
 
 # Thin gradient accent bar (rect, no text, gradFill fill)
-officectrl raw-set presentation.pptx /slide[3] \
+cmd_op raw-set presentation.pptx /slide[3] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <!-- off y=1050000, ext cx=3000000 cy=50000 — purely decorative horizontal bar -->
@@ -230,7 +230,7 @@ officectrl raw-set presentation.pptx /slide[3] \
 </p:sp>'
 
 # Stat card 1 — "98%": roundRect solidFill 0E2540, gradient border stroke
-officectrl raw-set presentation.pptx /slide[3] \
+cmd_op raw-set presentation.pptx /slide[3] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:spPr>
@@ -255,11 +255,11 @@ officectrl raw-set presentation.pptx /slide[3] \
 3-stop gradient background, very large low-alpha quote-mark glyph, italic Georgia quote text, teal attribution, and a fade-center accent line.
 
 ```bash
-officectrl add presentation.pptx /presentation --type slide
+cmd_op add presentation.pptx /presentation --type slide
 
 # 3-stop gradient background
 # Large quote mark: sz=12000, solidFill alpha=20000 (very transparent)
-officectrl raw-set presentation.pptx /slide[4] \
+cmd_op raw-set presentation.pptx /slide[4] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="400" name="QuoteMark"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
@@ -280,7 +280,7 @@ officectrl raw-set presentation.pptx /slide[4] \
 </p:sp>'
 
 # Quote text: sz=2800 italic Georgia, 2 paragraphs
-officectrl raw-set presentation.pptx /slide[4] \
+cmd_op raw-set presentation.pptx /slide[4] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <!-- i="1" italic, Georgia, sz=2800, anchor=ctr -->
@@ -288,7 +288,7 @@ officectrl raw-set presentation.pptx /slide[4] \
 
 # Attribution line: sz=1600 teal 00B4D8, en-dash prefix
 # Fading accent line: 3-stop gradFill (alpha=0 at ends, full at 50%)
-officectrl raw-set presentation.pptx /slide[4] \
+cmd_op raw-set presentation.pptx /slide[4] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <!-- line shape, ln gradFill: pos=0 alpha=0, pos=50000 full, pos=100000 alpha=0 -->
@@ -302,11 +302,11 @@ officectrl raw-set presentation.pptx /slide[4] \
 Dark solid background, title, 4-stop rainbow horizontal connector line, four numbered ellipse steps (semi-transparent fill + colored border), and four text labels below.
 
 ```bash
-officectrl add presentation.pptx /presentation --type slide
+cmd_op add presentation.pptx /presentation --type slide
 
 # Title: sz=3200 bold white centered
 # 4-stop rainbow gradient connector line (horizontal)
-officectrl raw-set presentation.pptx /slide[5] \
+cmd_op raw-set presentation.pptx /slide[5] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:spPr>
@@ -332,7 +332,7 @@ LABELS=("Research" "Ideate" "Design" "Validate")
 COLORS=("00B4D8" "E0AAFF" "FFD166" "06D6A0")
 XPOS=(1400000 3600000 5800000 8000000)
 for i in 0 1 2 3; do
-  officectrl raw-set presentation.pptx "/slide[5]" \
+  cmd_op raw-set presentation.pptx "/slide[5]" \
     --xpath "//p:cSld/p:spTree" --action append --xml "
 <p:sp>
   <p:spPr>
@@ -359,11 +359,11 @@ done
 Gradient ring (ellipse with gradient stroke, no fill), large "Thank You" heading, closing subtitle, three tiny diamond accent shapes.
 
 ```bash
-officectrl add presentation.pptx /presentation --type slide
+cmd_op add presentation.pptx /presentation --type slide
 
 # 3-stop diagonal gradient background
 # Gradient ring: large ellipse, noFill, ln w=12700 gradFill 3-stop with alpha
-officectrl raw-set presentation.pptx /slide[6] \
+cmd_op raw-set presentation.pptx /slide[6] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:spPr>
@@ -387,7 +387,7 @@ officectrl raw-set presentation.pptx /slide[6] \
 # "Thank You": sz=4800 bold white centered
 # Closing subtitle: sz=1600 light-teal 90E0EF
 # Three tiny diamonds: rot=2700000 rects, cx=cy=120000, teal/lavender/amber
-officectrl raw-set presentation.pptx /slide[6] \
+cmd_op raw-set presentation.pptx /slide[6] \
   --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:spPr>
@@ -435,8 +435,8 @@ officectrl raw-set presentation.pptx /slide[6] \
 ## Inspect the Generated File
 
 ```bash
-officectrl query presentation.pptx slide
-officectrl get presentation.pptx /slide[1]
-officectrl get presentation.pptx "/slide[2]/shape[3]"
-officectrl get presentation.pptx "/slide[5]/shape[2]"
+cmd_op query presentation.pptx slide
+cmd_op get presentation.pptx /slide[1]
+cmd_op get presentation.pptx "/slide[2]/shape[3]"
+cmd_op get presentation.pptx "/slide[5]/shape[2]"
 ```

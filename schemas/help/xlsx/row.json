@@ -18,17 +18,17 @@
     {
       "title": "Filter rows by column name (resolves against a ListObject or a detected header-row table)",
       "commands": [
-        "officectrl query book.xlsx \"row[Salary>5000]\"",
-        "officectrl query book.xlsx \"row[Region=West and Sales>1000]\"",
-        "officectrl query book.xlsx \"row[Status=open or Priority=high]\""
+        "cmd_op query book.xlsx \"row[Salary>5000]\"",
+        "cmd_op query book.xlsx \"row[Region=West and Sales>1000]\"",
+        "cmd_op query book.xlsx \"row[Status=open or Priority=high]\""
       ]
     },
     {
       "title": "Write a table column's cell on a row; disambiguate a column that shadows a row property",
       "commands": [
-        "officectrl set book.xlsx \"/Sheet1/row[2]\" --prop Salary=9000",
-        "officectrl set book.xlsx \"/Sheet1/row[2]\" --prop col.Height=180",
-        "officectrl set book.xlsx \"/Sheet1/row[2]\" --prop @height=25"
+        "cmd_op set book.xlsx \"/Sheet1/row[2]\" --prop Salary=9000",
+        "cmd_op set book.xlsx \"/Sheet1/row[2]\" --prop col.Height=180",
+        "cmd_op set book.xlsx \"/Sheet1/row[2]\" --prop @height=25"
       ]
     }
   ],

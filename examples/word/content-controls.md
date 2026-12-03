@@ -4,7 +4,7 @@ Exercises the docx `sdt` property surface — **structured document tags**, bett
 known as **content controls**: bounded regions Word treats as fillable form
 fields. Three files work together:
 
-- **content-controls.py** — builds the doc via the **officectrl Python SDK**.
+- **content-controls.py** — builds the doc via the **cmd_op Python SDK**.
 - **content-controls.sh** — the CLI twin (produces the shipped `.docx`).
 - **content-controls.docx** — the generated document, a small employee-intake form.
 - **content-controls.md** — this file.
@@ -16,9 +16,9 @@ back at the stable path `/body/sdt[@sdtId=N]` (positional `/body/sdt[N]` also
 works):
 
 ```bash
-officectrl add file.docx /body --type sdt --prop type=text --prop alias="Full Name"
-officectrl query file.docx sdt          # list every control with its props
-officectrl get   file.docx /body/sdt[1] # read one control's property bag
+cmd_op add file.docx /body --type sdt --prop type=text --prop alias="Full Name"
+cmd_op query file.docx sdt          # list every control with its props
+cmd_op get   file.docx /body/sdt[1] # read one control's property bag
 ```
 
 The control **type cannot be changed after creation**.
@@ -26,7 +26,7 @@ The control **type cannot be changed after creation**.
 all be created at add-time. (`buildingBlockGallery`/`repeatingSection` still
 require creating the control in Word first, then editing via the CLI.)
 
-Built on the [`officectrl-sdk`](../../sdk/python) (one resident, writes shipped
+Built on the [`cmd-op-sdk`](../../sdk/python) (one resident, writes shipped
 over the pipe); falls back to the in-repo SDK copy when the package isn't
 pip-installed.
 
@@ -34,7 +34,7 @@ pip-installed.
 
 ```bash
 cd examples/word
-pip install officectrl-sdk
+pip install cmd-op-sdk
 python3 content-controls.py        # or: bash content-controls.sh
 # → content-controls.docx
 ```
@@ -55,7 +55,7 @@ python3 content-controls.py        # or: bash content-controls.sh
 ## Shared props (every control type)
 
 ```bash
-officectrl add file.docx /body --type sdt --prop type=text \
+cmd_op add file.docx /body --type sdt --prop type=text \
   --prop alias="Full Name" \          # human-readable label shown in Word
   --prop tag=fullName \               # machine-readable data-binding key
   --prop text="[Enter full legal name]" \  # initial / placeholder content
@@ -74,14 +74,14 @@ officectrl add file.docx /body --type sdt --prop type=text \
 
 ```bash
 # dropDown: choices only, no free typing
-officectrl add file.docx /body --type sdt --prop type=dropdown \
+cmd_op add file.docx /body --type sdt --prop type=dropdown \
   --prop alias="Department" --prop tag=department \
   --prop items="Sales,Engineering,Human Resources,Finance,Operations" \
   --prop dropDown.lastValue=Engineering
 
 # comboBox: same, but the user may also type a value not in the list.
 # items= supports display|value form when the stored value differs from the label.
-officectrl add file.docx /body --type sdt --prop type=combobox \
+cmd_op add file.docx /body --type sdt --prop type=combobox \
   --prop alias="Office Location" --prop tag=office \
   --prop items="New York|NYC,London|LON,Singapore|SIN,Remote|REMOTE" \
   --prop comboBox.lastValue=LON
@@ -93,7 +93,7 @@ officectrl add file.docx /body --type sdt --prop type=combobox \
 ### 4. date — calendar picker
 
 ```bash
-officectrl add file.docx /body --type sdt --prop type=date \
+cmd_op add file.docx /body --type sdt --prop type=date \
   --prop alias="Start Date" --prop tag=startDate \
   --prop format="yyyy-MM-dd" \
   --prop date.fullDate=2026-02-01T00:00:00Z \
@@ -109,14 +109,14 @@ officectrl add file.docx /body --type sdt --prop type=date \
 ### 5. picture — image placeholder
 
 ```bash
-officectrl add file.docx /body --type sdt --prop type=picture \
+cmd_op add file.docx /body --type sdt --prop type=picture \
   --prop alias="Profile Photo" --prop tag=photo
 ```
 
 ### 6. richText — formatted field
 
 ```bash
-officectrl add file.docx /body --type sdt --prop type=richtext \
+cmd_op add file.docx /body --type sdt --prop type=richtext \
   --prop alias="Reviewer Notes" --prop tag=notes \
   --prop text="Manager may add formatted commentary here." \
   --prop lock=contentLocked
@@ -125,7 +125,7 @@ officectrl add file.docx /body --type sdt --prop type=richtext \
 ### 7. group — locked wrapper
 
 ```bash
-officectrl add file.docx /body --type sdt --prop type=group \
+cmd_op add file.docx /body --type sdt --prop type=group \
   --prop alias="Approval Block" --prop tag=approval \
   --prop text="Approved by HR — signature on file." \
   --prop lock=sdtContentLocked
@@ -138,7 +138,7 @@ A real Word check-box content control. `checked=true` renders ☒ (2612),
 marker in the control's `sdtPr`. `get` reads `type=checkbox` and `checked`.
 
 ```bash
-officectrl add file.docx /body --type sdt --prop type=checkbox \
+cmd_op add file.docx /body --type sdt --prop type=checkbox \
   --prop alias="Approved" --prop tag=hrApproved \
   --prop checked=true
 ```
@@ -151,14 +151,14 @@ officectrl add file.docx /body --type sdt --prop type=checkbox \
 but not modifiable via `set`.
 
 ```bash
-officectrl set file.docx /body/sdt[2] --prop alias="Home Department" --prop lock=sdtLocked
+cmd_op set file.docx /body/sdt[2] --prop alias="Home Department" --prop lock=sdtLocked
 ```
 
 ## Inspect
 
 ```bash
-officectrl query content-controls.docx sdt      # one line per control
-officectrl get   content-controls.docx /body/sdt[1]
+cmd_op query content-controls.docx sdt      # one line per control
+cmd_op get   content-controls.docx /body/sdt[1]
 ```
 
 ```
@@ -169,4 +169,4 @@ officectrl get   content-controls.docx /body/sdt[1]
 ```
 
 Read-only readback keys: `id` (source of `@sdtId`) and `editable` (mirrors
-`lock`). Full list: `officectrl help docx sdt`.
+`lock`). Full list: `cmd_op help docx sdt`.

@@ -1,25 +1,25 @@
 #!/bin/bash
 # Combo Charts Showcase — column+line, column+area, secondary axes, and styling.
 # Generates: charts-combo.xlsx (16 combo charts across 4 sheets)
-# CLI twin of charts-combo.py (officectrl Python SDK).
+# CLI twin of charts-combo.py (cmd_op Python SDK).
 # Usage: ./charts-combo.sh
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/charts-combo.xlsx"
 
 rm -f "$FILE"
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # ==========================================================================
 # Sheet: 1-Combo Fundamentals
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="1-Combo Fundamentals"
+cmd_op add "$FILE" / --type sheet --prop name="1-Combo Fundamentals"
 
 # Chart 1: Basic combo with comboSplit (2 bar series + 1 line)
 # Features: chartType=combo, comboSplit=2 (first 2 as bars, rest as lines)
-officectrl add "$FILE" "/1-Combo Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Combo Fundamentals" --type chart \
   --prop chartType=combo \
   --prop title="Revenue vs Expenses vs Margin" \
   --prop series1="Revenue:120,145,160,180,195" \
@@ -33,7 +33,7 @@ officectrl add "$FILE" "/1-Combo Fundamentals" --type chart \
 
 # Chart 2: Combo with secondaryAxis (line on right Y-axis)
 # Features: secondaryAxis=2 (series 2 on right Y-axis), catTitle, axisTitle
-officectrl add "$FILE" "/1-Combo Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Combo Fundamentals" --type chart \
   --prop chartType=combo \
   --prop title="Sales & Growth Rate" \
   --prop series1="Sales ($K):320,380,420,510,560" \
@@ -48,7 +48,7 @@ officectrl add "$FILE" "/1-Combo Fundamentals" --type chart \
 
 # Chart 3: combotypes per-series type control
 # Features: combotypes=column,column,line,area (per-series type)
-officectrl add "$FILE" "/1-Combo Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Combo Fundamentals" --type chart \
   --prop chartType=combo \
   --prop title="Mixed Series Types" \
   --prop series1="Product A:50,65,70,80,90" \
@@ -63,7 +63,7 @@ officectrl add "$FILE" "/1-Combo Fundamentals" --type chart \
 
 # Chart 4: combotypes with secondaryAxis
 # Features: combotypes + secondaryAxis together
-officectrl add "$FILE" "/1-Combo Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Combo Fundamentals" --type chart \
   --prop chartType=combo \
   --prop title="Revenue Mix & Margin" \
   --prop series1="Domestic:200,220,250,270,300" \
@@ -80,11 +80,11 @@ officectrl add "$FILE" "/1-Combo Fundamentals" --type chart \
 # ==========================================================================
 # Sheet: 2-Combo Styling
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="2-Combo Styling"
+cmd_op add "$FILE" / --type sheet --prop name="2-Combo Styling"
 
 # Chart 1: Title, legend, axisfont styling
 # Features: title.font/size/color/bold, legendfont, axisfont
-officectrl add "$FILE" "/2-Combo Styling" --type chart \
+cmd_op add "$FILE" "/2-Combo Styling" --type chart \
   --prop chartType=combo \
   --prop title="Styled Combo Chart" \
   --prop series1="Revenue:150,175,200,220" \
@@ -101,7 +101,7 @@ officectrl add "$FILE" "/2-Combo Styling" --type chart \
 
 # Chart 2: Series shadow, gradients
 # Features: gradients (per-bar-series), series.shadow
-officectrl add "$FILE" "/2-Combo Styling" --type chart \
+cmd_op add "$FILE" "/2-Combo Styling" --type chart \
   --prop chartType=combo \
   --prop title="Gradient & Shadow Effects" \
   --prop series1="Actual:85,92,105,120,135" \
@@ -116,7 +116,7 @@ officectrl add "$FILE" "/2-Combo Styling" --type chart \
 
 # Chart 3: dataLabels on line series
 # Features: dataLabels=true, labelPos=top, labelFont
-officectrl add "$FILE" "/2-Combo Styling" --type chart \
+cmd_op add "$FILE" "/2-Combo Styling" --type chart \
   --prop chartType=combo \
   --prop title="Data Labels on Lines" \
   --prop series1="Units:500,620,710,800" \
@@ -132,7 +132,7 @@ officectrl add "$FILE" "/2-Combo Styling" --type chart \
 
 # Chart 4: plotFill, chartFill, roundedCorners
 # Features: plotFill, chartFill, roundedCorners
-officectrl add "$FILE" "/2-Combo Styling" --type chart \
+cmd_op add "$FILE" "/2-Combo Styling" --type chart \
   --prop chartType=combo \
   --prop title="Chart Area Styling" \
   --prop series1="Online:180,210,240,260,290" \
@@ -149,11 +149,11 @@ officectrl add "$FILE" "/2-Combo Styling" --type chart \
 # ==========================================================================
 # Sheet: 3-Combo Advanced
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="3-Combo Advanced"
+cmd_op add "$FILE" / --type sheet --prop name="3-Combo Advanced"
 
 # Chart 1: referenceLine, gridlines
 # Features: referenceLine=value:label:color, gridlines
-officectrl add "$FILE" "/3-Combo Advanced" --type chart \
+cmd_op add "$FILE" "/3-Combo Advanced" --type chart \
   --prop chartType=combo \
   --prop title="Target Reference Line" \
   --prop series1="Actual:95,105,115,125,130" \
@@ -168,7 +168,7 @@ officectrl add "$FILE" "/3-Combo Advanced" --type chart \
 
 # Chart 2: axisMin/Max, dispUnits
 # Features: axisMin/Max, dispUnits=thousands
-officectrl add "$FILE" "/3-Combo Advanced" --type chart \
+cmd_op add "$FILE" "/3-Combo Advanced" --type chart \
   --prop chartType=combo \
   --prop title="Axis Scaling & Units" \
   --prop series1="Revenue:1200000,1450000,1600000,1800000" \
@@ -184,7 +184,7 @@ officectrl add "$FILE" "/3-Combo Advanced" --type chart \
 
 # Chart 3: Manual layout
 # Features: plotLayout=left,top,width,height (manual plot area)
-officectrl add "$FILE" "/3-Combo Advanced" --type chart \
+cmd_op add "$FILE" "/3-Combo Advanced" --type chart \
   --prop chartType=combo \
   --prop title="Manual Layout" \
   --prop series1="Plan:100,120,140,160" \
@@ -200,7 +200,7 @@ officectrl add "$FILE" "/3-Combo Advanced" --type chart \
 
 # Chart 4: Multiple line series with markers + bar series
 # Features: multiple line series on secondary axis, markers
-officectrl add "$FILE" "/3-Combo Advanced" --type chart \
+cmd_op add "$FILE" "/3-Combo Advanced" --type chart \
   --prop chartType=combo \
   --prop title="Multi-Line with Markers" \
   --prop series1="Units Sold:800,920,1050,1200,1350" \
@@ -218,11 +218,11 @@ officectrl add "$FILE" "/3-Combo Advanced" --type chart \
 # ==========================================================================
 # Sheet: 4-Combo Effects
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="4-Combo Effects"
+cmd_op add "$FILE" / --type sheet --prop name="4-Combo Effects"
 
 # Chart 1: title.glow, title.shadow
 # Features: title.glow=color-radius, title.shadow
-officectrl add "$FILE" "/4-Combo Effects" --type chart \
+cmd_op add "$FILE" "/4-Combo Effects" --type chart \
   --prop chartType=combo \
   --prop title="Glowing Title" \
   --prop series1="Metric A:60,72,85,90,100" \
@@ -238,7 +238,7 @@ officectrl add "$FILE" "/4-Combo Effects" --type chart \
 
 # Chart 2: chartArea.border, plotArea.border
 # Features: chartArea.border=color-width, plotArea.border
-officectrl add "$FILE" "/4-Combo Effects" --type chart \
+cmd_op add "$FILE" "/4-Combo Effects" --type chart \
   --prop chartType=combo \
   --prop title="Bordered Areas" \
   --prop series1="Income:250,280,310,340" \
@@ -254,7 +254,7 @@ officectrl add "$FILE" "/4-Combo Effects" --type chart \
 
 # Chart 3: colorRule
 # Features: colorRule=threshold:belowColor:aboveColor
-officectrl add "$FILE" "/4-Combo Effects" --type chart \
+cmd_op add "$FILE" "/4-Combo Effects" --type chart \
   --prop chartType=combo \
   --prop title="Color Rule Combo" \
   --prop series1="Performance:72,85,65,90,78" \
@@ -268,7 +268,7 @@ officectrl add "$FILE" "/4-Combo Effects" --type chart \
 
 # Chart 4: Complex combo with 5+ series
 # Features: 5 series, mixed combotypes, secondary axis
-officectrl add "$FILE" "/4-Combo Effects" --type chart \
+cmd_op add "$FILE" "/4-Combo Effects" --type chart \
   --prop chartType=combo \
   --prop title="Full Business Dashboard" \
   --prop series1="Revenue:500,550,600,650,700" \
@@ -285,9 +285,9 @@ officectrl add "$FILE" "/4-Combo Effects" --type chart \
   --prop gridlines=E0E0E0:0.5
 
 # Remove blank default Sheet1 (all data is inline)
-officectrl remove "$FILE" /Sheet1
+cmd_op remove "$FILE" /Sheet1
 
-officectrl close "$FILE"
+cmd_op close "$FILE"
 
-officectrl validate "$FILE"
+cmd_op validate "$FILE"
 echo "Generated: $FILE"

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Demo: build a small sales report .xlsx using the officectrl Python client.
+Demo: build a small sales report .xlsx using the cmd_op Python client.
 
-Run:  python3 demo.py [path-to-officectrl-binary]
+Run:  python3 demo.py [path-to-cmd_op-binary]
 
 Shows the whole loop over a single resident:
   create -> writes applied as one batch -> read back -> save -> close -> reopen.
@@ -10,10 +10,10 @@ Shows the whole loop over a single resident:
 
 import os
 import sys
-import officectrl   # the client (officectrl.py next to this file)
+import cmd_op   # the client (cmd_op.py next to this file)
 
-# Locate the binary: 1st arg, else "officectrl" on PATH.
-BIN = sys.argv[1] if len(sys.argv) > 1 else "officectrl"
+# Locate the binary: 1st arg, else "cmd_op" on PATH.
+BIN = sys.argv[1] if len(sys.argv) > 1 else "cmd_op"
 OUT = os.path.abspath("sales_report.xlsx")
 
 # Sample data: (region, units, price)
@@ -35,9 +35,9 @@ def cell(c, r):
 def main():
     # create returns a live handle bound to the resident it auto-starts.
     # --force overwrites a leftover from a previous run.
-    with officectrl.create(OUT, "--force", binary=BIN) as doc:   # make file + get handle
+    with cmd_op.create(OUT, "--force", binary=BIN) as doc:   # make file + get handle
         # Build every write as a batch-shaped item, then apply them all in ONE
-        # round-trip. Same dict shape officectrl's `batch` command documents.
+        # round-trip. Same dict shape cmd_op's `batch` command documents.
         items = []
 
         # Header row
@@ -80,7 +80,7 @@ def main():
     # Round-trip proof: reopen the CLOSED file fresh and confirm it both
     # validates and kept its content. open() does the one-shot bootstrap spawn
     # for us, so the demo stays entirely on the SDK — no hand-rolled subprocess.
-    with officectrl.open(OUT, binary=BIN) as doc:
+    with cmd_op.open(OUT, binary=BIN) as doc:
         v = doc.send({"command": "validate"})
         print("validate (reopened):", "OK" if v.get("success") else v)
         a1 = doc.send({"command": "get", "path": cell("A", 1)})

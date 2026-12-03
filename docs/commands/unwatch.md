@@ -1,13 +1,13 @@
-# officectrl unwatch
+# cmd_op unwatch
 
-> Generated from `officectrl help unwatch` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help unwatch` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Stop the watch preview server for the document
 
 Usage:
-  officectrl unwatch <file> [options]
+  cmd_op unwatch <file> [options]
 
 Arguments:
   <file>  Office document path (.pptx, .xlsx, .docx)

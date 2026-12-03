@@ -6,13 +6,13 @@ FILENAME="野生动物科技公司.pptx"
 echo "Creating PPT: $FILENAME"
 
 # Create PPT file
-officectrl create "$FILENAME"
+cmd_op create "$FILENAME"
 
 # Add slide 1 with background
-officectrl add "$FILENAME" '/' --type slide --prop layout=blank --prop background=FFF8F0
+cmd_op add "$FILENAME" '/' --type slide --prop layout=blank --prop background=FFF8F0
 
 # Add all actors to slide 1 using batch
-cat << 'EOF' | officectrl batch "$FILENAME"
+cat << 'EOF' | cmd_op batch "$FILENAME"
 [
   {
     "command": "add",
@@ -252,40 +252,40 @@ EOF
 echo "Slide 1 complete (hero)"
 
 # Clone and adjust for slide 2
-officectrl add "$FILENAME" '/' --from '/slide[1]'
-cat slide2.json | officectrl batch "$FILENAME"
+cmd_op add "$FILENAME" '/' --from '/slide[1]'
+cat slide2.json | cmd_op batch "$FILENAME"
 echo "Slide 2 complete (statement)"
 
 # Clone and adjust for slide 3
-officectrl add "$FILENAME" '/' --from '/slide[1]'
-cat slide3.json | officectrl batch "$FILENAME"
+cmd_op add "$FILENAME" '/' --from '/slide[1]'
+cat slide3.json | cmd_op batch "$FILENAME"
 echo "Slide 3 complete (pillars)"
 
 # Clone and adjust for slide 4
-officectrl add "$FILENAME" '/' --from '/slide[1]'
-cat slide4.json | officectrl batch "$FILENAME"
+cmd_op add "$FILENAME" '/' --from '/slide[1]'
+cat slide4.json | cmd_op batch "$FILENAME"
 echo "Slide 4 complete (evidence)"
 
 # Clone and adjust for slide 5
-officectrl add "$FILENAME" '/' --from '/slide[1]'
-cat slide5.json | officectrl batch "$FILENAME"
+cmd_op add "$FILENAME" '/' --from '/slide[1]'
+cat slide5.json | cmd_op batch "$FILENAME"
 echo "Slide 5 complete (showcase)"
 
 # Clone and adjust for slide 6
-officectrl add "$FILENAME" '/' --from '/slide[1]'
-cat slide6.json | officectrl batch "$FILENAME"
+cmd_op add "$FILENAME" '/' --from '/slide[1]'
+cat slide6.json | cmd_op batch "$FILENAME"
 echo "Slide 6 complete (quote)"
 
 # Clone and adjust for slide 7
-officectrl add "$FILENAME" '/' --from '/slide[1]'
-cat slide7.json | officectrl batch "$FILENAME"
+cmd_op add "$FILENAME" '/' --from '/slide[1]'
+cat slide7.json | cmd_op batch "$FILENAME"
 echo "Slide 7 complete (cta)"
 
 # Validate
-officectrl close "$FILENAME"
+cmd_op close "$FILENAME"
 echo "Validating PPT..."
-officectrl validate "$FILENAME"
+cmd_op validate "$FILENAME"
 
 echo "✅ PPT generation complete: $FILENAME"
 echo "View outline:"
-officectrl view "$FILENAME" outline
+cmd_op view "$FILENAME" outline

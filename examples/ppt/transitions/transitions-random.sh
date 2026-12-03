@@ -9,26 +9,26 @@
 #               enter Slide Show mode.
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 DIR="$(dirname "$0")"
 PPTX="$DIR/transitions-random.pptx"
 
 rm -f "$PPTX"
-officectrl create "$PPTX"
-officectrl open "$PPTX"
+cmd_op create "$PPTX"
+cmd_op open "$PPTX"
 
 n=0
 add_demo_slide() {
     n=$((n+1))
     local trans=$1 title=$2 bg=$3
-    officectrl add "$PPTX" / --type slide
-    officectrl add "$PPTX" "/slide[$n]" --type shape \
+    cmd_op add "$PPTX" / --type slide
+    cmd_op add "$PPTX" "/slide[$n]" --type shape \
         --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm --prop fill="$bg"
-    officectrl add "$PPTX" "/slide[$n]" --type shape \
+    cmd_op add "$PPTX" "/slide[$n]" --type shape \
         --prop text="$title" --prop size=44 --prop bold=true --prop color=FFFFFF --prop align=center \
         --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
-    if [ -n "$trans" ]; then officectrl set "$PPTX" "/slide[$n]" --prop transition="$trans"; fi
+    if [ -n "$trans" ]; then cmd_op set "$PPTX" "/slide[$n]" --prop transition="$trans"; fi
 }
 
 add_demo_slide ""           "Random Transitions"  "1F3864"
@@ -37,6 +37,6 @@ add_demo_slide "newsflash"  "newsflash"           "C00000"
 add_demo_slide "random"     "random (re-rolls each play)" "2E75B6"
 add_demo_slide "random"     "random (different again)"    "7030A0"
 
-officectrl close "$PPTX"
-officectrl validate "$PPTX"
+cmd_op close "$PPTX"
+cmd_op validate "$PPTX"
 echo "Created: $PPTX"

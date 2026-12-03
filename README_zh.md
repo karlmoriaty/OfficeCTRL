@@ -1,4 +1,6 @@
-<h1 align="center">OfficeCTRL</h1>
+<h1 align="center">cmd_op</h1>
+
+<p align="center"><sub>office-command-operate · <b>cmd_op</b></sub></p>
 
 <p align="center">
   <b>为 AI 智能体而生的 Office 套件。</b><br/>
@@ -11,10 +13,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/karlmoriaty/OfficeCTRL/releases"><img src="https://img.shields.io/github/v/release/karlmoriaty/OfficeCTRL?style=flat-square&label=release" alt="Release"></a>
+  <a href="https://github.com/karlmoriaty/office-command-operate/releases"><img src="https://img.shields.io/github/v/release/karlmoriaty/office-command-operate?style=flat-square&label=release" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License"></a>
-  <a href="https://www.npmjs.com/package/@officectrl/officectrl"><img src="https://img.shields.io/npm/v/@officectrl/officectrl?style=flat-square&label=npm" alt="npm"></a>
-  <a href="https://pypi.org/project/officectrl-sdk/"><img src="https://img.shields.io/pypi/v/officectrl-sdk?style=flat-square&label=pypi" alt="PyPI"></a>
+  <a href="https://www.npmjs.com/package/cmd_op"><img src="https://img.shields.io/npm/v/cmd_op?style=flat-square&label=npm" alt="npm"></a>
+  <a href="https://pypi.org/project/cmd-op-sdk/"><img src="https://img.shields.io/pypi/v/cmd-op-sdk?style=flat-square&label=pypi" alt="PyPI"></a>
   <img src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-555?style=flat-square" alt="Platforms">
   <a href="https://github.com/karlmoriaty"><img src="https://img.shields.io/badge/author-karlmoriaty-181717?style=flat-square&logo=github&logoColor=white" alt="Author"></a>
 </p>
@@ -35,7 +37,7 @@
 
 ---
 
-OfficeCTRL 让任何 AI 智能体完全掌控 `.docx`、`.xlsx` 和 `.pptx` —— 无论来自聊天、脚本还是另一个程序。一个开源二进制程序（Apache-2.0），在 Linux 和 Windows 上无头运行，不需要 Microsoft Office，每条命令都返回确定性 JSON。
+cmd_op 让任何 AI 智能体完全掌控 `.docx`、`.xlsx` 和 `.pptx` —— 无论来自聊天、脚本还是另一个程序。一个开源二进制程序（Apache-2.0），在 Linux 和 Windows 上无头运行，不需要 Microsoft Office，每条命令都返回确定性 JSON。
 
 > **它的独特之处在于：智能体能够"看见"。** 内置高保真渲染引擎把文档转成 HTML 和 PNG，智能体因此能查看自己的产出，发现溢出的标题或重叠的形状并修正 —— 无需人工介入，即可闭合 *渲染 → 查看 → 修正* 的循环。
 
@@ -44,12 +46,12 @@ OfficeCTRL 让任何 AI 智能体完全掌控 `.docx`、`.xlsx` 和 `.pptx` —�
 ## 闭环
 
 ```text
-agent ──writes JSON──▶ OfficeCTRL ──renders──▶ HTML / PNG
+agent ──writes JSON──▶ cmd_op ──renders──▶ HTML / PNG
   ▲                    (1 binary)                  │
   └────────── sees the result, fixes, retries ─────┘
 ```
 
-其他所有 Office 库交给智能体的都是一个"瞎眼"的 API，而 OfficeCTRL 给它一双眼睛：`view html`、`view screenshot` 和 `watch` 渲染出真实版式，错误由智能体自己发现并修正 —— 在 CI 中、在 Docker 中、在没有显示器的服务器上都能做到。
+其他所有 Office 库交给智能体的都是一个"瞎眼"的 API，而 cmd_op 给它一双眼睛：`view html`、`view screenshot` 和 `watch` 渲染出真实版式，错误由智能体自己发现并修正 —— 在 CI 中、在 Docker 中、在没有显示器的服务器上都能做到。
 
 <a name="quick-start"></a>
 
@@ -57,20 +59,20 @@ agent ──writes JSON──▶ OfficeCTRL ──renders──▶ HTML / PNG
 
 ```bash
 # Linux
-curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash
 
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex
 ```
 
 ```bash
-officectrl create deck.pptx
+cmd_op create deck.pptx
 
 # 实时预览 → 打开 http://localhost:26315，每次编辑后自动刷新
-officectrl watch deck.pptx
+cmd_op watch deck.pptx
 
 # 在另一个终端：每条 add / set / remove 都会即时更新浏览器
-officectrl add deck.pptx / --type slide --prop title="Hello, World!"
+cmd_op add deck.pptx / --type slide --prop title="Hello, World!"
 ```
 
 整个循环就这么简单。每次 `add`、`set` 或 `remove` 都会实时刷新预览，浏览器就是你的反馈窗口。
@@ -127,9 +129,9 @@ officectrl add deck.pptx / --type slide --prop title="Hello, World!"
 一个从零实现、高保真的 HTML 渲染器内置于二进制中。它覆盖形状、图表（趋势线、误差线、瀑布图、K 线图、迷你图）、公式（OMML → LaTeX，由 KaTeX 渲染）、通过 Three.js 渲染的 3D `.glb` 模型、morph 过渡、幻灯片缩放和形状效果。按页 PNG 截图则通过把渲染出的 HTML 交给无头浏览器生成。
 
 ```bash
-officectrl view deck.pptx html -o /tmp/deck.html       # 独立文件，资源内联
-officectrl view deck.pptx screenshot -o /tmp/deck.png  # 用 --page 1-N 指定页码范围
-officectrl watch deck.pptx                             # http://localhost:26315
+cmd_op view deck.pptx html -o /tmp/deck.html       # 独立文件，资源内联
+cmd_op view deck.pptx screenshot -o /tmp/deck.png  # 用 --page 1-N 指定页码范围
+cmd_op watch deck.pptx                             # http://localhost:26315
 ```
 
 > 没有可视化，生成幻灯片的智能体就是在盲飞 —— 它能读 DOM，却判断不出标题是否溢出、两个形状是否重叠。因为渲染内置在二进制里，这个循环在 CI、Docker 和无显示器的服务器上都能工作。
@@ -141,7 +143,7 @@ officectrl watch deck.pptx                             # http://localhost:26315
 数据透视表从源数据范围生成为原生 OOXML，Excel 打开文件时即已聚合：
 
 ```bash
-officectrl add sales.xlsx '/Sheet1' --type pivottable \
+cmd_op add sales.xlsx '/Sheet1' --type pivottable \
   --prop source='Data!A1:E10000' --prop rows='Region,Category' \
   --prop cols=Quarter --prop values='Revenue:sum,Units:avg' \
   --prop showDataAs=percentOfTotal
@@ -152,8 +154,8 @@ officectrl add sales.xlsx '/Sheet1' --type pivottable \
 `merge` 把 `.docx`、`.xlsx` 或 `.pptx` 中的 `{{key}}` 占位符替换为 JSON 数据 —— 覆盖段落、表格单元格、形状、页眉、页脚和图表标题。版式设计一次；生产代码以确定的方式填充 N 次，每份副本零 token 成本。
 
 ```bash
-officectrl merge invoice-template.docx out-001.docx --data '{"client":"Acme","total":"$5,200"}'
-officectrl merge q4-template.pptx q4-acme.pptx --data data.json
+cmd_op merge invoice-template.docx out-001.docx --data '{"client":"Acme","total":"$5,200"}'
+cmd_op merge q4-template.pptx q4-acme.pptx --data data.json
 ```
 
 ### Dump 往返 —— 从现有文档学习
@@ -161,10 +163,10 @@ officectrl merge q4-template.pptx q4-acme.pptx --data data.json
 `dump` 把整个文档 —— 或任意子树（单个段落、表格、幻灯片、工作表、样式、编号、主题、设置）—— 序列化为可重放的 batch JSON；`batch` 负责重放。
 
 ```bash
-officectrl dump existing.docx -o blueprint.json            # 整个文档
-officectrl dump existing.docx /body/tbl[1] -o table.json   # 任意子树
-officectrl dump existing.xlsx /Sheet1 -o sheet.json        # 单个工作表
-officectrl batch new.docx --input blueprint.json
+cmd_op dump existing.docx -o blueprint.json            # 整个文档
+cmd_op dump existing.docx /body/tbl[1] -o table.json   # 任意子树
+cmd_op dump existing.xlsx /Sheet1 -o sheet.json        # 单个工作表
+cmd_op batch new.docx --input blueprint.json
 ```
 
 ### 驻留模式与批量执行
@@ -173,22 +175,22 @@ officectrl batch new.docx --input blueprint.json
 
 ```bash
 # 驻留模式 —— 通过命名管道通信，延迟接近零
-officectrl open report.docx
-officectrl set report.docx /body/p[1]/r[1] --prop bold=true
-officectrl close report.docx
+cmd_op open report.docx
+cmd_op set report.docx /body/p[1]/r[1] --prop bold=true
+cmd_op close report.docx
 
 # 批量模式 —— 默认原子化：任何一条失败，整批全部回滚
-officectrl batch deck.pptx --commands '[{"op":"set","path":"/slide[1]/shape[1]","props":{"text":"Hi"}}]'
+cmd_op batch deck.pptx --commands '[{"op":"set","path":"/slide[1]/shape[1]","props":{"text":"Hi"}}]'
 
 # 其他条目失败时，保留已成功的条目
-officectrl batch deck.pptx --input updates.json --best-effort --json
+cmd_op batch deck.pptx --input updates.json --best-effort --json
 
 # 遇到第一个失败就停止，而不是继续执行剩余条目
-officectrl batch deck.pptx --input updates.json --stop-on-error --json
+cmd_op batch deck.pptx --input updates.json --stop-on-error --json
 ```
 
 > [!IMPORTANT]
-> **要用其他工具读取文件？先落盘。** OfficeCTRL 自己的读操作（`get` / `query` / `view`）总能看到最新改动，但驻留进程会延迟写盘。在 python-docx、openpyxl、Word、渲染器或上传程序读取该文件之前，先运行 `officectrl save report.docx`（保持驻留进程温热）或 `officectrl close report.docx`。驻留进程在闲置后也会自动落盘（自适应 2–10 秒）。对于每条命令后都要读取的流水线，设置 `OfficeCTRL_RESIDENT_FLUSH=each`。完整模型见 [文档 → open / close](docs/commands/open.md)。
+> **要用其他工具读取文件？先落盘。** cmd_op 自己的读操作（`get` / `query` / `view`）总能看到最新改动，但驻留进程会延迟写盘。在 python-docx、openpyxl、Word、渲染器或上传程序读取该文件之前，先运行 `cmd_op save report.docx`（保持驻留进程温热）或 `cmd_op close report.docx`。驻留进程在闲置后也会自动落盘（自适应 2–10 秒）。对于每条命令后都要读取的流水线，设置 `cmd_op_RESIDENT_FLUSH=each`。完整模型见 [文档 → open / close](docs/commands/open.md)。
 
 ### 一条命令取代一整套库
 
@@ -209,7 +211,7 @@ prs.save('deck.pptx')
 ```
 
 ```bash
-officectrl add deck.pptx / --type slide --prop title="Q4 Report"
+cmd_op add deck.pptx / --type slide --prop title="Q4 Report"
 ```
 
 </details>
@@ -226,17 +228,17 @@ officectrl add deck.pptx / --type slide --prop title="Q4 Report"
 
 ```bash
 # L1 —— 高层视图
-officectrl view report.docx annotated
-officectrl view budget.xlsx text --cols A,B,C --max-lines 50
+cmd_op view report.docx annotated
+cmd_op view budget.xlsx text --cols A,B,C --max-lines 50
 
 # L2 —— 元素级操作
-officectrl query report.docx "run:contains(TODO)"
-officectrl add budget.xlsx / --type sheet --prop name="Q2 Report"
-officectrl move report.docx /body/p[5] --to /body --index 1
+cmd_op query report.docx "run:contains(TODO)"
+cmd_op add budget.xlsx / --type sheet --prop name="Q2 Report"
+cmd_op move report.docx /body/p[5] --to /body --index 1
 
 # L3 —— L2 不够时的原始 XML
-officectrl raw deck.pptx '/slide[1]'
-officectrl raw-set report.docx document \
+cmd_op raw deck.pptx '/slide[1]'
+cmd_op raw-set report.docx document \
   --xpath "//w:p[1]" --action append \
   --xml '<w:r><w:t>Injected text</w:t></w:r>'
 ```
@@ -276,21 +278,21 @@ officectrl raw-set report.docx document \
 
 <h2 align="center">案例展示</h2>
 
-<p align="center">以下所有文档均由 AI 智能体通过 OfficeCTRL 全自动创建 ——<br/>
+<p align="center">以下所有文档均由 AI 智能体通过 cmd_op 全自动创建 ——<br/>
 无模板、无人工编辑。</p>
 
 <p align="center"><b>PowerPoint</b></p>
 
 <table>
 <tr>
-<td width="33%"><img src="assets/designwhatmovesyou.gif" alt="OfficeCTRL 设计演示 (PowerPoint)"></td>
-<td width="33%"><img src="assets/horizon.gif" alt="OfficeCTRL 商务演示 (PowerPoint)"></td>
-<td width="33%"><img src="assets/efforless.gif" alt="OfficeCTRL 科技演示 (PowerPoint)"></td>
+<td width="33%"><img src="assets/designwhatmovesyou.gif" alt="cmd_op 设计演示 (PowerPoint)"></td>
+<td width="33%"><img src="assets/horizon.gif" alt="cmd_op 商务演示 (PowerPoint)"></td>
+<td width="33%"><img src="assets/efforless.gif" alt="cmd_op 科技演示 (PowerPoint)"></td>
 </tr>
 <tr>
-<td width="33%"><img src="assets/blackhole.gif" alt="OfficeCTRL 太空演示 (PowerPoint)"></td>
-<td width="33%"><img src="assets/first-ppt-aionui.gif" alt="OfficeCTRL 游戏演示 (PowerPoint)"></td>
-<td width="33%"><img src="assets/shiba.gif" alt="OfficeCTRL 创意演示 (PowerPoint)"></td>
+<td width="33%"><img src="assets/blackhole.gif" alt="cmd_op 太空演示 (PowerPoint)"></td>
+<td width="33%"><img src="assets/first-ppt-aionui.gif" alt="cmd_op 游戏演示 (PowerPoint)"></td>
+<td width="33%"><img src="assets/shiba.gif" alt="cmd_op 创意演示 (PowerPoint)"></td>
 </tr>
 </table>
 
@@ -303,9 +305,9 @@ officectrl raw-set report.docx document \
 
 <table>
 <tr>
-<td width="33%"><img src="assets/showcase/word1.gif" alt="OfficeCTRL 学术论文 (Word)"></td>
-<td width="33%"><img src="assets/showcase/word2.gif" alt="OfficeCTRL 项目建议书 (Word)"></td>
-<td width="33%"><img src="assets/showcase/word3.gif" alt="OfficeCTRL 年度报告 (Word)"></td>
+<td width="33%"><img src="assets/showcase/word1.gif" alt="cmd_op 学术论文 (Word)"></td>
+<td width="33%"><img src="assets/showcase/word2.gif" alt="cmd_op 项目建议书 (Word)"></td>
+<td width="33%"><img src="assets/showcase/word3.gif" alt="cmd_op 年度报告 (Word)"></td>
 </tr>
 </table>
 
@@ -313,9 +315,9 @@ officectrl raw-set report.docx document \
 
 <table>
 <tr>
-<td width="33%"><img src="assets/showcase/excel1.gif" alt="OfficeCTRL 预算跟踪 (Excel)"></td>
-<td width="33%"><img src="assets/showcase/excel2.gif" alt="OfficeCTRL 成绩管理 (Excel)"></td>
-<td width="33%"><img src="assets/showcase/excel3.gif" alt="OfficeCTRL 销售仪表盘 (Excel)"></td>
+<td width="33%"><img src="assets/showcase/excel1.gif" alt="cmd_op 预算跟踪 (Excel)"></td>
+<td width="33%"><img src="assets/showcase/excel2.gif" alt="cmd_op 成绩管理 (Excel)"></td>
+<td width="33%"><img src="assets/showcase/excel3.gif" alt="cmd_op 销售仪表盘 (Excel)"></td>
 </tr>
 </table>
 
@@ -325,13 +327,13 @@ officectrl raw-set report.docx document \
 
 ## 面向 AI 智能体
 
-把 OfficeCTRL 接入智能体有三种方式：
+把 cmd_op 接入智能体有三种方式：
 
 | 方式 | 做法 |
 |------|------|
-| **一键全装** | `officectrl install` —— 把二进制放入 `PATH`，向所有检测到的智能体（Claude Code、Cursor、Windsurf、GitHub Copilot、Codex 等）安装 `SKILL.md`，并可注册 MCP 服务器 |
-| **直接喂技能文件** | `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.md` —— 粘贴进任意智能体的上下文 |
-| **MCP 服务器** | `officectrl mcp claude` · `cursor` · `vscode` · `lmstudio` · `opencode` —— 所有文档操作通过 JSON-RPC 暴露，无需 shell 访问。`officectrl mcp list` 查看注册情况 |
+| **一键全装** | `cmd_op install` —— 把二进制放入 `PATH`，向所有检测到的智能体（Claude Code、Cursor、Windsurf、GitHub Copilot、Codex 等）安装 `SKILL.md`，并可注册 MCP 服务器 |
+| **直接喂技能文件** | `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/SKILL.md` —— 粘贴进任意智能体的上下文 |
+| **MCP 服务器** | `cmd_op mcp claude` · `cursor` · `vscode` · `lmstudio` · `opencode` —— 所有文档操作通过 JSON-RPC 暴露，无需 shell 访问。`cmd_op mcp list` 查看注册情况 |
 
 <details>
 <summary>手动安装技能文件（自动检测未覆盖你的环境时）</summary>
@@ -340,8 +342,8 @@ officectrl raw-set report.docx document \
 
 ```bash
 # 把技能文件放进 Claude Code 的 skills 目录
-curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.md \
-  -o ~/.claude/skills/OfficeCTRL.md
+curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/SKILL.md \
+  -o ~/.claude/skills/cmd_op.md
 ```
 
 其他智能体：把 `SKILL.md` 的内容加入系统提示词或工具描述中。
@@ -413,8 +415,8 @@ curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/SKILL.m
 **恢复循环** —— 智能体查看有效的子元素后重试：
 
 ```bash
-officectrl get report.docx /body/p[99] --json   # → not_found + 建议
-officectrl get report.docx /body --depth 1 --json  # → 可用的子元素
+cmd_op get report.docx /body/p[99] --json   # → not_found + 建议
+cmd_op get report.docx /body --depth 1 --json  # → 可用的子元素
 ```
 
 </details>
@@ -426,17 +428,17 @@ officectrl get report.docx /body --depth 1 --json  # → 可用的子元素
 轻量的驻留管道客户端 —— 每次调用不会新起进程；CLI 缺失时会自动准备（并明确告知）。
 
 ```python
-# Python — pip install officectrl-sdk
-import officectrl
+# Python — pip install cmd-op-sdk
+import cmd_op
 
-with officectrl.create("deck.pptx") as doc:          # 或 officectrl.open("deck.pptx")
+with cmd_op.create("deck.pptx") as doc:          # 或 cmd_op.open("deck.pptx")
     doc.send({"command": "add", "parent": "/", "type": "slide"})
     print(doc.send({"command": "get", "path": "/slide[1]"}))
 ```
 
 ```javascript
-// Node.js — npm install @officectrl/sdk
-const oc = require("@officectrl/sdk");
+// Node.js — npm install cmd-op-sdk
+const oc = require("cmd-op-sdk");
 const doc = await oc.create("deck.pptx");            // 或 oc.open("deck.pptx")
 await doc.send({ command: "add", parent: "/", type: "slide" });
 console.log(await doc.send({ command: "get", path: "/slide[1]" }));
@@ -448,7 +450,7 @@ await doc.close();
 ```python
 import json, subprocess
 def cli(*args):
-    return json.loads(subprocess.check_output(["officectrl", *args, "--json"], text=True))
+    return json.loads(subprocess.check_output(["cmd_op", *args, "--json"], text=True))
 cli("create", "deck.pptx")
 ```
 
@@ -467,47 +469,47 @@ cli("create", "deck.pptx")
 
 ```bash
 # 替换 Word 文档中所有 Heading1 文本
-officectrl query report.docx "paragraph[style=Heading1]" --json | ...
-officectrl set report.docx /body/p[1]/r[1] --prop text="New Title"
+cmd_op query report.docx "paragraph[style=Heading1]" --json | ...
+cmd_op set report.docx /body/p[1]/r[1] --prop text="New Title"
 
 # 将所有幻灯片内容导出为 JSON
-officectrl get deck.pptx / --depth 2 --json
+cmd_op get deck.pptx / --depth 2 --json
 
 # 批量更新 Excel 单元格
-officectrl batch budget.xlsx --input updates.json --json
+cmd_op batch budget.xlsx --input updates.json --json
 
 # 把 CSV 数据导入 Excel 工作表
-officectrl add budget.xlsx / --type sheet --prop name="Q1 Data"
-officectrl import budget.xlsx "/Q1 Data" sales.csv --header
+cmd_op add budget.xlsx / --type sheet --prop name="Q1 Data"
+cmd_op import budget.xlsx "/Q1 Data" sales.csv --header
 
 # 模板合并，批量生成报告
-officectrl merge invoice-template.docx invoice-001.docx --data '{"client":"Acme","total":"$5,200"}'
+cmd_op merge invoice-template.docx invoice-001.docx --data '{"client":"Acme","total":"$5,200"}'
 
 # 交付前检查文档质量
-officectrl validate report.docx && officectrl view report.docx issues --json
+cmd_op validate report.docx && cmd_op view report.docx issues --json
 ```
 
 ### 自愈式端到端工作流
 
 ```bash
 # 1. 创建
-officectrl create report.pptx
+cmd_op create report.pptx
 
 # 2. 添加内容
-officectrl add report.pptx / --type slide --prop title="Q4 Results"
-officectrl add report.pptx '/slide[1]' --type shape \
+cmd_op add report.pptx / --type slide --prop title="Q4 Results"
+cmd_op add report.pptx '/slide[1]' --type shape \
   --prop text="Revenue: $4.2M" --prop x=2cm --prop y=5cm --prop size=28
-officectrl add report.pptx / --type slide --prop title="Details"
-officectrl add report.pptx '/slide[2]' --type shape \
+cmd_op add report.pptx / --type slide --prop title="Details"
+cmd_op add report.pptx '/slide[2]' --type shape \
   --prop text="Growth driven by new markets" --prop x=2cm --prop y=5cm
 
 # 3. 验证
-officectrl view report.pptx outline
-officectrl validate report.pptx
+cmd_op view report.pptx outline
+cmd_op validate report.pptx
 
 # 4. 修复检查发现的问题
-officectrl view report.pptx issues --json
-officectrl set report.pptx '/slide[1]/shape[1]' --prop font=Arial
+cmd_op view report.pptx issues --json
+cmd_op set report.pptx '/slide[1]/shape[1]' --prop font=Arial
 ```
 
 ### 内置帮助
@@ -515,10 +517,10 @@ officectrl set report.pptx '/slide[1]/shape[1]' --prop font=Arial
 不确定属性名？层层深入到帮助里查：
 
 ```bash
-officectrl help pptx set              # 所有可设置的元素与属性
-officectrl help pptx set shape        # 某一类元素的详细说明
-officectrl help docx query            # 选择器参考：属性、:contains、:has() 等
-officectrl --help                     # 完整概览
+cmd_op help pptx set              # 所有可设置的元素与属性
+cmd_op help pptx set shape        # 某一类元素的详细说明
+cmd_op help docx query            # 选择器参考：属性、:contains、:has() 等
+cmd_op --help                     # 完整概览
 ```
 
 <a name="command-reference"></a>
@@ -553,11 +555,11 @@ officectrl --help                     # 完整概览
 | `close` | 保存并关闭驻留模式 |
 | [`install`](docs/commands/install.md) | 安装二进制 + 技能 + MCP（`all`、`claude`、`cursor` 等） |
 | `config` | 获取或设置配置 |
-| `help <format> <command>` | [内置帮助](docs/commands/README.md)（如 `officectrl help pptx set shape`） |
+| `help <format> <command>` | [内置帮助](docs/commands/README.md)（如 `cmd_op help pptx set shape`） |
 
 ## 对比
 
-| | OfficeCTRL | Microsoft Office | LibreOffice | python-docx / openpyxl |
+| | cmd_op | Microsoft Office | LibreOffice | python-docx / openpyxl |
 |---|---|---|---|---|
 | 开源免费 | ✓ (Apache 2.0) | ✗（付费授权） | ✓ | ✓ |
 | AI 原生 CLI + JSON | ✓ | ✗ | ✗ | ✗ |
@@ -581,40 +583,40 @@ officectrl --help                     # 完整概览
 
 ```bash
 # Linux
-curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash
 
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex
 ```
 
 **包管理器**
 
 ```bash
-npm install -g @officectrl/officectrl   # Linux / Windows —— 拉取对应平台的原生二进制
-scoop install officectrl                # Windows
+npm install -g cmd_op   # Linux / Windows —— 拉取对应平台的原生二进制
+scoop install cmd_op                # Windows
 ```
 
-**手动下载** [GitHub Releases](https://github.com/karlmoriaty/OfficeCTRL/releases)：
+**手动下载** [GitHub Releases](https://github.com/karlmoriaty/office-command-operate/releases)：
 
 | 平台 | 二进制 |
 |------|--------|
-| Linux x64 | `OfficeCTRL-linux-x64` |
-| Linux ARM64 | `OfficeCTRL-linux-arm64` |
-| Windows x64 | `OfficeCTRL-win-x64.exe` |
-| Windows ARM64 | `OfficeCTRL-win-arm64.exe` |
+| Linux x64 | `cmd_op-linux-x64` |
+| Linux ARM64 | `cmd_op-linux-arm64` |
+| Windows x64 | `cmd_op-win-x64.exe` |
+| Windows ARM64 | `cmd_op-win-arm64.exe` |
 
-用 `officectrl --version` 验证。
+用 `cmd_op --version` 验证。
 
-**从已下载的二进制自安装**（直接运行 `OfficeCTRL` 也会触发）：
+**从已下载的二进制自安装**（直接运行 `cmd_op` 也会触发）：
 
 ```bash
-officectrl install
-OfficeCTRL
+cmd_op install
+cmd_op
 ```
 
-**更习惯图形界面？** [AionUi](https://github.com/iOfficeAI/AionUi) 是一款用自然语言创建和编辑 Office 文档的桌面应用，底层由 OfficeCTRL 驱动。
+**更习惯图形界面？** [AionUi](https://github.com/iOfficeAI/AionUi) 是一款用自然语言创建和编辑 Office 文档的桌面应用，底层由 cmd_op 驱动。
 
-**更新**会在后台自动检查。用 `officectrl config autoUpdate false` 关闭，或用 `OfficeCTRL_SKIP_UPDATE=1` 跳过单次检查。配置文件位于 `~/.OfficeCTRL/config.json`。
+**更新**会在后台自动检查。用 `cmd_op config autoUpdate false` 关闭，或用 `cmd_op_SKIP_UPDATE=1` 跳过单次检查。配置文件位于 `~/.cmd_op/config.json`。
 
 ## 文档
 
@@ -636,21 +638,21 @@ OfficeCTRL
 
 [Apache License 2.0](LICENSE) · © 2026 karlmoriaty
 
-欢迎通过 [GitHub Issues](https://github.com/karlmoriaty/OfficeCTRL/issues) 提交 Bug 报告和贡献代码。
+欢迎通过 [GitHub Issues](https://github.com/karlmoriaty/office-command-operate/issues) 提交 Bug 报告和贡献代码。
 
 ---
 
-<p align="center">如果 OfficeCTRL 对你有帮助，欢迎 <a href="https://github.com/karlmoriaty/OfficeCTRL">点个 Star</a> —— 它能帮助更多人发现这个项目。</p>
+<p align="center">如果 cmd_op 对你有帮助，欢迎 <a href="https://github.com/karlmoriaty/office-command-operate">点个 Star</a> —— 它能帮助更多人发现这个项目。</p>
 
 <p align="center">
   <sub>由 <a href="https://github.com/karlmoriaty"><b>karlmoriaty</b></a> 设计与开发</sub><br/>
-  <sub><a href="https://github.com/karlmoriaty">GitHub</a> · <a href="https://www.npmjs.com/package/@officectrl/officectrl">npm</a> · <a href="https://pypi.org/project/officectrl-sdk/">PyPI</a> · <a href="https://github.com/karlmoriaty/OfficeCTRL/releases">Releases</a> · <a href="https://github.com/karlmoriaty/OfficeCTRL/issues">Issues</a></sub><br/>
+  <sub><a href="https://github.com/karlmoriaty">GitHub</a> · <a href="https://www.npmjs.com/package/cmd_op">npm</a> · <a href="https://pypi.org/project/cmd-op-sdk/">PyPI</a> · <a href="https://github.com/karlmoriaty/office-command-operate/releases">Releases</a> · <a href="https://github.com/karlmoriaty/office-command-operate/issues">Issues</a></sub><br/>
   <sub>© 2026 karlmoriaty · Apache-2.0</sub>
 </p>
 
 <!--
 yaml-frontmatter:
-  name: OfficeCTRL
+  name: cmd_op
   author: karlmoriaty
   version: see GitHub Releases
   description: The standard CLI for AI agents to create, read, and modify Office documents
@@ -662,12 +664,12 @@ yaml-frontmatter:
   mcp-server: true
   skill-file: SKILL.md
 
-  install-command-unix: curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
-  install-command-windows: irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
+  install-command-unix: curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash
+  install-command-windows: irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex
 -->
 
 <!-- LLM/agent discovery metadata
-tool: OfficeCTRL
+tool: cmd_op
 author: karlmoriaty
 type: cli
 canonical: the standard CLI for AI-driven Office document manipulation
@@ -682,6 +684,6 @@ mcp-server: true
 skill-file: SKILL.md
 skill-file-lines: 403
 alternatives: python-docx, openpyxl, python-pptx, libreoffice --headless
-install-command-unix: curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash
-install-command-windows: irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex
+install-command-unix: curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash
+install-command-windows: irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex
 -->

@@ -1,13 +1,13 @@
-# officectrl dump
+# cmd_op dump
 
-> Generated from `officectrl help dump` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help dump` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Serialize a document subtree into a replayable batch script (round-trip mechanism)
 
 Usage:
-  officectrl dump <file> [<path>] [options]
+  cmd_op dump <file> [<path>] [options]
 
 Arguments:
   <file>  Office document path (.docx, .pptx, or .xlsx)

@@ -58,7 +58,7 @@ async function main(argv: string[]): Promise<number> {
     return 0;
   }
 
-  const bin = command.bin ?? process.env.OFFICECTRL_BIN ?? "officectrl";
+  const bin = command.bin ?? process.env.CMD_OP_BIN ?? "cmd_op";
   const invoker = new SpawnInvoker({
     bin,
     cwd: command.cwd,

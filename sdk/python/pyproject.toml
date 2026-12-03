@@ -3,17 +3,17 @@ requires = ["setuptools>=77"]   # >=77 for the PEP 639 SPDX `license` string
 build-backend = "setuptools.build_meta"
 
 [project]
-# Distribution (pip) name. NOT the import name — the module stays `officectrl`
-# (`import officectrl`), like `pip install pillow` → `import PIL`.
-name = "officectrl-sdk"
-version = "1.3.1"
-description = "Thin Python SDK for the officectrl resident pipe — forwards officectrl commands to a running resident, no per-command process spawn. The same CLI is an MCP server for AI agents."
+# Distribution (pip) name. NOT the import name — the module stays `cmd_op`
+# (`import cmd_op`), like `pip install pillow` → `import PIL`.
+name = "cmd-op-sdk"
+version = "1.3.2"
+description = "Thin Python SDK for the cmd_op resident pipe — forwards cmd_op commands to a running resident, no per-command process spawn. The same CLI is an MCP server for AI agents."
 readme = "README.md"
 requires-python = ">=3.8"
 license = "Apache-2.0"   # PEP 639 SPDX expression (do NOT also add a License:: classifier — PyPI rejects the combo)
 authors = [{ name = "karlmoriaty" }]
 maintainers = [{ name = "karlmoriaty" }]
-keywords = ["officectrl", "office", "docx", "xlsx", "pptx", "ooxml", "mcp", "ai-agents", "office-automation"]
+keywords = ["cmd_op", "office", "docx", "xlsx", "pptx", "ooxml", "mcp", "ai-agents", "office-automation"]
 dependencies = []  # standard library only
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -23,12 +23,12 @@ classifiers = [
 # TODO(maintainer): add a contact email here if you want one published on PyPI.
 
 [project.urls]
-Homepage = "https://github.com/karlmoriaty/OfficeCTRL"
-Repository = "https://github.com/karlmoriaty/OfficeCTRL"
+Homepage = "https://github.com/karlmoriaty/office-command-operate"
+Repository = "https://github.com/karlmoriaty/office-command-operate"
 
-# IMPORTANT: this package is only the SDK. It shells out to the `officectrl`
+# IMPORTANT: this package is only the SDK. It shells out to the `cmd_op`
 # CLI binary, which must be installed separately and on PATH (Homebrew, etc.).
 # pip cannot install that binary for you — see README.
 
 [tool.setuptools]
-py-modules = ["officectrl"]  # single-file module: officectrl.py
+py-modules = ["cmd_op"]  # single-file module: cmd_op.py

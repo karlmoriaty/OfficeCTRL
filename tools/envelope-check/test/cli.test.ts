@@ -23,7 +23,7 @@ test("parseArgs reads flags and values", () => {
     "run",
     "a.json",
     "--cli",
-    "dist/officectrl",
+    "dist/cmd_op",
     "--cwd",
     "repo",
     "--json",
@@ -35,7 +35,7 @@ test("parseArgs reads flags and values", () => {
   if (command.kind !== "run") {
     assert.fail("expected run");
   }
-  assert.equal(command.bin, "dist/officectrl");
+  assert.equal(command.bin, "dist/cmd_op");
   assert.equal(command.cwd, "repo");
   assert.equal(command.json, true);
   assert.equal(command.verbose, true);
@@ -55,7 +55,7 @@ test("help and version are recognised", () => {
   assert.equal(parseArgs([]).kind, "help");
   assert.equal(parseArgs(["--help"]).kind, "help");
   assert.equal(parseArgs(["version"]).kind, "version");
-  assert.match(USAGE, /OFFICECTRL_BIN/);
+  assert.match(USAGE, /CMD_OP_BIN/);
 });
 
 test("formatText hides passing steps unless verbose", async () => {

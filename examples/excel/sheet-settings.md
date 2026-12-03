@@ -6,8 +6,8 @@ per-worksheet settings that live on `<sheetView>`, `<pageSetup>`,
 defined-names. These are distinct from the workbook-level settings in
 [workbook-settings](workbook-settings.md). Four files work together:
 
-- **sheet-settings.sh** — builds the workbook via the `officectrl` CLI (this file walks through it).
-- **sheet-settings.py** — the same build via the **officectrl Python SDK** (one `doc.send()` per command, mirroring the `.sh` line for line).
+- **sheet-settings.sh** — builds the workbook via the `cmd_op` CLI (this file walks through it).
+- **sheet-settings.py** — the same build via the **cmd_op Python SDK** (one `doc.send()` per command, mirroring the `.sh` line for line).
 - **sheet-settings.xlsx** — the generated workbook (either script produces it).
 - **sheet-settings.md** — this file.
 
@@ -22,14 +22,14 @@ carries a header row + a few data rows so freeze panes, print titles, and the
 print area point at meaningful cells:
 
 ```bash
-officectrl set file.xlsx /Sheet1 --prop freeze=B2
-officectrl get file.xlsx /Sheet1
+cmd_op set file.xlsx /Sheet1 --prop freeze=B2
+cmd_op get file.xlsx /Sheet1
 ```
 
 > **Print-only settings verify via `get`, not visual render.** Orientation,
 > paper size, fit-to-page, margins, print area, and print titles change how the
 > sheet *prints*, not how it looks on screen — a static screenshot won't show
-> them. Confirm them with `officectrl get`, which reads them straight back out of
+> them. Confirm them with `cmd_op get`, which reads them straight back out of
 > the OOXML.
 
 ## Regenerate
@@ -38,7 +38,7 @@ officectrl get file.xlsx /Sheet1
 cd examples/excel
 bash sheet-settings.sh               # via the CLI
 # — or —
-pip install officectrl-sdk            # the SDK (officectrl binary still required)
+pip install cmd-op-sdk            # the SDK (cmd_op binary still required)
 python3 sheet-settings.py            # via the SDK, same result
 # → sheet-settings.xlsx
 ```
@@ -48,7 +48,7 @@ python3 sheet-settings.py            # via the SDK, same result
 ### 1-Freeze-Panes — freeze panes
 
 ```bash
-officectrl set file.xlsx /1-Freeze-Panes --prop freeze=B2
+cmd_op set file.xlsx /1-Freeze-Panes --prop freeze=B2
 ```
 
 `freeze` takes the top-left cell of the *unfrozen* region: `A2` freezes row 1,
@@ -58,7 +58,7 @@ officectrl set file.xlsx /1-Freeze-Panes --prop freeze=B2
 ### 2-Print-Setup — page setup, margins, print area & titles
 
 ```bash
-officectrl set file.xlsx /2-Print-Setup \
+cmd_op set file.xlsx /2-Print-Setup \
   --prop orientation=landscape \
   --prop paperSize=9 \                # OOXML code: 1=Letter, 9=A4
   --prop fitToPage=1x1 \              # fit to WxH pages
@@ -77,7 +77,7 @@ others round-trip.
 ### 3-Headers-Footers — page header / footer
 
 ```bash
-officectrl set file.xlsx /3-Headers-Footers \
+cmd_op set file.xlsx /3-Headers-Footers \
   --prop header="&LQuarterly Report&C2026 Sales&R&D" \
   --prop footer="&LConfidential&CPage &P of &N&R&F"
 ```
@@ -94,7 +94,7 @@ Excel header/footer **format codes** pass through verbatim:
 ### 4-Display-Protection — display toggles + sheet protection
 
 ```bash
-officectrl set file.xlsx /4-Display-Protection \
+cmd_op set file.xlsx /4-Display-Protection \
   --prop tabColor=C0392B \
   --prop gridlines=false \            # hide sheetView gridlines
   --prop headings=false \             # hide row/column headings
@@ -102,7 +102,7 @@ officectrl set file.xlsx /4-Display-Protection \
   --prop autoFilter=A1:B5 \           # AutoFilter over a range (or `true` for used range)
   --prop direction=rtl                # RTL layout — column A on the right
 
-officectrl set file.xlsx /4-Display-Protection \
+cmd_op set file.xlsx /4-Display-Protection \
   --prop protect=true \               # enable sheet protection
   --prop password=secret123           # legacy password hash (implicitly enables protect)
 ```
@@ -113,10 +113,10 @@ officectrl set file.xlsx /4-Display-Protection \
 ### 5-Sorted / 6-Hidden — sort & hidden sheets
 
 ```bash
-officectrl add file.xlsx / --type sheet --prop name=5-Sorted --prop tabColor=27AE60
-officectrl set file.xlsx /5-Sorted --prop sort="B desc"     # reorder rows by column B, descending
+cmd_op add file.xlsx / --type sheet --prop name=5-Sorted --prop tabColor=27AE60
+cmd_op set file.xlsx /5-Sorted --prop sort="B desc"     # reorder rows by column B, descending
 
-officectrl add file.xlsx / --type sheet --prop name=6-Hidden --prop hidden=true
+cmd_op add file.xlsx / --type sheet --prop name=6-Hidden --prop hidden=true
 ```
 
 `sort` readback is `Col:dir` (e.g. `B:desc`). **A protected sheet can't be
@@ -136,7 +136,7 @@ rather than on `4-Display-Protection`.
 
 \* set-only (no `get` readback): `printTitleRows`, `printTitleCols`, `password`.
 
-Full list: `officectrl help xlsx sheet`.
+Full list: `cmd_op help xlsx sheet`.
 
 ## Set → Get round-trip
 

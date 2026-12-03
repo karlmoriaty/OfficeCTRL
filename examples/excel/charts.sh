@@ -4,7 +4,7 @@
 # 4 Sheets: monthly sales, analysis data, stock data, capability assessment
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 XLSX="$(dirname "$0")/charts.xlsx"
 echo ""
@@ -13,20 +13,20 @@ echo "Generating beautiful charts document: $XLSX"
 echo "=========================================="
 
 rm -f "$XLSX"
-officectrl create "$XLSX"
-officectrl open "$XLSX"
+cmd_op create "$XLSX"
+cmd_op open "$XLSX"
 
 ###############################################################################
 # Sheet1: Monthly sales data
 ###############################################################################
 echo "  -> Populating Sheet1: Monthly sales data"
 
-officectrl set "$XLSX" '/Sheet1/A1' --prop value="Month" --prop font.bold=true --prop fill=1F4E79 --prop font.color=FFFFFF --prop font.size=11 --prop alignment.horizontal=center
-officectrl set "$XLSX" '/Sheet1/B1' --prop value="East Sales" --prop font.bold=true --prop fill=2E75B6 --prop font.color=FFFFFF --prop font.size=11 --prop alignment.horizontal=center
-officectrl set "$XLSX" '/Sheet1/C1' --prop value="South Sales" --prop font.bold=true --prop fill=9DC3E6 --prop font.color=1F4E79 --prop font.size=11 --prop alignment.horizontal=center
-officectrl set "$XLSX" '/Sheet1/D1' --prop value="North Sales" --prop font.bold=true --prop fill=BDD7EE --prop font.color=1F4E79 --prop font.size=11 --prop alignment.horizontal=center
-officectrl set "$XLSX" '/Sheet1/E1' --prop value="Total" --prop font.bold=true --prop fill=C55A11 --prop font.color=FFFFFF --prop font.size=11 --prop alignment.horizontal=center
-officectrl set "$XLSX" '/Sheet1/F1' --prop value="YoY Growth %" --prop font.bold=true --prop fill=548235 --prop font.color=FFFFFF --prop font.size=11 --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Sheet1/A1' --prop value="Month" --prop font.bold=true --prop fill=1F4E79 --prop font.color=FFFFFF --prop font.size=11 --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Sheet1/B1' --prop value="East Sales" --prop font.bold=true --prop fill=2E75B6 --prop font.color=FFFFFF --prop font.size=11 --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Sheet1/C1' --prop value="South Sales" --prop font.bold=true --prop fill=9DC3E6 --prop font.color=1F4E79 --prop font.size=11 --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Sheet1/D1' --prop value="North Sales" --prop font.bold=true --prop fill=BDD7EE --prop font.color=1F4E79 --prop font.size=11 --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Sheet1/E1' --prop value="Total" --prop font.bold=true --prop fill=C55A11 --prop font.color=FFFFFF --prop font.size=11 --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Sheet1/F1' --prop value="YoY Growth %" --prop font.bold=true --prop fill=548235 --prop font.color=FFFFFF --prop font.size=11 --prop alignment.horizontal=center
 
 MONTHS=("Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec")
 EAST=(120 135 148 162 155 178 195 210 188 172 165 198)
@@ -37,12 +37,12 @@ GROWTH=(5.2 8.1 12.3 15.6 10.2 18.5 22.1 25.3 16.8 11.2 7.5 19.8)
 
 for i in $(seq 0 11); do
     row=$((i + 2))
-    officectrl set "$XLSX" "/Sheet1/A${row}" --prop "value=${MONTHS[$i]}" --prop alignment.horizontal=center
-    officectrl set "$XLSX" "/Sheet1/B${row}" --prop "value=${EAST[$i]}" --prop 'numFmt=#,##0' --prop alignment.horizontal=center
-    officectrl set "$XLSX" "/Sheet1/C${row}" --prop "value=${SOUTH[$i]}" --prop 'numFmt=#,##0' --prop alignment.horizontal=center
-    officectrl set "$XLSX" "/Sheet1/D${row}" --prop "value=${NORTH[$i]}" --prop 'numFmt=#,##0' --prop alignment.horizontal=center
-    officectrl set "$XLSX" "/Sheet1/E${row}" --prop "value=${TOTAL[$i]}" --prop 'numFmt=#,##0' --prop font.bold=true --prop alignment.horizontal=center
-    officectrl set "$XLSX" "/Sheet1/F${row}" --prop "value=${GROWTH[$i]}" --prop 'numFmt=0.0"%"' --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Sheet1/A${row}" --prop "value=${MONTHS[$i]}" --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Sheet1/B${row}" --prop "value=${EAST[$i]}" --prop 'numFmt=#,##0' --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Sheet1/C${row}" --prop "value=${SOUTH[$i]}" --prop 'numFmt=#,##0' --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Sheet1/D${row}" --prop "value=${NORTH[$i]}" --prop 'numFmt=#,##0' --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Sheet1/E${row}" --prop "value=${TOTAL[$i]}" --prop 'numFmt=#,##0' --prop font.bold=true --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Sheet1/F${row}" --prop "value=${GROWTH[$i]}" --prop 'numFmt=0.0"%"' --prop alignment.horizontal=center
 done
 
 echo "  Done: Sheet1 data"
@@ -52,12 +52,12 @@ echo "  Done: Sheet1 data"
 ###############################################################################
 echo "  -> Populating Sheet2: Analysis data"
 
-officectrl add "$XLSX" / --type sheet --prop name=Analysis
+cmd_op add "$XLSX" / --type sheet --prop name=Analysis
 
-officectrl set "$XLSX" '/Analysis/A1' --prop value="Ad Spend (10K)" --prop font.bold=true --prop fill=7030A0 --prop font.color=FFFFFF --prop alignment.horizontal=center
-officectrl set "$XLSX" '/Analysis/B1' --prop value="Sales (10K)" --prop font.bold=true --prop fill=7030A0 --prop font.color=FFFFFF --prop alignment.horizontal=center
-officectrl set "$XLSX" '/Analysis/C1' --prop value="Margin %" --prop font.bold=true --prop fill=7030A0 --prop font.color=FFFFFF --prop alignment.horizontal=center
-officectrl set "$XLSX" '/Analysis/D1' --prop value="Market Share %" --prop font.bold=true --prop fill=7030A0 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Analysis/A1' --prop value="Ad Spend (10K)" --prop font.bold=true --prop fill=7030A0 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Analysis/B1' --prop value="Sales (10K)" --prop font.bold=true --prop fill=7030A0 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Analysis/C1' --prop value="Margin %" --prop font.bold=true --prop fill=7030A0 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Analysis/D1' --prop value="Market Share %" --prop font.bold=true --prop fill=7030A0 --prop font.color=FFFFFF --prop alignment.horizontal=center
 
 AD_SPEND=(10 15 22 28 35 42 50 58 65 72 80 88 95 105 115)
 SALES_REV=(45 68 95 120 155 180 220 260 290 335 370 410 445 500 550)
@@ -66,10 +66,10 @@ MKT_SHARE=(2.1 3.2 4.5 5.8 7.2 8.5 10.1 11.8 12.5 14.2 15.8 17.5 18.2 20.5 22.1)
 
 for i in $(seq 0 14); do
     row=$((i + 2))
-    officectrl set "$XLSX" "/Analysis/A${row}" --prop "value=${AD_SPEND[$i]}" --prop alignment.horizontal=center
-    officectrl set "$XLSX" "/Analysis/B${row}" --prop "value=${SALES_REV[$i]}" --prop alignment.horizontal=center
-    officectrl set "$XLSX" "/Analysis/C${row}" --prop "value=${PROFIT[$i]}" --prop alignment.horizontal=center
-    officectrl set "$XLSX" "/Analysis/D${row}" --prop "value=${MKT_SHARE[$i]}" --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Analysis/A${row}" --prop "value=${AD_SPEND[$i]}" --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Analysis/B${row}" --prop "value=${SALES_REV[$i]}" --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Analysis/C${row}" --prop "value=${PROFIT[$i]}" --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Analysis/D${row}" --prop "value=${MKT_SHARE[$i]}" --prop alignment.horizontal=center
 done
 
 echo "  Done: Sheet2 data"
@@ -79,14 +79,14 @@ echo "  Done: Sheet2 data"
 ###############################################################################
 echo "  -> Populating Sheet3: Stock data"
 
-officectrl add "$XLSX" / --type sheet --prop name=StockData
+cmd_op add "$XLSX" / --type sheet --prop name=StockData
 
-officectrl set "$XLSX" '/StockData/A1' --prop value="Date" --prop font.bold=true --prop fill=C00000 --prop font.color=FFFFFF --prop alignment.horizontal=center
-officectrl set "$XLSX" '/StockData/B1' --prop value="Open" --prop font.bold=true --prop fill=C00000 --prop font.color=FFFFFF --prop alignment.horizontal=center
-officectrl set "$XLSX" '/StockData/C1' --prop value="High" --prop font.bold=true --prop fill=C00000 --prop font.color=FFFFFF --prop alignment.horizontal=center
-officectrl set "$XLSX" '/StockData/D1' --prop value="Low" --prop font.bold=true --prop fill=C00000 --prop font.color=FFFFFF --prop alignment.horizontal=center
-officectrl set "$XLSX" '/StockData/E1' --prop value="Close" --prop font.bold=true --prop fill=C00000 --prop font.color=FFFFFF --prop alignment.horizontal=center
-officectrl set "$XLSX" '/StockData/F1' --prop value="Volume (10K)" --prop font.bold=true --prop fill=C00000 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/StockData/A1' --prop value="Date" --prop font.bold=true --prop fill=C00000 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/StockData/B1' --prop value="Open" --prop font.bold=true --prop fill=C00000 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/StockData/C1' --prop value="High" --prop font.bold=true --prop fill=C00000 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/StockData/D1' --prop value="Low" --prop font.bold=true --prop fill=C00000 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/StockData/E1' --prop value="Close" --prop font.bold=true --prop fill=C00000 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/StockData/F1' --prop value="Volume (10K)" --prop font.bold=true --prop fill=C00000 --prop font.color=FFFFFF --prop alignment.horizontal=center
 
 DATES=("3/1" "3/2" "3/3" "3/4" "3/5" "3/6" "3/7" "3/8" "3/9" "3/10" "3/11" "3/12" "3/13" "3/14" "3/15" "3/16" "3/17" "3/18" "3/19" "3/20")
 OPEN=(52.3 53.1 52.8 54.2 55.1 54.5 56.2 57.8 58.5 57.2 56.8 58.3 59.5 60.2 59.8 61.5 62.3 61.8 63.5 64.2)
@@ -108,12 +108,12 @@ for i in $(seq 0 19); do
         COLOR="666666"; BG="F5F5F5"  # Flat: gray
     fi
 
-    officectrl set "$XLSX" "/StockData/A${row}" --prop "value=${DATES[$i]}" --prop alignment.horizontal=center --prop "font.color=${COLOR}" --prop "fill=${BG}"
-    officectrl set "$XLSX" "/StockData/B${row}" --prop "value=${OPEN[$i]}" --prop 'numFmt=0.00' --prop alignment.horizontal=center --prop "font.color=${COLOR}" --prop "fill=${BG}"
-    officectrl set "$XLSX" "/StockData/C${row}" --prop "value=${HIGH[$i]}" --prop 'numFmt=0.00' --prop alignment.horizontal=center --prop "font.color=${COLOR}" --prop "fill=${BG}"
-    officectrl set "$XLSX" "/StockData/D${row}" --prop "value=${LOW[$i]}" --prop 'numFmt=0.00' --prop alignment.horizontal=center --prop "font.color=${COLOR}" --prop "fill=${BG}"
-    officectrl set "$XLSX" "/StockData/E${row}" --prop "value=${CLOSE[$i]}" --prop 'numFmt=0.00' --prop alignment.horizontal=center --prop "font.color=${COLOR}" --prop "fill=${BG}"
-    officectrl set "$XLSX" "/StockData/F${row}" --prop "value=${VOLUME[$i]}" --prop 'numFmt=#,##0' --prop alignment.horizontal=center --prop "font.color=${COLOR}" --prop "fill=${BG}"
+    cmd_op set "$XLSX" "/StockData/A${row}" --prop "value=${DATES[$i]}" --prop alignment.horizontal=center --prop "font.color=${COLOR}" --prop "fill=${BG}"
+    cmd_op set "$XLSX" "/StockData/B${row}" --prop "value=${OPEN[$i]}" --prop 'numFmt=0.00' --prop alignment.horizontal=center --prop "font.color=${COLOR}" --prop "fill=${BG}"
+    cmd_op set "$XLSX" "/StockData/C${row}" --prop "value=${HIGH[$i]}" --prop 'numFmt=0.00' --prop alignment.horizontal=center --prop "font.color=${COLOR}" --prop "fill=${BG}"
+    cmd_op set "$XLSX" "/StockData/D${row}" --prop "value=${LOW[$i]}" --prop 'numFmt=0.00' --prop alignment.horizontal=center --prop "font.color=${COLOR}" --prop "fill=${BG}"
+    cmd_op set "$XLSX" "/StockData/E${row}" --prop "value=${CLOSE[$i]}" --prop 'numFmt=0.00' --prop alignment.horizontal=center --prop "font.color=${COLOR}" --prop "fill=${BG}"
+    cmd_op set "$XLSX" "/StockData/F${row}" --prop "value=${VOLUME[$i]}" --prop 'numFmt=#,##0' --prop alignment.horizontal=center --prop "font.color=${COLOR}" --prop "fill=${BG}"
 done
 
 echo "  Done: Sheet3 stock data (with red/green coloring)"
@@ -123,12 +123,12 @@ echo "  Done: Sheet3 stock data (with red/green coloring)"
 ###############################################################################
 echo "  -> Populating Sheet4: Capability assessment"
 
-officectrl add "$XLSX" / --type sheet --prop name=Assessment
+cmd_op add "$XLSX" / --type sheet --prop name=Assessment
 
-officectrl set "$XLSX" '/Assessment/A1' --prop value="Dimension" --prop font.bold=true --prop fill=002060 --prop font.color=FFFFFF --prop alignment.horizontal=center
-officectrl set "$XLSX" '/Assessment/B1' --prop value="Product A" --prop font.bold=true --prop fill=0070C0 --prop font.color=FFFFFF --prop alignment.horizontal=center
-officectrl set "$XLSX" '/Assessment/C1' --prop value="Product B" --prop font.bold=true --prop fill=00B050 --prop font.color=FFFFFF --prop alignment.horizontal=center
-officectrl set "$XLSX" '/Assessment/D1' --prop value="Product C" --prop font.bold=true --prop fill=FFC000 --prop font.color=000000 --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Assessment/A1' --prop value="Dimension" --prop font.bold=true --prop fill=002060 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Assessment/B1' --prop value="Product A" --prop font.bold=true --prop fill=0070C0 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Assessment/C1' --prop value="Product B" --prop font.bold=true --prop fill=00B050 --prop font.color=FFFFFF --prop alignment.horizontal=center
+cmd_op set "$XLSX" '/Assessment/D1' --prop value="Product C" --prop font.bold=true --prop fill=FFC000 --prop font.color=000000 --prop alignment.horizontal=center
 
 DIMS=("Performance" "Stability" "Usability" "Security" "Scalability" "Value" "Ecosystem" "Docs")
 PA=(92 88 75 95 82 70 85 78)
@@ -137,16 +137,16 @@ PC=(85 76 92 72 78 92 88 70)
 
 for i in $(seq 0 7); do
     row=$((i + 2))
-    officectrl set "$XLSX" "/Assessment/A${row}" --prop "value=${DIMS[$i]}" --prop alignment.horizontal=center
-    officectrl set "$XLSX" "/Assessment/B${row}" --prop "value=${PA[$i]}" --prop alignment.horizontal=center
-    officectrl set "$XLSX" "/Assessment/C${row}" --prop "value=${PB[$i]}" --prop alignment.horizontal=center
-    officectrl set "$XLSX" "/Assessment/D${row}" --prop "value=${PC[$i]}" --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Assessment/A${row}" --prop "value=${DIMS[$i]}" --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Assessment/B${row}" --prop "value=${PA[$i]}" --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Assessment/C${row}" --prop "value=${PB[$i]}" --prop alignment.horizontal=center
+    cmd_op set "$XLSX" "/Assessment/D${row}" --prop "value=${PC[$i]}" --prop alignment.horizontal=center
 done
 
 echo "  Done: Sheet4 data"
 
 ###############################################################################
-# Charts 1-8 — HIGH-LEVEL API (`officectrl add --type chart`).
+# Charts 1-8 — HIGH-LEVEL API (`cmd_op add --type chart`).
 # Each chart is one `add` call: chartType + a cell dataRange (or inline data for
 # the pie/doughnut, whose source cells aren't contiguous) + styling props
 # (title, colors, legend, 3D view, trendline, secondary axis, radar fill, stock
@@ -157,7 +157,7 @@ echo "  Done: Sheet4 data"
 
 # Chart 1: Combo — regional sales columns + YoY-growth line on a secondary axis.
 echo "  -> Chart 1: Combo chart (columns + secondary-axis line)"
-officectrl add "$XLSX" /Sheet1 --type chart \
+cmd_op add "$XLSX" /Sheet1 --type chart \
   --prop chartType=combo \
   --prop title="Monthly Sales and YoY Growth Trend" \
   --prop dataRange=Sheet1!A1:F13 \
@@ -169,7 +169,7 @@ officectrl add "$XLSX" /Sheet1 --type chart \
 
 # Chart 2: 3D clustered column — regional comparison.
 echo "  -> Chart 2: 3D bar chart"
-officectrl add "$XLSX" /Sheet1 --type chart \
+cmd_op add "$XLSX" /Sheet1 --type chart \
   --prop chartType=column3d \
   --prop title="3D Regional Sales Comparison" \
   --prop dataRange=Sheet1!A1:D13 \
@@ -180,7 +180,7 @@ officectrl add "$XLSX" /Sheet1 --type chart \
 
 # Chart 3: Scatter + linear trendline — ad spend vs sales.
 echo "  -> Chart 3: Scatter plot + trendline"
-officectrl add "$XLSX" /Analysis --type chart \
+cmd_op add "$XLSX" /Analysis --type chart \
   --prop chartType=scatter \
   --prop title="Ad Spend vs Sales Correlation" \
   --prop dataRange=Analysis!A1:B16 \
@@ -193,7 +193,7 @@ officectrl add "$XLSX" /Analysis --type chart \
 # Chart 4: Exploded 3D pie — July regional share. Values live in one row
 # (B8:D8) with category labels in another (B1:D1), so they're passed inline.
 echo "  -> Chart 4: 3D pie chart (exploded)"
-officectrl add "$XLSX" /Sheet1 --type chart \
+cmd_op add "$XLSX" /Sheet1 --type chart \
   --prop chartType=pie3d \
   --prop title="July Regional Sales Share (3D)" \
   --prop categories="East Sales,South Sales,North Sales" \
@@ -210,8 +210,8 @@ officectrl add "$XLSX" /Sheet1 --type chart \
 # cannot map three columns to a single x / y / size series (multi-point bubble).
 # Until that mapping exists, the faithful single-series bubble needs raw XML.
 echo "  -> Chart 5: Bubble chart (raw-set — see note)"
-CHART5_REL=$(officectrl add-part "$XLSX" /Analysis --type chart 2>&1 | grep -o 'relId=[^ ]*' | cut -d= -f2)
-officectrl raw-set "$XLSX" '/Analysis/chart[2]' --xpath "/c:chartSpace" --action replace --xml '
+CHART5_REL=$(cmd_op add-part "$XLSX" /Analysis --type chart 2>&1 | grep -o 'relId=[^ ]*' | cut -d= -f2)
+cmd_op raw-set "$XLSX" '/Analysis/chart[2]' --xpath "/c:chartSpace" --action replace --xml '
 <c:chartSpace>
   <c:chart>
     <c:title>
@@ -254,7 +254,7 @@ officectrl raw-set "$XLSX" '/Analysis/chart[2]' --xpath "/c:chartSpace" --action
     <c:plotVisOnly val="1" />
   </c:chart>
 </c:chartSpace>'
-officectrl raw-set "$XLSX" '/Analysis/drawing' --xpath "//xdr:wsDr" --action append --xml "
+cmd_op raw-set "$XLSX" '/Analysis/drawing' --xpath "//xdr:wsDr" --action append --xml "
 <xdr:twoCellAnchor>
   <xdr:from><xdr:col>5</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>19</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>
   <xdr:to><xdr:col>16</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>37</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>
@@ -268,7 +268,7 @@ officectrl raw-set "$XLSX" '/Analysis/drawing' --xpath "//xdr:wsDr" --action app
 
 # Chart 6: Stock OHLC candlestick — hi-low lines + up/down bars (red up, green down).
 echo "  -> Chart 6: Stock OHLC chart"
-officectrl add "$XLSX" /StockData --type chart \
+cmd_op add "$XLSX" /StockData --type chart \
   --prop chartType=stock \
   --prop title="Stock Candlestick Chart (OHLC)" \
   --prop dataRange=StockData!A1:E21 \
@@ -279,7 +279,7 @@ officectrl add "$XLSX" /StockData --type chart \
 
 # Chart 7: Filled radar — product capability comparison.
 echo "  -> Chart 7: Filled radar chart"
-officectrl add "$XLSX" /Assessment --type chart \
+cmd_op add "$XLSX" /Assessment --type chart \
   --prop chartType=radar --prop radarStyle=filled \
   --prop title="Product Capability Radar Comparison" \
   --prop dataRange=Assessment!A1:D9 \
@@ -290,7 +290,7 @@ officectrl add "$XLSX" /Assessment --type chart \
 # Chart 8: Multi-ring doughnut — Aug vs Dec regional share (two rings). The two
 # source rows aren't adjacent, so the ring values are passed inline.
 echo "  -> Chart 8: Multi-ring doughnut chart"
-officectrl add "$XLSX" /Sheet1 --type chart \
+cmd_op add "$XLSX" /Sheet1 --type chart \
   --prop chartType=doughnut \
   --prop title="Aug vs Dec Regional Sales Multi-Ring" \
   --prop categories="East,South,North" \
@@ -304,14 +304,14 @@ officectrl add "$XLSX" /Sheet1 --type chart \
 ###############################################################################
 # Validation
 ###############################################################################
-officectrl close "$XLSX"
+cmd_op close "$XLSX"
 
 echo ""
 echo "=========================================="
 echo "Validating file"
 echo "=========================================="
-officectrl validate "$XLSX"
-officectrl view "$XLSX" outline
+cmd_op validate "$XLSX"
+cmd_op view "$XLSX" outline
 echo ""
 ls -lh "$XLSX"
 echo ""

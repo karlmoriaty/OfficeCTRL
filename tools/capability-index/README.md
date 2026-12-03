@@ -1,6 +1,6 @@
 # capability-index
 
-A typed catalog of everything `officectrl` can do, generated from the
+A typed catalog of everything `cmd_op` can do, generated from the
 published capability schemas in [`schemas/help`](../../schemas/help). The
 schemas are the agent-facing source of truth for each `(format, element)`
 pair; this package turns them into data that TypeScript can consume, plus an
@@ -24,7 +24,7 @@ fragments referenced through `extends` are merged into the element, so a
 pointer.
 
 ```ts
-import { CATALOG, find, findProperty, search, summarize } from "@officectrl/capability-index";
+import { CATALOG, find, findProperty, search, summarize } from "@cmd_op/capability-index";
 
 const cell = find(CATALOG, "xlsx", "cell");
 const bold = findProperty(CATALOG, "xlsx", "cell", "bold"); // alias of font.bold
@@ -55,7 +55,7 @@ the schema surface is growing.
 ## Reference-page drift
 
 The pages under [`docs/reference`](../../docs/reference) each embed the element
-tree that `officectrl help <format>` prints. `npm run docs` parses those trees
+tree that `cmd_op help <format>` prints. `npm run docs` parses those trees
 and compares every documented element with the live schemas:
 
 - error: a documented element has no schema entry (the page promises something
@@ -69,7 +69,7 @@ the tool, the schemas or the reference pages, so neither side can drift
 silently.
 
 `npm run docs` also checks property usage. The root `README.md` and `SKILL.md`
-show real commands such as `officectrl set report.docx /body/p[1] --prop
+show real commands such as `cmd_op set report.docx /body/p[1] --prop
 bold=true`, and those `--prop` keys are hand-written. The check harvests every
 key from a concrete `.docx`/`.xlsx`/`.pptx` example — joining `\`-continued
 lines first — and fails when no element of that format declares the key:
@@ -80,7 +80,7 @@ lines first — and fails when no element of that format declares the key:
   `trackChange.*`) are not schema properties and are ignored
 - a dotted key is accepted when its head is declared (`font.color`,
   `docDefaults.font`); the head must still exist, so `fontt.size` fails
-- usage lines that name no concrete file (`officectrl set <file> ...`) are
+- usage lines that name no concrete file (`cmd_op set <file> ...`) are
   skipped and counted
 
 ## Layout

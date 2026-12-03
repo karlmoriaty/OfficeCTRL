@@ -1,40 +1,40 @@
 ---
 name: morph-ppt
-description: "Use this skill when the user wants a .pptx with smooth cross-slide animation — PowerPoint Morph transitions, Keynote-style continuous motion, shapes that grow / move / rotate as the slide advances. Trigger on: 'morph', 'morph transition', 'smooth transition', 'continuous animation across slides', 'Keynote-style transition', 'animated slide sequence', 'shape continuity across slides'. Output is a single .pptx. This skill is a scene layer on top of officectrl-pptx — inherits every pptx v2 rule (visual floor, grid, palettes, connector canon, Delivery Gate 1–5a). DO NOT invoke for a generic deck, pitch deck, or board review without cross-slide motion — route those to officectrl-pptx base or officectrl-pitch-deck."
+description: "Use this skill when the user wants a .pptx with smooth cross-slide animation — PowerPoint Morph transitions, Keynote-style continuous motion, shapes that grow / move / rotate as the slide advances. Trigger on: 'morph', 'morph transition', 'smooth transition', 'continuous animation across slides', 'Keynote-style transition', 'animated slide sequence', 'shape continuity across slides'. Output is a single .pptx. This skill is a scene layer on top of cmd_op-pptx — inherits every pptx v2 rule (visual floor, grid, palettes, connector canon, Delivery Gate 1–5a). DO NOT invoke for a generic deck, pitch deck, or board review without cross-slide motion — route those to cmd_op-pptx base or cmd_op-pitch-deck."
 ---
 
-# OfficeCTRL Morph-PPT Skill
+# cmd_op Morph-PPT Skill
 
-**This skill is a scene layer on top of `officectrl-pptx`.** Every pptx hard rule — visual delivery floor (title ≥ 36pt / body ≥ 18pt / title ≥ 2× body), 12-column grid on 33.87×19.05cm, canonical palettes, chart-choice decision table, connector canon, shell escape, resident + batch, Delivery Gate 1–5a — is inherited, not re-taught. This file adds only what **Morph** needs on top: cross-slide shape-name binding, Scene Actors vs content prefixing, ghost discipline, `transition=morph` CLI quirks, 52-style visual library lookup, and a morph-specific fresh-eyes Gate 5b extension.
+**This skill is a scene layer on top of `cmd_op-pptx`.** Every pptx hard rule — visual delivery floor (title ≥ 36pt / body ≥ 18pt / title ≥ 2× body), 12-column grid on 33.87×19.05cm, canonical palettes, chart-choice decision table, connector canon, shell escape, resident + batch, Delivery Gate 1–5a — is inherited, not re-taught. This file adds only what **Morph** needs on top: cross-slide shape-name binding, Scene Actors vs content prefixing, ghost discipline, `transition=morph` CLI quirks, 52-style visual library lookup, and a morph-specific fresh-eyes Gate 5b extension.
 
-When the pptx base rules cover it, the text here says `→ see pptx v2 §X`. Read `skills/officectrl-pptx/SKILL.md` first if you have not.
+When the pptx base rules cover it, the text here says `→ see pptx v2 §X`. Read `skills/cmd_op-pptx/SKILL.md` first if you have not.
 
 ## Setup
 
-If `officectrl` is missing:
+If `cmd_op` is missing:
 
-- **Linux**: `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash`
-- **Windows (PowerShell)**: `irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex`
+- **Linux**: `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash`
+- **Windows (PowerShell)**: `irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex`
 
-Verify with `officectrl --version` (open a new terminal if PATH hasn't picked up). If install fails, download a binary from https://github.com/karlmoriaty/OfficeCTRL/releases.
+Verify with `cmd_op --version` (open a new terminal if PATH hasn't picked up). If install fails, download a binary from https://github.com/karlmoriaty/office-command-operate/releases.
 
 ## ⚠️ Help-First Rule
 
 **This skill teaches the Morph workflow — when shape names must match, when to ghost, when the CLI auto-prefixes — not every command flag.** When a prop name, enum, or preset is uncertain, consult help BEFORE guessing.
 
 ```bash
-officectrl help pptx slide           # authoritative for: transition, advanceTime, advanceClick, background
-officectrl help pptx transition      # transition / transitionDuration / transitionSpeed (Parent: slide)
-officectrl help pptx shape           # name, preset, x/y/width/height, fill, rotation, opacity, animation
-officectrl help pptx animation       # preset + trigger + duration values
-officectrl help pptx <element> --json  # machine-readable schema
+cmd_op help pptx slide           # authoritative for: transition, advanceTime, advanceClick, background
+cmd_op help pptx transition      # transition / transitionDuration / transitionSpeed (Parent: slide)
+cmd_op help pptx shape           # name, preset, x/y/width/height, fill, rotation, opacity, animation
+cmd_op help pptx animation       # preset + trigger + duration values
+cmd_op help pptx <element> --json  # machine-readable schema
 ```
 
-Help reflects the installed CLI version. When skill and help disagree, **help wins.** Every `--prop X=` in this file is grep-verified against `officectrl help pptx <element>`. Specific confirmations: `transition=morph` is a listed value on `slide`; `advanceTime` / `advanceClick` are valid. `transition` is a real element (`officectrl help pptx transition`, Parent: slide, set/get) — it exposes `transition`, `transitionDuration`, and `transitionSpeed`. Set the transition with the high-level path `set <slide> --prop transition=morph`; tune speed/duration with the combined shorthand `transition=morph-slow` (or `-fast`, or `transition=morph-<DUR_MS>`). Speed/duration are set only via that shorthand on the `transition` prop, not as independent sub-props. Both round-trip on readback: `transition=morph-slow`/`-fast` reads back as `transitionSpeed=slow`/`fast`, and `transition=morph-<DUR_MS>` (e.g. `morph-1500`) reads back as `transitionDuration=1500`.
+Help reflects the installed CLI version. When skill and help disagree, **help wins.** Every `--prop X=` in this file is grep-verified against `cmd_op help pptx <element>`. Specific confirmations: `transition=morph` is a listed value on `slide`; `advanceTime` / `advanceClick` are valid. `transition` is a real element (`cmd_op help pptx transition`, Parent: slide, set/get) — it exposes `transition`, `transitionDuration`, and `transitionSpeed`. Set the transition with the high-level path `set <slide> --prop transition=morph`; tune speed/duration with the combined shorthand `transition=morph-slow` (or `-fast`, or `transition=morph-<DUR_MS>`). Speed/duration are set only via that shorthand on the `transition` prop, not as independent sub-props. Both round-trip on readback: `transition=morph-slow`/`-fast` reads back as `transitionSpeed=slow`/`fast`, and `transition=morph-<DUR_MS>` (e.g. `morph-1500`) reads back as `transitionDuration=1500`.
 
 ## Mental Model & Inheritance
 
-**Inherits pptx v2.** You should have read `skills/officectrl-pptx/SKILL.md` first. This skill assumes you know how to: add slides + shapes + charts + connectors; address by `@name=` / `@id=`; quote paths; use `batch` heredocs; use `tailEnd=triangle` on flow connectors; run the Delivery Gate 1–5a; attribute `[AGENT-ERROR]` vs `[RENDERER-BUG]` vs `[SKILL gap]`. If any of those are unfamiliar, read pptx v2 first.
+**Inherits pptx v2.** You should have read `skills/cmd_op-pptx/SKILL.md` first. This skill assumes you know how to: add slides + shapes + charts + connectors; address by `@name=` / `@id=`; quote paths; use `batch` heredocs; use `tailEnd=triangle` on flow connectors; run the Delivery Gate 1–5a; attribute `[AGENT-ERROR]` vs `[RENDERER-BUG]` vs `[SKILL gap]`. If any of those are unfamiliar, read pptx v2 first.
 
 **Inherited from pptx v2 (do NOT re-teach):**
 
@@ -60,7 +60,7 @@ Help reflects the installed CLI version. When skill and help disagree, **help wi
 
 ### Reverse handoff — when to go BACK to pptx base (or sibling skills)
 
-Stay in **pptx v2 base** for any deck without cross-slide motion (board reviews, sales decks, all-hands, training). Stay in **officectrl-pitch-deck** for fundraising narrative arcs without morph. Use this skill only when the user explicitly asks for "morph" / "smooth transitions" / "continuous animation" AND ≥ 2 consecutive slides share a visual element that transforms. "Animated deck" meaning one-off entrance animations → pptx v2 §Animations, not morph.
+Stay in **pptx v2 base** for any deck without cross-slide motion (board reviews, sales decks, all-hands, training). Stay in **cmd_op-pitch-deck** for fundraising narrative arcs without morph. Use this skill only when the user explicitly asks for "morph" / "smooth transitions" / "continuous animation" AND ≥ 2 consecutive slides share a visual element that transforms. "Animated deck" meaning one-off entrance animations → pptx v2 §Animations, not morph.
 
 ## Shell & Execution Discipline
 
@@ -71,7 +71,7 @@ Stay in **pptx v2 base** for any deck without cross-slide motion (board reviews,
 - **`!!` in shell values — single-quote.** Bash / zsh history expansion eats unquoted `!!foo`. Always use `--prop 'name=!!scene-ring'` (single quotes). In Python `subprocess.run([...])` lists, no quoting needed — pass `"name=!!scene-ring"` as a plain string.
 - **`$` in prop text — single-quote (price tokens).** `--prop text='$9/mo'` and `--prop text='$199/yr'` — NEVER `--prop text="$9/mo"` (zsh/bash eat `$9` as empty var → text rendered as `.` / stray period). Same for `${VAR}`, `$USER`, `\n`, `\r`, `\t` inside a double-quoted prop. Gate 2 morph addendum below greps for the leak signature.
 - **`#` in shell values — safe, but quote anyway.** `#` is a comment leader only at the start of a shell word. `--prop name=#s1-title` works, but `--prop 'name=#s1-title'` is the habit that stops you guessing.
-- **Batch heredoc is the cleanest path for multi-shape slides.** `<<'EOF' | officectrl batch $FILE` disables all shell expansion — safe for `$`, `!!`, `#`, `'` inside the JSON body.
+- **Batch heredoc is the cleanest path for multi-shape slides.** `<<'EOF' | cmd_op batch $FILE` disables all shell expansion — safe for `$`, `!!`, `#`, `'` inside the JSON body.
 - **`--json` responses wrap the payload in `.data.results[]`.** Both `query` and `get` return a `.data.results[]` array. A single node's `format` sits at `.data.results[0].format.X`; that node's children sit at `.data.results[0].children[]` (each child's format at `.data.results[0].children[].format.X`). Always go through `.data.results[0]` — bare `.data.children[]` or `.data.format` returns null silently.
 - **Variable:** `FILE="deck.pptx"` at the top of every build script; every example below uses `$FILE`.
 - **Gate shell pattern — COUNT, then if/else.** Never write `grep … && echo LEAK || echo OK` — when grep exits 1 (0 matches), the `||` branch fires with empty stdout and prints "OK" confusingly (or prints "LEAK" from prior pipes). Canonical form: `COUNT=$(cmd | wc -l); if [ "$COUNT" -gt 0 ]; then echo "LEAK: …"; else echo "OK"; fi`.
@@ -83,7 +83,7 @@ Stay in **pptx v2 base** for any deck without cross-slide motion (board reviews,
 
 Use this skill when the user asks for morph motion AND ≥ 2 consecutive slides share a visual element that transforms. Target-viewer caveat: morph needs PowerPoint 365 / Keynote / WPS — if the user is LibreOffice-only, warn first (see §Renderer honesty).
 
-**Speaker notes rule.** Every content slide (non-cover, non-closing) MUST carry speaker notes via `officectrl add "$FILE" /slide[N] --type notes --prop text='…'`. Missing notes = not shippable — inherits pptx v2 §Hard rules (H7). Morph decks tend to be visually minimal, so notes carry the narration.
+**Speaker notes rule.** Every content slide (non-cover, non-closing) MUST carry speaker notes via `cmd_op add "$FILE" /slide[N] --type notes --prop text='…'`. Missing notes = not shippable — inherits pptx v2 §Hard rules (H7). Morph decks tend to be visually minimal, so notes carry the narration.
 
 ## What is Morph? (core mechanics)
 
@@ -96,7 +96,7 @@ Slide 2: shape name="!!scene-ring" x=20cm width=12cm fill=E94560 opacity=0.6
 Result:  Ring smoothly moves, grows, and fades darker over ~1 second
 ```
 
-Morph only runs if slide N+1 carries `transition=morph`. Apply it via `officectrl add / --type slide --prop transition=morph` on creation, or `officectrl set "/slide[N]" --prop transition=morph` after the fact. Slides 2+ that omit this prop fall back to whatever the master defines (usually no transition) — motion dies silently.
+Morph only runs if slide N+1 carries `transition=morph`. Apply it via `cmd_op add / --type slide --prop transition=morph` on creation, or `cmd_op set "/slide[N]" --prop transition=morph` after the fact. Slides 2+ that omit this prop fall back to whatever the master defines (usually no transition) — motion dies silently.
 
 **Three-prefix naming system (non-negotiable):**
 
@@ -108,7 +108,7 @@ Morph only runs if slide N+1 carries `transition=morph`. Apply it via `officectr
 
 **Hard rule:** `!!scene-*` and `!!actor-*` names must NEVER collide (e.g., `!!scene-card` + `!!actor-card` in the same deck — morph engine confuses them). Disambiguate: `!!scene-card-bg` vs `!!actor-card-content`.
 
-**Charts can be morph-paired.** `officectrl add … --type chart` accepts `--prop name=!!…` (the name reads back), so a chart with an identical `!!`-name on adjacent slides participates in shape-name morph pairing — the chart frame interpolates position / size. Note morph cannot interpolate the *plotted data* inside the chart frame. For bar-grow / line-grow narratives where the bars themselves must animate: (a) accept plain fade-in of the chart as-is, OR (b) build N `!!actor-bar-K` rectangles manually sized to the values and morph those — each rect carries the same `!!actor-bar-K` name across adjacent slides while width / height / fill evolves.
+**Charts can be morph-paired.** `cmd_op add … --type chart` accepts `--prop name=!!…` (the name reads back), so a chart with an identical `!!`-name on adjacent slides participates in shape-name morph pairing — the chart frame interpolates position / size. Note morph cannot interpolate the *plotted data* inside the chart frame. For bar-grow / line-grow narratives where the bars themselves must animate: (a) accept plain fade-in of the chart as-is, OR (b) build N `!!actor-bar-K` rectangles manually sized to the values and morph those — each rect carries the same `!!actor-bar-K` name across adjacent slides while width / height / fill evolves.
 
 **Ghost accumulation is silent.** Once a `!!`-prefixed shape appears on any slide, it stays visible on every subsequent morph slide unless explicitly moved to `x=36cm`. `final-check` helper does NOT detect `!!` shapes lingering in the visible area — **only Gate 5b screenshot audit does.** Plan every actor's exit slide in the pair table BEFORE coding.
 
@@ -128,7 +128,7 @@ Morph only runs if slide N+1 carries `transition=morph`. Apply it via `officectr
 
 ```bash
 # Slide 2: actor is visible at x=5cm — Slide 3: same name, ghosted off-canvas → visible slide-off motion
-officectrl add "$FILE" "/slide[3]" --type shape --prop 'name=!!actor-metric' \
+cmd_op add "$FILE" "/slide[3]" --type shape --prop 'name=!!actor-metric' \
   --prop text="42%" --prop x=36cm --prop y=8cm --prop width=6cm --prop height=3cm
 ```
 
@@ -138,7 +138,7 @@ officectrl add "$FILE" "/slide[3]" --type shape --prop 'name=!!actor-metric' \
 
 Before planning morph pairs, if the deck's audience / purpose / narrative is underspecified, run the planning prompt in `reference/decision-rules.md` to emit a `brief.md` first — a morph arc without a narrative spine collapses into "slide with motion", not "story with motion".
 
-Plan every transition in a table inside `brief.md` **before** writing any `officectrl add`. Renaming shapes mid-build is the #1 cause of ghost accumulation bugs.
+Plan every transition in a table inside `brief.md` **before** writing any `cmd_op add`. Renaming shapes mid-build is the #1 cause of ghost accumulation bugs.
 
 | Pair | Slide A (start) | Slide B (end) | Actors in play | Ghost on Slide B |
 |---|---|---|---|---|
@@ -163,24 +163,24 @@ Four patterns cover ~95% of morph decks. `$FILE="deck.pptx"` throughout. Each bl
 
 ```bash
 FILE="deck.pptx"
-officectrl create "$FILE"; officectrl open "$FILE"
+cmd_op create "$FILE"; cmd_op open "$FILE"
 
 # Slide 1 — hero
-officectrl add "$FILE" / --type slide --prop layout=blank --prop background=1E2761
-officectrl add "$FILE" /slide[1] --type shape --prop 'name=!!actor-headline' \
+cmd_op add "$FILE" / --type slide --prop layout=blank --prop background=1E2761
+cmd_op add "$FILE" /slide[1] --type shape --prop 'name=!!actor-headline' \
   --prop text="The one idea" --prop x=4cm --prop y=8cm --prop width=26cm --prop height=3cm \
   --prop font=Georgia --prop size=48 --prop bold=true --prop color=FFFFFF --prop align=center --prop fill=none
 
 # Slide 2 — headline shrinks + moves; new body takes stage
-officectrl add "$FILE" / --type slide --prop layout=blank --prop background=1E2761 --prop transition=morph
-officectrl add "$FILE" /slide[2] --type shape --prop 'name=!!actor-headline' \
+cmd_op add "$FILE" / --type slide --prop layout=blank --prop background=1E2761 --prop transition=morph
+cmd_op add "$FILE" /slide[2] --type shape --prop 'name=!!actor-headline' \
   --prop text="The one idea" --prop x=1.5cm --prop y=1cm --prop width=12cm --prop height=1.5cm \
   --prop font=Georgia --prop size=24 --prop bold=true --prop color=FFFFFF --prop align=left --prop fill=none
-officectrl add "$FILE" /slide[2] --type shape --prop 'name=#s2-body' \
+cmd_op add "$FILE" /slide[2] --type shape --prop 'name=#s2-body' \
   --prop text="Here is the supporting evidence." --prop x=1.5cm --prop y=5cm --prop width=30cm --prop height=2cm \
   --prop font=Calibri --prop size=20 --prop color=CADCFC --prop fill=none
 
-officectrl close "$FILE"; officectrl validate "$FILE"
+cmd_op close "$FILE"; cmd_op validate "$FILE"
 ```
 
 ### (b) Multi-element coordinated morph — Actors / Choreography
@@ -189,23 +189,23 @@ officectrl close "$FILE"; officectrl validate "$FILE"
 
 ```bash
 # Slide 1 — anchor composition (already built via recipe a; here we add actors)
-officectrl add "$FILE" /slide[1] --type shape --prop 'name=!!scene-ring' --prop preset=ellipse \
+cmd_op add "$FILE" /slide[1] --type shape --prop 'name=!!scene-ring' --prop preset=ellipse \
   --prop fill=E94560 --prop opacity=0.3 --prop x=5cm --prop y=3cm --prop width=8cm --prop height=8cm
-officectrl add "$FILE" /slide[1] --type shape --prop 'name=!!scene-dot' --prop preset=ellipse \
+cmd_op add "$FILE" /slide[1] --type shape --prop 'name=!!scene-dot' --prop preset=ellipse \
   --prop fill=0F3460 --prop x=28cm --prop y=15cm --prop width=1cm --prop height=1cm
 
 # Slide 2 — morph: ring moves + grows, dot slides left (spatial variety ≥ 5cm on both)
-officectrl set "$FILE" "/slide[2]" --prop transition=morph
-officectrl add "$FILE" /slide[2] --type shape --prop 'name=!!scene-ring' --prop preset=ellipse \
+cmd_op set "$FILE" "/slide[2]" --prop transition=morph
+cmd_op add "$FILE" /slide[2] --type shape --prop 'name=!!scene-ring' --prop preset=ellipse \
   --prop fill=E94560 --prop opacity=0.6 --prop x=20cm --prop y=2cm --prop width=12cm --prop height=12cm
-officectrl add "$FILE" /slide[2] --type shape --prop 'name=!!scene-dot' --prop preset=ellipse \
+cmd_op add "$FILE" /slide[2] --type shape --prop 'name=!!scene-dot' --prop preset=ellipse \
   --prop fill=0F3460 --prop x=3cm --prop y=16cm --prop width=1.5cm --prop height=1.5cm
 # Ghost slide-1 content (name path still resolves after morph — see Known Issues)
-officectrl set "$FILE" "/slide[2]/shape[@name=#s1-title]" --prop x=36cm 2>/dev/null || true
+cmd_op set "$FILE" "/slide[2]/shape[@name=#s1-title]" --prop x=36cm 2>/dev/null || true
 
 # Verify morph pair: identical names on slides 1 & 2
-officectrl get "$FILE" /slide[1] --depth 1 --json | jq -r '.data.results[0].children[]?.format.name // empty'
-officectrl get "$FILE" /slide[2] --depth 1 --json | jq -r '.data.results[0].children[]?.format.name // empty'
+cmd_op get "$FILE" /slide[1] --depth 1 --json | jq -r '.data.results[0].children[]?.format.name // empty'
+cmd_op get "$FILE" /slide[2] --depth 1 --json | jq -r '.data.results[0].children[]?.format.name // empty'
 # Compare — `!!scene-ring` and `!!scene-dot` MUST appear on both, byte-identical.
 # Note: morph stores names with a `!!` prefix; compare the prefixed forms.
 ```
@@ -232,13 +232,13 @@ def helper(*args):
 for n in range(2, 6):
     helper("clone", FILE, n - 1, n)          # clone + set transition=morph + list shapes (note the #s(n-1)- indices)
     helper("ghost", FILE, n, 1, 2)           # ghost the #s(n-1)- content shapes by index (here shapes 1 & 2)
-    # …then add THIS slide's #sN- content via officectrl add as normal…
+    # …then add THIS slide's #sN- content via cmd_op add as normal…
 helper("final-check", FILE)                   # structural pass; DOES NOT catch !! lingering in visible area
 ```
 
 Helper signatures and source: `reference/morph-helpers.py` (`clone`, `ghost`, `verify`, `final-check`). The shell equivalent is `reference/morph-helpers.sh` — pick one per platform; do not mix.
 
-**When to use helpers vs raw `officectrl`.** For 2-3 slide decks, raw commands (recipes a, b) are clearer. For 5+ slides with repeating clone/ghost/verify cadence, helpers save ~40% of commands and provide built-in verification. Every slide is still closed by `officectrl validate` before delivery.
+**When to use helpers vs raw `cmd_op`.** For 2-3 slide decks, raw commands (recipes a, b) are clearer. For 5+ slides with repeating clone/ghost/verify cadence, helpers save ~40% of commands and provide built-in verification. Every slide is still closed by `cmd_op validate` before delivery.
 
 ### (d) Morph + fade hybrid — entrance on morph slide
 
@@ -246,16 +246,16 @@ Helper signatures and source: `reference/morph-helpers.py` (`clone`, `ghost`, `v
 
 ```bash
 # Slide 2 already has transition=morph and !!scene-ring. Add a new card with fade-entrance.
-officectrl add "$FILE" /slide[2] --type shape --prop 'name=#s2-card' --prop preset=roundRect \
+cmd_op add "$FILE" /slide[2] --type shape --prop 'name=#s2-card' --prop preset=roundRect \
   --prop fill=F5F7FA --prop line=none --prop x=2cm --prop y=12cm --prop width=10cm --prop height=5cm
 
 # Apply simultaneous-with-morph fade entrance to the new card.
 # 'fade-entrance-300-with' = fade in, 300ms, trigger=withPrevious (plays with the morph transition).
-officectrl set "$FILE" "/slide[2]/shape[@name=#s2-card]" --prop animation=fade-entrance-300-with
-officectrl get "$FILE" "/slide[2]/shape[@name=#s2-card]" --json | jq '.data.results[0].format.animation'  # readback sanity — drops the trigger suffix, reads back as "fade-entrance-300"
+cmd_op set "$FILE" "/slide[2]/shape[@name=#s2-card]" --prop animation=fade-entrance-300-with
+cmd_op get "$FILE" "/slide[2]/shape[@name=#s2-card]" --json | jq '.data.results[0].format.animation'  # readback sanity — drops the trigger suffix, reads back as "fade-entrance-300"
 ```
 
-**Why this works.** Morph animates the `!!scene-*` shapes only (they have a pair on slide 1); the new `#s2-card` has no slide-1 counterpart, so morph would default-fade it — `fade-entrance-300-with` makes that fade explicit and timed. Keep the animation per pptx v2 floor: ≤ 600ms, no bounce / swivel / fly-from-edge (`officectrl help pptx animation` for the canonical preset list).
+**Why this works.** Morph animates the `!!scene-*` shapes only (they have a pair on slide 1); the new `#s2-card` has no slide-1 counterpart, so morph would default-fade it — `fade-entrance-300-with` makes that fade explicit and timed. Keep the animation per pptx v2 floor: ≤ 600ms, no bounce / swivel / fly-from-edge (`cmd_op help pptx animation` for the canonical preset list).
 
 ## Choreography — animation types + staggered timing
 
@@ -308,7 +308,7 @@ Off-canvas (ghost): x ≥ 33.87cm  (canvas right edge; use x=36cm for explicit g
 **Before placing any scene actor, inspect existing shape bounds:**
 
 ```bash
-officectrl get "$FILE" "/slide[$N]" --depth 1 --json | \
+cmd_op get "$FILE" "/slide[$N]" --depth 1 --json | \
   jq -r '.data.results[0].children[]? | "\(.format.name // .path)  x=\(.format.x) y=\(.format.y) w=\(.format.width) h=\(.format.height)"'
 ```
 
@@ -340,7 +340,7 @@ Pptx v2 Gate 2 covers `$…$`, `{{…}}`, `\$\t\n` literals, empty `()` / `[]`. 
 ```bash
 # Gate 2 morph — price / metric token leaks + stray-period placeholders
 # Pattern hits: bare prices ($9, $29, $9.99), /unit suffix ($9/mo, $199/yr), ${VAR}, \n/\r/\t, lone period
-LEAKS=$(officectrl view "$FILE" text | grep -nE '\$[0-9]+(\.[0-9]+)?(/(mo|month|yr|year|day|wk|week|hr|hour))?|\$\{[A-Z_]+\}|\\[nrt]|^\.$' || true)
+LEAKS=$(cmd_op view "$FILE" text | grep -nE '\$[0-9]+(\.[0-9]+)?(/(mo|month|yr|year|day|wk|week|hr|hour))?|\$\{[A-Z_]+\}|\\[nrt]|^\.$' || true)
 if [ -z "$LEAKS" ]; then echo "Gate 2 morph OK"; else echo "LEAK: $LEAKS"; fi
 ```
 
@@ -348,15 +348,15 @@ Covers: `$9` `$9.99` `$29/month` `$199/yr` `$1/day` `${VAR}` `\n`/`\r`/`\t` lite
 
 ### Gate 5b — Visual audit via HTML preview (MANDATORY) — extended for morph
 
-Run `officectrl view "$FILE" html` and Read the returned HTML path. For every slide, answer the pptx v2 Gate 5b questions (overlap / dark-on-dark / divider overlap / order sanity / missing arrowheads) PLUS these four morph-specific checks:
+Run `cmd_op view "$FILE" html` and Read the returned HTML path. For every slide, answer the pptx v2 Gate 5b questions (overlap / dark-on-dark / divider overlap / order sanity / missing arrowheads) PLUS these four morph-specific checks:
 
-**Important: selectors with prefix match.** `officectrl query` only supports operators `=`, `!=`, `~=`, `>=`, `<=`, `>`, `<` — there is NO `^=` prefix operator. A selector like `shape[name^=!!actor-]` returns an `invalid_selector` error. For "starts-with" filtering, use a `get --depth 1` loop + `jq startswith()` as shown below.
+**Important: selectors with prefix match.** `cmd_op query` only supports operators `=`, `!=`, `~=`, `>=`, `<=`, `>`, `<` — there is NO `^=` prefix operator. A selector like `shape[name^=!!actor-]` returns an `invalid_selector` error. For "starts-with" filtering, use a `get --depth 1` loop + `jq startswith()` as shown below.
 
 - **5b-morph-1 — `!!actor-*` leak into visible area after its section ends.** For every `!!actor-*` that should have exited, confirm `x ≥ 33.87cm` (canvas right edge). Loop + filter (selector-safe):
   ```bash
-  NSLIDES=$(officectrl query "$FILE" slide --json | jq '.data.results | length')
+  NSLIDES=$(cmd_op query "$FILE" slide --json | jq '.data.results | length')
   for N in $(seq 1 $NSLIDES); do
-    officectrl get "$FILE" "/slide[$N]" --depth 1 --json | \
+    cmd_op get "$FILE" "/slide[$N]" --depth 1 --json | \
       jq -r --arg n "$N" '.data.results[0].children[]? |
         select(.format.name? // "" | startswith("!!actor-")) |
         select((.format.x // "0cm" | rtrimstr("cm") | tonumber) < 33.87) |
@@ -368,10 +368,10 @@ Run `officectrl view "$FILE" html` and Read the returned HTML path. For every sl
 - **5b-morph-2 — Adjacent slides have identical spatial composition (no motion).** Hard rule: between every morph pair, ≥ 3 DIFFERENT `!!`-prefixed shapes must each differ by ≥ 1 of {x, y, width, height, rotation, font-size}. Proof loop (dump both slides, diff same-name shapes, count differing shapes):
   ```bash
   for K in 1 2 3 4; do
-    A=$(officectrl get "$FILE" "/slide[$K]" --depth 1 --json | \
+    A=$(cmd_op get "$FILE" "/slide[$K]" --depth 1 --json | \
       jq -r '.data.results[0].children[]? | select(.format.name? // "" | startswith("!!")) |
         "\(.format.name)|\(.format.x)|\(.format.y)|\(.format.width)|\(.format.height)|\(.format.rotation // 0)"')
-    B=$(officectrl get "$FILE" "/slide[$((K+1))]" --depth 1 --json | \
+    B=$(cmd_op get "$FILE" "/slide[$((K+1))]" --depth 1 --json | \
       jq -r '.data.results[0].children[]? | select(.format.name? // "" | startswith("!!")) |
         "\(.format.name)|\(.format.x)|\(.format.y)|\(.format.width)|\(.format.height)|\(.format.rotation // 0)"')
     VARIES=$(diff <(echo "$A") <(echo "$B") | grep -c '^[<>]')
@@ -383,7 +383,7 @@ Run `officectrl view "$FILE" html` and Read the returned HTML path. For every sl
   ```bash
   for N in 1 2 3 4 5; do
     echo "--- slide $N ---"
-    officectrl get "$FILE" "/slide[$N]" --depth 1 --json | \
+    cmd_op get "$FILE" "/slide[$N]" --depth 1 --json | \
       jq -r '.data.results[0].children[]? | select(.format.name? // "" | startswith("!!")) | .format.name'
   done
   ```
@@ -391,10 +391,10 @@ Run `officectrl view "$FILE" html` and Read the returned HTML path. For every sl
 
 - **5b-morph-4 — `#sN-*` lingering on slide N+1 (ghost leak).** Per-slide content MUST be ghosted (`x=36cm`) on the NEXT slide. Loop + filter per N≥2:
   ```bash
-  NSLIDES=$(officectrl query "$FILE" slide --json | jq '.data.results | length')
+  NSLIDES=$(cmd_op query "$FILE" slide --json | jq '.data.results | length')
   for N in $(seq 2 $NSLIDES); do
     PREV=$((N-1))
-    officectrl get "$FILE" "/slide[$N]" --depth 1 --json | \
+    cmd_op get "$FILE" "/slide[$N]" --depth 1 --json | \
       jq -r --arg n "$N" --arg p "$PREV" '.data.results[0].children[]? |
         select(.format.name? // "" | startswith("#s\($p)-")) |
         select((.format.x // "0cm" | rtrimstr("cm") | tonumber) < 33.87) |
@@ -409,7 +409,7 @@ Run `officectrl view "$FILE" html` and Read the returned HTML path. For every sl
 
 **Morph renders in:** PowerPoint 365 (Windows/Mac), Keynote, WPS, PowerPoint Online.
 
-**Morph does NOT render in:** LibreOffice Impress (renders static, sometimes as fade), Google Slides web viewer (loses interpolation), most HTML / SVG viewers, `officectrl view html` (structural only — morph is runtime). This is `[RENDERER-BUG]`, not a skill defect. Tell the user explicitly: "Open in PowerPoint 365 / Keynote / WPS to see the morph motion; other viewers will show static or plain fade."
+**Morph does NOT render in:** LibreOffice Impress (renders static, sometimes as fade), Google Slides web viewer (loses interpolation), most HTML / SVG viewers, `cmd_op view html` (structural only — morph is runtime). This is `[RENDERER-BUG]`, not a skill defect. Tell the user explicitly: "Open in PowerPoint 365 / Keynote / WPS to see the morph motion; other viewers will show static or plain fade."
 
 Static screenshots from any renderer **cannot verify morph motion** (the motion only exists at runtime). Use Gate 5b queries above to prove pair correctness; use a live viewer to prove motion quality.
 
@@ -432,7 +432,7 @@ When building a multi-slide morph deck:
 ```bash
 # After adding new content shapes to slide $SLIDE:
 for ACTOR in "!!actor-ring" "!!actor-dot" "!!actor-accent-bar"; do
-  officectrl set "$FILE" "/slide[$SLIDE]/shape[@name=$ACTOR]" --prop x=36cm || true
+  cmd_op set "$FILE" "/slide[$SLIDE]/shape[@name=$ACTOR]" --prop x=36cm || true
 done
 ```
 
@@ -441,11 +441,11 @@ Or in a build loop:
 ```bash
 for SLIDE_NUM in 3 4 5 6 7 8 9 10 11; do
   # Add content specific to this slide
-  officectrl add "$FILE" "/slide[$SLIDE_NUM]" --type shape ...
+  cmd_op add "$FILE" "/slide[$SLIDE_NUM]" --type shape ...
   
   # IMMEDIATELY ghost all old actors (M-2 prevention)
-  officectrl set "$FILE" "/slide[$SLIDE_NUM]/shape[@name=!!actor-ring]" --prop x=36cm || true
-  officectrl set "$FILE" "/slide[$SLIDE_NUM]/shape[@name=!!actor-dot]" --prop x=36cm || true
+  cmd_op set "$FILE" "/slide[$SLIDE_NUM]/shape[@name=!!actor-ring]" --prop x=36cm || true
+  cmd_op set "$FILE" "/slide[$SLIDE_NUM]/shape[@name=!!actor-dot]" --prop x=36cm || true
 done
 ```
 
@@ -454,7 +454,7 @@ done
 `morph-helpers.py final-check` counts all shapes at `x ≥ 34cm`. If count > 50, it prints:
 ```
 REJECT: Found 135 accumulated ghosts — likely M-2 ghost accumulation.
-Run: officectrl query deck.pptx 'shape[x>=34cm]' --json | jq '.data.results | length'
+Run: cmd_op query deck.pptx 'shape[x>=34cm]' --json | jq '.data.results | length'
 Expected ≤ 50 (roughly 4–5 active actors × 10–12 slides).
 ```
 
@@ -477,8 +477,8 @@ Base pptx pitfalls (shell quoting, zsh `[N]` globbing, hex `#` prefix, `\n` in p
 | Testing morph motion in LibreOffice or a browser | `[RENDERER-BUG]`, not skill defect. Test in PowerPoint 365 / Keynote / WPS |
 | Deleting a `!!` shape on exit instead of ghosting it | Deletion breaks morph pairing — the shape vanishes without animation. Always ghost to `x=36cm` |
 | Writing `--prop text="$9/mo"` with double quotes | Shell eats `$9` as empty variable → text stored as `/mo` or stray `.`. Use single quotes: `--prop text='$9/mo'`. Gate 2 morph addendum greps this leak. |
-| Using `<a:br/>` literal inside `--prop text='line1<a:br/>line2'` | Stored as 7 literal characters, not a line break. Use `officectrl add "/slide[N]/shape[@id=K]" --type paragraph` once per line (M-6). |
-| Using `shape[name^=!!actor-]` selector | `officectrl query` has no `^=` operator — returns `invalid_selector`. Use `get /slide[N] --depth 1 --json \| jq '.data.results[0].children[]? \| select(.format.name \| startswith("!!actor-"))'`. |
+| Using `<a:br/>` literal inside `--prop text='line1<a:br/>line2'` | Stored as 7 literal characters, not a line break. Use `cmd_op add "/slide[N]/shape[@id=K]" --type paragraph` once per line (M-6). |
+| Using `shape[name^=!!actor-]` selector | `cmd_op query` has no `^=` operator — returns `invalid_selector`. Use `get /slide[N] --depth 1 --json \| jq '.data.results[0].children[]? \| select(.format.name \| startswith("!!actor-"))'`. |
 
 ## Known Issues & Pitfalls
 
@@ -488,31 +488,31 @@ Base pptx bugs C-P-1..7 (hyperlink rPr, chart ChartShapeProperties warning, anim
 
 | # | Symptom | Workaround |
 |---|---|---|
-| **M-1** | After `officectrl set '/slide[N]' --prop transition=morph`, every shape on that slide has `!!` auto-prepended to its name (`#s1-title` → `!!#s1-title`). The readback name is the prefixed form. **Selector filter caveat:** after auto-prefix, `!!#sN-caption` coexists alongside `!!actor-*` — filtering "scene actors" in `jq` with `startswith("!!")` produces false matches on auto-prefixed content. Always filter with `startswith("!!actor-")` or `startswith("!!scene-")`, never bare `startswith("!!")`. | `@name=` path selectors **still resolve** — `/slide[N]/shape[@name=#s1-title]` returns the shape (matching is suffix/prefix-tolerant), so no path rewrite is needed. When you need the prefixed name in a jq filter, account for the leading `!!`. |
-| **M-2 🚨** | **Ghost accumulation — `!!actor-*` introduced on slide 3 stays visible on slides 4, 5, 6 unless EXPLICITLY ghosted every page.** `final-check` helper detects this and rejects if ghost count > 50. | **MANDATORY per-slide rule:** After you add new content to a slide, immediately set ALL active `!!actor-*` from previous slides to `x=36cm` (or explicitly position them visible if they belong in the current context). Example: `officectrl set /slide[4]/shape[@name=!!actor-ring] --prop x=36cm`. Run after EVERY slide addition, not just at the end. See §Ghost Discipline & Actor Lifecycle below. |
+| **M-1** | After `cmd_op set '/slide[N]' --prop transition=morph`, every shape on that slide has `!!` auto-prepended to its name (`#s1-title` → `!!#s1-title`). The readback name is the prefixed form. **Selector filter caveat:** after auto-prefix, `!!#sN-caption` coexists alongside `!!actor-*` — filtering "scene actors" in `jq` with `startswith("!!")` produces false matches on auto-prefixed content. Always filter with `startswith("!!actor-")` or `startswith("!!scene-")`, never bare `startswith("!!")`. | `@name=` path selectors **still resolve** — `/slide[N]/shape[@name=#s1-title]` returns the shape (matching is suffix/prefix-tolerant), so no path rewrite is needed. When you need the prefixed name in a jq filter, account for the leading `!!`. |
+| **M-2 🚨** | **Ghost accumulation — `!!actor-*` introduced on slide 3 stays visible on slides 4, 5, 6 unless EXPLICITLY ghosted every page.** `final-check` helper detects this and rejects if ghost count > 50. | **MANDATORY per-slide rule:** After you add new content to a slide, immediately set ALL active `!!actor-*` from previous slides to `x=36cm` (or explicitly position them visible if they belong in the current context). Example: `cmd_op set /slide[4]/shape[@name=!!actor-ring] --prop x=36cm`. Run after EVERY slide addition, not just at the end. See §Ghost Discipline & Actor Lifecycle below. |
 | **M-3** | Section-transition boundary — on the first slide of a new topic section, previous-section `!!actor-*` shapes visibly linger. No command errors; only visual clutter. | On every section-start slide, explicitly ghost ALL `!!actor-*` from the previous section to `x=36cm`. Scene shapes (`!!scene-*`) stay. |
 | **M-4** | Agents sometimes invent `morph.duration=` / `transition.delay=` as independent props — they are rejected as UNSUPPORTED. | Use the combined shorthand on the `transition` prop: `transition=morph-slow` / `-fast`, or `transition=morph-<DUR_MS>` (e.g. `transition=morph-1500`). Both round-trip on readback (`transitionSpeed=slow`, `transitionDuration=1500`). Only beyond what the shorthand exposes (fine control of the raw XML), fall back to `raw-set` on `<p:transition>` — see M-4 example block below. |
 | **M-5** | `[RENDERER-BUG]` LibreOffice / Google Slides web viewer render morph slides as plain fade (no interpolation). | Test in PowerPoint 365 / Keynote / WPS. Not a skill defect — do not chase. |
-| **M-6** | `<a:br/>` written inside `--prop text='line1<a:br/>line2'` is stored as the literal 7-character string, NOT interpreted as a line break. Audience sees `line1<a:br/>line2` rendered verbatim. | For multi-line bullets / captions, add one paragraph per line: `officectrl add "/slide[N]/shape[@id=K]" --type paragraph --prop text='line1'` then repeat with `text='line2'`. See pptx v2 §Shell escape for the real-newline workflow. |
+| **M-6** | `<a:br/>` written inside `--prop text='line1<a:br/>line2'` is stored as the literal 7-character string, NOT interpreted as a line break. Audience sees `line1<a:br/>line2` rendered verbatim. | For multi-line bullets / captions, add one paragraph per line: `cmd_op add "/slide[N]/shape[@id=K]" --type paragraph --prop text='line1'` then repeat with `text='line2'`. See pptx v2 §Shell escape for the real-newline workflow. |
 
 **M-4 example — slow down all morph transitions, raw-set fallback** (prefer `transition=morph-slow`; use this only for control beyond the shorthand). Note `//p:transition` matches both `mc:Choice` and `mc:Fallback` on a morph slide, yielding `2 element(s) affected`:
 
 ```bash
 # Per-slide: add spd="slow" to every transition element on slide N (2 XML hits per morph slide)
 for N in 2 3 4; do
-  officectrl raw-set "$FILE" "/slide[$N]" --xpath "//p:transition" --action setattr --xml 'spd=slow'
+  cmd_op raw-set "$FILE" "/slide[$N]" --xpath "//p:transition" --action setattr --xml 'spd=slow'
 done
-officectrl validate "$FILE"
+cmd_op validate "$FILE"
 ```
 
-Readback: `officectrl query "$FILE" slide --json | jq '.data.results[].format | select(.transition=="morph") | .transitionSpeed'` prints `"slow"` for each affected slide.
+Readback: `cmd_op query "$FILE" slide --json | jq '.data.results[].format | select(.transition=="morph") | .transitionSpeed'` prints `"slow"` for each affected slide.
 
 ## Outputs & delivery
 
 Every morph deck ships with three artifacts, each as a standalone file:
 
-1. `<topic>.pptx` — the deck, closed + `officectrl validate` clean (Delivery Gate 1 OK).
-2. `build.sh` or `build.py` — the re-runnable script (bash for shell-native builds; Python for multi-slide arcs using `morph-helpers.py`). Must recreate the deck from a fresh `officectrl create` call.
+1. `<topic>.pptx` — the deck, closed + `cmd_op validate` clean (Delivery Gate 1 OK).
+2. `build.sh` or `build.py` — the re-runnable script (bash for shell-native builds; Python for multi-slide arcs using `morph-helpers.py`). Must recreate the deck from a fresh `cmd_op create` call.
 3. `brief.md` — **standalone file, NOT embedded in anything else.** Contains:
    - Section 1: topic / audience / purpose / narrative / style direction (1 named style from `reference/styles/INDEX.md`)
    - Section 2: slide-by-slide outline (page type + one-sentence argument per slide)
@@ -521,7 +521,7 @@ Every morph deck ships with three artifacts, each as a standalone file:
 **Pre-deliver reminder to the user (verbatim-safe wording):**
 
 - "The deck is ready with morph transitions. Open it in PowerPoint 365 / Keynote / WPS to see the motion — LibreOffice and web viewers render static."
-- "While the build script is running, the `.pptx` may be rewritten several times. If you want to preview progress, use `officectrl watch "$FILE"` and open the live preview in AionUi — do NOT click 'Open with system app' during the build, or you'll hit a file lock."
+- "While the build script is running, the `.pptx` may be rewritten several times. If you want to preview progress, use `cmd_op watch "$FILE"` and open the live preview in AionUi — do NOT click 'Open with system app' during the build, or you'll hit a file lock."
 
 ## Adjustments after creation
 
@@ -536,4 +536,4 @@ Standard adjustments table → see pptx v2 §Common Pitfalls / `swap` / `move` /
 - `reference/morph-helpers.py` — Cross-platform (Mac / Windows / Linux) Python helpers for clone + ghost + verify + final-check. Import as a library or call via CLI args. Preferred for 5+ slide arcs.
 - `reference/morph-helpers.sh` — Bash equivalent. Pick one per project; do not mix.
 - `reference/styles/INDEX.md` — 52-style visual library, grouped by palette (dark / light / warm / vivid / bw / mixed) and mood. Lookup workflow in §Style library lookup workflow above.
-- `skills/officectrl-pptx/SKILL.md` — base pptx v2 rules (visual floor, grid, canonical palettes, chart-choice, connector canon, Delivery Gate 1–5a, Known Issues C-P-1..7, Shell escape 3-layer).
+- `skills/cmd_op-pptx/SKILL.md` — base pptx v2 rules (visual floor, grid, canonical palettes, chart-choice, connector canon, Delivery Gate 1–5a, Known Issues C-P-1..7, Shell escape 3-layer).

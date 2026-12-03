@@ -1,17 +1,17 @@
 #!/bin/bash
 # PowerPoint OLE embedded objects — embed .xlsx / .docx binary payloads in a deck.
 #
-# CLI twin of ole-embed.py (officectrl Python SDK). Both produce an equivalent
-# ole-embed.pptx. This one drives the officectrl binary directly: one
-# `officectrl add ... --type ole --prop k=v` invocation per embedded object.
+# CLI twin of ole-embed.py (cmd_op Python SDK). Both produce an equivalent
+# ole-embed.pptx. This one drives the cmd_op binary directly: one
+# `cmd_op add ... --type ole --prop k=v` invocation per embedded object.
 #
-#   - build tiny source docs first (a spreadsheet + a Word memo) via officectrl
+#   - build tiny source docs first (a spreadsheet + a Word memo) via cmd_op
 #   - slide 1: embed the .xlsx (Excel.Sheet.12) and the .docx (Word.Document.12),
 #     each with an explicit preview= thumbnail so they render visibly
 #   - slide 2: WITH preview= vs WITHOUT — a deliberate teaching contrast
 #   - each ole object is read back with `get` (contentType / fileSize / progId / relId)
 #
-# IMPORTANT: officectrl does NOT auto-generate the Office live-preview image for
+# IMPORTANT: cmd_op does NOT auto-generate the Office live-preview image for
 # an embedded OLE object. Without preview=, the object embeds and validates
 # fine, but real PowerPoint renders it as a BLANK rectangle in static/print
 # view — it only becomes visible after the user double-clicks to activate it.
@@ -22,12 +22,12 @@
 # step consumes, kept in-dir.
 #
 # Requirements: Pillow (pip install Pillow) to synthesize the preview thumbnails.
-# Usage: ./ole-embed.sh [officectrl path]
+# Usage: ./ole-embed.sh [cmd_op path]
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 DIR="$(dirname "$0")"
 FILE="$DIR/ole-embed.pptx"
 
@@ -97,7 +97,7 @@ $CLI add "$FILE" "/slide[1]" --type textbox \
 
 # Embed the spreadsheet. Double-clicking the object in PowerPoint opens the
 # workbook in-place. progId=Excel.Sheet.12 marks it as a modern .xlsx package.
-# preview= gives it a visible face in static view (officectrl won't bake one).
+# preview= gives it a visible face in static view (cmd_op won't bake one).
 # Features: --type ole, src (embedded payload), progId, preview, x/y/width/height
 $CLI add "$FILE" "/slide[1]" --type ole \
     --prop src="$XLSX" \
@@ -110,7 +110,7 @@ $CLI add "$FILE" "/slide[1]" --type textbox \
     --prop x=1.5in --prop y=4.4in --prop width=5in --prop height=0.4in
 
 # Embed the Word memo. progId=Word.Document.12 marks it as a modern .docx.
-# preview= gives it a visible face in static view (officectrl won't bake one).
+# preview= gives it a visible face in static view (cmd_op won't bake one).
 # Features: --type ole, src (embedded payload), progId, preview, x/y/width/height
 $CLI add "$FILE" "/slide[1]" --type ole \
     --prop src="$DOCX" \
@@ -146,7 +146,7 @@ $CLI add "$FILE" "/slide[2]" --type textbox \
 
 # WITHOUT preview= — embeds and validates fine, but real PowerPoint renders a
 # BLANK rectangle in static view; it only appears once double-clicked/activated.
-# officectrl does NOT auto-generate the Office live-preview image.
+# cmd_op does NOT auto-generate the Office live-preview image.
 # Features: --type ole (no preview — blank until activated)
 $CLI add "$FILE" "/slide[2]" --type ole \
     --prop src="$XLSX" \

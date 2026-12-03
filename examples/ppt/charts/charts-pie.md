@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-pie.py** — Python script that calls `officectrl` commands to generate the deck.
+- **charts-pie.py** — Python script that calls `cmd_op` commands to generate the deck.
 - **charts-pie.pptx** — The generated 8-slide deck (4 charts per slide, 32 charts total).
 - **charts-pie.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -20,28 +20,28 @@ python3 charts-pie.py
 
 ```bash
 # Standard pie with auto per-slice colors
-officectrl add charts-pie.pptx /slide[1] --type chart \
+cmd_op add charts-pie.pptx /slide[1] --type chart \
   --prop chartType=pie --prop title="pie" --prop legend=right \
   --prop varyColors=true \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17" \
   --prop x=0.3in --prop y=1.05in --prop width=6.1in --prop height=3in
 
 # 3D pie with view3d perspective
-officectrl add charts-pie.pptx /slide[1] --type chart \
+cmd_op add charts-pie.pptx /slide[1] --type chart \
   --prop chartType=pie3d --prop title="pie3d (view3d=20,20,30)" \
   --prop view3d="20,20,30" --prop legend=right --prop varyColors=true \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17" \
   --prop x=6.95in --prop y=1.05in --prop width=6.1in --prop height=3in
 
 # First slice starts at 90° instead of 0°
-officectrl add charts-pie.pptx /slide[1] --type chart \
+cmd_op add charts-pie.pptx /slide[1] --type chart \
   --prop chartType=pie --prop title="firstSliceAngle=90" \
   --prop firstSliceAngle=90 --prop legend=right \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17" \
   --prop x=0.3in --prop y=4.25in --prop width=6.1in --prop height=3in
 
 # Single solid color (varyColors=false)
-officectrl add charts-pie.pptx /slide[1] --type chart \
+cmd_op add charts-pie.pptx /slide[1] --type chart \
   --prop chartType=pie --prop title="varyColors=false" \
   --prop varyColors=false --prop legend=right \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17" \
@@ -55,7 +55,7 @@ officectrl add charts-pie.pptx /slide[1] --type chart \
 ```bash
 # explosion= pushes all slices outward by N% of the radius
 for angle in 0 10 20 30; do
-  officectrl add charts-pie.pptx /slide[2] --type chart \
+  cmd_op add charts-pie.pptx /slide[2] --type chart \
     --prop chartType=pie --prop title="explosion=$angle" \
     --prop explosion=$angle --prop legend=right \
     --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
@@ -67,24 +67,24 @@ done
 ### Slide 3 — Title and Legend
 
 ```bash
-officectrl add charts-pie.pptx /slide[3] --type chart \
+cmd_op add charts-pie.pptx /slide[3] --type chart \
   --prop chartType=pie --prop title="Styled title" \
   --prop title.font=Georgia --prop title.size=20 \
   --prop title.color=4472C4 --prop title.bold=true \
   --prop legend=right --prop categories="North,South,East,West" \
   --prop data="Share:30,25,28,17"
 
-officectrl add charts-pie.pptx /slide[3] --type chart \
+cmd_op add charts-pie.pptx /slide[3] --type chart \
   --prop chartType=pie --prop title="legend=bottom + legendFont" \
   --prop legend=bottom --prop legendFont="10:333333:Calibri" \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 
-officectrl add charts-pie.pptx /slide[3] --type chart \
+cmd_op add charts-pie.pptx /slide[3] --type chart \
   --prop chartType=pie --prop title="legend.overlay=true" \
   --prop legend=topRight --prop legend.overlay=true \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 
-officectrl add charts-pie.pptx /slide[3] --type chart \
+cmd_op add charts-pie.pptx /slide[3] --type chart \
   --prop chartType=pie --prop autotitledeleted=true --prop legend=none \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 ```
@@ -94,26 +94,26 @@ officectrl add charts-pie.pptx /slide[3] --type chart \
 ### Slide 4 — Data Labels
 
 ```bash
-officectrl add charts-pie.pptx /slide[4] --type chart \
+cmd_op add charts-pie.pptx /slide[4] --type chart \
   --prop chartType=pie --prop title="dataLabels=percent" \
   --prop dataLabels=percent --prop legend=right \
   --prop labelfont="10:333333:Calibri" \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 
 # percent + category with leader lines to each slice
-officectrl add charts-pie.pptx /slide[4] --type chart \
+cmd_op add charts-pie.pptx /slide[4] --type chart \
   --prop chartType=pie --prop title="percent,category + leaderlines" \
   --prop dataLabels="percent,category" --prop leaderlines=true \
   --prop legend=none --prop labelfont="10:333333:Calibri" \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 
-officectrl add charts-pie.pptx /slide[4] --type chart \
+cmd_op add charts-pie.pptx /slide[4] --type chart \
   --prop chartType=pie --prop title="all flags (value,percent,category)" \
   --prop dataLabels="value,percent,category" --prop leaderlines=true \
   --prop legend=none \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 
-officectrl add charts-pie.pptx /slide[4] --type chart \
+cmd_op add charts-pie.pptx /slide[4] --type chart \
   --prop chartType=pie --prop title="dataLabels=none" \
   --prop dataLabels=none --prop legend=right \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
@@ -124,22 +124,22 @@ officectrl add charts-pie.pptx /slide[4] --type chart \
 ### Slide 5 — Series Styling
 
 ```bash
-officectrl add charts-pie.pptx /slide[5] --type chart \
+cmd_op add charts-pie.pptx /slide[5] --type chart \
   --prop chartType=pie --prop title="colors= explicit palette" --prop legend=right \
   --prop colors="4472C4,ED7D31,A5A5A5,70AD47" \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 
-officectrl add charts-pie.pptx /slide[5] --type chart \
+cmd_op add charts-pie.pptx /slide[5] --type chart \
   --prop chartType=pie --prop title="gradient + seriesshadow" --prop legend=right \
   --prop gradient="FF6600-FFCC00" --prop seriesshadow="000000-5-45-3-50" \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 
-officectrl add charts-pie.pptx /slide[5] --type chart \
+cmd_op add charts-pie.pptx /slide[5] --type chart \
   --prop chartType=pie --prop title="seriesoutline white" --prop legend=right \
   --prop seriesoutline="FFFFFF:2" \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 
-officectrl add charts-pie.pptx /slide[5] --type chart \
+cmd_op add charts-pie.pptx /slide[5] --type chart \
   --prop chartType=pie --prop title="transparency=30" --prop legend=right \
   --prop transparency=30 \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
@@ -151,7 +151,7 @@ officectrl add charts-pie.pptx /slide[5] --type chart \
 
 ```bash
 for ang in 0 90 180 270; do
-  officectrl add charts-pie.pptx /slide[6] --type chart \
+  cmd_op add charts-pie.pptx /slide[6] --type chart \
     --prop chartType=pie --prop title="firstSliceAngle=$ang" \
     --prop firstSliceAngle=$ang --prop legend=right --prop varyColors=true \
     --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
@@ -163,22 +163,22 @@ done
 ### Slide 7 — Backgrounds
 
 ```bash
-officectrl add charts-pie.pptx /slide[7] --type chart \
+cmd_op add charts-pie.pptx /slide[7] --type chart \
   --prop chartType=pie --prop title="chartareafill + chartborder" --prop legend=right \
   --prop chartareafill=FFF8E7 --prop chartborder="000000:1" \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 
-officectrl add charts-pie.pptx /slide[7] --type chart \
+cmd_op add charts-pie.pptx /slide[7] --type chart \
   --prop chartType=pie --prop title="roundedcorners=true" --prop legend=right \
   --prop roundedcorners=true --prop chartborder="4472C4:2" \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 
-officectrl add charts-pie.pptx /slide[7] --type chart \
+cmd_op add charts-pie.pptx /slide[7] --type chart \
   --prop chartType=pie --prop title="plotFill=none" --prop legend=right \
   --prop plotFill=none \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 
-officectrl add charts-pie.pptx /slide[7] --type chart \
+cmd_op add charts-pie.pptx /slide[7] --type chart \
   --prop chartType=pie --prop title="chartareafill=none" --prop legend=right \
   --prop chartareafill=none \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
@@ -190,18 +190,18 @@ officectrl add charts-pie.pptx /slide[7] --type chart \
 
 ```bash
 for p in minimal dark corporate; do
-  officectrl add charts-pie.pptx /slide[8] --type chart \
+  cmd_op add charts-pie.pptx /slide[8] --type chart \
     --prop chartType=pie --prop preset=$p --prop title="preset=$p" \
     --prop legend=right \
     --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 done
 
-officectrl add charts-pie.pptx /slide[8] --type chart \
+cmd_op add charts-pie.pptx /slide[8] --type chart \
   --prop chartType=pie --prop title="chart-series Set name+color" --prop legend=right \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
 
 # Post-Add mutation of series name and color
-officectrl set charts-pie.pptx "/slide[8]/chart[4]/series[1]" \
+cmd_op set charts-pie.pptx "/slide[8]/chart[4]/series[1]" \
   --prop name="Renamed Share" --prop color=C00000
 ```
 
@@ -231,8 +231,8 @@ officectrl set charts-pie.pptx "/slide[8]/chart[4]/series[1]" \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-pie.pptx chart
-officectrl get charts-pie.pptx "/slide[1]/chart[1]"
-officectrl get charts-pie.pptx "/slide[2]/chart[2]"
-officectrl get charts-pie.pptx "/slide[8]/chart[4]/series[1]"
+cmd_op query charts-pie.pptx chart
+cmd_op get charts-pie.pptx "/slide[1]/chart[1]"
+cmd_op get charts-pie.pptx "/slide[2]/chart[2]"
+cmd_op get charts-pie.pptx "/slide[8]/chart[4]/series[1]"
 ```

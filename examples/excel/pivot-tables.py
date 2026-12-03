@@ -2,31 +2,31 @@
 """
 Pivot Table Showcase — generates pivot-tables.xlsx with 17 pivot tables.
 
-Each pivot table demonstrates different officectrl features.
+Each pivot table demonstrates different cmd_op features.
 See pivot-tables.md for a guide to each sheet in the generated file.
 
-SDK twin of pivot-tables.sh (officectrl CLI). Both produce an equivalent
-pivot-tables.xlsx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started, the 500+ source-data
+SDK twin of pivot-tables.sh (cmd_op CLI). Both produce an equivalent
+pivot-tables.xlsx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started, the 500+ source-data
 cell writes ship in a single `doc.batch(...)` round-trip, and each pivot table
 is one `add pivottable` item shipped over the named pipe. Each item is the same
-`{"command","parent","type","props"}` dict you'd put in an `officectrl batch` list.
+`{"command","parent","type","props"}` dict you'd put in an `cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 pivot-tables.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pivot-tables.xlsx")
 
@@ -43,7 +43,7 @@ def pivot(sheet, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ==========================================================================
     # Source data — batch is used here only for speed (500+ cell writes).
@@ -133,7 +133,7 @@ with officectrl.create(FILE, "--force") as doc:
     # ==========================================================================
     # 17 Pivot Tables
     #
-    # Each section below shows the exact officectrl command in a comment block,
+    # Each section below shows the exact cmd_op command in a comment block,
     # then ships it as an `add pivottable` batch item. You can copy any command
     # block and run it in a terminal.
     # ==========================================================================
@@ -141,7 +141,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 1-Sales Overview
     #
-    # officectrl add pivot-tables.xlsx "/1-Sales Overview" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/1-Sales Overview" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop rows=Region,Category \
     #   --prop cols=Quarter \
@@ -177,7 +177,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 2-Market Share
     #
-    # officectrl add pivot-tables.xlsx "/2-Market Share" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/2-Market Share" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop rows=Region \
     #   --prop cols=Category \
@@ -206,7 +206,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 3-Product Deep Dive
     #
-    # officectrl add pivot-tables.xlsx "/3-Product Deep Dive" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/3-Product Deep Dive" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop rows=Category,Product \
     #   --prop 'values=Sales:sum,Sales:average,Sales:max,Quantity:sum,Cost:sum' \
@@ -238,7 +238,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 4-Channel Analysis
     #
-    # officectrl add pivot-tables.xlsx "/4-Channel Analysis" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/4-Channel Analysis" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop rows=Channel \
     #   --prop cols=Quarter \
@@ -265,7 +265,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 5-Priority Matrix
     #
-    # officectrl add pivot-tables.xlsx "/5-Priority Matrix" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/5-Priority Matrix" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop rows=Priority,Region \
     #   --prop cols=Category \
@@ -300,7 +300,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 6-Compact 3-Level
     #
-    # officectrl add pivot-tables.xlsx "/6-Compact 3-Level" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/6-Compact 3-Level" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop rows=Region,Category,Product \
     #   --prop 'values=Sales:sum,Quantity:sum' \
@@ -331,7 +331,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 7-No Subtotals
     #
-    # officectrl add pivot-tables.xlsx "/7-No Subtotals" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/7-No Subtotals" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop rows=Region,Category \
     #   --prop cols=Quarter \
@@ -365,7 +365,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 8-Date Grouping
     #
-    # officectrl add pivot-tables.xlsx "/8-Date Grouping" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/8-Date Grouping" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop 'rows=Date:year,Date:quarter' \
     #   --prop 'values=Sales:sum,Cost:sum' \
@@ -395,7 +395,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 9-Top 5 Products
     #
-    # officectrl add pivot-tables.xlsx "/9-Top 5 Products" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/9-Top 5 Products" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop rows=Product \
     #   --prop 'values=Sales:sum,Quantity:sum,Cost:sum' \
@@ -424,7 +424,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 10-Ultimate
     #
-    # officectrl add pivot-tables.xlsx "/10-Ultimate" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/10-Ultimate" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop rows=Region,Category \
     #   --prop cols=Quarter \
@@ -462,7 +462,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 11-Chinese Locale
     #
-    # officectrl add pivot-tables.xlsx "/11-Chinese Locale" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/11-Chinese Locale" --type pivottable \
     #   --prop source=CNData!A1:C13 \
     #   --prop rows=地区,品类 \
     #   --prop values=销售额:sum \
@@ -494,7 +494,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 12-Position + Aggregates
     #
-    # officectrl add pivot-tables.xlsx "/12-Position + Aggregates" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/12-Position + Aggregates" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop position=D2 \
     #   --prop rows=Category \
@@ -525,7 +525,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 13-Calculated Field
     #
-    # officectrl add pivot-tables.xlsx "/13-Calculated Field" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/13-Calculated Field" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop 'calculatedField1=Margin:=Sales-Cost' \
     #   --prop 'calculatedField2=Tax:=Sales*0.1' \
@@ -558,7 +558,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 14-Statistical
     #
-    # officectrl add pivot-tables.xlsx "/14-Statistical" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/14-Statistical" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop rows=Region \
     #   --prop cols=Quarter \
@@ -589,7 +589,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 15-Independent Totals
     #
-    # officectrl add pivot-tables.xlsx "/15-Independent Totals" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/15-Independent Totals" --type pivottable \
     #   --prop source=CNData!A1:C13 \
     #   --prop rows=地区 \
     #   --prop cols=品类 \
@@ -627,7 +627,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 16-Style Flags
     #
-    # officectrl add pivot-tables.xlsx "/16-Style Flags" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/16-Style Flags" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop rows=Region,Category \
     #   --prop cols=Quarter \
@@ -666,7 +666,7 @@ with officectrl.create(FILE, "--force") as doc:
     # --------------------------------------------------------------------------
     # Sheet: 17-Display Toggles
     #
-    # officectrl add pivot-tables.xlsx "/17-Display Toggles" --type pivottable \
+    # cmd_op add pivot-tables.xlsx "/17-Display Toggles" --type pivottable \
     #   --prop source=Sheet1!A1:J51 \
     #   --prop rows=Region,Category \
     #   --prop values=Sales:sum \

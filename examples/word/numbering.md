@@ -2,7 +2,7 @@
 
 End-to-end demo of the docx numbering API — `abstractNum` definitions, `num` instances, and paragraph `numPr` references. Three files:
 
-- **numbering.sh** — builds the document with `officectrl` (341 lines, ~60 commands).
+- **numbering.sh** — builds the document with `cmd_op` (341 lines, ~60 commands).
 - **numbering.docx** — generated output with 8 sections and 5 distinct abstractNum definitions.
 - **numbering.md** — this file.
 
@@ -20,7 +20,7 @@ bash numbering.sh
 
 ```bash
 # Create the abstractNum definition with id=100
-officectrl add numbering.docx /numbering --type abstractNum \
+cmd_op add numbering.docx /numbering --type abstractNum \
   --prop id=100 \
   --prop "name=ShowcaseMultilevel" \
   --prop type=hybridMultilevel \
@@ -36,17 +36,17 @@ officectrl add numbering.docx /numbering --type abstractNum \
   --prop "level2.color=666666"
 
 # Create a num instance pointing at abstractNum #100; capture the assigned id
-NUMID_A=$(officectrl add numbering.docx /numbering --type num --prop abstractNumId=100 \
+NUMID_A=$(cmd_op add numbering.docx /numbering --type num --prop abstractNumId=100 \
   | sed -n 's|.*@id=\([0-9]*\)\].*|\1|p')
 
 # Paragraphs at various indent levels
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=Project Phoenix kickoff agenda" \
   --prop "numId=$NUMID_A" --prop ilvl=0
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=Stakeholder alignment" \
   --prop "numId=$NUMID_A" --prop ilvl=1
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=identify decision makers" \
   --prop "numId=$NUMID_A" --prop ilvl=2
 ```
@@ -59,19 +59,19 @@ Two `num` instances on the same `abstractNum` — by default each gets an auto-i
 
 ```bash
 # Independent counter (default: auto startOverride injected)
-NUMID_B=$(officectrl add numbering.docx /numbering --type num \
+NUMID_B=$(cmd_op add numbering.docx /numbering --type num \
   --prop abstractNumId=100 \
   | sed -n 's|.*@id=\([0-9]*\)\].*|\1|p')
 
 # Word-style continuation — no startOverride injected
-NUMID_CONT=$(officectrl add numbering.docx /numbering --type num \
+NUMID_CONT=$(cmd_op add numbering.docx /numbering --type num \
   --prop abstractNumId=100 --prop continue=true \
   | sed -n 's|.*@id=\([0-9]*\)\].*|\1|p')
 
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=List B starts fresh at 1 (default behavior)" \
   --prop "numId=$NUMID_B" --prop ilvl=0
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=List C continues from List A's count (continue=true)" \
   --prop "numId=$NUMID_CONT" --prop ilvl=0
 ```
@@ -83,14 +83,14 @@ officectrl add numbering.docx /body --type paragraph \
 `num` with an explicit `start` forces a `lvlOverride.startOverride` at level 0, allowing a list to begin at any number.
 
 ```bash
-NUMID_C=$(officectrl add numbering.docx /numbering --type num \
+NUMID_C=$(cmd_op add numbering.docx /numbering --type num \
   --prop abstractNumId=100 --prop start=100 \
   | sed -n 's|.*@id=\([0-9]*\)\].*|\1|p')
 
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=Numbered starting from 100" \
   --prop "numId=$NUMID_C" --prop ilvl=0
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=Continues from 101" \
   --prop "numId=$NUMID_C" --prop ilvl=0
 ```
@@ -102,7 +102,7 @@ officectrl add numbering.docx /body --type paragraph \
 `abstractNum` with Unicode bullet glyphs and per-level glyph colors, sizes, and fonts.
 
 ```bash
-officectrl add numbering.docx /numbering --type abstractNum \
+cmd_op add numbering.docx /numbering --type abstractNum \
   --prop id=200 --prop "name=StarBullet" --prop type=hybridMultilevel \
   --prop "level0.format=bullet" --prop "level0.text=★" \
   --prop "level0.color=E8B003" --prop "level0.size=12" \
@@ -112,17 +112,17 @@ officectrl add numbering.docx /numbering --type abstractNum \
   --prop "level2.format=bullet" --prop "level2.text=●" \
   --prop "level2.color=70AD47" --prop "level2.indent=2160"
 
-NUMID_BULLET=$(officectrl add numbering.docx /numbering --type num \
+NUMID_BULLET=$(cmd_op add numbering.docx /numbering --type num \
   --prop abstractNumId=200 \
   | sed -n 's|.*@id=\([0-9]*\)\].*|\1|p')
 
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=Top-level milestone" \
   --prop "numId=$NUMID_BULLET" --prop ilvl=0
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=Sub-milestone with deliverable" \
   --prop "numId=$NUMID_BULLET" --prop ilvl=1
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=Nitty-gritty detail" \
   --prop "numId=$NUMID_BULLET" --prop ilvl=2
 ```
@@ -134,13 +134,13 @@ officectrl add numbering.docx /body --type paragraph \
 When a `num` add specifies `level<N>.*` props directly (with no `abstractNumId`), the handler creates a matching `abstractNum` on the fly and links the new `num` to it.
 
 ```bash
-NUMID_AUTO=$(officectrl add numbering.docx /numbering --type num \
+NUMID_AUTO=$(cmd_op add numbering.docx /numbering --type num \
   --prop "level0.format=upperRoman" --prop "level0.text=%1." \
   --prop "level0.indent=720" --prop "level0.size=12" \
   --prop "level0.color=7030A0" --prop "level0.bold=true" \
   | sed -n 's|.*@id=\([0-9]*\)\].*|\1|p')
 
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=The first part of the proposal" \
   --prop "numId=$NUMID_AUTO" --prop ilvl=0
 ```
@@ -153,24 +153,24 @@ A paragraph style holds the `numPr` reference. Paragraphs inherit numbering by a
 
 ```bash
 # Dedicated abstractNum + num for this style
-officectrl add numbering.docx /numbering --type abstractNum \
+cmd_op add numbering.docx /numbering --type abstractNum \
   --prop id=300 --prop "name=StyleBorne" \
   --prop "level0.format=decimalZero" --prop "level0.text=%1." \
   --prop "level0.indent=720" --prop "level0.color=C00000"
 
-NUMID_STYLE=$(officectrl add numbering.docx /numbering --type num \
+NUMID_STYLE=$(cmd_op add numbering.docx /numbering --type num \
   --prop abstractNumId=300 \
   | sed -n 's|.*@id=\([0-9]*\)\].*|\1|p')
 
 # Paragraph style that owns the numPr
-officectrl add numbering.docx /styles --type style \
+cmd_op add numbering.docx /styles --type style \
   --prop id=ShowcaseListItem \
   --prop "name=Showcase List Item" \
   --prop type=paragraph --prop basedOn=Normal \
   --prop "numId=$NUMID_STYLE" --prop ilvl=0
 
 # Paragraphs reference only the style — no direct numId
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=Inherits numbering through style" \
   --prop style=ShowcaseListItem
 ```
@@ -183,16 +183,16 @@ officectrl add numbering.docx /body --type paragraph \
 
 ```bash
 # Override level 3 with new format, label, color, and size
-officectrl set numbering.docx '/numbering/abstractNum[@id=100]/level[3]' \
+cmd_op set numbering.docx '/numbering/abstractNum[@id=100]/level[3]' \
   --prop format=decimal --prop "text=Step %4 ⇒" \
   --prop color=70AD47 --prop bold=true --prop size=12
 
 # New num instance to exercise the modified level
-NUMID_DEEP=$(officectrl add numbering.docx /numbering --type num \
+NUMID_DEEP=$(cmd_op add numbering.docx /numbering --type num \
   --prop abstractNumId=100 \
   | sed -n 's|.*@id=\([0-9]*\)\].*|\1|p')
 
-officectrl add numbering.docx /body --type paragraph \
+cmd_op add numbering.docx /body --type paragraph \
   --prop "text=Deepest step (modified after creation)" \
   --prop "numId=$NUMID_DEEP" --prop ilvl=3
 ```
@@ -204,7 +204,7 @@ officectrl add numbering.docx /body --type paragraph \
 Covers the remaining `abstractNum` Add-only keys and the `Set`-only level flags not shown earlier.
 
 ```bash
-officectrl add numbering.docx /numbering --type abstractNum \
+cmd_op add numbering.docx /numbering --type abstractNum \
   --prop id=400 --prop "name=CoverageAbs" --prop type=multilevel \
   --prop "styleLink=CoverageStyle" \
   --prop "numStyleLink=OutlineRef" \
@@ -213,9 +213,9 @@ officectrl add numbering.docx /numbering --type abstractNum \
   --prop "level2.format=lowerRoman" --prop "level2.text=%3." --prop "level2.start=5"
 
 # Set-only flags: direction, isLgl, lvlRestart
-officectrl set numbering.docx '/numbering/abstractNum[@id=400]/level[1]' \
+cmd_op set numbering.docx '/numbering/abstractNum[@id=400]/level[1]' \
   --prop direction=rtl
-officectrl set numbering.docx '/numbering/abstractNum[@id=400]/level[2]' \
+cmd_op set numbering.docx '/numbering/abstractNum[@id=400]/level[2]' \
   --prop isLgl=true --prop lvlRestart=0
 ```
 
@@ -245,14 +245,14 @@ officectrl set numbering.docx '/numbering/abstractNum[@id=400]/level[2]' \
 
 ```bash
 # List all numbering definitions
-officectrl query numbering.docx /numbering
+cmd_op query numbering.docx /numbering
 
 # Inspect a specific abstractNum
-officectrl get numbering.docx '/numbering/abstractNum[@id=100]'
+cmd_op get numbering.docx '/numbering/abstractNum[@id=100]'
 
 # Inspect a specific level within an abstractNum
-officectrl get numbering.docx '/numbering/abstractNum[@id=100]/level[1]'
+cmd_op get numbering.docx '/numbering/abstractNum[@id=100]/level[1]'
 
 # List all paragraphs that reference a numbered list
-officectrl query numbering.docx paragraph
+cmd_op query numbering.docx paragraph
 ```

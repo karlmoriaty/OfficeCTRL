@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-bar.py** — Python script that calls `officectrl` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
+- **charts-bar.py** — Python script that calls `cmd_op` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
 - **charts-bar.xlsx** — The generated workbook with 8 sheets (1 data + 7 chart sheets, 28 charts total).
 - **charts-bar.md** — This file. Maps each sheet to the features it demonstrates.
 
@@ -22,7 +22,7 @@ Four basic horizontal bar charts covering data input variants, colors, stacking,
 
 ```bash
 # Basic bar from cell range with axis titles and gridlines
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop dataRange=Sheet1!A1:B9 \
   --prop catTitle=Department --prop axisTitle=Score \
@@ -30,20 +30,20 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop gridlines=D9D9D9:0.5:dot
 
 # Inline series with custom colors and data labels
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop series1="Satisfaction:85,72,91,68,78" \
   --prop colors=4472C4,ED7D31,70AD47,FFC000,5B9BD5 \
   --prop gapwidth=80 --prop dataLabels=outsideEnd
 
 # Stacked bar with series outline
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=barStacked \
   --prop series1="Q1:30,18,25,12" --prop series2="Q2:35,20,28,14" \
   --prop overlap=0 --prop series.outline=FFFFFF-0.5
 
 # data= shorthand with legend at bottom
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop 'data=Technical:45,38,52;Soft Skills:20,28,18;Compliance:12,15,10' \
   --prop legend=bottom
@@ -57,23 +57,23 @@ Four bar chart type variants: stacked, 100% stacked, 3D, and 3D cylinder.
 
 ```bash
 # Stacked bar with tight gap
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=barStacked \
   --prop gapwidth=50
 
 # 100% stacked with percentage axis and reference line
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=barPercentStacked \
   --prop axisNumFmt=0% \
   --prop referenceLine=0.5:FF0000:Target:dash
 
 # 3D bar with perspective
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar3d \
   --prop view3d=10,30,20 --prop style=3
 
 # 3D bar with cylinder shape
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar3d \
   --prop shape=cylinder --prop gapwidth=60
 ```
@@ -86,25 +86,25 @@ Four charts demonstrating visual styling: title formatting, shadows, gradients, 
 
 ```bash
 # Title font, size, color, bold
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop title.font=Georgia --prop title.size=16 \
   --prop title.color=1F4E79 --prop title.bold=true
 
 # Series shadow and outline
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop series.shadow=000000-4-315-2-30 \
   --prop series.outline=1F4E79-1
 
 # Per-bar gradient fills (angle=0 for horizontal)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop 'gradients=1F4E79-5B9BD5:0;C55A11-F4B183:0;...' \
   --prop labelFont=9:333333:true
 
 # Plot/chart fill with transparency and rounded corners
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop plotFill=F0F4F8-D6E4F0:90 --prop chartFill=FFFFFF \
   --prop transparency=20 --prop roundedCorners=true
@@ -118,7 +118,7 @@ Four charts exploring axis configuration and data label customization.
 
 ```bash
 # Custom axis scale with gridlines styling
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop axisMin=50 --prop axisMax=250 --prop majorUnit=50 \
   --prop gridlines=D0D0D0:0.5:solid \
@@ -126,20 +126,20 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop axisLine=C00000:1.5:solid --prop catAxisLine=2E75B6:1.5:solid
 
 # Log scale, reversed axis, display units
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop logBase=10 --prop axisReverse=true \
   --prop dispUnits=thousands
 
 # Data labels with font, number format, separator
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop dataLabels=true --prop labelPos=outsideEnd \
   --prop labelFont=10:1F4E79:true \
   --prop dataLabels.numFmt=#,##0 --prop "dataLabels.separator=: "
 
 # Per-point label delete/text and per-point color (highlight winner)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop dataLabel1.delete=true --prop dataLabel4.text="Winner!" \
   --prop point4.color=C00000 --prop point2.color=2E75B6
@@ -153,18 +153,18 @@ Four charts covering legend configuration, manual layout, and dual-axis support.
 
 ```bash
 # Legend on right side
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop legend=right
 
 # Legend font styling with overlay
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop legend=top --prop legend.overlay=true \
   --prop legendfont=10:1F4E79:Calibri
 
 # Manual layout: plotArea, title, and legend positioning
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop plotArea.x=0.25 --prop plotArea.y=0.15 \
   --prop plotArea.w=0.70 --prop plotArea.h=0.60 \
@@ -172,7 +172,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop legend.x=0.25 --prop legend.y=0.82
 
 # Secondary axis with chart/plot area borders
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop secondaryAxis=2 \
   --prop chartArea.border=D0D0D0:1:solid \
@@ -187,25 +187,25 @@ Four charts with advanced features: reference lines, conditional coloring, effec
 
 ```bash
 # Reference line with label
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop referenceLine=79:FF0000:Average:dash
 
 # Conditional coloring (profit/loss)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop colorRule=0:C00000:70AD47 \
   --prop referenceLine=0:888888:1:solid
 
 # Title glow, title shadow, series shadow
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop title.glow=4472C4-8-60 \
   --prop title.shadow=000000-3-315-2-40 \
   --prop series.shadow=000000-3-315-1-30
 
 # Error bars and data table
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=bar \
   --prop errBars=percent:10 --prop dataTable=true \
   --prop legend=none
@@ -219,7 +219,7 @@ Four charts demonstrating fine-grained axis behaviour: cross position, category 
 
 ```bash
 # crosses, crossBetween, valAxisVisible
-officectrl add charts-bar.xlsx "/7-Axis Controls" --type chart \
+cmd_op add charts-bar.xlsx "/7-Axis Controls" --type chart \
   --prop chartType=bar \
   --prop title="Axis Cross Controls" \
   --prop series1="Sales:120,80,-30,150" \
@@ -229,7 +229,7 @@ officectrl add charts-bar.xlsx "/7-Axis Controls" --type chart \
   --prop valAxisVisible=true
 
 # labelrotation, labeloffset, ticklabelskip (on a column chart)
-officectrl add charts-bar.xlsx "/7-Axis Controls" --type chart \
+cmd_op add charts-bar.xlsx "/7-Axis Controls" --type chart \
   --prop chartType=column \
   --prop title="Tick-label Rotation, Offset & Skip" \
   --prop series1="Units:45,30,20,55,40,25,60" \
@@ -239,7 +239,7 @@ officectrl add charts-bar.xlsx "/7-Axis Controls" --type chart \
   --prop ticklabelskip=2
 
 # axisposition, serlines (stacked bar)
-officectrl add charts-bar.xlsx "/7-Axis Controls" --type chart \
+cmd_op add charts-bar.xlsx "/7-Axis Controls" --type chart \
   --prop chartType=barStacked \
   --prop title="Stacked — axisposition + serlines" \
   --prop series1="Online:55,48,60,70" \
@@ -250,7 +250,7 @@ officectrl add charts-bar.xlsx "/7-Axis Controls" --type chart \
   --prop serlines=true
 
 # markercolor — chart-level fan-out to all series markers (line chart)
-officectrl add charts-bar.xlsx "/7-Axis Controls" --type chart \
+cmd_op add charts-bar.xlsx "/7-Axis Controls" --type chart \
   --prop chartType=line \
   --prop title="Line — markercolor" \
   --prop series1="Sales:120,145,132,160" \
@@ -329,6 +329,6 @@ officectrl add charts-bar.xlsx "/7-Axis Controls" --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-bar.xlsx chart
-officectrl get charts-bar.xlsx "/1-Bar Fundamentals/chart[1]"
+cmd_op query charts-bar.xlsx chart
+cmd_op get charts-bar.xlsx "/1-Bar Fundamentals/chart[1]"
 ```

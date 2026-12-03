@@ -1,13 +1,13 @@
-# officectrl set
+# cmd_op set
 
-> Generated from `officectrl help set` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help set` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Modify a document node's properties
 
 Usage:
-  officectrl set <file> <path> [options] [[--] <additional arguments>...]]
+  cmd_op set <file> <path> [options] [[--] <additional arguments>...]]
 
 Arguments:
   <file>  Office document path (required even with open/close mode)

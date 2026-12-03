@@ -2,8 +2,8 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROJECT="$SCRIPT_DIR/src/officectrl/officectrl.csproj"
-BINARY_NAME="officectrl"
+PROJECT="$SCRIPT_DIR/src/cmd_op/cmd_op.csproj"
+BINARY_NAME="cmd_op"
 
 # Detect platform
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
@@ -40,7 +40,7 @@ case "$OS" in
 esac
 
 # Build
-echo "Building officectrl ($RID)..."
+echo "Building cmd_op ($RID)..."
 TMPDIR=$(mktemp -d)
 dotnet publish "$PROJECT" -c Release -r "$RID" -o "$TMPDIR" --nologo -v quiet
 echo "Build complete."
@@ -57,7 +57,7 @@ fi
 mkdir -p "$INSTALL_DIR"
 # Atomic replace: stage as .new alongside the target, sign there, then rename.
 # Overwriting the binary in place would trash the text segment of any
-# running officectrl process (macOS does not block ETXTBSY), leaving it
+# running cmd_op process (macOS does not block ETXTBSY), leaving it
 # stuck in uninterruptible `UE` state on the next code page fault.
 cp "$TMPDIR/$BINARY_NAME" "$INSTALL_DIR/$BINARY_NAME.new"
 chmod +x "$INSTALL_DIR/$BINARY_NAME.new"
@@ -79,5 +79,5 @@ case ":$PATH:" in
        echo "Or add the line above to your ~/.zshrc or ~/.bashrc" ;;
 esac
 
-echo "OfficeCTRL installed successfully!"
-echo "Run 'officectrl --help' to get started."
+echo "cmd_op installed successfully!"
+echo "Run 'cmd_op --help' to get started."

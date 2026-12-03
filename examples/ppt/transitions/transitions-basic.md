@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **transitions-basic.sh** — Shell script that calls `officectrl set --prop transition=` to build a 6-slide deck showing cut, fade, dissolve, flash, and the `none` clear.
+- **transitions-basic.sh** — Shell script that calls `cmd_op set --prop transition=` to build a 6-slide deck showing cut, fade, dissolve, flash, and the `none` clear.
 - **transitions-basic.pptx** — The generated 6-slide deck (1 cover + 5 transition demos).
 - **transitions-basic.md** — This file. Documents each basic transition token.
 
@@ -23,15 +23,15 @@ Open in PowerPoint and step through Slide Show mode to experience the transition
 The entry slide has no transition. It establishes the dark navy baseline background.
 
 ```bash
-officectrl add transitions-basic.pptx / --type slide
+cmd_op add transitions-basic.pptx / --type slide
 
 # Full-bleed background rectangle
-officectrl add transitions-basic.pptx /slide[1] --type shape \
+cmd_op add transitions-basic.pptx /slide[1] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=1F3864
 
 # Title label
-officectrl add transitions-basic.pptx /slide[1] --type shape \
+cmd_op add transitions-basic.pptx /slide[1] --type shape \
   --prop text="Basic Transitions" --prop size=54 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
@@ -44,16 +44,16 @@ officectrl add transitions-basic.pptx /slide[1] --type shape \
 Instant swap. No animation frames — the slide replaces the previous one on the next render cycle.
 
 ```bash
-officectrl add transitions-basic.pptx / --type slide
-officectrl add transitions-basic.pptx /slide[2] --type shape \
+cmd_op add transitions-basic.pptx / --type slide
+cmd_op add transitions-basic.pptx /slide[2] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=C00000
-officectrl add transitions-basic.pptx /slide[2] --type shape \
+cmd_op add transitions-basic.pptx /slide[2] --type shape \
   --prop text="cut — instant swap" --prop size=54 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
 
-officectrl set transitions-basic.pptx /slide[2] --prop transition=cut
+cmd_op set transitions-basic.pptx /slide[2] --prop transition=cut
 ```
 
 ### Slide 3 — fade
@@ -61,16 +61,16 @@ officectrl set transitions-basic.pptx /slide[2] --prop transition=cut
 Pixel cross-fade. Both slides are blended with linearly increasing opacity until the new slide is fully opaque.
 
 ```bash
-officectrl add transitions-basic.pptx / --type slide
-officectrl add transitions-basic.pptx /slide[3] --type shape \
+cmd_op add transitions-basic.pptx / --type slide
+cmd_op add transitions-basic.pptx /slide[3] --type shape \
   --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
   --prop fill=2E75B6
-officectrl add transitions-basic.pptx /slide[3] --type shape \
+cmd_op add transitions-basic.pptx /slide[3] --type shape \
   --prop text="fade — pixel cross-fade" --prop size=54 --prop bold=true \
   --prop color=FFFFFF --prop align=center \
   --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
 
-officectrl set transitions-basic.pptx /slide[3] --prop transition=fade
+cmd_op set transitions-basic.pptx /slide[3] --prop transition=fade
 ```
 
 ### Slide 4 — dissolve
@@ -78,7 +78,7 @@ officectrl set transitions-basic.pptx /slide[3] --prop transition=fade
 Speckle/pixel-noise blend. Random pixels flip from the old slide to the new until the transition is complete. Visually similar to fade but uses noise rather than linear opacity.
 
 ```bash
-officectrl set transitions-basic.pptx /slide[4] --prop transition=dissolve
+cmd_op set transitions-basic.pptx /slide[4] --prop transition=dissolve
 ```
 
 ### Slide 5 — flash
@@ -86,7 +86,7 @@ officectrl set transitions-basic.pptx /slide[4] --prop transition=dissolve
 The screen flashes white, then the new slide fades in from white. Useful for dramatic or energetic reveals.
 
 ```bash
-officectrl set transitions-basic.pptx /slide[5] --prop transition=flash
+cmd_op set transitions-basic.pptx /slide[5] --prop transition=flash
 ```
 
 ### Slide 6 — none (clear an existing transition)
@@ -95,10 +95,10 @@ Slide 6 is first set to `fade`, then immediately cleared with `transition=none`.
 
 ```bash
 # Set a transition first (to demonstrate clearing)
-officectrl set transitions-basic.pptx /slide[6] --prop transition=fade
+cmd_op set transitions-basic.pptx /slide[6] --prop transition=fade
 
 # Now clear it — slide 6 ends up with NO transition element
-officectrl set transitions-basic.pptx /slide[6] --prop transition=none
+cmd_op set transitions-basic.pptx /slide[6] --prop transition=none
 # After this call, get /slide[6] will NOT return a transition key
 ```
 
@@ -117,8 +117,8 @@ officectrl set transitions-basic.pptx /slide[6] --prop transition=none
 ## How `transition=none` clears
 
 ```bash
-officectrl set deck.pptx /slide[6] --prop transition=fade
-officectrl set deck.pptx /slide[6] --prop transition=none
+cmd_op set deck.pptx /slide[6] --prop transition=fade
+cmd_op set deck.pptx /slide[6] --prop transition=none
 # Get /slide[6] → no "transition" key returned
 ```
 
@@ -137,7 +137,7 @@ After the second call, `get` returns no `transition` key — the element is full
 ## Inspect the Generated File
 
 ```bash
-officectrl query transitions-basic.pptx slide
-officectrl get transitions-basic.pptx /slide[2]
-officectrl get transitions-basic.pptx /slide[6]
+cmd_op query transitions-basic.pptx slide
+cmd_op get transitions-basic.pptx /slide[2]
+cmd_op get transitions-basic.pptx /slide[6]
 ```

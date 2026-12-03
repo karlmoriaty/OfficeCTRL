@@ -2,12 +2,12 @@
 # Generate a visually stunning presentation: "The Art of Design"
 # Deep gradient backgrounds, geometric accents, clean typography
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 OUT="$(dirname "$0")/presentation.pptx"
 rm -f "$OUT"
-officectrl create "$OUT"
-officectrl open "$OUT"
+cmd_op create "$OUT"
+cmd_op open "$OUT"
 
 # Slide dimensions: 12192000 x 6858000 EMU (16:9)
 
@@ -15,10 +15,10 @@ officectrl open "$OUT"
 # SLIDE 1 — Title Slide
 ###############################################################################
 echo "  -> Slide 1: Title"
-officectrl add "$OUT" / --type slide
+cmd_op add "$OUT" / --type slide
 
 # Full-bleed dark gradient background
-officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld" --action prepend --xml '
+cmd_op raw-set "$OUT" /slide[1] --xpath "//p:cSld" --action prepend --xml '
 <p:bg>
   <p:bgPr>
     <a:gradFill rotWithShape="0">
@@ -34,7 +34,7 @@ officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld" --action prepend --xml '
 </p:bg>'
 
 # Decorative circle — top right (large, semi-transparent teal)
-officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="100" name="Deco Circle 1"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -47,7 +47,7 @@ officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Decorative circle — bottom left (lavender)
-officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="101" name="Deco Circle 2"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -60,7 +60,7 @@ officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Gradient accent line
-officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="102" name="Accent Line"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -80,7 +80,7 @@ officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Main title
-officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="103" name="Title"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -105,7 +105,7 @@ officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Subtitle
-officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="104" name="Subtitle"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -140,7 +140,7 @@ officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Diamond accent
-officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="105" name="Diamond"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -156,13 +156,13 @@ officectrl raw-set "$OUT" /slide[1] --xpath "//p:cSld/p:spTree" --action append 
 # SLIDE 2 — Three Pillars
 ###############################################################################
 echo "  -> Slide 2: Three Pillars"
-officectrl add "$OUT" / --type slide
+cmd_op add "$OUT" / --type slide
 
-officectrl raw-set "$OUT" /slide[2] --xpath "//p:cSld" --action prepend --xml '
+cmd_op raw-set "$OUT" /slide[2] --xpath "//p:cSld" --action prepend --xml '
 <p:bg><p:bgPr><a:solidFill><a:srgbClr val="0D1B2A"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>'
 
 # Section title
-officectrl raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="200" name="Section Title"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -187,7 +187,7 @@ officectrl raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Subtitle
-officectrl raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="201" name="SubLine"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -212,7 +212,7 @@ officectrl raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Card 1 — Simplicity
-officectrl raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="210" name="Card1"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -233,7 +233,7 @@ officectrl raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Card 2 — Hierarchy
-officectrl raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="211" name="Card2"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -254,7 +254,7 @@ officectrl raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Card 3 — Harmony
-officectrl raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="212" name="Card3"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -278,13 +278,13 @@ officectrl raw-set "$OUT" /slide[2] --xpath "//p:cSld/p:spTree" --action append 
 # SLIDE 3 — Data Showcase
 ###############################################################################
 echo "  -> Slide 3: Data Showcase"
-officectrl add "$OUT" / --type slide
+cmd_op add "$OUT" / --type slide
 
-officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld" --action prepend --xml '
+cmd_op raw-set "$OUT" /slide[3] --xpath "//p:cSld" --action prepend --xml '
 <p:bg><p:bgPr><a:gradFill rotWithShape="0"><a:gsLst><a:gs pos="0"><a:srgbClr val="0D1B2A"/></a:gs><a:gs pos="100000"><a:srgbClr val="152238"/></a:gs></a:gsLst><a:lin ang="2700000" scaled="1"/></a:gradFill><a:effectLst/></p:bgPr></p:bg>'
 
 # Title
-officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="300" name="DataTitle"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -298,7 +298,7 @@ officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Gradient accent bar
-officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="301" name="Bar"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -311,7 +311,7 @@ officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Stat card 1 — 98%
-officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="310" name="Stat1"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -328,7 +328,7 @@ officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Stat card 2 — 2.5M
-officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="311" name="Stat2"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -345,7 +345,7 @@ officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Stat card 3 — 47ms
-officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="312" name="Stat3"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -362,7 +362,7 @@ officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Bottom description
-officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="320" name="Desc"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -380,13 +380,13 @@ officectrl raw-set "$OUT" /slide[3] --xpath "//p:cSld/p:spTree" --action append 
 # SLIDE 4 — Quote Slide
 ###############################################################################
 echo "  -> Slide 4: Quote"
-officectrl add "$OUT" / --type slide
+cmd_op add "$OUT" / --type slide
 
-officectrl raw-set "$OUT" /slide[4] --xpath "//p:cSld" --action prepend --xml '
+cmd_op raw-set "$OUT" /slide[4] --xpath "//p:cSld" --action prepend --xml '
 <p:bg><p:bgPr><a:gradFill rotWithShape="0"><a:gsLst><a:gs pos="0"><a:srgbClr val="1B2838"/></a:gs><a:gs pos="50000"><a:srgbClr val="0D1B2A"/></a:gs><a:gs pos="100000"><a:srgbClr val="1B2838"/></a:gs></a:gsLst><a:lin ang="2700000" scaled="1"/></a:gradFill><a:effectLst/></p:bgPr></p:bg>'
 
 # Large quote mark
-officectrl raw-set "$OUT" /slide[4] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[4] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="400" name="QuoteMark"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -400,7 +400,7 @@ officectrl raw-set "$OUT" /slide[4] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Quote text
-officectrl raw-set "$OUT" /slide[4] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[4] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="401" name="Quote"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -415,7 +415,7 @@ officectrl raw-set "$OUT" /slide[4] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Attribution
-officectrl raw-set "$OUT" /slide[4] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[4] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="402" name="Author"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -429,7 +429,7 @@ officectrl raw-set "$OUT" /slide[4] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Decorative line under quote
-officectrl raw-set "$OUT" /slide[4] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[4] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="403" name="QuoteLine"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -444,13 +444,13 @@ officectrl raw-set "$OUT" /slide[4] --xpath "//p:cSld/p:spTree" --action append 
 # SLIDE 5 — Process / Timeline
 ###############################################################################
 echo "  -> Slide 5: Process"
-officectrl add "$OUT" / --type slide
+cmd_op add "$OUT" / --type slide
 
-officectrl raw-set "$OUT" /slide[5] --xpath "//p:cSld" --action prepend --xml '
+cmd_op raw-set "$OUT" /slide[5] --xpath "//p:cSld" --action prepend --xml '
 <p:bg><p:bgPr><a:solidFill><a:srgbClr val="0D1B2A"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>'
 
 # Title
-officectrl raw-set "$OUT" /slide[5] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[5] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="500" name="ProcessTitle"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -464,7 +464,7 @@ officectrl raw-set "$OUT" /slide[5] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Horizontal rainbow connector
-officectrl raw-set "$OUT" /slide[5] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[5] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="501" name="ConnLine"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -488,7 +488,7 @@ for i in 0 1 2 3; do
   ID=$((510 + i*2))
   ID2=$((511 + i*2))
 
-  officectrl raw-set "$OUT" /slide[5] --xpath "//p:cSld/p:spTree" --action append --xml "
+  cmd_op raw-set "$OUT" /slide[5] --xpath "//p:cSld/p:spTree" --action append --xml "
 <p:sp>
   <p:nvSpPr><p:cNvPr id=\"${ID}\" name=\"Step${N}\"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -503,7 +503,7 @@ for i in 0 1 2 3; do
   </p:txBody>
 </p:sp>"
 
-  officectrl raw-set "$OUT" /slide[5] --xpath "//p:cSld/p:spTree" --action append --xml "
+  cmd_op raw-set "$OUT" /slide[5] --xpath "//p:cSld/p:spTree" --action append --xml "
 <p:sp>
   <p:nvSpPr><p:cNvPr id=\"${ID2}\" name=\"Label${N}\"/><p:cNvSpPr txBox=\"1\"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -518,7 +518,7 @@ for i in 0 1 2 3; do
 done
 
 # Bottom text
-officectrl raw-set "$OUT" /slide[5] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[5] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="530" name="Bottom"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -535,13 +535,13 @@ officectrl raw-set "$OUT" /slide[5] --xpath "//p:cSld/p:spTree" --action append 
 # SLIDE 6 — Closing
 ###############################################################################
 echo "  -> Slide 6: Closing"
-officectrl add "$OUT" / --type slide
+cmd_op add "$OUT" / --type slide
 
-officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld" --action prepend --xml '
+cmd_op raw-set "$OUT" /slide[6] --xpath "//p:cSld" --action prepend --xml '
 <p:bg><p:bgPr><a:gradFill rotWithShape="0"><a:gsLst><a:gs pos="0"><a:srgbClr val="0A1628"/></a:gs><a:gs pos="50000"><a:srgbClr val="0D1B2A"/></a:gs><a:gs pos="100000"><a:srgbClr val="1B2838"/></a:gs></a:gsLst><a:lin ang="5400000" scaled="1"/></a:gradFill><a:effectLst/></p:bgPr></p:bg>'
 
 # Gradient ring
-officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="600" name="Ring"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -554,7 +554,7 @@ officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Thank You
-officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="601" name="Thanks"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -568,7 +568,7 @@ officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Closing subtitle
-officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="602" name="ClosingSub"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -582,7 +582,7 @@ officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append 
 </p:sp>'
 
 # Three accent diamonds
-officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="603" name="D1"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -593,7 +593,7 @@ officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append 
   <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr/></a:p></p:txBody>
 </p:sp>'
 
-officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="604" name="D2"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -604,7 +604,7 @@ officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append 
   <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr/></a:p></p:txBody>
 </p:sp>'
 
-officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append --xml '
+cmd_op raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append --xml '
 <p:sp>
   <p:nvSpPr><p:cNvPr id="605" name="D3"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
   <p:spPr>
@@ -615,10 +615,10 @@ officectrl raw-set "$OUT" /slide[6] --xpath "//p:cSld/p:spTree" --action append 
   <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr/></a:p></p:txBody>
 </p:sp>'
 
-officectrl close "$OUT"
+cmd_op close "$OUT"
 
 echo ""
 echo "=========================================="
 echo "Beautiful presentation generated: $OUT"
 echo "=========================================="
-officectrl view "$OUT" outline
+cmd_op view "$OUT" outline

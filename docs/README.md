@@ -1,4 +1,4 @@
-# OfficeCTRL documentation
+# cmd_op documentation
 
 This directory holds the in-repository documentation. The README stays the
 high-level overview; the pages here are the per-command and per-format detail.
@@ -6,7 +6,7 @@ high-level overview; the pages here are the per-command and per-format detail.
 ## Command reference
 
 Every CLI command has a generated page under [commands/](commands/README.md).
-The pages are produced from `officectrl help <command>`, so they always match
+The pages are produced from `cmd_op help <command>`, so they always match
 the binary that generated them.
 
 ## Format reference
@@ -16,7 +16,7 @@ the binary that generated them.
 - [PowerPoint (.pptx)](reference/pptx.md)
 
 These index the schema elements per format. Per-element property detail is
-served by the CLI itself: `officectrl help <format> <element>`.
+served by the CLI itself: `cmd_op help <format> <element>`.
 
 ## Feature guides
 

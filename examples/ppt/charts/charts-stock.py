@@ -13,29 +13,29 @@ Generates: charts-stock.pptx
   Slide 7  Backgrounds         chartareafill, plotFill, chartborder
   Slide 8  Presets & per-ser   preset bundles + chart-series Set
 
-SDK twin of charts-stock.sh (officectrl CLI). Both produce an equivalent
-charts-stock.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every slide's shapes
+SDK twin of charts-stock.sh (cmd_op CLI). Both produce an equivalent
+charts-stock.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every slide's shapes
 and charts are shipped over the named pipe in `doc.batch(...)` round-trips.
 Each item is the same `{"command","parent","type","props"}` dict you'd put in
-an `officectrl batch` list. Unsupported props are forwarded as-is: the resident
+an `cmd_op batch` list. Unsupported props are forwarded as-is: the resident
 warns (forward-compat) without failing the batch.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-stock.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-stock.pptx")
 
@@ -66,7 +66,7 @@ def slide_items(slide_idx, title, charts):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ---- Slide 1: Basic stock — HLC vs OHLC ------------------------------
     doc.batch(slide_items(1, "Basic stock — High-Low-Close vs Open-High-Low-Close", [

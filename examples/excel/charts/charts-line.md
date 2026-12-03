@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-line.py** — Python script that calls `officectrl` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
+- **charts-line.py** — Python script that calls `cmd_op` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
 - **charts-line.xlsx** — The generated workbook with 9 sheets (1 data + 8 chart sheets, 32 charts total).
 - **charts-line.md** — This file. Maps each sheet to the features it demonstrates.
 
@@ -22,7 +22,7 @@ Four basic line charts covering every data input method and marker fundamentals.
 
 ```bash
 # Inline named series with axis titles
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop series1="Product A:120,180,210,250" \
   --prop series2="Product B:90,140,160,200" \
@@ -32,7 +32,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop axisfont=9:58626E:Arial --prop gridlines=D9D9D9:0.5:dot
 
 # Cell-range series (dotted syntax) with markers
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop series1.name=East \
   --prop series1.values=Sheet1!B2:B13 \
@@ -41,14 +41,14 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop minorGridlines=EEEEEE:0.3:dot
 
 # dataRange (auto-reads headers) with diamond markers
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop dataRange=Sheet1!A1:E13 \
   --prop showMarkers=true --prop marker=diamond:5:333333 \
   --prop legend=bottom --prop legendfont=9:58626E:Calibri
 
 # Inline data shorthand with marker=none
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop 'data=Actual:80,120,160;Target:100,130,160' \
   --prop marker=none --prop legend=right
@@ -62,25 +62,25 @@ Four charts demonstrating visual styling — smoothing, dash patterns, markers, 
 
 ```bash
 # Smooth curves with shadow, axes hidden
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop smooth=true --prop lineWidth=2.5 \
   --prop gridlines=none --prop axisVisible=false \
   --prop series.shadow=000000-4-315-2-40
 
 # Dashed lines (applies to all series)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop lineDash=dash --prop lineWidth=2
 
 # Marker styles with series outline
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop showMarkers=true --prop marker=square:7:4472C4 \
   --prop series.outline=FFFFFF-0.5
 
 # Transparent lines on gradient plot area
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop lineWidth=3 --prop smooth=true \
   --prop transparency=30 \
@@ -98,22 +98,22 @@ Four charts covering all line chart type variants.
 
 ```bash
 # Stacked line — cumulative values
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=lineStacked \
   --prop majorTickMark=outside --prop tickLabelPos=low
 
 # 100% stacked line — proportional
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=linePercentStacked \
   --prop axisNumFmt=0%
 
 # 3D line with perspective
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line3d \
   --prop view3d=15,20,30 --prop style=3
 
 # Stacked line with data table
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=lineStacked \
   --prop dataTable=true --prop legend=none
 ```
@@ -126,32 +126,32 @@ Four charts demonstrating every axis and gridline configuration. The first chart
 
 ```bash
 # Custom axis scaling with axis lines
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop axisMin=80 --prop axisMax=220 \
   --prop majorUnit=20 --prop minorUnit=10 \
   --prop axisLine=C00000:1.5:solid --prop catAxisLine=2E75B6:1.5:solid
 
 # Post-creation axis Set via sub-element path
-officectrl set data.xlsx "/4-Axis & Gridlines/chart[1]/axis[@role=value]" \
+cmd_op set data.xlsx "/4-Axis & Gridlines/chart[1]/axis[@role=value]" \
   --prop min=80 --prop max=220 \
   --prop format="#,##0" \
   --prop majorGridlines=true \
   --prop labelRotation=0
 
 # Logarithmic scale
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop logBase=10 \
   --prop marker=triangle:7:C00000
 
 # Reversed value axis
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop axisReverse=true
 
 # Display units with tick marks
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop dispUnits=thousands \
   --prop majorTickMark=outside --prop minorTickMark=inside \
@@ -166,7 +166,7 @@ Four charts demonstrating data label and legend customization.
 
 ```bash
 # Data labels with number format
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop dataLabels=true --prop labelPos=top \
   --prop labelFont=9:333333:true \
@@ -174,7 +174,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop dataLabels.separator=": "
 
 # Custom individual data labels (hide some, highlight peak with color + label)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop dataLabels=true \
   --prop dataLabel1.delete=true --prop dataLabel2.delete=true \
@@ -182,13 +182,13 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop dataLabel4.text="Peak: 210" --prop dataLabel4.y=0.15
 
 # Legend overlay
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop legend=top --prop legend.overlay=true \
   --prop legendfont=10:1F4E79:Calibri
 
 # Manual layout — plotArea, title, legend positioning
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop plotArea.x=0.12 --prop plotArea.y=0.18 \
   --prop plotArea.w=0.82 --prop plotArea.h=0.55 \
@@ -205,27 +205,27 @@ Four charts demonstrating advanced features — secondary axis, reference lines,
 
 ```bash
 # Secondary axis (dual scale)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop secondaryAxis=2 \
   --prop series1="Revenue:120,180,250,310" \
   --prop series2="Growth %:50,33,39,24"
 
 # Reference line with longdash style
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop referenceLine=150:FF0000:1.5:dash \
   --prop lineDash=longdash
 
 # Title glow/shadow effects
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop title.glow=4472C4-8-60 \
   --prop title.shadow=000000-3-315-2-40 \
   --prop series.shadow=000000-3-315-1-30
 
 # Conditional coloring with chart/plot borders
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop colorRule=0:C00000:70AD47 \
   --prop referenceLine=0:888888:1:solid \
@@ -241,22 +241,22 @@ Four charts demonstrating line-chart-specific structural elements.
 
 ```bash
 # Drop lines — vertical lines from points to X axis
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop dropLines=true
 
 # High-low lines — connect highest and lowest series per category
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop hiLowLines=true
 
 # Up-down bars with custom gain/loss colors
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop updownbars=100:70AD47:C00000
 
 # 3D line with gap depth
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line3d \
   --prop gapDepth=300
 ```
@@ -269,7 +269,7 @@ Four charts demonstrating additional axis behaviour: category-axis crossing poin
 
 ```bash
 # crossesAt — value axis crosses category axis at a specific Y value
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop title="crossesAt — axis baseline at 50" \
   --prop series1="Score:40,65,55,80,45,90,70" \
@@ -278,7 +278,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop lineWidth=2 --prop marker=circle --prop markerSize=6
 
 # dispBlanksAs=span — connect across null/blank data points
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop title="dispBlanksAs=span (connect gaps)" \
   --prop series1="Revenue:100,120,130,150,160" \
@@ -287,7 +287,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop lineWidth=2 --prop marker=circle --prop markerSize=6
 
 # dispBlanksAs=zero + crossesAt=0
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop title="dispBlanksAs=zero + crossesAt=0" \
   --prop series1="Revenue:100,120,130,150,160" \
@@ -297,7 +297,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop lineWidth=2 --prop marker=circle --prop markerSize=6
 
 # crosses=max — value axis appears at the far (right) end of the category axis
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=line \
   --prop title="crosses=max (value axis at far end)" \
   --prop series1="Index:45,60,52,75,80,68,90" \
@@ -341,6 +341,6 @@ officectrl add data.xlsx /Sheet --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-line.xlsx chart
-officectrl get charts-line.xlsx "/1-Line Fundamentals/chart[1]"
+cmd_op query charts-line.xlsx chart
+cmd_op get charts-line.xlsx "/1-Line Fundamentals/chart[1]"
 ```

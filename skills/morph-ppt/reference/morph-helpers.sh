@@ -27,17 +27,17 @@ morph_clone_slide() {
     local to_slide=$3
 
     echo -e "${BLUE}📋 Cloning slide $from_slide → $to_slide...${NC}"
-    officectrl add "$deck" '/' --from "/slide[$from_slide]"
+    cmd_op add "$deck" '/' --from "/slide[$from_slide]"
 
     echo -e "${BLUE}⚡ Setting morph transition...${NC}"
-    officectrl set "$deck" "/slide[$to_slide]" --prop transition=morph
+    cmd_op set "$deck" "/slide[$to_slide]" --prop transition=morph
 
     echo -e "${BLUE}📊 Listing shapes for ghosting reference:${NC}"
-    officectrl get "$deck" "/slide[$to_slide]" --depth 1
+    cmd_op get "$deck" "/slide[$to_slide]" --depth 1
 
     # Verify transition was set
     echo -e "${BLUE}🔍 Verifying transition...${NC}"
-    local trans=$(officectrl get "$deck" "/slide[$to_slide]" --json 2>/dev/null | grep '"transition": "morph"')
+    local trans=$(cmd_op get "$deck" "/slide[$to_slide]" --json 2>/dev/null | grep '"transition": "morph"')
     if [ -z "$trans" ]; then
         echo -e "${RED}❌ ERROR: Transition not set on slide $to_slide!${NC}"
         echo -e "${RED}   This slide will not have morph animation.${NC}"
@@ -73,7 +73,7 @@ morph_ghost_content() {
     echo -e "${BLUE}👻 Ghosting ${#shapes[@]} content shape(s) on slide $slide...${NC}"
 
     for shape_idx in "${shapes[@]}"; do
-        officectrl set "$deck" "/slide[$slide]/shape[$shape_idx]" --prop x=36cm 2>/dev/null
+        cmd_op set "$deck" "/slide[$slide]/shape[$shape_idx]" --prop x=36cm 2>/dev/null
         if [ $? -eq 0 ]; then
             echo -e "${GREEN}  ✓ Ghosted shape[$shape_idx]${NC}"
         else
@@ -121,7 +121,7 @@ morph_verify_slide() {
     local has_error=0
 
     # Check transition
-    local trans=$(officectrl get "$deck" "/slide[$slide]" --json 2>/dev/null | grep '"transition": "morph"')
+    local trans=$(cmd_op get "$deck" "/slide[$slide]" --json 2>/dev/null | grep '"transition": "morph"')
     if [ -z "$trans" ]; then
         echo -e "${RED}  ❌ Missing transition=morph${NC}"
         echo -e "${RED}     Without this, slide will not animate!${NC}"
@@ -134,7 +134,7 @@ morph_verify_slide() {
     local prev_slide=$((slide - 1))
     if [ $prev_slide -ge 1 ]; then
         # Use JSON output for reliable parsing
-        local shapes_json=$(officectrl get "$deck" "/slide[$slide]" --json 2>/dev/null)
+        local shapes_json=$(cmd_op get "$deck" "/slide[$slide]" --json 2>/dev/null)
 
         # Use python to parse JSON and find unghosted content
         local unghosted_check
@@ -190,7 +190,7 @@ except Exception as e:
     # Additional check: Detect duplicate content between adjacent slides
     # (Catches cases where content shapes are missing #sN- prefix)
     if [ $prev_slide -ge 1 ]; then
-        local prev_json=$(officectrl get "$deck" "/slide[$prev_slide]" --json 2>/dev/null)
+        local prev_json=$(cmd_op get "$deck" "/slide[$prev_slide]" --json 2>/dev/null)
         local curr_json="$shapes_json"
 
         local duplicates
@@ -311,7 +311,7 @@ morph_final_check() {
     echo ""
 
     # Get total slides
-    local total_slides=$(officectrl view "$deck" outline 2>/dev/null | head -1 | grep -oE '[0-9]+' | head -1 || echo "0")
+    local total_slides=$(cmd_op view "$deck" outline 2>/dev/null | head -1 | grep -oE '[0-9]+' | head -1 || echo "0")
 
     if [ "$total_slides" -eq 0 ]; then
         echo -e "${RED}❌ No slides found in deck${NC}"

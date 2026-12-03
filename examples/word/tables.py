@@ -6,32 +6,32 @@ heatmap, full table/row/cell property coverage (borders, layout, direction,
 padding, cell run-formatting), an RTL table, and an inline `data=` shorthand
 grid.
 
-SDK twin of tables.sh (officectrl CLI). The shell script generates three files
+SDK twin of tables.sh (cmd_op CLI). The shell script generates three files
 (tables.docx + tables.xlsx + tables.pptx); this twin produces the **Word**
 document, tables.docx, command-for-command equivalent to the `$DOCX` section of
 tables.sh.
 
-It drives the **officectrl Python SDK** (`pip install officectrl-sdk`): one
+It drives the **cmd_op Python SDK** (`pip install cmd-op-sdk`): one
 resident is started and every paragraph/table/cell command is shipped over the
 named pipe in a single `doc.batch(...)` round-trip. Each item is the same
 `{"command","parent"/"path","type","props"}` dict you'd put in an
-`officectrl batch` list.
+`cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 tables.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tables.docx")
 
@@ -54,7 +54,7 @@ def cell(path, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     items = [
         para("Complex Table Examples", style="Heading1", align="center"),
         para(""),

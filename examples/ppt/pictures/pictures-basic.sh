@@ -1,9 +1,9 @@
 #!/bin/bash
 # Basic PowerPoint pictures — embed images, position/resize, crop, rotate, hyperlink.
 #
-# CLI twin of pictures-basic.py (officectrl Python SDK). Both produce an
-# equivalent pictures-basic.pptx. This one drives the officectrl binary directly:
-# one `officectrl ... --prop k=v` invocation per element.
+# CLI twin of pictures-basic.py (cmd_op Python SDK). Both produce an
+# equivalent pictures-basic.pptx. This one drives the cmd_op binary directly:
+# one `cmd_op ... --prop k=v` invocation per element.
 #
 #   - slide 1: src= file vs data-URI (ways to supply an image)
 #   - slide 2: crop variants — symmetric, vertical/horizontal, per-edge
@@ -12,12 +12,12 @@
 #   - slide 5: Set-only effects — brightness / contrast / glow / shadow
 #
 # Requirements: Pillow (pip install Pillow) to synthesize the sample PNGs.
-# Usage: ./pictures-basic.sh [officectrl path]
+# Usage: ./pictures-basic.sh [cmd_op path]
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/pictures-basic.pptx"
 
 WORKDIR="$(mktemp -d -t ocli-pics-XXXXXX)"

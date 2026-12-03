@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **shapes-connectors.sh** — Shell script that calls `officectrl` commands to generate the deck.
+- **shapes-connectors.sh** — Shell script that calls `cmd_op` commands to generate the deck.
 - **shapes-connectors.pptx** — The generated 4-slide deck (3 connector presets, 1 flowchart, 1 group, headEnd/lineJoin/miterLimit combos).
 - **shapes-connectors.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -21,35 +21,35 @@ bash shapes/shapes-connectors.sh
 Three pairs of anchor shapes tied together with connectors — one per geometry preset: `straight`, `elbow`, `curve`.
 
 ```bash
-officectrl create shapes-connectors.pptx
-officectrl open shapes-connectors.pptx
-officectrl add shapes-connectors.pptx / --type slide
+cmd_op create shapes-connectors.pptx
+cmd_op open shapes-connectors.pptx
+cmd_op add shapes-connectors.pptx / --type slide
 
 # Capture the added shape's stable @id path (from "Added shape at /slide[N]/shape[@id=M]")
-A1=$(officectrl add shapes-connectors.pptx '/slide[1]' --type shape --prop geometry=ellipse \
+A1=$(cmd_op add shapes-connectors.pptx '/slide[1]' --type shape --prop geometry=ellipse \
        --prop x=0.5in --prop y=1.5in --prop width=2in --prop height=1.2in \
        --prop fill=4472C4 --prop color=FFFFFF --prop bold=true --prop text="A" \
      | awk '/Added/ {print $NF}')
 
-B1=$(officectrl add shapes-connectors.pptx '/slide[1]' --type shape --prop geometry=ellipse \
+B1=$(cmd_op add shapes-connectors.pptx '/slide[1]' --type shape --prop geometry=ellipse \
        --prop x=4.5in --prop y=1.5in --prop width=2in --prop height=1.2in \
        --prop fill=E63946 --prop color=FFFFFF --prop bold=true --prop text="B" \
      | awk '/Added/ {print $NF}')
 
 # Straight connector — direct line between anchor shapes
-officectrl add shapes-connectors.pptx '/slide[1]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[1]' --type connector \
   --prop shape=straight --prop from="$A1" --prop to="$B1" \
   --prop color=1D3557 --prop lineWidth=2pt --prop tailEnd=triangle
 
 # Elbow connector — 90° right-angle bends
 A2=...   B2=...  # (second pair of anchor shapes at staggered Y positions)
-officectrl add shapes-connectors.pptx '/slide[1]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[1]' --type connector \
   --prop shape=elbow --prop from="$A2" --prop to="$B2" \
   --prop color=1D3557 --prop lineWidth=2pt --prop tailEnd=triangle
 
 # Curve connector — smooth Bezier arc
 A3=...   B3=...
-officectrl add shapes-connectors.pptx '/slide[1]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[1]' --type connector \
   --prop shape=curve --prop from="$A3" --prop to="$B3" \
   --prop color=2A9D8F --prop lineWidth=3pt --prop tailEnd=arrow
 ```
@@ -65,57 +65,57 @@ officectrl add shapes-connectors.pptx '/slide[1]' --type connector \
 Four process boxes (Start, Valid?, End, Retry) connected with a real flowchart topology: straight connectors for the happy path, dashed elbow connectors for the loopback branch.
 
 ```bash
-officectrl add shapes-connectors.pptx / --type slide
+cmd_op add shapes-connectors.pptx / --type slide
 
 # Process boxes — capture paths for connector endpoints
-P1=$(officectrl add shapes-connectors.pptx '/slide[2]' --type shape \
+P1=$(cmd_op add shapes-connectors.pptx '/slide[2]' --type shape \
        --prop geometry=roundRect \
        --prop x=0.8in --prop y=2.5in --prop width=2.2in --prop height=1.2in \
        --prop fill=2A9D8F --prop color=FFFFFF --prop bold=true --prop size=16 \
        --prop text="Start" | awk '/Added/ {print $NF}')
 
-P2=$(officectrl add shapes-connectors.pptx '/slide[2]' --type shape \
+P2=$(cmd_op add shapes-connectors.pptx '/slide[2]' --type shape \
        --prop geometry=diamond \
        --prop x=4.5in --prop y=2.3in --prop width=2.8in --prop height=1.6in \
        --prop fill=F4A261 --prop color=000000 --prop bold=true --prop size=14 \
        --prop text="Valid?" | awk '/Added/ {print $NF}')
 
-P3=$(officectrl add shapes-connectors.pptx '/slide[2]' --type shape \
+P3=$(cmd_op add shapes-connectors.pptx '/slide[2]' --type shape \
        --prop geometry=roundRect \
        --prop x=9in --prop y=2.5in --prop width=2.2in --prop height=1.2in \
        --prop fill=E63946 --prop color=FFFFFF --prop bold=true --prop size=16 \
        --prop text="End" | awk '/Added/ {print $NF}')
 
-P4=$(officectrl add shapes-connectors.pptx '/slide[2]' --type shape \
+P4=$(cmd_op add shapes-connectors.pptx '/slide[2]' --type shape \
        --prop geometry=roundRect \
        --prop x=4.7in --prop y=5in --prop width=2.4in --prop height=1in \
        --prop fill=A8DADC --prop color=000000 --prop bold=true --prop size=14 \
        --prop text="Retry" | awk '/Added/ {print $NF}')
 
 # Happy path: Start → Valid? → End (solid black)
-officectrl add shapes-connectors.pptx '/slide[2]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[2]' --type connector \
   --prop shape=straight --prop from="$P1" --prop to="$P2" \
   --prop color=1D3557 --prop lineWidth=2pt --prop tailEnd=triangle
 
-officectrl add shapes-connectors.pptx '/slide[2]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[2]' --type connector \
   --prop shape=straight --prop from="$P2" --prop to="$P3" \
   --prop color=1D3557 --prop lineWidth=2pt --prop tailEnd=triangle
 
 # Loopback: Valid? → Retry → Start (dashed red elbow)
-officectrl add shapes-connectors.pptx '/slide[2]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[2]' --type connector \
   --prop shape=elbow --prop from="$P2" --prop to="$P4" \
   --prop color=E63946 --prop lineWidth=2pt --prop lineDash=dash --prop tailEnd=triangle
 
-officectrl add shapes-connectors.pptx '/slide[2]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[2]' --type connector \
   --prop shape=elbow --prop from="$P4" --prop to="$P1" \
   --prop color=E63946 --prop lineWidth=2pt --prop lineDash=dash --prop tailEnd=triangle
 
 # Branch labels — bare textboxes with no fill (floating text over canvas)
-officectrl add shapes-connectors.pptx '/slide[2]' --type textbox \
+cmd_op add shapes-connectors.pptx '/slide[2]' --type textbox \
   --prop x=7.4in --prop y=2.7in --prop width=1.3in --prop height=0.5in \
   --prop text="yes" --prop size=12 --prop bold=true --prop color=2A9D8F
 
-officectrl add shapes-connectors.pptx '/slide[2]' --type textbox \
+cmd_op add shapes-connectors.pptx '/slide[2]' --type textbox \
   --prop x=6in --prop y=4in --prop width=1.3in --prop height=0.5in \
   --prop text="no" --prop size=12 --prop bold=true --prop color=E63946
 ```
@@ -129,26 +129,26 @@ officectrl add shapes-connectors.pptx '/slide[2]' --type textbox \
 Three overlapping ellipses grouped into a single unit via `--type group`, compared to three ungrouped rectangles on the right.
 
 ```bash
-officectrl add shapes-connectors.pptx / --type slide
+cmd_op add shapes-connectors.pptx / --type slide
 
 # Three overlapping ellipses with partial opacity
-G1=$(officectrl add shapes-connectors.pptx '/slide[3]' --type shape \
+G1=$(cmd_op add shapes-connectors.pptx '/slide[3]' --type shape \
        --prop geometry=ellipse \
        --prop x=1.5in --prop y=2in --prop width=1.4in --prop height=1.4in \
        --prop fill=E63946 | awk '/Added/ {print $NF}')
 
-G2=$(officectrl add shapes-connectors.pptx '/slide[3]' --type shape \
+G2=$(cmd_op add shapes-connectors.pptx '/slide[3]' --type shape \
        --prop geometry=ellipse \
        --prop x=2.4in --prop y=2in --prop width=1.4in --prop height=1.4in \
        --prop fill=F4A261 --prop opacity=0.75 | awk '/Added/ {print $NF}')
 
-G3=$(officectrl add shapes-connectors.pptx '/slide[3]' --type shape \
+G3=$(cmd_op add shapes-connectors.pptx '/slide[3]' --type shape \
        --prop geometry=ellipse \
        --prop x=3.3in --prop y=2in --prop width=1.4in --prop height=1.4in \
        --prop fill=2A9D8F --prop opacity=0.75 | awk '/Added/ {print $NF}')
 
 # Group the three shapes — shapes= is a comma-separated list of captured paths
-officectrl add shapes-connectors.pptx '/slide[3]' --type group \
+cmd_op add shapes-connectors.pptx '/slide[3]' --type group \
   --prop shapes="$G1,$G2,$G3" --prop name="Logo"
 ```
 
@@ -163,35 +163,35 @@ officectrl add shapes-connectors.pptx '/slide[3]' --type group \
 Demonstrates all `headEnd`/`tailEnd` combinations and all `lineJoin` modes on connectors.
 
 ```bash
-officectrl add shapes-connectors.pptx / --type slide
+cmd_op add shapes-connectors.pptx / --type slide
 
 # headEnd + tailEnd arrowhead combinations on straight connectors
-officectrl add shapes-connectors.pptx '/slide[4]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[4]' --type connector \
   --prop shape=straight \
   --prop x=0.5in --prop y=1.8in --prop width=5in --prop height=0in \
   --prop color=1D3557 --prop lineWidth=2pt \
   --prop headEnd=triangle --prop tailEnd=oval
 
-officectrl add shapes-connectors.pptx '/slide[4]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[4]' --type connector \
   --prop shape=straight \
   --prop x=0.5in --prop y=2.6in --prop width=5in --prop height=0in \
   --prop color=1D3557 --prop lineWidth=2pt \
   --prop headEnd=diamond --prop tailEnd=arrow
 
-officectrl add shapes-connectors.pptx '/slide[4]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[4]' --type connector \
   --prop shape=straight \
   --prop x=0.5in --prop y=3.4in --prop width=5in --prop height=0in \
   --prop color=1D3557 --prop lineWidth=2pt \
   --prop headEnd=arrow --prop tailEnd=arrow
 
 # lineJoin on elbow connectors (affects the bend corner geometry)
-officectrl add shapes-connectors.pptx '/slide[4]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[4]' --type connector \
   --prop shape=elbow \
   --prop x=0.5in --prop y=5.2in --prop width=3.4in --prop height=1.6in \
   --prop color=E63946 --prop lineWidth=5pt \
   --prop lineJoin=round
 
-officectrl add shapes-connectors.pptx '/slide[4]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[4]' --type connector \
   --prop shape=elbow \
   --prop x=4.7in --prop y=5.2in --prop width=3.4in --prop height=1.6in \
   --prop color=E63946 --prop lineWidth=5pt \
@@ -199,14 +199,14 @@ officectrl add shapes-connectors.pptx '/slide[4]' --type connector \
 
 # Third column uses the compound lineJoin=miter:<lim> form (1/1000ths of %)
 # to set the join style AND the miter limit in one prop.
-officectrl add shapes-connectors.pptx '/slide[4]' --type connector \
+cmd_op add shapes-connectors.pptx '/slide[4]' --type connector \
   --prop shape=elbow \
   --prop x=8.9in --prop y=5.2in --prop width=3.4in --prop height=1.6in \
   --prop color=2A9D8F --prop lineWidth=5pt \
   --prop lineJoin="miter:800000"
 
-officectrl close shapes-connectors.pptx
-officectrl validate shapes-connectors.pptx
+cmd_op close shapes-connectors.pptx
+cmd_op validate shapes-connectors.pptx
 ```
 
 **Features:** `headEnd` / `tailEnd` (none, triangle, stealth, diamond, oval, arrow), `lineJoin` on connectors (round, bevel, miter), `lineJoin="miter:N"` (compound miter+limit), `lineWidth`
@@ -236,18 +236,18 @@ officectrl validate shapes-connectors.pptx
 
 ```bash
 # List all elements on slide 1 (shapes + connectors)
-officectrl query shapes-connectors.pptx '/slide[1]/shape'
+cmd_op query shapes-connectors.pptx '/slide[1]/shape'
 
 # Get the straight connector details
-officectrl get shapes-connectors.pptx '/slide[1]/connector[1]'
+cmd_op get shapes-connectors.pptx '/slide[1]/connector[1]'
 
 # Inspect flowchart connectors on slide 2
-officectrl query shapes-connectors.pptx '/slide[2]/connector'
+cmd_op query shapes-connectors.pptx '/slide[2]/connector'
 
 # Get the group on slide 3
-officectrl get shapes-connectors.pptx '/slide[3]/group[1]'
+cmd_op get shapes-connectors.pptx '/slide[3]/group[1]'
 
 # Inspect headEnd/tailEnd on slide 4 connectors
-officectrl get shapes-connectors.pptx '/slide[4]/connector[1]'
-officectrl get shapes-connectors.pptx '/slide[4]/connector[4]'
+cmd_op get shapes-connectors.pptx '/slide[4]/connector[1]'
+cmd_op get shapes-connectors.pptx '/slide[4]/connector[4]'
 ```

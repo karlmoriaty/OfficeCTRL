@@ -8,10 +8,10 @@ echo "Building: dark--neon-productivity (注意力预算)"
 
 rm -f "$OUT"
 
-officectrl create "$OUT"
-officectrl add "$OUT" '/' --type slide --prop layout=blank --prop background=0B0F1A --prop transition=morph
+cmd_op create "$OUT"
+cmd_op add "$OUT" '/' --type slide --prop layout=blank --prop background=0B0F1A --prop transition=morph
 
-cat <<'JSON' | officectrl batch "$OUT"
+cat <<'JSON' | cmd_op batch "$OUT"
 [
   {"command":"set","path":"/slide[1]","props":{"transition":"morph","background":"0B0F1A"}},
 
@@ -81,8 +81,8 @@ cat <<'JSON' | officectrl batch "$OUT"
 ]
 JSON
 
-officectrl add "$OUT" '/' --from '/slide[1]'
-cat <<'JSON' | officectrl batch "$OUT"
+cmd_op add "$OUT" '/' --from '/slide[1]'
+cat <<'JSON' | cmd_op batch "$OUT"
 [
   {"command":"set","path":"/slide[2]","props":{"transition":"morph","background":"0B0F1A"}},
 
@@ -104,8 +104,8 @@ cat <<'JSON' | officectrl batch "$OUT"
 ]
 JSON
 
-officectrl add "$OUT" '/' --from '/slide[2]'
-cat <<'JSON' | officectrl batch "$OUT"
+cmd_op add "$OUT" '/' --from '/slide[2]'
+cat <<'JSON' | cmd_op batch "$OUT"
 [
   {"command":"set","path":"/slide[3]","props":{"transition":"morph","background":"0B0F1A"}},
 
@@ -134,8 +134,8 @@ cat <<'JSON' | officectrl batch "$OUT"
 ]
 JSON
 
-officectrl add "$OUT" '/' --from '/slide[3]'
-cat <<'JSON' | officectrl batch "$OUT"
+cmd_op add "$OUT" '/' --from '/slide[3]'
+cat <<'JSON' | cmd_op batch "$OUT"
 [
   {"command":"set","path":"/slide[4]","props":{"transition":"morph","background":"0B0F1A"}},
 
@@ -180,8 +180,8 @@ cat <<'JSON' | officectrl batch "$OUT"
 ]
 JSON
 
-officectrl add "$OUT" '/' --from '/slide[4]'
-cat <<'JSON' | officectrl batch "$OUT"
+cmd_op add "$OUT" '/' --from '/slide[4]'
+cat <<'JSON' | cmd_op batch "$OUT"
 [
   {"command":"set","path":"/slide[5]","props":{"transition":"morph","background":"0B0F1A"}},
 
@@ -227,8 +227,8 @@ cat <<'JSON' | officectrl batch "$OUT"
 ]
 JSON
 
-officectrl add "$OUT" '/' --from '/slide[5]'
-cat <<'JSON' | officectrl batch "$OUT"
+cmd_op add "$OUT" '/' --from '/slide[5]'
+cat <<'JSON' | cmd_op batch "$OUT"
 [
   {"command":"set","path":"/slide[6]","props":{"transition":"morph","background":"0B0F1A"}},
 
@@ -259,8 +259,8 @@ cat <<'JSON' | officectrl batch "$OUT"
 ]
 JSON
 
-officectrl add "$OUT" '/' --from '/slide[6]'
-cat <<'JSON' | officectrl batch "$OUT"
+cmd_op add "$OUT" '/' --from '/slide[6]'
+cat <<'JSON' | cmd_op batch "$OUT"
 [
   {"command":"set","path":"/slide[7]","props":{"transition":"morph","background":"0B0F1A"}},
 

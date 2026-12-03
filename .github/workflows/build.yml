@@ -15,22 +15,22 @@ jobs:
       matrix:
         include:
           - rid: linux-x64
-            name: officectrl-linux-x64
+            name: cmd_op-linux-x64
             os: ubuntu-latest
           - rid: linux-arm64
-            name: officectrl-linux-arm64
+            name: cmd_op-linux-arm64
             os: ubuntu-latest
           - rid: linux-musl-x64
-            name: officectrl-linux-alpine-x64
+            name: cmd_op-linux-alpine-x64
             os: ubuntu-latest
           - rid: linux-musl-arm64
-            name: officectrl-linux-alpine-arm64
+            name: cmd_op-linux-alpine-arm64
             os: ubuntu-latest
           - rid: win-x64
-            name: officectrl-win-x64.exe
+            name: cmd_op-win-x64.exe
             os: windows-latest
           - rid: win-arm64
-            name: officectrl-win-arm64.exe
+            name: cmd_op-win-arm64.exe
             os: windows-latest
     runs-on: ${{ matrix.os }}
 
@@ -53,9 +53,9 @@ jobs:
             echo "::error::Tag ${GITHUB_REF_NAME} violates the version policy n.n.n (single-digit fields 0-9)."
             exit 1
           fi
-          PROJ=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/officectrl/officectrl.csproj | head -1)
+          PROJ=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/cmd_op/cmd_op.csproj | head -1)
           if [ "$TAG" != "$PROJ" ]; then
-            echo "::error::Tag $TAG does not match <Version>$PROJ</Version> in officectrl.csproj."
+            echo "::error::Tag $TAG does not match <Version>$PROJ</Version> in cmd_op.csproj."
             exit 1
           fi
 
@@ -65,14 +65,14 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Publish
-        run: dotnet publish src/officectrl/officectrl.csproj -c Release -r ${{ matrix.rid }} -o publish --nologo
+        run: dotnet publish src/cmd_op/cmd_op.csproj -c Release -r ${{ matrix.rid }} -o publish --nologo
 
       - name: Rename output
         run: |
-          if [ -f publish/officectrl.exe ]; then
-            mv publish/officectrl.exe publish/${{ matrix.name }}
+          if [ -f publish/cmd_op.exe ]; then
+            mv publish/cmd_op.exe publish/${{ matrix.name }}
           else
-            mv publish/officectrl publish/${{ matrix.name }}
+            mv publish/cmd_op publish/${{ matrix.name }}
           fi
 
       - name: Smoke test - create document
@@ -119,11 +119,11 @@ jobs:
         run: |
           publish/${{ matrix.name }} install
           if [ "$RUNNER_OS" == "Windows" ]; then
-            test -f "$LOCALAPPDATA/officectrl/officectrl.exe" || { echo "FAIL: officectrl.exe not found in %LOCALAPPDATA%\\officectrl"; exit 1; }
-            "$LOCALAPPDATA/officectrl/officectrl.exe" --version
+            test -f "$LOCALAPPDATA/cmd_op/cmd_op.exe" || { echo "FAIL: cmd_op.exe not found in %LOCALAPPDATA%\\cmd_op"; exit 1; }
+            "$LOCALAPPDATA/cmd_op/cmd_op.exe" --version
           else
-            test -f "$HOME/.local/bin/officectrl" || { echo "FAIL: officectrl not found in ~/.local/bin"; exit 1; }
-            "$HOME/.local/bin/officectrl" --version
+            test -f "$HOME/.local/bin/cmd_op" || { echo "FAIL: cmd_op not found in ~/.local/bin"; exit 1; }
+            "$HOME/.local/bin/cmd_op" --version
           fi
 
       - name: Smoke test - install.sh / install.ps1
@@ -149,19 +149,19 @@ jobs:
           # MSYS_NO_PATHCONV=1, so on windows-latest the native curl.exe gets a
           # literal "/dev/null" and fails with exit 23 (write error).
           RELEASE_URL=$(curl -sIL -o "$RUNNER_TEMP/latest_release_headers.txt" \
-            -w '%{url_effective}' https://github.com/karlmoriaty/OfficeCTRL/releases/latest || true)
+            -w '%{url_effective}' https://github.com/karlmoriaty/office-command-operate/releases/latest || true)
           case "$RELEASE_URL" in
             */releases/tag/v*) ;;
             *) echo "::notice::No published release yet - skipping installer smoke (first-release bootstrap)."; exit 0 ;;
           esac
           if [ "$RUNNER_OS" == "Windows" ]; then
             pwsh -NoProfile -ExecutionPolicy Bypass -File ./install.ps1
-            test -f "$LOCALAPPDATA/officectrl/officectrl.exe" || { echo "FAIL: officectrl.exe not installed"; exit 1; }
-            "$LOCALAPPDATA/officectrl/officectrl.exe" --version
+            test -f "$LOCALAPPDATA/cmd_op/cmd_op.exe" || { echo "FAIL: cmd_op.exe not installed"; exit 1; }
+            "$LOCALAPPDATA/cmd_op/cmd_op.exe" --version
           else
             bash install.sh
-            test -f "$HOME/.local/bin/officectrl" || { echo "FAIL: officectrl not installed at ~/.local/bin"; exit 1; }
-            "$HOME/.local/bin/officectrl" --version
+            test -f "$HOME/.local/bin/cmd_op" || { echo "FAIL: cmd_op not installed at ~/.local/bin"; exit 1; }
+            "$HOME/.local/bin/cmd_op" --version
           fi
 
       - name: Upload artifact
@@ -189,7 +189,7 @@ jobs:
           rm -rf artifacts
           mv flat artifacts
           cd artifacts
-          sha256sum officectrl-* > SHA256SUMS
+          sha256sum cmd_op-* > SHA256SUMS
           echo "=== SHA256SUMS ==="
           cat SHA256SUMS
 

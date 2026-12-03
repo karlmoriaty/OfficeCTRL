@@ -12,12 +12,12 @@ This file covers **3D-specific additions** and an **enriched design system** com
 
 ## Setup
 
-If `officectrl` is missing:
+If `cmd_op` is missing:
 
-- **Linux**: `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.sh | bash`
-- **Windows (PowerShell)**: `irm https://raw.githubusercontent.com/karlmoriaty/OfficeCTRL/main/install.ps1 | iex`
+- **Linux**: `curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash`
+- **Windows (PowerShell)**: `irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex`
 
-Verify with `officectrl --version` (open a new terminal if PATH hasn't picked up). If install fails, download a binary from https://github.com/karlmoriaty/OfficeCTRL/releases.
+Verify with `cmd_op --version` (open a new terminal if PATH hasn't picked up). If install fails, download a binary from https://github.com/karlmoriaty/office-command-operate/releases.
 
 ## Use when
 
@@ -268,7 +268,7 @@ When slide background brightness < 30% (e.g. `1E2761`, `36454F`, `000000`), ALL 
 Every content slide (not title/closing) MUST have speaker notes. Use:
 
 ```bash
-officectrl add deck.pptx '/slide[N]' --type notes --prop text="..."
+cmd_op add deck.pptx '/slide[N]' --type notes --prop text="..."
 ```
 
 ### Visual Element Checkpoint
@@ -301,21 +301,21 @@ If you must clone a slide for scene actors, **immediately remove the cloned mode
 
 ```bash
 # After cloning slide 1 to slide 2:
-officectrl remove deck.pptx '/slide[2]/model3d[1]'  # remove the frozen clone
-officectrl add deck.pptx '/slide[2]' --type 3dmodel ...  # add fresh model
+cmd_op remove deck.pptx '/slide[2]/model3d[1]'  # remove the frozen clone
+cmd_op add deck.pptx '/slide[2]' --type 3dmodel ...  # add fresh model
 ```
 
 **Recommended approach: Do NOT clone slides with 3D models at all.** Create all slides empty first, then add models fresh on each.
 
 ```bash
 # Slide 1
-officectrl add deck.pptx '/slide[1]' --type 3dmodel \
+cmd_op add deck.pptx '/slide[1]' --type 3dmodel \
   --prop path=model.glb --prop 'name=!!model-hero' \
   --prop x=16cm --prop y=1cm --prop width=16cm --prop height=16cm \
   --prop roty=0
 
 # Slide 2
-officectrl add deck.pptx '/slide[2]' --type 3dmodel \
+cmd_op add deck.pptx '/slide[2]' --type 3dmodel \
   --prop path=model.glb --prop 'name=!!model-hero' \
   --prop x=0.5cm --prop y=1cm --prop width=18cm --prop height=17cm \
   --prop roty=50
@@ -383,13 +383,13 @@ The model becomes the "canvas" — text lives inside the model's space.
 
 ```bash
 # Pattern E: model fills slide as backdrop
-officectrl add deck.pptx '/slide[N]' --type 3dmodel \
+cmd_op add deck.pptx '/slide[N]' --type 3dmodel \
   --prop path=model.glb --prop 'name=!!model-hero' \
   --prop x=-2cm --prop y=-2cm --prop width=38cm --prop height=24cm \
   --prop roty=45 --prop rotx=10
 
 # Text overlaid on model
-officectrl add deck.pptx '/slide[N]' --type shape \
+cmd_op add deck.pptx '/slide[N]' --type shape \
   --prop 'name=#sN-quote' --prop text="Key insight here" \
   --prop x=3cm --prop y=7cm --prop width=28cm --prop height=5cm \
   --prop size=44 --prop bold=true --prop color=FFFFFF --prop fill=none
@@ -401,7 +401,7 @@ Only part of the model visible — implies more beyond the frame.
 
 ```bash
 # Pattern F: model bleeds off right edge
-officectrl add deck.pptx '/slide[N]' --type 3dmodel \
+cmd_op add deck.pptx '/slide[N]' --type 3dmodel \
   --prop path=model.glb --prop 'name=!!model-hero' \
   --prop x=20cm --prop y=-1cm --prop width=24cm --prop height=22cm \
   --prop roty=70
@@ -433,7 +433,7 @@ Rules:
 4. **On Pattern C (centered model + text overlay):** text goes at slide top (`y=0.5-2cm`) or bottom (`y=14-17cm`), NOT in the vertical middle where the model lives (`y=3-13cm`).
 5. **After building each slide, verify coordinates:**
    ```bash
-   officectrl get deck.pptx '/slide[N]' --depth 1
+   cmd_op get deck.pptx '/slide[N]' --depth 1
    # Check: no two shapes share overlapping x/y/width/height ranges
    ```
 
@@ -533,7 +533,7 @@ model_positions = [
     # ...
 ]
 for pos in model_positions:
-    run("officectrl", "add", OUTPUT, f"/slide[{pos['slide']}]", "--type", "3dmodel",
+    run("cmd_op", "add", OUTPUT, f"/slide[{pos['slide']}]", "--type", "3dmodel",
         "--prop", f"path={MODEL}", "--prop", "name=!!model-hero",
         "--prop", f"x={pos['x']}", "--prop", f"y={pos['y']}",
         "--prop", f"width={pos['w']}", "--prop", f"height={pos['h']}",

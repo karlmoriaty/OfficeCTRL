@@ -6,29 +6,29 @@ Demonstrates: style= (medium1..4, light1..3, dark1..2, none),
 firstRow/lastRow/firstCol/lastCol/bandedRows/bandedCols banding flags,
 rowHeight (uniform) and name= (stable @name addressing).
 
-SDK twin of tables-styled.sh (officectrl CLI). Both produce an equivalent
-tables-styled.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every slide, shape
+SDK twin of tables-styled.sh (cmd_op CLI). Both produce an equivalent
+tables-styled.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every slide, shape
 and table is shipped over the named pipe in a single `doc.batch(...)`
 round-trip. Each item is the same `{"command","parent","type","props"}` (or
-`{"command","path","props"}` for set) dict you'd put in an `officectrl batch`
+`{"command","path","props"}` for set) dict you'd put in an `cmd_op batch`
 list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 tables-styled.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tables-styled.pptx")
 
@@ -64,7 +64,7 @@ def add_slide(idx, style, title):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     items = []
 
     # 9 built-in styles, one per slide.

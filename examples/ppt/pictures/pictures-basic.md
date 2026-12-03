@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **pictures-basic.py** — Python script that generates 3 sample PNGs (gradient, geometric, photo-like) and calls `officectrl` commands to build the deck.
+- **pictures-basic.py** — Python script that generates 3 sample PNGs (gradient, geometric, photo-like) and calls `cmd_op` commands to build the deck.
 - **pictures-basic.pptx** — The generated 5-slide deck (src= forms, crop variants, rotation, hyperlinks, Set-only effects).
 - **pictures-basic.md** — This file. Maps each slide to the features it demonstrates.
 
@@ -22,26 +22,26 @@ python3 pictures/pictures-basic.py
 Three pictures side by side, each using a different `src=` input form.
 
 ```bash
-officectrl create pictures-basic.pptx
-officectrl open pictures-basic.pptx
-officectrl add pictures-basic.pptx / --type slide
+cmd_op create pictures-basic.pptx
+cmd_op open pictures-basic.pptx
+cmd_op add pictures-basic.pptx / --type slide
 
 # 1a. File path — most common form; image is embedded at Add time
-officectrl add pictures-basic.pptx '/slide[1]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[1]' --type picture \
   --prop src="/path/to/gradient.png" \
   --prop x=0.5in --prop y=1.3in \
   --prop width=3.5in --prop height=2.6in \
   --prop alt="gradient image from disk"
 
 # 1b. data-URI — inline base64; avoids external file dependency at run time
-officectrl add pictures-basic.pptx '/slide[1]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[1]' --type picture \
   --prop src="data:image/png;base64,<base64data>" \
   --prop x=4.5in --prop y=1.3in \
   --prop width=3.5in --prop height=2.6in \
   --prop alt="geometric shapes embedded as data-URI"
 
 # 1c. File path + name= + compressionState=print
-officectrl add pictures-basic.pptx '/slide[1]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[1]' --type picture \
   --prop src="/path/to/photo.png" \
   --prop x=8.5in --prop y=1.3in \
   --prop width=3.5in --prop height=2.6in \
@@ -59,33 +59,33 @@ officectrl add pictures-basic.pptx '/slide[1]' --type picture \
 Six pictures showing every crop form: symmetric, two-value (vertical/horizontal), four-value (L,T,R,B), and per-edge named props.
 
 ```bash
-officectrl add pictures-basic.pptx / --type slide
+cmd_op add pictures-basic.pptx / --type slide
 
 # Original — no crop (reference)
-officectrl add pictures-basic.pptx '/slide[2]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[2]' --type picture \
   --prop src="/path/to/geometric.png" \
   --prop x=0.5in --prop y=1.3in --prop width=3in --prop height=2.2in
 
 # crop=20 — same 20% trimmed from all four edges
-officectrl add pictures-basic.pptx '/slide[2]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[2]' --type picture \
   --prop src="/path/to/geometric.png" \
   --prop crop=20 \
   --prop x=4in --prop y=1.3in --prop width=3in --prop height=2.2in
 
 # crop=10,30 — 10% off top/bottom, 30% off left/right (vertical,horizontal)
-officectrl add pictures-basic.pptx '/slide[2]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[2]' --type picture \
   --prop src="/path/to/geometric.png" \
   --prop crop=10,30 \
   --prop x=7.5in --prop y=1.3in --prop width=3in --prop height=2.2in
 
 # Per-edge named props: cropLeft + cropTop independently
-officectrl add pictures-basic.pptx '/slide[2]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[2]' --type picture \
   --prop src="/path/to/geometric.png" \
   --prop cropLeft=25 --prop cropTop=25 \
   --prop x=0.5in --prop y=4.3in --prop width=3in --prop height=2.2in
 
 # Four-value crop: crop=L,T,R,B (left, top, right, bottom percentages)
-officectrl add pictures-basic.pptx '/slide[2]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[2]' --type picture \
   --prop src="/path/to/geometric.png" \
   --prop crop=5,10,40,20 \
   --prop x=4in --prop y=4.3in --prop width=3in --prop height=2.2in
@@ -100,35 +100,35 @@ officectrl add pictures-basic.pptx '/slide[2]' --type picture \
 Six pictures of the same image at different rotation angles.
 
 ```bash
-officectrl add pictures-basic.pptx / --type slide
+cmd_op add pictures-basic.pptx / --type slide
 
 # rotation= degrees clockwise (positive) or counter-clockwise (negative)
-officectrl add pictures-basic.pptx '/slide[3]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[3]' --type picture \
   --prop src="/path/to/geometric.png" \
   --prop x=0.5in --prop y=1.5in --prop width=3in --prop height=2.2in \
   --prop rotation=0
 
-officectrl add pictures-basic.pptx '/slide[3]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[3]' --type picture \
   --prop src="/path/to/geometric.png" \
   --prop x=4.5in --prop y=1.5in --prop width=3in --prop height=2.2in \
   --prop rotation=30
 
-officectrl add pictures-basic.pptx '/slide[3]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[3]' --type picture \
   --prop src="/path/to/geometric.png" \
   --prop x=8.5in --prop y=1.5in --prop width=3in --prop height=2.2in \
   --prop rotation=90
 
-officectrl add pictures-basic.pptx '/slide[3]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[3]' --type picture \
   --prop src="/path/to/geometric.png" \
   --prop x=0.5in --prop y=4.5in --prop width=3in --prop height=2.2in \
   --prop rotation=180
 
-officectrl add pictures-basic.pptx '/slide[3]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[3]' --type picture \
   --prop src="/path/to/geometric.png" \
   --prop x=4.5in --prop y=4.5in --prop width=3in --prop height=2.2in \
   --prop rotation=270
 
-officectrl add pictures-basic.pptx '/slide[3]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[3]' --type picture \
   --prop src="/path/to/geometric.png" \
   --prop x=8.5in --prop y=4.5in --prop width=3in --prop height=2.2in \
   --prop rotation=-45
@@ -143,24 +143,24 @@ officectrl add pictures-basic.pptx '/slide[3]' --type picture \
 Three pictures demonstrating all three `link=` target types: external URL, in-deck slide jump, and named action.
 
 ```bash
-officectrl add pictures-basic.pptx / --type slide
+cmd_op add pictures-basic.pptx / --type slide
 
 # External URL — opens in browser on click
-officectrl add pictures-basic.pptx '/slide[4]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[4]' --type picture \
   --prop src="/path/to/gradient.png" \
   --prop x=0.5in --prop y=1.5in --prop width=3.5in --prop height=2.6in \
   --prop link=https://example.com \
   --prop tooltip="Open example.com"
 
 # In-deck slide jump — link to another slide by path syntax
-officectrl add pictures-basic.pptx '/slide[4]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[4]' --type picture \
   --prop src="/path/to/geometric.png" \
   --prop x=4.5in --prop y=1.5in --prop width=3.5in --prop height=2.6in \
   --prop link="slide[1]" \
   --prop tooltip="Back to slide 1"
 
 # Named action — PowerPoint built-in presentation control
-officectrl add pictures-basic.pptx '/slide[4]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[4]' --type picture \
   --prop src="/path/to/photo.png" \
   --prop x=8.5in --prop y=1.5in --prop width=3.5in --prop height=2.6in \
   --prop link=nextslide \
@@ -176,68 +176,68 @@ officectrl add pictures-basic.pptx '/slide[4]' --type picture \
 These four properties are declared `add:false / set:true` in the schema — add the picture first, then apply effects via `set`. Also demonstrates `cropRight` / `cropBottom` by-name form.
 
 ```bash
-officectrl add pictures-basic.pptx / --type slide
+cmd_op add pictures-basic.pptx / --type slide
 
 # Add pictures without effects first; capture their DOM paths
-# (officectrl prints "Added picture at /slide[N]/picture[@id=M]")
-P_REF=$(officectrl add pictures-basic.pptx '/slide[5]' --type picture \
+# (cmd_op prints "Added picture at /slide[N]/picture[@id=M]")
+P_REF=$(cmd_op add pictures-basic.pptx '/slide[5]' --type picture \
           --prop src="/path/to/photo.png" \
           --prop x=0.5in --prop y=1.2in --prop width=2.8in --prop height=2.1in \
         | awk '/Added picture at/ {print $NF}')
 
-P_BRIGHT=$(officectrl add pictures-basic.pptx '/slide[5]' --type picture \
+P_BRIGHT=$(cmd_op add pictures-basic.pptx '/slide[5]' --type picture \
              --prop src="/path/to/photo.png" \
              --prop x=3.6in --prop y=1.2in --prop width=2.8in --prop height=2.1in \
            | awk '/Added picture at/ {print $NF}')
 
-P_CON=$(officectrl add pictures-basic.pptx '/slide[5]' --type picture \
+P_CON=$(cmd_op add pictures-basic.pptx '/slide[5]' --type picture \
           --prop src="/path/to/photo.png" \
           --prop x=6.7in --prop y=1.2in --prop width=2.8in --prop height=2.1in \
         | awk '/Added picture at/ {print $NF}')
 
-P_COMBO=$(officectrl add pictures-basic.pptx '/slide[5]' --type picture \
+P_COMBO=$(cmd_op add pictures-basic.pptx '/slide[5]' --type picture \
             --prop src="/path/to/photo.png" \
             --prop x=9.8in --prop y=1.2in --prop width=2.8in --prop height=2.1in \
           | awk '/Added picture at/ {print $NF}')
 
 # Apply effects via set — brightness: -100..100 (%)
-officectrl set pictures-basic.pptx "$P_BRIGHT" --prop brightness=40
-officectrl set pictures-basic.pptx "$P_CON"    --prop contrast=-30
-officectrl set pictures-basic.pptx "$P_COMBO"  --prop brightness=-20 --prop contrast=40
+cmd_op set pictures-basic.pptx "$P_BRIGHT" --prop brightness=40
+cmd_op set pictures-basic.pptx "$P_CON"    --prop contrast=-30
+cmd_op set pictures-basic.pptx "$P_COMBO"  --prop brightness=-20 --prop contrast=40
 
 # glow — "color-radius-opacity" compound
-P_GLOW=$(officectrl add pictures-basic.pptx '/slide[5]' --type picture \
+P_GLOW=$(cmd_op add pictures-basic.pptx '/slide[5]' --type picture \
            --prop src="/path/to/photo.png" \
            --prop x=0.5in --prop y=4.2in --prop width=2.8in --prop height=2.1in \
          | awk '/Added picture at/ {print $NF}')
-officectrl set pictures-basic.pptx "$P_GLOW" --prop glow=FFD700-12-75
+cmd_op set pictures-basic.pptx "$P_GLOW" --prop glow=FFD700-12-75
 
 # shadow — "color-blur-angle-dist-opacity" compound
-P_SHADOW=$(officectrl add pictures-basic.pptx '/slide[5]' --type picture \
+P_SHADOW=$(cmd_op add pictures-basic.pptx '/slide[5]' --type picture \
              --prop src="/path/to/photo.png" \
              --prop x=3.6in --prop y=4.2in --prop width=2.8in --prop height=2.1in \
            | awk '/Added picture at/ {print $NF}')
-officectrl set pictures-basic.pptx "$P_SHADOW" --prop shadow=000000-10-45-6-50
+cmd_op set pictures-basic.pptx "$P_SHADOW" --prop shadow=000000-10-45-6-50
 
 # cropRight + cropBottom by-name at Add time (no set needed — these are add-capable)
-officectrl add pictures-basic.pptx '/slide[5]' --type picture \
+cmd_op add pictures-basic.pptx '/slide[5]' --type picture \
   --prop src="/path/to/photo.png" \
   --prop x=6.7in --prop y=4.2in --prop width=2.8in --prop height=2.1in \
   --prop cropRight=25 --prop cropBottom=15
 
 # All effects combined on one picture
-P_ALL=$(officectrl add pictures-basic.pptx '/slide[5]' --type picture \
+P_ALL=$(cmd_op add pictures-basic.pptx '/slide[5]' --type picture \
           --prop src="/path/to/photo.png" \
           --prop x=9.8in --prop y=4.2in --prop width=2.8in --prop height=2.1in \
           --prop cropLeft=10 --prop cropTop=10 --prop cropRight=10 --prop cropBottom=10 \
         | awk '/Added picture at/ {print $NF}')
-officectrl set pictures-basic.pptx "$P_ALL" \
+cmd_op set pictures-basic.pptx "$P_ALL" \
   --prop brightness=15 --prop contrast=20 \
   --prop glow=4472C4-8-60 \
   --prop shadow=000000-6-135-3-40
 
-officectrl close pictures-basic.pptx
-officectrl validate pictures-basic.pptx
+cmd_op close pictures-basic.pptx
+cmd_op validate pictures-basic.pptx
 ```
 
 **Features:** `brightness` (Set-only; -100..100 — lifts/darkens mid-tones), `contrast` (Set-only; -100..100 — expands/compresses tone range), `glow` (Set-only; `color-radius-opacity`), `shadow` (Set-only; `color-blur-angle-dist-opacity`)
@@ -273,24 +273,24 @@ officectrl validate pictures-basic.pptx
 
 ```bash
 # List pictures on slide 1
-officectrl query pictures-basic.pptx '/slide[1]/picture'
+cmd_op query pictures-basic.pptx '/slide[1]/picture'
 
 # Get full properties including src, alt, name on slide 1
-officectrl get pictures-basic.pptx '/slide[1]/picture[1]'
-officectrl get pictures-basic.pptx '/slide[1]/picture[3]'
+cmd_op get pictures-basic.pptx '/slide[1]/picture[1]'
+cmd_op get pictures-basic.pptx '/slide[1]/picture[3]'
 
 # Inspect crop values on slide 2
-officectrl get pictures-basic.pptx '/slide[2]/picture[2]'
-officectrl get pictures-basic.pptx '/slide[2]/picture[4]'
+cmd_op get pictures-basic.pptx '/slide[2]/picture[2]'
+cmd_op get pictures-basic.pptx '/slide[2]/picture[4]'
 
 # Check rotation values on slide 3
-officectrl get pictures-basic.pptx '/slide[3]/picture[2]'
+cmd_op get pictures-basic.pptx '/slide[3]/picture[2]'
 
 # Verify link and tooltip on slide 4
-officectrl get pictures-basic.pptx '/slide[4]/picture[1]'
-officectrl get pictures-basic.pptx '/slide[4]/picture[3]'
+cmd_op get pictures-basic.pptx '/slide[4]/picture[1]'
+cmd_op get pictures-basic.pptx '/slide[4]/picture[3]'
 
 # Get effect properties on slide 5 (after set)
-officectrl get pictures-basic.pptx '/slide[5]/picture[2]'
-officectrl get pictures-basic.pptx '/slide[5]/picture[5]'
+cmd_op get pictures-basic.pptx '/slide[5]/picture[2]'
+cmd_op get pictures-basic.pptx '/slide[5]/picture[5]'
 ```

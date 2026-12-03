@@ -1,25 +1,25 @@
 #!/bin/bash
 # Radar Charts Showcase — radar with standard, filled, and marker styles.
 # Generates charts-radar.xlsx (16 charts across 4 sheets).
-# CLI twin of charts-radar.py (officectrl Python SDK).
+# CLI twin of charts-radar.py (cmd_op Python SDK).
 # Usage: ./charts-radar.sh
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 FILE="$(dirname "$0")/charts-radar.xlsx"
 
 rm -f "$FILE"
-officectrl create "$FILE"
-officectrl open "$FILE"
+cmd_op create "$FILE"
+cmd_op open "$FILE"
 
 # ==========================================================================
 # Sheet: 1-Radar Fundamentals
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="1-Radar Fundamentals"
+cmd_op add "$FILE" / --type sheet --prop name="1-Radar Fundamentals"
 
 # Chart 1: Basic radar (standard style) with 3 series
-officectrl add "$FILE" "/1-Radar Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Radar Fundamentals" --type chart \
   --prop chartType=radar \
   --prop radarStyle=standard \
   --prop title="Athlete Comparison" \
@@ -32,7 +32,7 @@ officectrl add "$FILE" "/1-Radar Fundamentals" --type chart \
   --prop legend=bottom
 
 # Chart 2: Radar with markers (marker style)
-officectrl add "$FILE" "/1-Radar Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Radar Fundamentals" --type chart \
   --prop chartType=radar \
   --prop radarStyle=marker \
   --prop title="Product Ratings" \
@@ -46,7 +46,7 @@ officectrl add "$FILE" "/1-Radar Fundamentals" --type chart \
   --prop dataLabels=true
 
 # Chart 3: Filled radar with transparency
-officectrl add "$FILE" "/1-Radar Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Radar Fundamentals" --type chart \
   --prop chartType=radar \
   --prop radarStyle=filled \
   --prop title="Skills Assessment" \
@@ -59,7 +59,7 @@ officectrl add "$FILE" "/1-Radar Fundamentals" --type chart \
   --prop legend=bottom
 
 # Chart 4: Filled radar with per-series colors and white outline
-officectrl add "$FILE" "/1-Radar Fundamentals" --type chart \
+cmd_op add "$FILE" "/1-Radar Fundamentals" --type chart \
   --prop chartType=radar \
   --prop radarStyle=filled \
   --prop title="Department Scores" \
@@ -76,10 +76,10 @@ officectrl add "$FILE" "/1-Radar Fundamentals" --type chart \
 # ==========================================================================
 # Sheet: 2-Radar Styling
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="2-Radar Styling"
+cmd_op add "$FILE" / --type sheet --prop name="2-Radar Styling"
 
 # Chart 1: Title styling (font, size, color, bold, shadow)
-officectrl add "$FILE" "/2-Radar Styling" --type chart \
+cmd_op add "$FILE" "/2-Radar Styling" --type chart \
   --prop chartType=radar \
   --prop radarStyle=marker \
   --prop title="Styled Title Demo" \
@@ -92,7 +92,7 @@ officectrl add "$FILE" "/2-Radar Styling" --type chart \
   --prop title.shadow=000000-3-315-2-30
 
 # Chart 2: Series shadow effects
-officectrl add "$FILE" "/2-Radar Styling" --type chart \
+cmd_op add "$FILE" "/2-Radar Styling" --type chart \
   --prop chartType=radar \
   --prop radarStyle=filled \
   --prop title="Shadow Effects" \
@@ -106,7 +106,7 @@ officectrl add "$FILE" "/2-Radar Styling" --type chart \
   --prop legend=bottom
 
 # Chart 3: Axis font and gridlines styling
-officectrl add "$FILE" "/2-Radar Styling" --type chart \
+cmd_op add "$FILE" "/2-Radar Styling" --type chart \
   --prop chartType=radar \
   --prop radarStyle=marker \
   --prop title="Axis & Gridlines" \
@@ -120,7 +120,7 @@ officectrl add "$FILE" "/2-Radar Styling" --type chart \
   --prop legend=bottom
 
 # Chart 4: Plot fill, chart fill, rounded corners, borders
-officectrl add "$FILE" "/2-Radar Styling" --type chart \
+cmd_op add "$FILE" "/2-Radar Styling" --type chart \
   --prop chartType=radar \
   --prop radarStyle=filled \
   --prop title="Chart Area Styling" \
@@ -137,10 +137,10 @@ officectrl add "$FILE" "/2-Radar Styling" --type chart \
 # ==========================================================================
 # Sheet: 3-Labels & Legend
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="3-Labels & Legend"
+cmd_op add "$FILE" / --type sheet --prop name="3-Labels & Legend"
 
 # Chart 1: Data labels with font styling and position
-officectrl add "$FILE" "/3-Labels & Legend" --type chart \
+cmd_op add "$FILE" "/3-Labels & Legend" --type chart \
   --prop chartType=radar \
   --prop radarStyle=marker \
   --prop title="Data Labels" \
@@ -153,7 +153,7 @@ officectrl add "$FILE" "/3-Labels & Legend" --type chart \
   --prop labelFont=9:333333:true
 
 # Chart 2: Legend positioning and styling with overlay
-officectrl add "$FILE" "/3-Labels & Legend" --type chart \
+cmd_op add "$FILE" "/3-Labels & Legend" --type chart \
   --prop chartType=radar \
   --prop radarStyle=standard \
   --prop title="Legend Styles" \
@@ -168,7 +168,7 @@ officectrl add "$FILE" "/3-Labels & Legend" --type chart \
   --prop legend.overlay=true
 
 # Chart 3: Manual plot area layout
-officectrl add "$FILE" "/3-Labels & Legend" --type chart \
+cmd_op add "$FILE" "/3-Labels & Legend" --type chart \
   --prop chartType=radar \
   --prop radarStyle=filled \
   --prop title="Custom Layout" \
@@ -181,7 +181,7 @@ officectrl add "$FILE" "/3-Labels & Legend" --type chart \
   --prop plotArea.w=0.8 --prop plotArea.h=0.75
 
 # Chart 4: Multiple series (5+) comparison
-officectrl add "$FILE" "/3-Labels & Legend" --type chart \
+cmd_op add "$FILE" "/3-Labels & Legend" --type chart \
   --prop chartType=radar \
   --prop radarStyle=standard \
   --prop title="Multi-Team Comparison" \
@@ -199,10 +199,10 @@ officectrl add "$FILE" "/3-Labels & Legend" --type chart \
 # ==========================================================================
 # Sheet: 4-Advanced
 # ==========================================================================
-officectrl add "$FILE" / --type sheet --prop name="4-Advanced"
+cmd_op add "$FILE" / --type sheet --prop name="4-Advanced"
 
 # Chart 1: Title glow and shadow effects
-officectrl add "$FILE" "/4-Advanced" --type chart \
+cmd_op add "$FILE" "/4-Advanced" --type chart \
   --prop chartType=radar \
   --prop radarStyle=marker \
   --prop title="Glow & Shadow Title" \
@@ -217,7 +217,7 @@ officectrl add "$FILE" "/4-Advanced" --type chart \
   --prop title.shadow=000000-3-315-2-30
 
 # Chart 2: Radar with many spokes (8 categories)
-officectrl add "$FILE" "/4-Advanced" --type chart \
+cmd_op add "$FILE" "/4-Advanced" --type chart \
   --prop chartType=radar \
   --prop radarStyle=filled \
   --prop title="8-Spoke Assessment" \
@@ -231,7 +231,7 @@ officectrl add "$FILE" "/4-Advanced" --type chart \
   --prop gridlines=D9D9D9:0.25
 
 # Chart 3: Single-series radar with full styling
-officectrl add "$FILE" "/4-Advanced" --type chart \
+cmd_op add "$FILE" "/4-Advanced" --type chart \
   --prop chartType=radar \
   --prop radarStyle=marker \
   --prop title="Personal Profile" \
@@ -248,7 +248,7 @@ officectrl add "$FILE" "/4-Advanced" --type chart \
   --prop chartArea.border=7030A0:0.5
 
 # Chart 4: Two-series filled radar with low transparency for overlap
-officectrl add "$FILE" "/4-Advanced" --type chart \
+cmd_op add "$FILE" "/4-Advanced" --type chart \
   --prop chartType=radar \
   --prop radarStyle=filled \
   --prop title="Before vs After" \
@@ -264,9 +264,9 @@ officectrl add "$FILE" "/4-Advanced" --type chart \
   --prop chartFill=FAFAFA --prop plotFill=F5F5F5
 
 # Remove blank default Sheet1 (all data is inline)
-officectrl remove "$FILE" /Sheet1
+cmd_op remove "$FILE" /Sheet1
 
-officectrl close "$FILE"
+cmd_op close "$FILE"
 
-officectrl validate "$FILE"
+cmd_op validate "$FILE"
 echo "Generated: $FILE"

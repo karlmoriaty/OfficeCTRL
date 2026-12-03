@@ -2,7 +2,7 @@
 
 Exercises the docx **run** (character-level) property surface. Three files:
 
-- **run-formatting.sh** — builds the document with `officectrl` (147 lines, ~50 commands).
+- **run-formatting.sh** — builds the document with `cmd_op` (147 lines, ~50 commands).
 - **run-formatting.docx** — generated output, one paragraph per property family.
 - **run-formatting.md** — this file.
 
@@ -19,11 +19,11 @@ bash run-formatting.sh
 Bold, italic, and their combination via the implicit run on a paragraph.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Bold text" --prop bold=true
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Italic text" --prop italic=true
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Bold + italic" --prop bold=true --prop italic=true
 ```
 
@@ -34,15 +34,15 @@ officectrl add run-formatting.docx /body --type paragraph \
 All named underline styles, including a colored wave underline.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=single" --prop underline=single
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=double" --prop underline=double
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=thick" --prop underline=thick
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=dotted" --prop underline=dotted
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=wave (red)" --prop underline=wave --prop underline.color=FF0000
 ```
 
@@ -53,9 +53,9 @@ officectrl add run-formatting.docx /body --type paragraph \
 Single and double strikethrough.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=single strike" --prop strike=true
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=double strike" --prop dstrike=true
 ```
 
@@ -66,9 +66,9 @@ officectrl add run-formatting.docx /body --type paragraph \
 All-caps and small-caps rendering — text content is unchanged; Word renders it in the requested case.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=all caps rendering" --prop caps=true
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=small caps rendering" --prop smallcaps=true
 ```
 
@@ -80,15 +80,15 @@ Most paragraphs use the implicit single run. For mixed-format lines — like E=m
 
 ```bash
 # E = mc²
-officectrl add run-formatting.docx /body --type paragraph --prop "text=E = mc"
-officectrl add run-formatting.docx "/body/p[last()]" --type run \
+cmd_op add run-formatting.docx /body --type paragraph --prop "text=E = mc"
+cmd_op add run-formatting.docx "/body/p[last()]" --type run \
   --prop "text=2" --prop superscript=true
 
 # H₂O
-officectrl add run-formatting.docx /body --type paragraph --prop "text=H"
-officectrl add run-formatting.docx "/body/p[last()]" --type run \
+cmd_op add run-formatting.docx /body --type paragraph --prop "text=H"
+cmd_op add run-formatting.docx "/body/p[last()]" --type run \
   --prop "text=2" --prop subscript=true
-officectrl add run-formatting.docx "/body/p[last()]" --type run --prop "text=O"
+cmd_op add run-formatting.docx "/body/p[last()]" --type run --prop "text=O"
 ```
 
 **Features:** `superscript` (raises run above baseline), `subscript` (lowers run below baseline), `vertAlign` (enum alias: superscript/subscript/baseline)
@@ -100,9 +100,9 @@ officectrl add run-formatting.docx "/body/p[last()]" --type run --prop "text=O"
 Font color in hex, point size, and Word highlight palette.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Red 16pt" --prop color=C00000 --prop size=16
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Highlighted" --prop highlight=yellow
 ```
 
@@ -113,7 +113,7 @@ officectrl add run-formatting.docx /body --type paragraph \
 Assign different typefaces to Latin and East-Asian script ranges within a single run.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Latin Georgia + CJK 宋体" \
   --prop font.latin=Georgia --prop font.eastAsia=SimSun --prop size=14
 ```
@@ -125,13 +125,13 @@ officectrl add run-formatting.docx /body --type paragraph \
 Classic WordprocessingML text rendering effects.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=emboss" --prop emboss=true
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=imprint" --prop imprint=true
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=outline" --prop outline=true
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=shadow" --prop shadow=true
 ```
 
@@ -142,9 +142,9 @@ officectrl add run-formatting.docx /body --type paragraph \
 Horizontal character tracking and baseline shift.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=expanded spacing" --prop charSpacing=2pt
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=raised 3pt" --prop position=3pt
 ```
 
@@ -157,7 +157,7 @@ officectrl add run-formatting.docx /body --type paragraph \
 Tag a run for spell-check / grammar with a BCP-47 locale.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Tagged en-US for spellcheck" --prop lang=en-US
 ```
 
@@ -168,10 +168,10 @@ officectrl add run-formatting.docx /body --type paragraph \
 Separate bold/italic/size properties that apply only to complex-script (bidirectional) runs, and an RTL run direction flag.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=cs bold + italic + 14pt" \
   --prop bold.cs=true --prop italic.cs=true --prop size.cs=14pt
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Right-to-left run" --prop rtl=true --prop direction=rtl
 ```
 
@@ -182,7 +182,7 @@ officectrl add run-formatting.docx /body --type paragraph \
 Reference the document theme's minor/major font slots rather than hardcoding a font name.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Latin/CS/EA theme fonts" \
   --prop font.asciiTheme=minorHAnsi \
   --prop font.hAnsiTheme=minorHAnsi \
@@ -198,11 +198,11 @@ The `font` shorthand and explicit per-script keys alongside.
 
 ```bash
 # All scripts at once
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=font shorthand (all scripts)" --prop font=Calibri
 
 # Individual script slots
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=cs + ea explicit fonts" \
   --prop font.cs="Arial" --prop font.ea="SimSun"
 ```
@@ -214,7 +214,7 @@ officectrl add run-formatting.docx /body --type paragraph \
 Assign different locales to Latin, East-Asian, and complex-script ranges independently.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=lang per script (latin/ea/cs)" \
   --prop lang.latin=en-US --prop lang.ea=zh-CN --prop lang.cs=ar-SA
 ```
@@ -226,11 +226,11 @@ officectrl add run-formatting.docx /body --type paragraph \
 Background shading on the run rectangle, vanish (hidden) flag, and spell-check suppression.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Yellow run shading" --prop shading=FFFF00
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Hidden (vanish) text" --prop vanish=true
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=No-proof (spellcheck off)" --prop noproof=true
 ```
 
@@ -241,15 +241,15 @@ officectrl add run-formatting.docx /body --type paragraph \
 WordprocessingML 2010 (`w14` namespace) extended visual effects — text fill, outline stroke, glow, reflection, and shadow.
 
 ```bash
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Text fill color" --prop textFill=FF0000 --prop size=16
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Text outline" --prop textOutline=1pt-FF0000 --prop size=16
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=w14 glow" --prop w14glow=FF0000 --prop size=16
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=w14 reflection" --prop w14reflection=true --prop size=16
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=w14 shadow" --prop w14shadow=FF0000 --prop size=16
 ```
 
@@ -261,25 +261,25 @@ Character border (`bdr`) and run-level character style (`rStyle`) must be set on
 
 ```bash
 # Kerning threshold (applies to implicit run via paragraph)
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Kerning on (28 = 14pt threshold)" --prop kern=28
 
 # EastAsian layout (tate-chu-yoko + kumimoji)
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=EastAsian layout 縦中横 (vert + combine)" \
   --prop eastAsianLayout.vert=true --prop eastAsianLayout.combine=true
 
 # Character border — must be on an explicit run child
-officectrl add run-formatting.docx /body --type paragraph --prop "text=Boxed run: "
-officectrl add run-formatting.docx "/body/p[last()]" --type run \
+cmd_op add run-formatting.docx /body --type paragraph --prop "text=Boxed run: "
+cmd_op add run-formatting.docx "/body/p[last()]" --type run \
   --prop "text=single border" --prop bdr=single
-officectrl add run-formatting.docx "/body/p[last()]" --type run \
+cmd_op add run-formatting.docx "/body/p[last()]" --type run \
   --prop "text=  red 0.5pt" --prop "bdr=single;4;FF0000;0"
 
 # Character style — must be on an explicit run child
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Run character style: "
-officectrl add run-formatting.docx "/body/p[last()]" --type run \
+cmd_op add run-formatting.docx "/body/p[last()]" --type run \
   --prop "text=Emphasis" --prop rStyle=Emphasis
 ```
 
@@ -291,28 +291,28 @@ Long-tail OOXML run properties handled via the generic typed-attribute fallback 
 
 ```bash
 # East-Asian emphasis marks (着重号)
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=着重号 dots above (em=dot)" --prop em=dot
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=着重号 dots below (em=underDot)" --prop em=underDot
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Circle emphasis (em=circle)" --prop em=circle
 
 # Legacy animation effect
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Legacy text animation (effect=blinkBackground)" \
   --prop effect=blinkBackground
 
 # Web and layout flags — on explicit run children to avoid paragraph-level binding
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Hidden in web layout (webHidden)" --prop webHidden=true
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Fit run to 1 inch (fitText=1440 twips)" --prop fitText=1440
-officectrl add run-formatting.docx /body --type paragraph \
+cmd_op add run-formatting.docx /body --type paragraph \
   --prop "text=Layout grid + special vanish: "
-officectrl add run-formatting.docx "/body/p[last()]" --type run \
+cmd_op add run-formatting.docx "/body/p[last()]" --type run \
   --prop "text=snapToGrid=false" --prop snapToGrid=false
-officectrl add run-formatting.docx "/body/p[last()]" --type run \
+cmd_op add run-formatting.docx "/body/p[last()]" --type run \
   --prop "text=  specVanish" --prop specVanish=true
 ```
 
@@ -345,14 +345,14 @@ officectrl add run-formatting.docx "/body/p[last()]" --type run \
 
 ```bash
 # List every paragraph in the document
-officectrl query run-formatting.docx paragraph
+cmd_op query run-formatting.docx paragraph
 
 # Inspect a specific paragraph's run properties
-officectrl get run-formatting.docx "/body/p[3]"
+cmd_op get run-formatting.docx "/body/p[3]"
 
 # Inspect an explicit run child (e.g. the superscript run in E=mc²)
-officectrl get run-formatting.docx "/body/p[11]/r[2]"
+cmd_op get run-formatting.docx "/body/p[11]/r[2]"
 
 # Check all run nodes in a paragraph
-officectrl query run-formatting.docx "/body/p[11]" run
+cmd_op query run-formatting.docx "/body/p[11]" run
 ```

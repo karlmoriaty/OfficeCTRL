@@ -2,11 +2,11 @@
 """
 pictures.py — embed and lay out images in a Word document (.docx).
 
-SDK twin of pictures.sh (officectrl CLI). Both produce an equivalent
-pictures.docx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every paragraph and
+SDK twin of pictures.sh (cmd_op CLI). Both produce an equivalent
+pictures.docx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every paragraph and
 picture is shipped over the named pipe. Each item is the same
-`{"command","parent","type","props"}` dict you'd put in an `officectrl batch`
+`{"command","parent","type","props"}` dict you'd put in an `cmd_op batch`
 list; `add(...)` ships one and returns its envelope.
 
 In docx a picture is a run inside a paragraph, so every picture is added to a
@@ -27,7 +27,7 @@ This script:
      - 8: decorative picture (decorative=true — screen readers skip it)
 
 Requirements:
-  pip install Pillow officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install Pillow cmd-op-sdk          # plus the `cmd_op` binary on PATH
 
 Usage:
   python3 pictures.py
@@ -42,13 +42,13 @@ except ImportError:
     print("ERROR: Pillow not installed. Run: pip install Pillow")
     sys.exit(1)
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -96,7 +96,7 @@ def main():
 
     print(f"Building {FILE} ...")
 
-    with officectrl.create(FILE, "--force") as doc:
+    with cmd_op.create(FILE, "--force") as doc:
 
         # ── 1. Inline picture — sits in the text flow like a large character ──
         para(doc, "1. Inline Picture", style="Heading1")

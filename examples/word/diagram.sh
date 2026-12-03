@@ -22,7 +22,7 @@
 # (Chrome / Chromium / Edge); without one those diagrams are skipped with a clear
 # message while the native ones still build. Auto-resident is disabled so each add
 # is its own process (render=image launches a browser and can take a few seconds).
-export OFFICECTRL_NO_AUTO_RESIDENT=1
+export CMD_OP_NO_AUTO_RESIDENT=1
 
 DIR="$(dirname "$0")"
 DOCX="$DIR/diagram.docx"
@@ -40,28 +40,28 @@ FLOW="flowchart TD
   H --x B"
 
 rm -f "$DOCX"
-officectrl create "$DOCX"
+cmd_op create "$DOCX"
 
-head() { officectrl add "$DOCX" /body --type paragraph --prop text="$1" --prop bold=true --prop size=16; }
-para() { officectrl add "$DOCX" /body --type paragraph --prop text="$1"; }
-pbreak() { officectrl add "$DOCX" /body --type paragraph --prop text="$1" --prop bold=true --prop size=16 --prop pageBreakBefore=true; }
+head() { cmd_op add "$DOCX" /body --type paragraph --prop text="$1" --prop bold=true --prop size=16; }
+para() { cmd_op add "$DOCX" /body --type paragraph --prop text="$1"; }
+pbreak() { cmd_op add "$DOCX" /body --type paragraph --prop text="$1" --prop bold=true --prop size=16 --prop pageBreakBefore=true; }
 
 # Title
-officectrl add "$DOCX" /body --type paragraph --prop text="Mermaid Diagrams in Word" --prop bold=true --prop size=24
+cmd_op add "$DOCX" /body --type paragraph --prop text="Mermaid Diagrams in Word" --prop bold=true --prop size=24
 para "The same --type diagram element as pptx, in a .docx body. Native builds editable Word shapes; image embeds a full-fidelity PNG of any mermaid type."
 
 # ─────────────────────────────────────────────────────────────────────────────
 # render=native — editable flowchart (its own page: native diagrams float)
 # ─────────────────────────────────────────────────────────────────────────────
 pbreak "render=native — flowchart (editable shapes + connectors)"
-officectrl add "$DOCX" /body --type diagram --prop render=native --prop mermaid="$FLOW" --prop width=12cm
+cmd_op add "$DOCX" /body --type diagram --prop render=native --prop mermaid="$FLOW" --prop width=12cm
 # The whole native diagram is ONE group — read its box back. set /body/group[1]
 # --prop width=… resizes it (fonts re-bake); remove /body/group[1] deletes it.
-officectrl get "$DOCX" '/body/group[1]'
+cmd_op get "$DOCX" '/body/group[1]'
 
 # render=native — sequenceDiagram (text= alias), on its own page
 pbreak "render=native — sequenceDiagram"
-officectrl add "$DOCX" /body --type diagram --prop render=native --prop text="sequenceDiagram
+cmd_op add "$DOCX" /body --type diagram --prop render=native --prop text="sequenceDiagram
   participant U as User
   participant S as Server
   participant D as Database
@@ -75,7 +75,7 @@ officectrl add "$DOCX" /body --type diagram --prop render=native --prop text="se
 # ─────────────────────────────────────────────────────────────────────────────
 pbreak "render=image — full-fidelity PNG (real mermaid.js)"
 para "Image diagrams are inline pictures, so they flow with the text. The same flowchart as above, now a PNG (dsl= is an alias of mermaid=):"
-officectrl add "$DOCX" /body --type diagram --prop render=image --prop dsl="$FLOW" --prop width=14cm
+cmd_op add "$DOCX" /body --type diagram --prop render=image --prop dsl="$FLOW" --prop width=14cm
 
 # The pie source is loaded from a .mmd file via src= (alias path=).
 cat > "$MMD" << 'EOF'
@@ -88,11 +88,11 @@ EOF
 
 imgdoc() {     # $1=heading  $2=mermaid source (inline, text=)
     head "render=image — $1"
-    officectrl add "$DOCX" /body --type diagram --prop render=image --prop text="$2" --prop width=14cm
+    cmd_op add "$DOCX" /body --type diagram --prop render=image --prop text="$2" --prop width=14cm
 }
 imgdoc_src() { # $1=heading  $2=.mmd file (src=)
     head "render=image — $1"
-    officectrl add "$DOCX" /body --type diagram --prop render=image --prop src="$2" --prop width=10cm
+    cmd_op add "$DOCX" /body --type diagram --prop render=image --prop src="$2" --prop width=10cm
 }
 
 imgdoc_src "pie — proportions" "$MMD"
@@ -226,5 +226,5 @@ imgdoc "radar-beta — multi-axis scores" "radar-beta
   axis a[\"Coding\"], b[\"Design\"], c[\"Testing\"], d[\"Docs\"]
   curve x{80, 60, 70, 50}"
 
-officectrl validate "$DOCX"
+cmd_op validate "$DOCX"
 echo "Created: $DOCX"

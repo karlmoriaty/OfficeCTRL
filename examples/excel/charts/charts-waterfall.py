@@ -10,30 +10,30 @@ Generates: charts-waterfall.xlsx
   3-Waterfall Labels & Axis 4 charts — label numFmt, axis range, legend styling, manual plot layout
   4-Waterfall Advanced      4 charts — reference line, axis line styling, glow/shadow, large dataset
 
-SDK twin of charts-waterfall.sh (officectrl CLI). Both produce an equivalent
-charts-waterfall.xlsx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every chart is
+SDK twin of charts-waterfall.sh (cmd_op CLI). Both produce an equivalent
+charts-waterfall.xlsx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every chart is
 shipped over the named pipe via `doc.batch(...)`. Each item is the same
-`{"command","parent","type","props"}` dict you'd put in an `officectrl batch`
+`{"command","parent","type","props"}` dict you'd put in an `cmd_op batch`
 list. The batch defaults to stop_on_error=False, so a not-yet-consumed
 ("unsupported_property") prop warns but still creates the element — matching
 the CLI twin's forward-compat tolerance.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 charts-waterfall.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts-waterfall.xlsx")
 
@@ -50,7 +50,7 @@ def chart(sheet, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ======================================================================
     # Sheet: 1-Waterfall Fundamentals

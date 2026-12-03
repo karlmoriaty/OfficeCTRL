@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-stock.py** — Python script that calls `officectrl` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
+- **charts-stock.py** — Python script that calls `cmd_op` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
 - **charts-stock.xlsx** — The generated workbook with 4 sheets (1 default + 3 chart sheets, 12 charts total).
 - **charts-stock.md** — This file. Maps each sheet to the features it demonstrates.
 
@@ -22,7 +22,7 @@ Four OHLC stock charts covering basic rendering, gridlines, hi-low lines, and up
 
 ```bash
 # Basic OHLC stock chart with axis titles
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=stock \
   --prop series1="Open:142,145,148,150,147,152" \
   --prop series2="High:148,151,155,156,153,158" \
@@ -31,17 +31,17 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop catTitle=Week --prop axisTitle=Price ($)
 
 # Stock with gridlines and axis font
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=stock \
   --prop gridlines=D9D9D9:0.5 --prop axisfont=9:666666
 
 # Hi-low lines connecting high to low per category
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=stock \
   --prop hiLowLines=true
 
 # Up-down bars showing open-to-close direction
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=stock \
   --prop updownbars=100:70AD47:C00000
 ```
@@ -54,24 +54,24 @@ Four styled stock charts with title fonts, axis lines, custom ranges, and chart 
 
 ```bash
 # Title and legend styling
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=stock \
   --prop title.font=Georgia --prop title.size=16 \
   --prop title.color=1F4E79 --prop title.bold=true \
   --prop legend=right --prop legendfont=10:333333:Calibri
 
 # Axis line styling
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=stock \
   --prop axisLine=333333-1.5 --prop catAxisLine=333333-1.5
 
 # Custom axis range with major unit
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=stock \
   --prop axisMin=110 --prop axisMax=150 --prop majorUnit=10
 
 # Chart area fills and rounded corners
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=stock \
   --prop plotFill=F0F4F8 --prop chartFill=FAFAFA \
   --prop roundedCorners=true
@@ -85,24 +85,24 @@ Four advanced stock charts with data labels, reference lines, borders, and numbe
 
 ```bash
 # Data labels on stock chart
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=stock \
   --prop dataLabels=true --prop labelPos=top \
   --prop labelFont=8:666666:false
 
 # Reference line as support/resistance level
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=stock \
   --prop referenceLine=115:Resistance:C00000
 
 # Chart and plot area borders
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=stock \
   --prop chartArea.border=333333-1.5 \
   --prop plotArea.border=999999-0.75
 
 # Axis number format (dollar)
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=stock \
   --prop axisNumFmt=$#,##0
 ```
@@ -112,6 +112,6 @@ officectrl add data.xlsx /Sheet --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-stock.xlsx chart
-officectrl get charts-stock.xlsx "/1-Stock Fundamentals/chart[1]"
+cmd_op query charts-stock.xlsx chart
+cmd_op get charts-stock.xlsx "/1-Stock Fundamentals/chart[1]"
 ```

@@ -1,13 +1,13 @@
-# officectrl add-part
+# cmd_op add-part
 
-> Generated from `officectrl help add-part` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help add-part` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Create a new document part and return its relationship ID for use with raw-set
 
 Usage:
-  officectrl add-part <file> <parent> [options]
+  cmd_op add-part <file> <parent> [options]
 
 Arguments:
   <file>    Document file path

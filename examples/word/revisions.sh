@@ -24,7 +24,7 @@
 #   Section scope:
 #     * w:sectPrChange             set /body/sectPr[N] + revision.author
 #   Bonus:
-#     * Default author (revision.author="" -> "OfficeCTRL")
+#     * Default author (revision.author="" -> "cmd_op")
 #     * Auto-allocated revision.id (omit; comes from shared paraId pool)
 #     * Explicit revision.id (required for move pair; allowed everywhere)
 #
@@ -37,7 +37,7 @@
 #   * /revision                          accept-all / reject-all (terminal sweep)
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 DIR="$(dirname "$0")"
 DOCX="$DIR/revisions.docx"
@@ -47,8 +47,8 @@ echo "Generating tracked-revision showcase: $DOCX"
 echo "=========================================="
 
 rm -f "$DOCX"
-officectrl create "$DOCX"
-officectrl open "$DOCX"
+cmd_op create "$DOCX"
+cmd_op open "$DOCX"
 
 # --------------------------------------------------------------------------
 # Paragraph index map (1-based; counts EVERY body paragraph). Comments inline
@@ -58,8 +58,8 @@ officectrl open "$DOCX"
 # --------------------------------------------------------------------------
 
 # p[1] title, p[2] spacer
-officectrl add "$DOCX" /body --type paragraph --prop text="Revision API — Full Coverage" --prop style=Heading1 --prop align=center
-officectrl add "$DOCX" /body --type paragraph --prop text=""
+cmd_op add "$DOCX" /body --type paragraph --prop text="Revision API — Full Coverage" --prop style=Heading1 --prop align=center
+cmd_op add "$DOCX" /body --type paragraph --prop text=""
 
 # ==========================================================================
 # Section 1 — Run-level edits.
@@ -67,27 +67,27 @@ officectrl add "$DOCX" /body --type paragraph --prop text=""
 #   p[6]=implicit-format target,  p[7]=explicit-format target
 # ==========================================================================
 echo "  -> Section 1: run-level edits (ins / del / rPrChange implicit + explicit)"
-officectrl add "$DOCX" /body --type paragraph --prop text="1. Run-level edits" --prop style=Heading2
-officectrl add "$DOCX" /body --type paragraph --prop text="This run will be marked as an INSERTION."
-officectrl add "$DOCX" /body --type paragraph --prop text="This run will be marked as a DELETION."
-officectrl add "$DOCX" /body --type paragraph --prop text="This run keeps the text and gets an IMPLICIT format change (font.color)."
-officectrl add "$DOCX" /body --type paragraph --prop text="This run gets an EXPLICIT revision.type=format with italic toggle."
+cmd_op add "$DOCX" /body --type paragraph --prop text="1. Run-level edits" --prop style=Heading2
+cmd_op add "$DOCX" /body --type paragraph --prop text="This run will be marked as an INSERTION."
+cmd_op add "$DOCX" /body --type paragraph --prop text="This run will be marked as a DELETION."
+cmd_op add "$DOCX" /body --type paragraph --prop text="This run keeps the text and gets an IMPLICIT format change (font.color)."
+cmd_op add "$DOCX" /body --type paragraph --prop text="This run gets an EXPLICIT revision.type=format with italic toggle."
 
 # 1a. w:ins around the run.
-officectrl set "$DOCX" '/body/p[4]/r[1]' \
+cmd_op set "$DOCX" '/body/p[4]/r[1]' \
     --prop revision.type=ins \
     --prop revision.author=Alice \
     --prop revision.date=2026-05-25T10:00:00Z
 
 # 1b. w:del around the run (text becomes w:delText).
-officectrl set "$DOCX" '/body/p[5]/r[1]' \
+cmd_op set "$DOCX" '/body/p[5]/r[1]' \
     --prop revision.type=del \
     --prop revision.author=Bob \
     --prop revision.date=2026-05-25T10:05:00Z
 
 # 1c. Implicit format change — any font.* prop + revision.author captures the
 #     previous rPr in w:rPrChange. Most natural form.
-officectrl set "$DOCX" '/body/p[6]/r[1]' \
+cmd_op set "$DOCX" '/body/p[6]/r[1]' \
     --prop font.color=C00000 \
     --prop bold=true \
     --prop revision.author=Carol \
@@ -95,7 +95,7 @@ officectrl set "$DOCX" '/body/p[6]/r[1]' \
 
 # 1d. Explicit revision.type=format. Still needs a real property change
 #     alongside (empty rPrChange records nothing, so the handler errors out).
-officectrl set "$DOCX" '/body/p[7]/r[1]' \
+cmd_op set "$DOCX" '/body/p[7]/r[1]' \
     --prop revision.type=format \
     --prop italic=true \
     --prop revision.author=Carol \
@@ -109,25 +109,25 @@ officectrl set "$DOCX" '/body/p[7]/r[1]' \
 #   p[11] paragraph that gets a pPrChange (set align + revision.author)
 # ==========================================================================
 echo "  -> Section 2: paragraph-level edits (ins / del / pPrChange)"
-officectrl add "$DOCX" /body --type paragraph --prop text="2. Paragraph-level edits" --prop style=Heading2
+cmd_op add "$DOCX" /body --type paragraph --prop text="2. Paragraph-level edits" --prop style=Heading2
 
 # 2a. w:ins around the entire paragraph (plus paragraphMarkInsertion on the ¶).
-officectrl add "$DOCX" /body --type paragraph \
+cmd_op add "$DOCX" /body --type paragraph \
     --prop text="This whole paragraph was inserted by Alice as a tracked change." \
     --prop revision.author=Alice \
     --prop revision.date=2026-05-25T10:15:00Z
 
 # 2b. w:del around the entire paragraph (plus paragraphMarkDeletion).
 #     remove + revision.author KEEPS the element (wraps it); it does not drop it.
-officectrl add "$DOCX" /body --type paragraph --prop text="This whole paragraph will be tracked-deleted by Bob."
-officectrl remove "$DOCX" '/body/p[10]' \
+cmd_op add "$DOCX" /body --type paragraph --prop text="This whole paragraph will be tracked-deleted by Bob."
+cmd_op remove "$DOCX" '/body/p[10]' \
     --prop revision.author=Bob \
     --prop revision.date=2026-05-25T10:20:00Z
 
 # 2c. pPrChange — set a paragraph-level property (alignment here) + revision.author.
 #     Surfaces in query as revision.type=paragraph.
-officectrl add "$DOCX" /body --type paragraph --prop text="This paragraph had alignment changed (pPrChange) by Carol."
-officectrl set "$DOCX" '/body/p[11]' \
+cmd_op add "$DOCX" /body --type paragraph --prop text="This paragraph had alignment changed (pPrChange) by Carol."
+cmd_op set "$DOCX" '/body/p[11]' \
     --prop align=center \
     --prop revision.author=Carol \
     --prop revision.date=2026-05-25T10:21:00Z
@@ -137,17 +137,17 @@ officectrl set "$DOCX" '/body/p[11]' \
 #   p[12] H2, p[13]=moveFrom source, p[14]=moveTo destination
 # ==========================================================================
 echo "  -> Section 3: paired move (moveFrom + moveTo, shared id)"
-officectrl add "$DOCX" /body --type paragraph --prop text="3. Moved content" --prop style=Heading2
-officectrl add "$DOCX" /body --type paragraph --prop text="Source: this sentence is being relocated."
-officectrl add "$DOCX" /body --type paragraph --prop text="Destination: it will land here in its new home."
+cmd_op add "$DOCX" /body --type paragraph --prop text="3. Moved content" --prop style=Heading2
+cmd_op add "$DOCX" /body --type paragraph --prop text="Source: this sentence is being relocated."
+cmd_op add "$DOCX" /body --type paragraph --prop text="Destination: it will land here in its new home."
 
 # revision.id MUST be supplied (and equal) for the two halves to pair.
-officectrl set "$DOCX" '/body/p[13]/r[1]' \
+cmd_op set "$DOCX" '/body/p[13]/r[1]' \
     --prop revision.type=moveFrom \
     --prop revision.author=Alice \
     --prop revision.date=2026-05-25T10:25:00Z \
     --prop revision.id=500
-officectrl set "$DOCX" '/body/p[14]/r[1]' \
+cmd_op set "$DOCX" '/body/p[14]/r[1]' \
     --prop revision.type=moveTo \
     --prop revision.author=Alice \
     --prop revision.date=2026-05-25T10:25:00Z \
@@ -159,52 +159,52 @@ officectrl set "$DOCX" '/body/p[14]/r[1]' \
 #   Order of operations is chosen so per-row/per-cell indices stay correct.
 # ==========================================================================
 echo "  -> Section 4: table scope (tblPrChange + trPrChange + tcPrChange + row/cell ins/del)"
-officectrl add "$DOCX" /body --type paragraph --prop text="4. Table-scope revisions" --prop style=Heading2
-officectrl add "$DOCX" /body --type table --prop rows=3 --prop cols=3
+cmd_op add "$DOCX" /body --type paragraph --prop text="4. Table-scope revisions" --prop style=Heading2
+cmd_op add "$DOCX" /body --type table --prop rows=3 --prop cols=3
 
 # Seed content
-officectrl set "$DOCX" '/body/tbl[1]/tr[1]/tc[1]' --prop text="Header A" --prop bold=true
-officectrl set "$DOCX" '/body/tbl[1]/tr[1]/tc[2]' --prop text="Header B" --prop bold=true
-officectrl set "$DOCX" '/body/tbl[1]/tr[1]/tc[3]' --prop text="Header C" --prop bold=true
-officectrl set "$DOCX" '/body/tbl[1]/tr[2]/tc[1]' --prop text="row2 a"
-officectrl set "$DOCX" '/body/tbl[1]/tr[2]/tc[2]' --prop text="row2 b (shading change)"
-officectrl set "$DOCX" '/body/tbl[1]/tr[2]/tc[3]' --prop text="row2 c"
-officectrl set "$DOCX" '/body/tbl[1]/tr[3]/tc[1]' --prop text="row3 a (cell delete)"
-officectrl set "$DOCX" '/body/tbl[1]/tr[3]/tc[2]' --prop text="row3 b"
-officectrl set "$DOCX" '/body/tbl[1]/tr[3]/tc[3]' --prop text="row3 c"
+cmd_op set "$DOCX" '/body/tbl[1]/tr[1]/tc[1]' --prop text="Header A" --prop bold=true
+cmd_op set "$DOCX" '/body/tbl[1]/tr[1]/tc[2]' --prop text="Header B" --prop bold=true
+cmd_op set "$DOCX" '/body/tbl[1]/tr[1]/tc[3]' --prop text="Header C" --prop bold=true
+cmd_op set "$DOCX" '/body/tbl[1]/tr[2]/tc[1]' --prop text="row2 a"
+cmd_op set "$DOCX" '/body/tbl[1]/tr[2]/tc[2]' --prop text="row2 b (shading change)"
+cmd_op set "$DOCX" '/body/tbl[1]/tr[2]/tc[3]' --prop text="row2 c"
+cmd_op set "$DOCX" '/body/tbl[1]/tr[3]/tc[1]' --prop text="row3 a (cell delete)"
+cmd_op set "$DOCX" '/body/tbl[1]/tr[3]/tc[2]' --prop text="row3 b"
+cmd_op set "$DOCX" '/body/tbl[1]/tr[3]/tc[3]' --prop text="row3 c"
 
 # 4a. tblPrChange — table-level property change.
-officectrl set "$DOCX" '/body/tbl[1]' \
+cmd_op set "$DOCX" '/body/tbl[1]' \
     --prop style=TableGrid \
     --prop revision.author=Dan \
     --prop revision.date=2026-05-25T10:30:00Z
 
 # 4b. trPrChange — row-level property change (row height).
-officectrl set "$DOCX" '/body/tbl[1]/tr[1]' \
+cmd_op set "$DOCX" '/body/tbl[1]/tr[1]' \
     --prop height=600 \
     --prop revision.author=Dan \
     --prop revision.date=2026-05-25T10:31:00Z
 
 # 4c. tcPrChange — cell-level property change (shading).
 #     Cascades tblPrExChange / tblGridChange automatically when needed.
-officectrl set "$DOCX" '/body/tbl[1]/tr[2]/tc[2]' \
+cmd_op set "$DOCX" '/body/tbl[1]/tr[2]/tc[2]' \
     --prop shd=FFE699 \
     --prop revision.author=Dan \
     --prop revision.date=2026-05-25T10:32:00Z
 
 # 4d. Cell insertion — add a 4th cell to row 2.
-officectrl add "$DOCX" '/body/tbl[1]/tr[2]' --type cell \
+cmd_op add "$DOCX" '/body/tbl[1]/tr[2]' --type cell \
     --prop text="row2 d (inserted)" \
     --prop revision.author=Eve \
     --prop revision.date=2026-05-25T10:33:00Z
 
 # 4e. Cell deletion — drop cell 1 of row 3 (tracked, not destructive).
-officectrl remove "$DOCX" '/body/tbl[1]/tr[3]/tc[1]' \
+cmd_op remove "$DOCX" '/body/tbl[1]/tr[3]/tc[1]' \
     --prop revision.author=Eve \
     --prop revision.date=2026-05-25T10:34:00Z
 
 # 4f. Row insertion — append a row at the table tail; whole row marked inserted.
-officectrl add "$DOCX" '/body/tbl[1]' --type row \
+cmd_op add "$DOCX" '/body/tbl[1]' --type row \
     --prop revision.author=Eve \
     --prop revision.date=2026-05-25T10:35:00Z
 
@@ -213,10 +213,10 @@ officectrl add "$DOCX" '/body/tbl[1]' --type row \
 #   The body's section properties live at /body/sectPr[1] (NOT /body/sect[1]).
 # ==========================================================================
 echo "  -> Section 5: section properties (sectPrChange)"
-officectrl add "$DOCX" /body --type paragraph --prop text="5. Section properties" --prop style=Heading2
-officectrl add "$DOCX" /body --type paragraph --prop text="The body sectPr below got a tracked pageWidth change."
+cmd_op add "$DOCX" /body --type paragraph --prop text="5. Section properties" --prop style=Heading2
+cmd_op add "$DOCX" /body --type paragraph --prop text="The body sectPr below got a tracked pageWidth change."
 
-officectrl set "$DOCX" '/body/sectPr[1]' \
+cmd_op set "$DOCX" '/body/sectPr[1]' \
     --prop pageWidth=11906 \
     --prop revision.author=Frank \
     --prop revision.date=2026-05-25T10:40:00Z
@@ -225,23 +225,23 @@ officectrl set "$DOCX" '/body/sectPr[1]' \
 # Section 6 — Defaults & explicit-id (bonus).
 # ==========================================================================
 echo "  -> Section 6: default author + auto-allocated id"
-officectrl add "$DOCX" /body --type paragraph --prop text="6. Defaults" --prop style=Heading2
+cmd_op add "$DOCX" /body --type paragraph --prop text="6. Defaults" --prop style=Heading2
 
-# 6a. Empty revision.author -> falls back to "OfficeCTRL".
+# 6a. Empty revision.author -> falls back to "cmd_op".
 #     `add + revision.author=""` silently produces an untracked paragraph
 #     (empty author = "no revision"); the default-author fallback fires on
 #     the `set` path. So we add the paragraph plain, then `set` it with an
 #     empty author to demonstrate the fallback.
-officectrl add "$DOCX" /body --type paragraph \
-    --prop text="This run was wrapped via set with revision.author=\"\" (defaults to OfficeCTRL)."
-officectrl set "$DOCX" '/body/p[19]/r[1]' \
+cmd_op add "$DOCX" /body --type paragraph \
+    --prop text="This run was wrapped via set with revision.author=\"\" (defaults to cmd_op)."
+cmd_op set "$DOCX" '/body/p[19]/r[1]' \
     --prop revision.type=ins \
     --prop revision.author="" \
     --prop revision.date=2026-05-25T10:44:00Z
 
 # 6b. Explicit revision.id outside of a move pair — accepted, you control the
 #     w:id attribute. Useful when post-processing needs a deterministic id.
-officectrl add "$DOCX" /body \
+cmd_op add "$DOCX" /body \
     --type paragraph \
     --prop text="This paragraph carries an explicit revision.id=9001." \
     --prop revision.author=Grace \
@@ -257,7 +257,7 @@ officectrl add "$DOCX" /body \
 #   etc.), so `--prop revision.id=…` is rejected on find — would collide.
 # ==========================================================================
 echo "  -> Section 7: find + revision (Word-style Find&Replace with Track Changes)"
-officectrl add "$DOCX" /body --type paragraph --prop text="7. Find + Replace + Revision" --prop style=Heading2
+cmd_op add "$DOCX" /body --type paragraph --prop text="7. Find + Replace + Revision" --prop style=Heading2
 
 # Helper: add a paragraph and echo the path the handler assigned (e.g.
 # /body/p[@paraId=00100012]) so subsequent `set --find …` calls don't
@@ -265,7 +265,7 @@ officectrl add "$DOCX" /body --type paragraph --prop text="7. Find + Replace + R
 # is stable across content shifts in the body, unlike /body/p[N] which
 # drifts every time the section count above changes.
 add_para_capture() {
-    officectrl add "$DOCX" /body --type paragraph --prop text="$1" 2>&1 \
+    cmd_op add "$DOCX" /body --type paragraph --prop text="$1" 2>&1 \
         | grep -oE '/body/p\[@paraId=[A-F0-9]+\]' | tail -1
 }
 
@@ -283,7 +283,7 @@ add_para_capture() {
 #           ^^^                       ^^^
 #           tracked: del+ins          untouched
 P7A=$(add_para_capture "7a. The fox jumped and another fox ran fast. (regex tracks only the 1st 'fox'→'cat')")
-officectrl set "$DOCX" "$P7A" \
+cmd_op set "$DOCX" "$P7A" \
     --find '(?<!fox.*)fox' \
     --prop regex=true \
     --replace cat \
@@ -293,7 +293,7 @@ officectrl set "$DOCX" "$P7A" \
 # 7b. find + format + revision — one w:rPrChange per matched run. The matched
 #     text keeps its content; each match becomes a tracked format change.
 P7B=$(add_para_capture "7b. Color red apples and the red barn. (tracked bold on every 'red')")
-officectrl set "$DOCX" "$P7B" \
+cmd_op set "$DOCX" "$P7B" \
     --find red \
     --prop bold=true \
     --prop revision.author=Jack \
@@ -302,7 +302,7 @@ officectrl set "$DOCX" "$P7B" \
 # 7c. find + replace + format + revision — the inserted run inherits the
 #     original rPr from the matched text AND has the new format layered on.
 P7C=$(add_para_capture "7c. Replace bar with FOO. (find target → bold-green replacement)")
-officectrl set "$DOCX" "$P7C" \
+cmd_op set "$DOCX" "$P7C" \
     --find bar \
     --replace BAZ \
     --prop bold=true \
@@ -312,7 +312,7 @@ officectrl set "$DOCX" "$P7C" \
 
 # 7d. find + regex + revision — multiple matches each get their own marker.
 P7D=$(add_para_capture "7d. Prices: \$100, \$250, \$999 (regex \\\$\\d+ → tracked bold)")
-officectrl set "$DOCX" "$P7D" \
+cmd_op set "$DOCX" "$P7D" \
     --find '\$\d+' \
     --prop regex=true \
     --prop bold=true \
@@ -327,12 +327,12 @@ officectrl set "$DOCX" "$P7D" \
 #   w:rPrChange.
 # ==========================================================================
 echo "  -> Section 8: find variants (replace='' delete-only + paragraph prop pPrChange)"
-officectrl add "$DOCX" /body --type paragraph --prop text="8. Find variants" --prop style=Heading2
+cmd_op add "$DOCX" /body --type paragraph --prop text="8. Find variants" --prop style=Heading2
 
 # 8a. find + replace="" + revision — tracked DELETION of every match, no insertion.
 #     Useful for "scrub this token from the doc but keep an audit trail".
 P8A=$(add_para_capture "8a. Remove the OBSOLETE token here. (delete-only via find — no insertion)")
-officectrl set "$DOCX" "$P8A" \
+cmd_op set "$DOCX" "$P8A" \
     --find OBSOLETE \
     --replace "" \
     --prop revision.author=Mira \
@@ -342,13 +342,13 @@ officectrl set "$DOCX" "$P8A" \
 #     Same code path as `set /body/p[N] --prop align=… --prop revision.author=…`,
 #     but filtered to ONLY the paragraphs whose text actually matched the find.
 P8B=$(add_para_capture "8b. This paragraph contains MARK so its alignment gets tracked-centered.")
-officectrl set "$DOCX" "$P8B" \
+cmd_op set "$DOCX" "$P8B" \
     --find MARK \
     --prop align=center \
     --prop revision.author=Nora \
     --prop revision.date=2026-05-25T10:55:00Z
 
-officectrl close "$DOCX"
+cmd_op close "$DOCX"
 
 # ==========================================================================
 # Inspection — list every revision marker in the shipped file.
@@ -357,7 +357,7 @@ echo ""
 echo "=========================================="
 echo "All revisions in $DOCX:"
 echo "=========================================="
-officectrl query "$DOCX" revision
+cmd_op query "$DOCX" revision
 
 # ==========================================================================
 # Action verbs — runs on a TEMP COPY so the shipped artifact keeps every
@@ -379,8 +379,8 @@ echo "=========================================="
 #    discard the insertion at destination"). Done BEFORE step B because B
 #    accepts everything Alice authored, including this move pair.
 echo "  A) single-end move reject: /revision[@id=500][@type=moveTo]"
-officectrl set "$DEMO" '/revision[@id=500][@type=moveTo]' --prop revision.action=reject 2>&1 | tail -1
-SURVIVING_MOVE=$(officectrl query "$DEMO" revision --json 2>/dev/null | python3 -c "
+cmd_op set "$DEMO" '/revision[@id=500][@type=moveTo]' --prop revision.action=reject 2>&1 | tail -1
+SURVIVING_MOVE=$(cmd_op query "$DEMO" revision --json 2>/dev/null | python3 -c "
 import sys, json
 d = json.load(sys.stdin)
 for r in d['data']['results']:
@@ -391,14 +391,14 @@ echo "  surviving half of id=500: ${SURVIVING_MOVE:-none} (expected: moveFrom)"
 
 # B. Accept everything Alice authored.
 echo "  B) accept by author: /revision[@author=Alice]"
-officectrl set "$DEMO" '/revision[@author=Alice]' --prop revision.action=accept
+cmd_op set "$DEMO" '/revision[@author=Alice]' --prop revision.action=accept
 
 # C. Reject every w:del-typed revision still left.
 echo "  C) reject by type:   /revision[@type=del]"
-officectrl set "$DEMO" '/revision[@type=del]' --prop revision.action=reject
+cmd_op set "$DEMO" '/revision[@type=del]' --prop revision.action=reject
 
 # D. Accept Carol's explicit-format change by its stable id.
-CAROL_FMT_ID=$(officectrl query "$DEMO" revision --json 2>/dev/null | python3 -c "
+CAROL_FMT_ID=$(cmd_op query "$DEMO" revision --json 2>/dev/null | python3 -c "
 import sys, json
 d = json.load(sys.stdin)
 for r in d['data']['results']:
@@ -408,12 +408,12 @@ for r in d['data']['results']:
 ")
 if [ -n "$CAROL_FMT_ID" ]; then
     echo "  D) accept by stable id: /revision[@id=$CAROL_FMT_ID]"
-    officectrl set "$DEMO" "/revision[@id=$CAROL_FMT_ID]" --prop revision.action=accept
+    cmd_op set "$DEMO" "/revision[@id=$CAROL_FMT_ID]" --prop revision.action=accept
 fi
 
 # E. Accept a marker via its native DOM path. Pick the first surviving marker
 #    after steps A-D and feed its nativePath back to `set --prop revision.action=accept`.
-NATIVE_PATH=$(officectrl query "$DEMO" revision --json 2>/dev/null | python3 -c "
+NATIVE_PATH=$(cmd_op query "$DEMO" revision --json 2>/dev/null | python3 -c "
 import sys, json
 d = json.load(sys.stdin)
 for r in d['data']['results']:
@@ -423,14 +423,14 @@ for r in d['data']['results']:
 ")
 if [ -n "$NATIVE_PATH" ]; then
     echo "  E) accept by native path: $NATIVE_PATH"
-    officectrl set "$DEMO" "$NATIVE_PATH" --prop revision.action=accept
+    cmd_op set "$DEMO" "$NATIVE_PATH" --prop revision.action=accept
 fi
 
 # F. Sweep — reject everything still pending.
 echo "  F) terminal sweep:   /revision  (reject-all)"
-officectrl set "$DEMO" /revision --prop revision.action=reject
+cmd_op set "$DEMO" /revision --prop revision.action=reject
 
-REMAINING=$(officectrl query "$DEMO" revision 2>&1 | grep -c "^/revision" || true)
+REMAINING=$(cmd_op query "$DEMO" revision 2>&1 | grep -c "^/revision" || true)
 echo "  remaining markers after sweep: $REMAINING (expected: 0)"
 
 rm -f "$DEMO"
@@ -446,7 +446,7 @@ echo "Read-side capabilities on $DOCX:"
 echo "=========================================="
 
 echo "  i) query revision --json (first 3 markers, agent-consumable):"
-officectrl query "$DOCX" revision --json 2>/dev/null | python3 -c "
+cmd_op query "$DOCX" revision --json 2>/dev/null | python3 -c "
 import sys, json
 d = json.load(sys.stdin)
 print(f'     matches={d[\"data\"][\"matches\"]}')
@@ -459,13 +459,13 @@ echo ""
 echo "  ii) view text — runs/paragraphs render with their current content"
 echo "      (inserted text shows, deleted text is suppressed; cf. Word's"
 echo "       'All Markup' vs 'No Markup' view):"
-officectrl view "$DOCX" text 2>&1 | head -10 | sed 's/^/       /'
+cmd_op view "$DOCX" text 2>&1 | head -10 | sed 's/^/       /'
 
 echo ""
 echo "  iii) dump --format batch round-trip — revision creation keys survive"
 echo "       serialization so a tracked-change doc regenerates end-to-end via"
 echo "       'batch --input <dump.json>'. Sample of revision keys in dump:"
-officectrl dump "$DOCX" / --format batch 2>/dev/null \
+cmd_op dump "$DOCX" / --format batch 2>/dev/null \
     | python3 -c "
 import sys, json
 batch = json.load(sys.stdin)

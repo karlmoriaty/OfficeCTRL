@@ -57,7 +57,7 @@ test("parseEnvelope tolerates a banner before the JSON", () => {
 });
 
 test("parseEnvelope reports non-JSON output", () => {
-  const parsed = parseEnvelope("officectrl 1.2.5");
+  const parsed = parseEnvelope("cmd_op 1.2.5");
   assert.equal(parsed.ok, false);
   assert.match(parsed.parseError ?? "", /not JSON/);
   const empty = parseEnvelope("   ");

@@ -9,28 +9,28 @@
 # through Slide Show mode — most differences only show in playback.
 
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
 DIR="$(dirname "$0")"
 PPTX="$DIR/transitions-basic.pptx"
 
 rm -f "$PPTX"
-officectrl create "$PPTX"
-officectrl open "$PPTX"
+cmd_op create "$PPTX"
+cmd_op open "$PPTX"
 
 # add_demo_slide N transition title-text bg-hex
 add_demo_slide() {
     local n=$1 trans=$2 title=$3 bg=$4
-    officectrl add "$PPTX" / --type slide
-    officectrl add "$PPTX" "/slide[$n]" --type shape \
+    cmd_op add "$PPTX" / --type slide
+    cmd_op add "$PPTX" "/slide[$n]" --type shape \
         --prop x=0 --prop y=0 --prop width=33.87cm --prop height=19.05cm \
         --prop fill="$bg"
-    officectrl add "$PPTX" "/slide[$n]" --type shape \
+    cmd_op add "$PPTX" "/slide[$n]" --type shape \
         --prop text="$title" --prop size=54 --prop bold=true --prop color=FFFFFF \
         --prop align=center \
         --prop x=2cm --prop y=7cm --prop width=29.87cm --prop height=4cm
     if [ -n "$trans" ]; then
-        officectrl set "$PPTX" "/slide[$n]" --prop transition="$trans"
+        cmd_op set "$PPTX" "/slide[$n]" --prop transition="$trans"
     fi
 }
 
@@ -43,8 +43,8 @@ add_demo_slide 5 "flash"    "flash — white flash-thru"  "BF8F00"
 # Demonstrate the 'none' clear: slide 6 first gets fade, then we wipe it.
 # Final readback on slide 6 should NOT have a transition key at all.
 add_demo_slide 6 "fade"     "none — fade cleared"       "404040"
-officectrl set "$PPTX" "/slide[6]" --prop transition=none
+cmd_op set "$PPTX" "/slide[6]" --prop transition=none
 
-officectrl close "$PPTX"
-officectrl validate "$PPTX"
+cmd_op close "$PPTX"
+cmd_op validate "$PPTX"
 echo "Created: $PPTX"

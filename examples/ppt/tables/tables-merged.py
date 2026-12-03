@@ -3,31 +3,31 @@
 PowerPoint table cell merging — horizontal merge via gridSpan.
 
 Demonstrates: multi-column header spans, section headers spanning the table,
-nested header hierarchy. officectrl supports both horizontal (gridSpan) and
+nested header hierarchy. cmd_op supports both horizontal (gridSpan) and
 vertical (merge.down) write-side merging; this walks through gridSpan.
 
-SDK twin of tables-merged.sh (officectrl CLI). Both produce an equivalent
-tables-merged.pptx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every slide, shape,
+SDK twin of tables-merged.sh (cmd_op CLI). Both produce an equivalent
+tables-merged.pptx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every slide, shape,
 table and cell-set is shipped over the named pipe in a single `doc.batch(...)`
 round-trip. Each item is the same `{"command","parent","type","props"}` /
-`{"command","path","props"}` dict you'd put in an `officectrl batch` list.
+`{"command","path","props"}` dict you'd put in an `cmd_op batch` list.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 tables-merged.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tables-merged.pptx")
 
@@ -44,7 +44,7 @@ def cell(path, **props):
 
 print(f"Building {FILE} ...")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
     items = [
         # ===================================================================
         # Slide 1: 2-level header (gridSpan on row 1)

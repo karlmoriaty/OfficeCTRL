@@ -1,15 +1,15 @@
-# @officectrl/sdk
+# cmd-op-sdk
 
-A thin **async** Node.js client over [officectrl](https://github.com/karlmoriaty/officectrl)'s
+A thin **async** Node.js client over [cmd_op](https://github.com/karlmoriaty/cmd_op)'s
 resident pipe. It does one thing: forward a command to the running resident and
 hand back the response. There is no second vocabulary to learn — a command is the
-same object you'd put in an officectrl `batch` list.
+same object you'd put in a cmd_op `batch` list.
 
 ```bash
-npm install @officectrl/sdk
+npm install cmd-op-sdk
 ```
 
-Installing the SDK pulls `@officectrl/officectrl`, which bundles an auto-updating
+Installing the SDK pulls `cmd_op`, which bundles an auto-updating
 native binary — so the CLI comes with it and you don't manage it separately. If
 the binary is ever missing, the SDK provisions it on first use (downloads the
 bundled signed binary, or falls back to the official installer).
@@ -17,7 +17,7 @@ bundled signed binary, or falls back to the official installer).
 ## Usage
 
 ```js
-const oc = require('@officectrl/sdk');
+const oc = require('cmd-op-sdk');
 
 const doc = await oc.create('report.xlsx', ['--force']);
 try {
@@ -61,11 +61,11 @@ await doc.send({ command: 'get', path: '/body/p[1]' });
 - `install()` — run the official installer (unix only).
 
 `options`: `{ binary?, timeoutMs?, autoInstall? }`. Pass `binary` to point at a
-specific officectrl; `autoInstall: false` to disable provisioning a missing CLI.
+specific cmd_op; `autoInstall: false` to disable provisioning a missing CLI.
 
 ## Errors vs business outcomes
 
-Transport/process failures throw `OfficeCtrlError`. Business outcomes are **not**
+Transport/process failures throw `CmdOpError`. Business outcomes are **not**
 exceptions — they live in the returned envelope's `success` field, exactly like
 the CLI's exit code. Check `result.success` yourself.
 
@@ -82,7 +82,7 @@ await d.send(/* ... */); // no close()
 ```
 
 A dead resident is transparently restarted and the command retried once. An
-alive-but-busy pipe raises `OfficeCtrlError` (retry, or `close()` and reopen) —
+alive-but-busy pipe raises `CmdOpError` (retry, or `close()` and reopen) —
 the SDK never bypasses a live resident, which would race its save.
 
 ## Use it as an MCP server
@@ -92,8 +92,8 @@ also gives Claude Code, Cursor, VS Code, LM Studio, or opencode direct document
 tools:
 
 ```bash
-npx @officectrl/officectrl mcp claude    # also: cursor, vscode, lmstudio, opencode
-npx @officectrl/officectrl mcp list
+npx cmd_op mcp claude    # also: cursor, vscode, lmstudio, opencode
+npx cmd_op mcp list
 ```
 
 Any other client can point at the stdio server:
@@ -101,9 +101,9 @@ Any other client can point at the stdio server:
 ```json
 {
   "mcpServers": {
-    "officectrl": {
+    "cmd_op": {
       "command": "npx",
-      "args": ["-y", "@officectrl/officectrl", "mcp"]
+      "args": ["-y", "cmd_op", "mcp"]
     }
   }
 }

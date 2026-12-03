@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-waterfall.py** — Python script that calls `officectrl` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
+- **charts-waterfall.py** — Python script that calls `cmd_op` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
 - **charts-waterfall.xlsx** — The generated workbook with 5 sheets (1 default + 4 chart sheets, 16 charts total).
 - **charts-waterfall.md** — This file. Maps each sheet to the features it demonstrates.
 
@@ -22,7 +22,7 @@ Four waterfall chart variants covering basic P&L, budget analysis, quarterly flo
 
 ```bash
 # Basic P&L waterfall with increase/decrease/total colors
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop data="Start:1000,Revenue:500,Costs:-300,Tax:-100,Net:1100" \
   --prop increaseColor=70AD47 \
@@ -31,7 +31,7 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop dataLabels=true
 
 # Budget waterfall with blue/red/amber theme
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop data="Budget:5000,Sales:2000,Marketing:-800,Ops:-600,Net:5600" \
   --prop increaseColor=2E75B6 \
@@ -40,13 +40,13 @@ officectrl add data.xlsx /Sheet --type chart \
   --prop legend=bottom
 
 # Quarterly cash flow with 10 data points
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop data="Opening:3000,Q1 Sales:1200,Q1 Costs:-500,...,Closing:6000" \
   --prop increaseColor=70AD47 --prop decreaseColor=ED7D31 --prop totalColor=4472C4
 
 # Waterfall with styled title
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop title.font=Georgia --prop title.size=16 \
   --prop title.color=1F4E79 --prop title.bold=true
@@ -60,27 +60,27 @@ Four waterfall charts demonstrating visual styling options.
 
 ```bash
 # Title with font, size, color, bold, and shadow
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop title.font=Trebuchet MS --prop title.size=18 \
   --prop title.color=833C0B --prop title.bold=true \
   --prop title.shadow=000000-3-315-2-30
 
 # Series shadow, plot/chart fills, rounded corners
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop series.shadow=000000-4-315-2-30 \
   --prop plotFill=F0F0F0 --prop chartFill=FAFAFA \
   --prop roundedCorners=true
 
 # Gridline color and axis font
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop gridlineColor=CCCCCC \
   --prop axisfont=10:333333:Calibri
 
 # Chart area and plot area borders
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop chartArea.border=4472C4-2 \
   --prop plotArea.border=A5A5A5-1
@@ -94,25 +94,25 @@ Four waterfall charts demonstrating data labels, axis configuration, and layout 
 
 ```bash
 # Data labels with font and number format
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop dataLabels=true \
   --prop labelFont=10:333333:true \
   --prop dataLabels.numFmt=#,##0
 
 # Custom axis range and tick interval
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop axisMin=0 --prop axisMax=3500 --prop majorUnit=500
 
 # Legend position and font
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop legend=right \
   --prop legendfont=10:1F4E79:Helvetica
 
 # Manual plot area layout
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop plotArea.x=0.15 --prop plotArea.y=0.15 \
   --prop plotArea.w=0.75 --prop plotArea.h=0.70
@@ -126,24 +126,24 @@ Four waterfall charts demonstrating advanced features and large datasets.
 
 ```bash
 # Reference line overlay
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop referenceLine=2000:Target-FF0000-dash-2
 
 # Value axis and category axis line styling
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop axisLine=333333-2 \
   --prop catAxisLine=333333-2
 
 # Title glow and shadow effects
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop title.glow=4472C4-8 \
   --prop title.shadow=000000-3-315-2-30
 
 # Large dataset (12 categories) with small axis font
-officectrl add data.xlsx /Sheet --type chart \
+cmd_op add data.xlsx /Sheet --type chart \
   --prop chartType=waterfall \
   --prop data="Revenue:8500,COGS:-3400,...,Net Income:1050" \
   --prop dataLabels=true \
@@ -184,6 +184,6 @@ officectrl add data.xlsx /Sheet --type chart \
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-waterfall.xlsx chart
-officectrl get charts-waterfall.xlsx "/1-Waterfall Fundamentals/chart[1]"
+cmd_op query charts-waterfall.xlsx chart
+cmd_op get charts-waterfall.xlsx "/1-Waterfall Fundamentals/chart[1]"
 ```

@@ -1,13 +1,13 @@
-# officectrl view
+# cmd_op view
 
-> Generated from `officectrl help view` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help view` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   View document in different modes
 
 Usage:
-  officectrl view <file> <mode> [options]
+  cmd_op view <file> <mode> [options]
 
 Arguments:
   <file>  Office document path (.docx, .xlsx, .pptx)

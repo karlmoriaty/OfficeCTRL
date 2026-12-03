@@ -1,13 +1,13 @@
-# officectrl move
+# cmd_op move
 
-> Generated from `officectrl help move` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help move` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Move an element to a new position or parent
 
 Usage:
-  officectrl move <file> <path> [options]
+  cmd_op move <file> <path> [options]
 
 Arguments:
   <file>  Office document path (required even with open/close mode)

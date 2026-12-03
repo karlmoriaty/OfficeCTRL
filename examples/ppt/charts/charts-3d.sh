@@ -11,14 +11,14 @@
 #   Slide 7  Series styling         colors, gradient, transparency, outline, shadow
 #   Slide 8  Presets
 #
-# CLI twin of charts-3d.py (officectrl Python SDK). Both produce an equivalent
+# CLI twin of charts-3d.py (cmd_op Python SDK). Both produce an equivalent
 # charts-3d.pptx.
 #
-# Usage: ./charts-3d.sh [officectrl path]
+# Usage: ./charts-3d.sh [cmd_op path]
 # NOTE: intentionally NO `set -e`. Like the SDK twin's doc.batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 FILE="$(dirname "$0")/charts-3d.pptx"
 
 rm -f "$FILE"

@@ -2,7 +2,7 @@
 
 This demo consists of several files that work together:
 
-- **pictures.sh** — CLI script that synthesizes two sample PNGs (a square logo, a wide banner) and drives `officectrl` to build the document.
+- **pictures.sh** — CLI script that synthesizes two sample PNGs (a square logo, a wide banner) and drives `cmd_op` to build the document.
 - **pictures.py** — Python SDK twin of `pictures.sh`; produces an equivalent `pictures.docx`.
 - **pictures.docx** — The generated document (inline, cropped, alt-text, watermark, wrapped, positioned, and clickable pictures).
 - **pictures-logo.png / pictures-banner.png** — The generated sample images, embedded into the document.
@@ -35,10 +35,10 @@ An inline picture flows with the paragraph text; only `width` / `height` (always
 unit-qualified) apply.
 
 ```bash
-officectrl add pictures.docx /body --type paragraph --prop text="1. Inline Picture" --prop style=Heading1
-officectrl add pictures.docx /body --type paragraph --prop text="An inline picture flows with the paragraph text ..."
-officectrl add pictures.docx /body --type paragraph --prop text=""
-officectrl add pictures.docx '/body/p[3]' --type picture \
+cmd_op add pictures.docx /body --type paragraph --prop text="1. Inline Picture" --prop style=Heading1
+cmd_op add pictures.docx /body --type paragraph --prop text="An inline picture flows with the paragraph text ..."
+cmd_op add pictures.docx /body --type paragraph --prop text=""
+cmd_op add pictures.docx '/body/p[3]' --type picture \
   --prop src=pictures-logo.png \
   --prop width=3cm --prop height=3cm
 ```
@@ -52,7 +52,7 @@ officectrl add pictures.docx '/body/p[3]' --type picture \
 `crop=L,T,R,B` trims each edge by a percentage of the source image.
 
 ```bash
-officectrl add pictures.docx '/body/p[6]' --type picture \
+cmd_op add pictures.docx '/body/p[6]' --type picture \
   --prop src=pictures-banner.png \
   --prop crop=10,5,15,8 \
   --prop width=10cm --prop height=2.5cm
@@ -67,7 +67,7 @@ officectrl add pictures.docx '/body/p[6]' --type picture \
 `alt=` writes the DocProperties description that screen readers announce.
 
 ```bash
-officectrl add pictures.docx '/body/p[9]' --type picture \
+cmd_op add pictures.docx '/body/p[9]' --type picture \
   --prop src=pictures-logo.png \
   --prop width=3cm --prop height=3cm \
   --prop alt="Company logo: a blue circle enclosing a yellow triangle"
@@ -83,7 +83,7 @@ A floating picture with `wrap=none` + `behindText=true` sits behind the text
 like a watermark, centered on the page margins.
 
 ```bash
-officectrl add pictures.docx '/body/p[11]' --type picture \
+cmd_op add pictures.docx '/body/p[11]' --type picture \
   --prop src=pictures-banner.png \
   --prop anchor=true --prop wrap=none --prop behindText=true \
   --prop hAlign=center --prop vAlign=center \
@@ -103,7 +103,7 @@ Here the picture is right-aligned to the margin so the paragraph wraps down its
 left side.
 
 ```bash
-officectrl add pictures.docx '/body/p[13]' --type picture \
+cmd_op add pictures.docx '/body/p[13]' --type picture \
   --prop src=pictures-logo.png \
   --prop anchor=true --prop wrap=square \
   --prop hAlign=right --prop hRelative=margin --prop vRelative=paragraph \
@@ -121,7 +121,7 @@ Instead of relative alignment, pin a floating picture to an absolute offset from
 its reference frame. `wrap=tight` makes text hug the boundary.
 
 ```bash
-officectrl add pictures.docx '/body/p[15]' --type picture \
+cmd_op add pictures.docx '/body/p[15]' --type picture \
   --prop src=pictures-logo.png \
   --prop anchor=true --prop wrap=tight \
   --prop hPosition=2cm --prop vPosition=1cm \
@@ -139,7 +139,7 @@ officectrl add pictures.docx '/body/p[15]' --type picture \
 `link=` wraps the picture in a click hyperlink.
 
 ```bash
-officectrl add pictures.docx '/body/p[18]' --type picture \
+cmd_op add pictures.docx '/body/p[18]' --type picture \
   --prop src=pictures-banner.png \
   --prop width=10cm --prop height=2.5cm \
   --prop link="https://example.com" \
@@ -157,7 +157,7 @@ officectrl add pictures.docx '/body/p[18]' --type picture \
 picture's `<wp:docPr>`.
 
 ```bash
-officectrl add pictures.docx '/body/p[21]' --type picture \
+cmd_op add pictures.docx '/body/p[21]' --type picture \
   --prop src=pictures-banner.png \
   --prop width=10cm --prop height=2.5cm \
   --prop decorative=true
@@ -194,30 +194,30 @@ works via `set`. Use it for purely ornamental images that carry no information.
 
 ```bash
 # List every picture with its stable run path and key props
-officectrl query pictures.docx picture
+cmd_op query pictures.docx picture
 
 # Inline picture (section 1) — width/height/wrap=inline
-officectrl get pictures.docx '/body/p[3]/r[2]'
+cmd_op get pictures.docx '/body/p[3]/r[2]'
 
 # Cropped banner (section 2) — crop=10,5,15,8
-officectrl get pictures.docx '/body/p[6]/r[2]'
+cmd_op get pictures.docx '/body/p[6]/r[2]'
 
 # Alt text (section 3)
-officectrl get pictures.docx '/body/p[9]/r[2]'
+cmd_op get pictures.docx '/body/p[9]/r[2]'
 
 # Behind-text watermark (section 4) — anchor/behindText/hAlign/vAlign
-officectrl get pictures.docx '/body/p[11]/r[2]'
+cmd_op get pictures.docx '/body/p[11]/r[2]'
 
 # Square wrap, right-aligned (section 5)
-officectrl get pictures.docx '/body/p[13]/r[2]'
+cmd_op get pictures.docx '/body/p[13]/r[2]'
 
 # Absolute position + tight wrap (section 6) — hPosition/vPosition
-officectrl get pictures.docx '/body/p[15]/r[2]'
+cmd_op get pictures.docx '/body/p[15]/r[2]'
 
 # Clickable banner (section 7) — link=
-officectrl get pictures.docx '/body/p[18]/r[2]'
+cmd_op get pictures.docx '/body/p[18]/r[2]'
 ```
 
 > **Note on paths:** the `/body/p[N]/r[2]` positional paths above assume a
-> freshly generated file. `officectrl query pictures.docx picture` prints the
+> freshly generated file. `cmd_op query pictures.docx picture` prints the
 > authoritative `@paraId` paths, which are stable across edits.

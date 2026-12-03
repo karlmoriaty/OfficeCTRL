@@ -3,7 +3,7 @@
 Exercises the full xlsx `cell` property surface — the single most-used Excel
 element. Three files work together:
 
-- **cell-formatting.py** — Python script that drives `officectrl` to build the workbook.
+- **cell-formatting.py** — Python script that drives `cmd_op` to build the workbook.
 - **cell-formatting.xlsx** — The generated 6-sheet workbook.
 - **cell-formatting.md** — This file.
 
@@ -33,7 +33,7 @@ Each row pairs a property label (column A) with a rendered sample (column B):
 `underline=single`, `underline=double`, `strike`, and a combined run.
 
 ```bash
-officectrl set file.xlsx /Sheet1/B11 \
+cmd_op set file.xlsx /Sheet1/B11 \
   --prop value="Bold + italic + blue + 14pt" \
   --prop font.bold=true --prop font.italic=true \
   --prop font.color=2E75B6 --prop font.size=14
@@ -65,15 +65,15 @@ The sheet also shows three alignment properties set directly (canonical keys):
 ### Sheet3 — Borders
 
 ```bash
-officectrl set file.xlsx /Borders/B3  --prop border=thin           # shorthand: all four sides
-officectrl set file.xlsx /Borders/B5  --prop border.all=medium     # explicit "all" form
-officectrl set file.xlsx /Borders/B7  --prop border=thick --prop border.color=C00000
-officectrl set file.xlsx /Borders/B9  --prop border.bottom=double  # single side
-officectrl set file.xlsx /Borders/B13 --prop border.left=thick --prop border.top=thin \
+cmd_op set file.xlsx /Borders/B3  --prop border=thin           # shorthand: all four sides
+cmd_op set file.xlsx /Borders/B5  --prop border.all=medium     # explicit "all" form
+cmd_op set file.xlsx /Borders/B7  --prop border=thick --prop border.color=C00000
+cmd_op set file.xlsx /Borders/B9  --prop border.bottom=double  # single side
+cmd_op set file.xlsx /Borders/B13 --prop border.left=thick --prop border.top=thin \
                                      --prop border.right=medium --prop border.bottom=double
 # Diagonal borders — direction via diagonalUp/Down; color requires a diagonal line.
-officectrl set file.xlsx /Borders/B15 --prop border.diagonal=thin --prop border.diagonalUp=true
-officectrl set file.xlsx /Borders/B17 --prop border.diagonal=medium --prop border.diagonalDown=true \
+cmd_op set file.xlsx /Borders/B15 --prop border.diagonal=thin --prop border.diagonalUp=true
+cmd_op set file.xlsx /Borders/B17 --prop border.diagonal=medium --prop border.diagonalDown=true \
                                      --prop border.diagonal.color=C00000
 ```
 
@@ -102,14 +102,14 @@ with that `numberformat` applied:
 ### Sheet5 — Values, formulas, links
 
 ```bash
-officectrl set file.xlsx /Data/B5 --prop formula="B3*B4" --prop numberformat="$#,##0.00"   # 12 × 4.50 = $54.00
-officectrl set file.xlsx /Data/B7 --prop value=007 --prop type=string                       # keep leading zeros
-officectrl set file.xlsx /Data/A9 --prop value="officectrl on GitHub" \
-  --prop link="https://github.com/karlmoriaty/officectrl" --prop tooltip="Open the repo"
-officectrl set file.xlsx /Data/A11 --prop value="locked cell" --prop locked=true            # effective once sheet is protected
-officectrl set file.xlsx /Data/A13 --prop value="Merged title" --prop merge="A13:C13" \
+cmd_op set file.xlsx /Data/B5 --prop formula="B3*B4" --prop numberformat="$#,##0.00"   # 12 × 4.50 = $54.00
+cmd_op set file.xlsx /Data/B7 --prop value=007 --prop type=string                       # keep leading zeros
+cmd_op set file.xlsx /Data/A9 --prop value="cmd_op on GitHub" \
+  --prop link="https://github.com/karlmoriaty/cmd_op" --prop tooltip="Open the repo"
+cmd_op set file.xlsx /Data/A11 --prop value="locked cell" --prop locked=true            # effective once sheet is protected
+cmd_op set file.xlsx /Data/A13 --prop value="Merged title" --prop merge="A13:C13" \
   --prop alignment.horizontal=center
-officectrl set file.xlsx /Data/B15 --prop arrayformula="B3*2"                                # dynamic-array spill
+cmd_op set file.xlsx /Data/B15 --prop arrayformula="B3*2"                                # dynamic-array spill
 ```
 
 ### Sheet6 — Rich-text runs
@@ -120,17 +120,17 @@ object with `"text"` plus optional font props (`bold`, `italic`, `color`, `size`
 
 ```bash
 # Bold+red / italic+blue / normal run in one cell
-officectrl add file.xlsx /RichText --type cell --prop ref=A3 \
+cmd_op add file.xlsx /RichText --type cell --prop ref=A3 \
   --prop type=richtext \
   --prop 'runs=[{"text":"Bold + Red  ","bold":true,"color":"C00000"},{"text":"Italic + Blue","italic":true,"color":"2E75B6"},{"text":"  Normal"}]'
 
 # Chemical formula with superscript: H₂O
-officectrl add file.xlsx /RichText --type cell --prop ref=A5 \
+cmd_op add file.xlsx /RichText --type cell --prop ref=A5 \
   --prop type=richtext \
   --prop 'runs=[{"text":"H","bold":true,"color":"1F4E79","size":18},{"text":"2","superscript":true,"size":10},{"text":"O water formula","color":"1F4E79"}]'
 
 # strike / underline / different size in one cell
-officectrl add file.xlsx /RichText --type cell --prop ref=A7 \
+cmd_op add file.xlsx /RichText --type cell --prop ref=A7 \
   --prop type=richtext \
   --prop 'runs=[{"text":"Strike","strike":true},{"text":" | "},{"text":"underline","underline":"single"},{"text":" | "},{"text":"size 14pt","size":14}]'
 ```
@@ -181,6 +181,6 @@ sizes become unit-qualified (`14pt`) — the canonical output forms.
 ## Inspect the Generated File
 
 ```bash
-officectrl query cell-formatting.xlsx sheet
-officectrl get cell-formatting.xlsx "/RichText/A3"
+cmd_op query cell-formatting.xlsx sheet
+cmd_op get cell-formatting.xlsx "/RichText/A3"
 ```

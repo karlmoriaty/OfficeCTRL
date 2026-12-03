@@ -1,13 +1,13 @@
-# officectrl query
+# cmd_op query
 
-> Generated from `officectrl help query` (v1.3.1). The CLI's help output is authoritative; regenerate this page after CLI changes.
+> Generated from `cmd_op help query` (v1.3.2). The CLI's help output is authoritative; regenerate this page after CLI changes.
 
 ```text
 Description:
   Query document elements with CSS-like selectors
 
 Usage:
-  officectrl query <file> <selector> [options]
+  cmd_op query <file> <selector> [options]
 
 Arguments:
   <file>      Office document path (required even with open/close mode)

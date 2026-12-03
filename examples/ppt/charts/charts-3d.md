@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-3d.py** — Python script that calls `officectrl` commands to generate the deck.
+- **charts-3d.py** — Python script that calls `cmd_op` commands to generate the deck.
 - **charts-3d.pptx** — The generated 8-slide deck (4 charts per slide, 32 charts total).
 - **charts-3d.md** — This file. Maps each slide to the 3D chart features it demonstrates.
 
@@ -22,22 +22,22 @@ python3 charts-3d.py
 CATS="Q1,Q2,Q3,Q4"
 D2="East:120,135,148,162;West:95,108,115,128"
 
-officectrl add charts-3d.pptx /slide[1] --type chart \
+cmd_op add charts-3d.pptx /slide[1] --type chart \
   --prop chartType=column3d --prop title="column3d" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D2" \
   --prop x=0.3in --prop y=1.05in --prop width=6.1in --prop height=3in
 
-officectrl add charts-3d.pptx /slide[1] --type chart \
+cmd_op add charts-3d.pptx /slide[1] --type chart \
   --prop chartType=bar3d --prop title="bar3d" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D2" \
   --prop x=6.95in --prop y=1.05in --prop width=6.1in --prop height=3in
 
-officectrl add charts-3d.pptx /slide[1] --type chart \
+cmd_op add charts-3d.pptx /slide[1] --type chart \
   --prop chartType=pie3d --prop title="pie3d" --prop legend=right \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17" \
   --prop x=0.3in --prop y=4.25in --prop width=6.1in --prop height=3in
 
-officectrl add charts-3d.pptx /slide[1] --type chart \
+cmd_op add charts-3d.pptx /slide[1] --type chart \
   --prop chartType=line3d --prop title="line3d" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D2" \
   --prop x=6.95in --prop y=4.25in --prop width=6.1in --prop height=3in
@@ -50,19 +50,19 @@ officectrl add charts-3d.pptx /slide[1] --type chart \
 ```bash
 D3="East:120,135,148,162;South:95,108,115,128;West:80,90,98,110"
 
-officectrl add charts-3d.pptx /slide[2] --type chart \
+cmd_op add charts-3d.pptx /slide[2] --type chart \
   --prop chartType=area3d --prop title="area3d" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-3d.pptx /slide[2] --type chart \
+cmd_op add charts-3d.pptx /slide[2] --type chart \
   --prop chartType=stackedColumn3d --prop title="stackedColumn3d" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D3"
 
-officectrl add charts-3d.pptx /slide[2] --type chart \
+cmd_op add charts-3d.pptx /slide[2] --type chart \
   --prop chartType=percentStackedColumn3d --prop title="percentStackedColumn3d" \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D3"
 
-officectrl add charts-3d.pptx /slide[2] --type chart \
+cmd_op add charts-3d.pptx /slide[2] --type chart \
   --prop chartType=stackedBar3d --prop title="stackedBar3d" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D3"
 ```
@@ -75,25 +75,25 @@ officectrl add charts-3d.pptx /slide[2] --type chart \
 
 ```bash
 # Low elevation, slight rotation
-officectrl add charts-3d.pptx /slide[3] --type chart \
+cmd_op add charts-3d.pptx /slide[3] --type chart \
   --prop chartType=column3d --prop title="view3d=15,20,30" \
   --prop view3d="15,20,30" --prop legend=none \
   --prop categories="$CATS" --prop data="$D2"
 
 # Higher elevation + wider rotation
-officectrl add charts-3d.pptx /slide[3] --type chart \
+cmd_op add charts-3d.pptx /slide[3] --type chart \
   --prop chartType=column3d --prop title="view3d=30,40,15" \
   --prop view3d="30,40,15" --prop legend=none \
   --prop categories="$CATS" --prop data="$D2"
 
 # Single value: sets rotX only
-officectrl add charts-3d.pptx /slide[3] --type chart \
+cmd_op add charts-3d.pptx /slide[3] --type chart \
   --prop chartType=column3d --prop title="view3d=20 (rotX only)" \
   --prop view3d="20" --prop legend=none \
   --prop categories="$CATS" --prop data="$D2"
 
 # Pie 3D with all three parameters
-officectrl add charts-3d.pptx /slide[3] --type chart \
+cmd_op add charts-3d.pptx /slide[3] --type chart \
   --prop chartType=pie3d --prop title="pie3d view3d=40,30,30" \
   --prop view3d="40,30,30" --prop legend=right \
   --prop categories="North,South,East,West" --prop data="Share:30,25,28,17"
@@ -107,7 +107,7 @@ Controls the depth spacing between bars/columns in the Z direction (0–500).
 
 ```bash
 for g in 0 50 150 300; do
-  officectrl add charts-3d.pptx /slide[4] --type chart \
+  cmd_op add charts-3d.pptx /slide[4] --type chart \
     --prop chartType=column3d --prop title="gapdepth=$g" \
     --prop gapdepth=$g --prop legend=none \
     --prop categories="$CATS" --prop data="$D2"
@@ -120,7 +120,7 @@ done
 
 ```bash
 for s in box cylinder cone pyramid; do
-  officectrl add charts-3d.pptx /slide[5] --type chart \
+  cmd_op add charts-3d.pptx /slide[5] --type chart \
     --prop chartType=bar3d --prop shape=$s --prop title="shape=$s" \
     --prop legend=none --prop categories="$CATS" --prop data="$D2"
 done
@@ -131,23 +131,23 @@ done
 ### Slide 6 — Title and Legend
 
 ```bash
-officectrl add charts-3d.pptx /slide[6] --type chart \
+cmd_op add charts-3d.pptx /slide[6] --type chart \
   --prop chartType=column3d --prop title="Styled title" \
   --prop title.font=Georgia --prop title.size=20 \
   --prop title.color=4472C4 --prop title.bold=true \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-3d.pptx /slide[6] --type chart \
+cmd_op add charts-3d.pptx /slide[6] --type chart \
   --prop chartType=column3d --prop title="legend=top + legendFont" \
   --prop legend=top --prop legendFont="10:333333:Calibri" \
   --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-3d.pptx /slide[6] --type chart \
+cmd_op add charts-3d.pptx /slide[6] --type chart \
   --prop chartType=column3d --prop title="legend.overlay=true" \
   --prop legend=topRight --prop legend.overlay=true \
   --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-3d.pptx /slide[6] --type chart \
+cmd_op add charts-3d.pptx /slide[6] --type chart \
   --prop chartType=column3d --prop autotitledeleted=true --prop legend=none \
   --prop categories="$CATS" --prop data="$D2"
 ```
@@ -157,22 +157,22 @@ officectrl add charts-3d.pptx /slide[6] --type chart \
 ### Slide 7 — Series Styling
 
 ```bash
-officectrl add charts-3d.pptx /slide[7] --type chart \
+cmd_op add charts-3d.pptx /slide[7] --type chart \
   --prop chartType=column3d --prop title="colors + seriesoutline" \
   --prop colors="4472C4,ED7D31" --prop seriesoutline="000000:0.5" \
   --prop legend=bottom --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-3d.pptx /slide[7] --type chart \
+cmd_op add charts-3d.pptx /slide[7] --type chart \
   --prop chartType=column3d --prop title="gradient + seriesshadow" \
   --prop gradient="FF6600-FFCC00" --prop seriesshadow="000000-5-45-3-50" \
   --prop legend=none --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-3d.pptx /slide[7] --type chart \
+cmd_op add charts-3d.pptx /slide[7] --type chart \
   --prop chartType=column3d --prop title="transparency=30" \
   --prop transparency=30 --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D2"
 
-officectrl add charts-3d.pptx /slide[7] --type chart \
+cmd_op add charts-3d.pptx /slide[7] --type chart \
   --prop chartType=column3d --prop title="per-series gradients" \
   --prop gradients="FF0000-0000FF;00FF00-FFFF00" --prop legend=bottom \
   --prop categories="$CATS" --prop data="$D2"
@@ -184,7 +184,7 @@ officectrl add charts-3d.pptx /slide[7] --type chart \
 
 ```bash
 for p in minimal dark corporate colorful; do
-  officectrl add charts-3d.pptx /slide[8] --type chart \
+  cmd_op add charts-3d.pptx /slide[8] --type chart \
     --prop chartType=column3d --prop preset=$p --prop title="preset=$p" \
     --prop view3d="15,20,30" --prop legend=bottom \
     --prop categories="$CATS" --prop data="$D2"
@@ -212,8 +212,8 @@ done
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-3d.pptx chart
-officectrl get charts-3d.pptx "/slide[1]/chart[1]"
-officectrl get charts-3d.pptx "/slide[3]/chart[1]"
-officectrl get charts-3d.pptx "/slide[4]/chart[2]"
+cmd_op query charts-3d.pptx chart
+cmd_op get charts-3d.pptx "/slide[1]/chart[1]"
+cmd_op get charts-3d.pptx "/slide[3]/chart[1]"
+cmd_op get charts-3d.pptx "/slide[4]/chart[2]"
 ```

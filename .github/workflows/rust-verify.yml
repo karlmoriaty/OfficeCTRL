@@ -1,7 +1,7 @@
 name: Rust verify tool
 
-# Release gate for the Rust workspace (rust/officectrl-verify and
-# rust/officectrl-formula) — build, unit tests, a real check of the latest
+# Release gate for the Rust workspace (rust/cmd_op-verify and
+# rust/cmd_op-formula) — build, unit tests, a real check of the latest
 # release's SHA256SUMS + `--version`, and the formula conformance corpus run
 # through the shipped CLI itself. Runs natively on the two x64 runners;
 # arm64/musl targets come only if a future step needs them.
@@ -28,9 +28,9 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            asset: officectrl-linux-x64
+            stem: linux-x64
           - os: windows-latest
-            asset: officectrl-win-x64.exe
+            stem: win-x64.exe
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -53,31 +53,36 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG=$(gh release view --repo karlmoriaty/OfficeCTRL --json tagName -q .tagName)
+          TAG=$(gh release view --repo karlmoriaty/office-command-operate --json tagName -q .tagName)
           echo "Checking $TAG"
           # All assets: `checksums` demands every file listed in SHA256SUMS, so
           # this doubles as a release-integrity check (a missing or truncated
           # asset fails the run, not just a mismatched hash).
-          gh release download "$TAG" --repo karlmoriaty/OfficeCTRL --dir dist
+          gh release download "$TAG" --repo karlmoriaty/office-command-operate --dir dist
+          # Releases before the office-command-operate rename carry
+          # officectrl-* assets; accept either name during the transition.
+          BIN_ASSET=$(ls dist | grep -E "^(cmd_op|officectrl)-${{ matrix.stem }}$" | head -1)
+          [ -n "$BIN_ASSET" ] || { echo "No release asset for ${{ matrix.stem }}"; ls -l dist; exit 1; }
+          echo "BIN_ASSET=$BIN_ASSET" >> "$GITHUB_ENV"
           if [ "$RUNNER_OS" = "Linux" ]; then
-            chmod +x "dist/${{ matrix.asset }}"
+            chmod +x "dist/$BIN_ASSET"
           fi
-          BIN=rust/target/release/officectrl-verify
+          BIN=rust/target/release/cmd_op-verify
           if [ "$RUNNER_OS" = "Windows" ]; then BIN="$BIN.exe"; fi
           "$BIN" checksums dist
-          "$BIN" version "dist/${{ matrix.asset }}" --expect "${TAG#v}"
+          "$BIN" version "dist/$BIN_ASSET" --expect "${TAG#v}"
 
       - name: Formula conformance on the released CLI
         run: |
           set -euo pipefail
-          cargo run --release --manifest-path rust/Cargo.toml -p officectrl-formula -- \
-            conformance "dist/${{ matrix.asset }}" --verbose
+          cargo run --release --manifest-path rust/Cargo.toml -p cmd_op-formula -- \
+            conformance "dist/$BIN_ASSET" --verbose
 
       - name: Upload the verifier
         uses: actions/upload-artifact@v6
         with:
-          name: officectrl-verify-${{ matrix.os }}
+          name: cmd_op-verify-${{ matrix.os }}
           path: |
-            rust/target/release/officectrl-verify
-            rust/target/release/officectrl-verify.exe
+            rust/target/release/cmd_op-verify
+            rust/target/release/cmd_op-verify.exe
           if-no-files-found: ignore

@@ -2,7 +2,7 @@
 
 This demo consists of three files that work together:
 
-- **charts-extended.py** — Python script that calls `officectrl` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
+- **charts-extended.py** — Python script that calls `cmd_op` commands to generate the workbook. Each chart command is shown as a copyable shell command in the comments.
 - **charts-extended.xlsx** — The generated workbook: 5 sheets, 18 charts, covering every property supported by the cx:chart family (waterfall, funnel, treemap, sunburst, histogram, boxWhisker) plus chart-meta properties (anchor, preset, autotitledeleted, plotvisonly).
 - **charts-extended.md** — This file. Maps each sheet to the features it demonstrates.
 
@@ -44,7 +44,7 @@ Two waterfall charts (financial bridges) and two funnel charts (pipelines).
 
 ```bash
 # Chart 1 — waterfall with increase/decrease/total colors + data labels + title glow
-officectrl add charts-extended.xlsx "/1-Waterfall & Funnel" --type chart \
+cmd_op add charts-extended.xlsx "/1-Waterfall & Funnel" --type chart \
   --prop chartType=waterfall \
   --prop title="Cash Flow Bridge" \
   --prop data="Start:1000,Revenue:500,Costs:-300,Tax:-100,Net:1100" \
@@ -53,7 +53,7 @@ officectrl add charts-extended.xlsx "/1-Waterfall & Funnel" --type chart \
   --prop title.glow="00D2FF-6-60"
 
 # Chart 2 — waterfall with legend + chartFill (solid) + custom label font
-officectrl add charts-extended.xlsx "/1-Waterfall & Funnel" --type chart \
+cmd_op add charts-extended.xlsx "/1-Waterfall & Funnel" --type chart \
   --prop chartType=waterfall \
   --prop title="Budget vs Actual" \
   --prop data="Budget:5000,Sales:2000,Marketing:-800,Ops:-600,Net:5600" \
@@ -64,7 +64,7 @@ officectrl add charts-extended.xlsx "/1-Waterfall & Funnel" --type chart \
   --prop labelFont="9:333333:true"
 
 # Chart 3 — funnel (sales pipeline) with title shadow
-officectrl add charts-extended.xlsx "/1-Waterfall & Funnel" --type chart \
+cmd_op add charts-extended.xlsx "/1-Waterfall & Funnel" --type chart \
   --prop chartType=funnel \
   --prop title="Sales Pipeline" \
   --prop series1="Pipeline:1200,850,600,300,120" \
@@ -73,7 +73,7 @@ officectrl add charts-extended.xlsx "/1-Waterfall & Funnel" --type chart \
   --prop title.shadow="000000-4-45-2-40"
 
 # Chart 4 — funnel (marketing) with custom colors palette, legend/axis fonts
-officectrl add charts-extended.xlsx "/1-Waterfall & Funnel" --type chart \
+cmd_op add charts-extended.xlsx "/1-Waterfall & Funnel" --type chart \
   --prop chartType=funnel \
   --prop title="Marketing Funnel" \
   --prop series1="Users:10000,6500,3200,1800,900,450" \
@@ -93,7 +93,7 @@ Three treemaps (one per `parentLabelLayout` value) and one sunburst.
 
 ```bash
 # Chart 1 — treemap with parentLabelLayout=overlapping + dataLabels
-officectrl add charts-extended.xlsx "/2-Treemap & Sunburst" --type chart \
+cmd_op add charts-extended.xlsx "/2-Treemap & Sunburst" --type chart \
   --prop chartType=treemap \
   --prop title="Revenue by Product" \
   --prop series1="Revenue:450,380,310,280,210,180,150,120" \
@@ -102,7 +102,7 @@ officectrl add charts-extended.xlsx "/2-Treemap & Sunburst" --type chart \
   --prop dataLabels=true
 
 # Chart 2 — treemap with parentLabelLayout=banner + title styling
-officectrl add charts-extended.xlsx "/2-Treemap & Sunburst" --type chart \
+cmd_op add charts-extended.xlsx "/2-Treemap & Sunburst" --type chart \
   --prop chartType=treemap \
   --prop title="Department Budget" \
   --prop series1="Budget:900,750,600,500,420,350,280" \
@@ -111,7 +111,7 @@ officectrl add charts-extended.xlsx "/2-Treemap & Sunburst" --type chart \
   --prop title.bold=true --prop title.size=14 --prop title.color=2E5090
 
 # Chart 3 — treemap with parentLabelLayout=none (flat, no parent header strip)
-officectrl add charts-extended.xlsx "/2-Treemap & Sunburst" --type chart \
+cmd_op add charts-extended.xlsx "/2-Treemap & Sunburst" --type chart \
   --prop chartType=treemap \
   --prop title="Flat Treemap (no parent labels)" \
   --prop series1="Units:250,200,180,160,140,120,100,80,60,40" \
@@ -120,7 +120,7 @@ officectrl add charts-extended.xlsx "/2-Treemap & Sunburst" --type chart \
   --prop dataLabels=true
 
 # Chart 4 — sunburst with chartFill + plotFill (solid) + colors palette
-officectrl add charts-extended.xlsx "/2-Treemap & Sunburst" --type chart \
+cmd_op add charts-extended.xlsx "/2-Treemap & Sunburst" --type chart \
   --prop chartType=sunburst \
   --prop title="Market Share by Region" \
   --prop series1="Share:35,25,20,15,30,25,20,10,15" \
@@ -139,13 +139,13 @@ Four histograms covering every binning knob, and two box-and-whisker charts (one
 
 ```bash
 # Chart 1 — histogram with auto-binning (no binCount/binSize)
-officectrl add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
+cmd_op add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
   --prop chartType=histogram \
   --prop title="Test Scores (auto bins)" \
   --prop series1="Scores:45,52,58,61,63,...,95,97,99"
 
 # Chart 2 — histogram with explicit binCount=5 + title glow
-officectrl add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
+cmd_op add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
   --prop chartType=histogram \
   --prop title="Sales (binCount=5)" \
   --prop series1="Sales:120,135,...,620,700" \
@@ -153,7 +153,7 @@ officectrl add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
   --prop title.glow="FFC000-6-50"
 
 # Chart 3 — histogram with explicit binSize=50 (fixed bin width) + label font
-officectrl add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
+cmd_op add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
   --prop chartType=histogram \
   --prop title="Sales (binSize=50)" \
   --prop series1="Sales:120,135,...,620,700" \
@@ -161,7 +161,7 @@ officectrl add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
   --prop dataLabels=true --prop labelFont="9:FFFFFF:true"
 
 # Chart 4 — histogram with underflowBin + overflowBin + intervalClosed=l
-officectrl add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
+cmd_op add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
   --prop chartType=histogram \
   --prop title="Response Time (outlier bins)" \
   --prop series1="ms:40,55,68,75,...,220,280,350" \
@@ -172,7 +172,7 @@ officectrl add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
   --prop legend=none
 
 # Chart 5 — box & whisker, two teams, quartileMethod=exclusive
-officectrl add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
+cmd_op add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
   --prop chartType=boxWhisker \
   --prop title="Response Time by Team (ms)" \
   --prop series1="TeamA:42,55,...,105,120" \
@@ -181,7 +181,7 @@ officectrl add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
   --prop legend=bottom
 
 # Chart 6 — box & whisker, three departments, quartileMethod=inclusive + title glow
-officectrl add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
+cmd_op add charts-extended.xlsx "/3-Histogram & BoxWhisker" --type chart \
   --prop chartType=boxWhisker \
   --prop title="Salary Distribution (\$k)" \
   --prop series1="Engineering:85,92,...,150,180" \
@@ -202,15 +202,15 @@ Two Pareto charts demonstrating automatic descending sort and cumulative-% overl
 
 ```bash
 # Chart 1 — categorical Pareto (defect analysis), pre-sorted input
-officectrl add charts-extended.xlsx "/4-Pareto" --type chart \
+cmd_op add charts-extended.xlsx "/4-Pareto" --type chart \
   --prop chartType=pareto \
   --prop title="Defect Pareto" \
   --prop series1="Count:45,30,10,8,5,2" \
   --prop categories=Scratches,Dents,Cracks,Chips,Stains,Other \
   --prop dataLabels=true
 
-# Chart 2 — Pareto with out-of-order input (auto-sorted desc by officectrl)
-officectrl add charts-extended.xlsx "/4-Pareto" --type chart \
+# Chart 2 — Pareto with out-of-order input (auto-sorted desc by cmd_op)
+cmd_op add charts-extended.xlsx "/4-Pareto" --type chart \
   --prop chartType=pareto \
   --prop title="Root Cause Pareto" \
   --prop series1="Tickets:12,87,5,45,3,120,22,67,8,31" \
@@ -219,7 +219,7 @@ officectrl add charts-extended.xlsx "/4-Pareto" --type chart \
   --prop legend=bottom
 ```
 
-**Features:** `chartType=pareto`, automatic descending sort of values + categories, cumulative-% overlay line on secondary 0-100% axis (auto-generated via `ownerIdx`), `dataLabels`, `title.glow`, `legend=bottom`. Input is a SINGLE user series; officectrl synthesizes the 2-series structure internally (clusteredColumn bars + paretoLine with `ownerIdx="0"` + secondary percentage axis).
+**Features:** `chartType=pareto`, automatic descending sort of values + categories, cumulative-% overlay line on secondary 0-100% axis (auto-generated via `ownerIdx`), `dataLabels`, `title.glow`, `legend=bottom`. Input is a SINGLE user series; cmd_op synthesizes the 2-series structure internally (clusteredColumn bars + paretoLine with `ownerIdx="0"` + secondary percentage axis).
 
 ---
 
@@ -229,7 +229,7 @@ Four charts demonstrating chart-level meta properties: cell-range anchor placeme
 
 ```bash
 # anchor (cell-range placement) + preset=corporate
-officectrl add charts-extended.xlsx "/5-Chart Meta" --type chart \
+cmd_op add charts-extended.xlsx "/5-Chart Meta" --type chart \
   --prop chartType=column \
   --prop title="anchor + preset=corporate" \
   --prop series1="Revenue:120,145,132,160" \
@@ -238,7 +238,7 @@ officectrl add charts-extended.xlsx "/5-Chart Meta" --type chart \
   --prop preset=corporate
 
 # autotitledeleted + plotvisonly
-officectrl add charts-extended.xlsx "/5-Chart Meta" --type chart \
+cmd_op add charts-extended.xlsx "/5-Chart Meta" --type chart \
   --prop chartType=bar \
   --prop series1="Sales:80,95,88,110" \
   --prop categories=Q1,Q2,Q3,Q4 \
@@ -247,7 +247,7 @@ officectrl add charts-extended.xlsx "/5-Chart Meta" --type chart \
   --prop plotvisonly=true
 
 # preset=minimal
-officectrl add charts-extended.xlsx "/5-Chart Meta" --type chart \
+cmd_op add charts-extended.xlsx "/5-Chart Meta" --type chart \
   --prop chartType=line \
   --prop title="preset=minimal" \
   --prop series1="A:10,20,15,25" \
@@ -257,7 +257,7 @@ officectrl add charts-extended.xlsx "/5-Chart Meta" --type chart \
   --prop preset=minimal
 
 # preset=dark
-officectrl add charts-extended.xlsx "/5-Chart Meta" --type chart \
+cmd_op add charts-extended.xlsx "/5-Chart Meta" --type chart \
   --prop chartType=column \
   --prop title="preset=dark" \
   --prop series1="Sales:45,60,55,80" \
@@ -314,21 +314,21 @@ officectrl add charts-extended.xlsx "/5-Chart Meta" --type chart \
 
 ## Known Validation Warning
 
-`officectrl validate charts-extended.xlsx` reports schema warnings on histogram charts' `binCount` / `binSize` elements:
+`cmd_op validate charts-extended.xlsx` reports schema warnings on histogram charts' `binCount` / `binSize` elements:
 
 ```
 [Schema] The element '...:binCount' has invalid value ''. The text value cannot be empty.
 [Schema] The 'val' attribute is not declared.
 ```
 
-This is expected. The Open XML SDK's generated schema models `cx:binCount` as a text-valued leaf (`<binCount>5</binCount>`), but **real Excel writes and requires** the attribute form (`<binCount val="5"/>`). OfficeCTRL writes the Excel-compatible form via a raw unknown element; the SDK validator then complains. See `ChartExBuilder.cs:793–801` for the rationale. Files open and render correctly in Excel.
+This is expected. The Open XML SDK's generated schema models `cx:binCount` as a text-valued leaf (`<binCount>5</binCount>`), but **real Excel writes and requires** the attribute form (`<binCount val="5"/>`). cmd_op writes the Excel-compatible form via a raw unknown element; the SDK validator then complains. See `ChartExBuilder.cs:793–801` for the rationale. Files open and render correctly in Excel.
 
 ---
 
 ## Inspect the Generated File
 
 ```bash
-officectrl query charts-extended.xlsx chart
-officectrl get charts-extended.xlsx "/1-Waterfall & Funnel/chart[1]"
-officectrl view charts-extended.xlsx outline
+cmd_op query charts-extended.xlsx chart
+cmd_op get charts-extended.xlsx "/1-Waterfall & Funnel/chart[1]"
+cmd_op view charts-extended.xlsx outline
 ```

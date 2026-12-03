@@ -3,12 +3,12 @@
 Cell Formatting Showcase — generates cell-formatting.xlsx exercising the full
 xlsx `cell` property surface (schemas/help/xlsx/cell.json).
 
-SDK twin of cell-formatting.sh (officectrl CLI). Both produce an equivalent
-cell-formatting.xlsx. This one drives the **officectrl Python SDK**
-(`pip install officectrl-sdk`): one resident is started and every cell write
+SDK twin of cell-formatting.sh (cmd_op CLI). Both produce an equivalent
+cell-formatting.xlsx. This one drives the **cmd_op Python SDK**
+(`pip install cmd-op-sdk`): one resident is started and every cell write
 ships over the named pipe in `doc.batch(...)` round-trips — the same
 `{"command","parent","type","props"}` / `{"command","path","props"}` dicts
-you'd put in an `officectrl batch` list.
+you'd put in an `cmd_op batch` list.
 
 6 sheets, one property group each:
   Fonts    — font.name/size/bold/italic/color, underline, strike, super/subscript
@@ -23,20 +23,20 @@ you'd put in an `officectrl batch` list.
 Closes with a Set -> Get round-trip readback proving the canonical keys come back.
 
 Usage:
-  pip install officectrl-sdk          # plus the `officectrl` binary on PATH
+  pip install cmd-op-sdk          # plus the `cmd_op` binary on PATH
   python3 cell-formatting.py
 """
 
 import os
 import sys
 
-# --- locate the SDK: prefer an installed `officectrl-sdk`, else the in-repo copy
+# --- locate the SDK: prefer an installed `cmd-op-sdk`, else the in-repo copy
 try:
-    import officectrl  # pip install officectrl-sdk
+    import cmd_op  # pip install cmd-op-sdk
 except ImportError:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", "..", "sdk", "python"))
-    import officectrl
+    import cmd_op
 
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cell-formatting.xlsx")
 
@@ -64,7 +64,7 @@ print("\n==========================================")
 print(f"Generating cell formatting showcase: {FILE}")
 print("==========================================")
 
-with officectrl.create(FILE, "--force") as doc:
+with cmd_op.create(FILE, "--force") as doc:
 
     # ==========================================================================
     # Sheet1: Fonts — font.* family + underline/strike
@@ -193,7 +193,7 @@ with officectrl.create(FILE, "--force") as doc:
     items.append(cell("Data/A7", value="type=string on a numeric value", type="string"))
     items.append(cell("Data/B7", value="007", type="string"))
 
-    items.append(cell("Data/A9", value="OfficeCTRL on GitHub", link="https://github.com/karlmoriaty/OfficeCTRL",
+    items.append(cell("Data/A9", value="cmd_op on GitHub", link="https://github.com/karlmoriaty/office-command-operate",
                       tooltip="Open the repo", underline="single", **{"font.color": "0563C1"}))
 
     items.append(cell("Data/A11", value="locked cell (effective when sheet is protected)", locked="true"))

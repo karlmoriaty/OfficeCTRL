@@ -4,7 +4,7 @@
 # Exercises the docx `picture` element (schemas/help/docx/picture.json): inline
 # vs floating (anchored) pictures, crop, alt text, text-wrap modes, behind-text
 # watermark, relative alignment, absolute position, sizing, and click links.
-# CLI twin of pictures.py (officectrl Python SDK); both produce an equivalent
+# CLI twin of pictures.py (cmd_op Python SDK); both produce an equivalent
 # pictures.docx.
 #
 # In docx a picture is a run inside a paragraph, so every picture is added to a
@@ -14,12 +14,12 @@
 # pictures sit in the text flow like a big character.
 #
 # Requirements: Pillow (pip install Pillow) to synthesize the sample PNGs.
-# Usage: ./pictures.sh [officectrl path]
+# Usage: ./pictures.sh [cmd_op path]
 #
 # NOTE: intentionally NO `set -e`. Like the SDK twin's batch, this script
-# tolerates forward-compat 'UNSUPPORTED props' warnings (officectrl exit 2) and
+# tolerates forward-compat 'UNSUPPORTED props' warnings (cmd_op exit 2) and
 # keeps building so the full document is produced.
-CLI="${1:-officectrl}"
+CLI="${1:-cmd_op}"
 DIR="$(dirname "$0")"
 FILE="$DIR/pictures.docx"
 LOGO="$DIR/pictures-logo.png"
