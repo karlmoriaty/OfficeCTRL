@@ -28,4 +28,15 @@ jobs:
         run: ./mcp-publisher login github-oidc
 
       - name: Publish server.json
-        run: ./mcp-publisher publish
+        # The registry validates every package/version against npm; a release
+        # fires this workflow in parallel with publish-npm, so the new version
+        # can take a minute to appear. Retry instead of failing the run.
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            if ./mcp-publisher publish; then
+              exit 0
+            fi
+            echo "publish attempt $attempt failed; retrying in 20s (npm propagation)"
+            sleep 20
+          done
+          exit 1
