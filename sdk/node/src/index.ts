@@ -108,6 +108,58 @@ export interface BatchOptions {
   timeoutMs?: number;
 }
 
+export interface DiffChange {
+  type: 'added' | 'removed';
+  line: string;
+}
+
+export interface DiffSection {
+  name: string;
+  status: 'identical' | 'changed' | 'only_old' | 'only_new';
+  added: number;
+  removed: number;
+  changes: DiffChange[];
+  simplified?: boolean;
+}
+
+export interface DiffResult {
+  format: 'docx' | 'xlsx' | 'pptx' | 'text';
+  identical: boolean;
+  added: number;
+  removed: number;
+  sections: DiffSection[];
+}
+
+export interface CliCallOptions {
+  /** CLI binary name or absolute path. Default "cmd_op". */
+  binary?: string;
+  /** Kill the CLI process after this many ms. Default 120000 for diff/pdf. */
+  timeoutMs?: number;
+  /** Actively install/download the CLI if missing. Default true. */
+  autoInstall?: boolean;
+}
+
+export interface ServeHealth {
+  ok: boolean;
+  name: string;
+  version: string;
+}
+
+export interface ServeExecResult {
+  exit: number;
+  stdout: string;
+  stderr: string;
+}
+
+export interface ServeClientOptions {
+  /** Base URL of `cmd_op serve`. Default http://127.0.0.1:26316. */
+  url?: string;
+  /** Bearer token; defaults to CMD_OP_SERVE_TOKEN. Only needed for non-loopback binds. */
+  token?: string;
+  /** Per-request timeout in ms. Default 30000. */
+  timeoutMs?: number;
+}
+
 interface PipeRequest {
   Command: string;
   Args?: Record<string, string>;
@@ -702,6 +754,145 @@ export async function open(
   // is idempotent.)
   await doc._setIdleTimeout(OPEN_IDLE_SECONDS);
   return doc;
+}
+
+/**
+ * Install the cmd_op CLI binary via its OFFICIAL installer — explicit by
+ * design (this SDK never auto-downloads behind your back). Runs install.ps1 via
+ * PowerShell on Windows and install.sh via bash elsewhere. Note: when installed
+ * via npm, cmd_op already bundles an auto-updating binary, so this
+ * is only needed for a standalone (~/.local/bin or %LOCALAPPDATA%\cmd_op)
+ * install.
+ */
+/**
+ * Resolve the cmd_op binary this SDK would invoke (bundled installer binary →
+ * PATH → the official installer's location). Useful when you need to spawn the
+ * CLI yourself, e.g. `spawn(cliPath(), ['serve', '--port', '26316'])`.
+ */
+export function cliPath(binary = 'cmd_op'): string {
+  return resolveBinary(binary);
+}
+
+/**
+ * Compare two Office documents of the same type and return the structured
+ * result (`cmd_op diff --json`). Differences are a normal outcome: the promise
+ * resolves with `identical: false`; only a real error (unreadable file,
+ * mismatched formats) raises CmdOpError.
+ */
+export async function diff(
+  oldPath: string,
+  newPath: string,
+  { binary = 'cmd_op', timeoutMs = 120000, autoInstall = true }: CliCallOptions = {}
+): Promise<DiffResult> {
+  const bin = await ensureCliBinary(binary, autoInstall);
+  const r = spawnCli(bin, ['diff', path.resolve(oldPath), path.resolve(newPath), '--json'], {
+    timeout: timeoutMs,
+  });
+  if (r.error) throw new CmdOpError(-1, r.error.message);
+  const status = r.status == null ? -1 : r.status;
+  if (status > 1) throw new CmdOpError(status, (r.stderr || r.stdout || 'diff failed').trim());
+  const env = parseEnvelope({ Stdout: r.stdout, Stderr: r.stderr, ExitCode: status });
+  if (env && typeof env === 'object' && !Array.isArray(env) && 'data' in env) {
+    return (env as { data: DiffResult }).data;
+  }
+  return env as unknown as DiffResult;
+}
+
+/**
+ * Export a document to PDF via `cmd_op view <file> pdf`. Uses an exporter
+ * plugin when installed, otherwise the built-in HTML → headless Chrome/Edge
+ * print path (no plugin required). Returns the absolute output path.
+ */
+export async function exportPdf(
+  filePath: string,
+  outputPath?: string,
+  { binary = 'cmd_op', timeoutMs = 120000, autoInstall = true }: CliCallOptions = {}
+): Promise<string> {
+  const full = path.resolve(filePath);
+  const out = outputPath
+    ? path.resolve(outputPath)
+    : full.replace(/\.[^./\\]+$/, '') + '.pdf';
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  const bin = await ensureCliBinary(binary, autoInstall);
+  const r = spawnCli(bin, ['view', full, 'pdf', '-o', out], { timeout: timeoutMs });
+  if (r.error) throw new CmdOpError(-1, r.error.message);
+  if (r.status !== 0) {
+    throw new CmdOpError(r.status == null ? -1 : r.status, (r.stderr || r.stdout || 'pdf export failed').trim());
+  }
+  let size = 0;
+  try {
+    size = fs.statSync(out).size;
+  } catch {
+    /* missing */
+  }
+  if (size === 0) throw new CmdOpError(-1, 'pdf export reported success but no file was written');
+  return out;
+}
+
+/**
+ * Client for a local `cmd_op serve` endpoint (`GET /healthz`,
+ * `POST /v1/exec`). Talks HTTP only — start the server yourself:
+ *   spawn(cliPath(), ['serve', '--port', '26316'])
+ * Loopback binds need no token; a non-loopback bind requires one.
+ */
+export class ServeClient {
+  readonly url: string;
+  private readonly token?: string;
+  private readonly timeoutMs: number;
+
+  constructor({ url = 'http://127.0.0.1:26316', token, timeoutMs = 30000 }: ServeClientOptions = {}) {
+    this.url = url.replace(/\/+$/, '');
+    this.token = token ?? process.env.CMD_OP_SERVE_TOKEN;
+    this.timeoutMs = timeoutMs;
+  }
+
+  private async request<T>(method: string, p: string, body?: unknown, timeoutMs?: number): Promise<T> {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs == null ? this.timeoutMs : timeoutMs);
+    const headers: Record<string, string> = {};
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    if (this.token) headers.Authorization = `Bearer ${this.token}`;
+    try {
+      const res = await fetch(this.url + p, {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+        signal: ctrl.signal,
+      });
+      const text = await res.text();
+      let parsed: unknown = text;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        /* plain text */
+      }
+      if (!res.ok) {
+        throw new CmdOpError(res.status, typeof parsed === 'string' ? parsed : JSON.stringify(parsed));
+      }
+      return parsed as T;
+    } catch (e) {
+      if (e instanceof CmdOpError) throw e;
+      if (e instanceof Error && e.name === 'AbortError') {
+        throw new CmdOpError(-1, `serve request timed out: ${method} ${p}`);
+      }
+      throw new CmdOpError(-1, `could not reach cmd_op serve at ${this.url} (${errMessage(e)})`);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  /** `GET /healthz` — liveness plus the CLI version the server runs. */
+  async health(): Promise<ServeHealth> {
+    return this.request<ServeHealth>('GET', '/healthz');
+  }
+
+  /** `POST /v1/exec` — run one CLI command line as an argv array. */
+  async exec(args: string[], { timeoutMs }: { timeoutMs?: number } = {}): Promise<ServeExecResult> {
+    if (!Array.isArray(args) || args.length === 0) {
+      throw new CmdOpError(-1, 'exec(args): pass at least one CLI argument');
+    }
+    return this.request<ServeExecResult>('POST', '/v1/exec', { args }, timeoutMs);
+  }
 }
 
 /**

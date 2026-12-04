@@ -48,6 +48,8 @@ import hashlib
 import shutil
 import threading
 import subprocess
+import urllib.error
+import urllib.request
 
 # Mirror cmd_op's TryResident busy-delivery policy (CommandBuilder.cs): a
 # generous connect timeout + a few retries with backoff, applied identically to
@@ -352,9 +354,10 @@ def _ensure_binary(binary, auto_install=True):
     return binary                          # give up; _run_cli raises the helpful error
 
 
-def _run_cli(binary, argv):
+def _run_cli(binary, argv, timeout=None):
     """Run `binary <argv...>` (capturing output). A missing binary surfaces as a
-    clear CmdOpError with install guidance, not a raw FileNotFoundError."""
+    clear CmdOpError with install guidance, not a raw FileNotFoundError.
+    `timeout` (seconds) kills the process and raises CmdOpError when exceeded."""
     try:
         # text=True alone decodes with locale.getencoding() — the ANSI code page
         # on Windows (cp936/cp1252). The CLI always writes UTF-8, so a message
@@ -362,9 +365,12 @@ def _run_cli(binary, argv):
         # of subprocess instead of a clean CmdOpError. The resident-pipe
         # route below already decodes utf-8; keep the two agreeing.
         return subprocess.run([binary, *argv], capture_output=True,
-                              text=True, encoding="utf-8", errors="replace")
+                              text=True, encoding="utf-8", errors="replace",
+                              timeout=timeout)
     except FileNotFoundError:
         raise CmdOpError(127, _MISSING_CLI.format(bin=binary)) from None
+    except subprocess.TimeoutExpired:
+        raise CmdOpError(-1, f"cmd_op {' '.join(argv[:2])} timed out after {timeout}s") from None
 
 
 # ---------------------------------------------------------------- the shell
@@ -574,6 +580,90 @@ def open(path, binary="cmd_op", timeout=30.0, auto_install=True):
     return doc
 
 
+def cli_path(binary="cmd_op"):
+    """Resolve the cmd_op binary this SDK would invoke (PATH → the official
+    installer's location). Useful when you need to spawn the CLI yourself, e.g.
+    ``subprocess.Popen([cmd_op.cli_path(), "serve", "--port", "26316"])``."""
+    return _resolve_binary(binary)
+
+
+def diff(old, new, binary="cmd_op", timeout=120.0, auto_install=True):
+    """Compare two Office documents of the same type and return the structured
+    result of ``cmd_op diff --json`` as a dict:
+    ``{"format", "identical", "added", "removed", "sections": [...]}``.
+
+    Differences are a normal outcome — the call returns ``identical=False``,
+    not an exception. Only real errors (unreadable file, mismatched formats)
+    raise CmdOpError."""
+    binary = _ensure_binary(binary, auto_install)
+    r = _run_cli(binary, ["diff", os.path.abspath(old), os.path.abspath(new), "--json"],
+                 timeout=timeout)
+    if r.returncode > 1:
+        raise CmdOpError(r.returncode, (r.stderr or r.stdout).strip() or "diff failed")
+    env = json.loads(r.stdout)
+    return env.get("data", env)
+
+
+def export_pdf(path, output=None, binary="cmd_op", timeout=120.0, auto_install=True):
+    """Export a document to PDF via ``cmd_op view <file> pdf``. Uses an exporter
+    plugin when installed, otherwise the built-in HTML → headless Chrome/Edge
+    print path (no plugin required). Returns the absolute PDF path."""
+    full = os.path.abspath(path)
+    out = os.path.abspath(output) if output else os.path.splitext(full)[0] + ".pdf"
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    binary = _ensure_binary(binary, auto_install)
+    r = _run_cli(binary, ["view", full, "pdf", "-o", out], timeout=timeout)
+    if r.returncode != 0:
+        raise CmdOpError(r.returncode, (r.stderr or r.stdout).strip() or "pdf export failed")
+    if not os.path.isfile(out) or os.path.getsize(out) == 0:
+        raise CmdOpError(-1, "pdf export reported success but no file was written")
+    return out
+
+
+class ServeClient:
+    """Client for a local ``cmd_op serve`` endpoint (``GET /healthz``,
+    ``POST /v1/exec``). Talks HTTP only — start the server yourself::
+
+        proc = subprocess.Popen([cmd_op.cli_path(), "serve", "--port", "26316"])
+        client = cmd_op.ServeClient()
+        client.health()
+        client.exec(["diff", "old.xlsx", "new.xlsx"])
+
+    Loopback binds need no token; a non-loopback bind requires one
+    (``token=...`` or the CMD_OP_SERVE_TOKEN environment variable)."""
+
+    def __init__(self, url="http://127.0.0.1:26316", token=None, timeout=30.0):
+        self.url = url.rstrip("/")
+        self.token = token or os.environ.get("CMD_OP_SERVE_TOKEN")
+        self.timeout = timeout
+
+    def _request(self, method, path, body=None, timeout=None):
+        data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
+        req = urllib.request.Request(self.url + path, data=data, method=method)
+        if data is not None:
+            req.add_header("Content-Type", "application/json")
+        if self.token:
+            req.add_header("Authorization", "Bearer " + self.token)
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout if timeout is None else timeout) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")
+            raise CmdOpError(e.code, f"serve request failed: {method} {path} -> {detail}") from None
+        except urllib.error.URLError as e:
+            raise CmdOpError(-1, f"could not reach cmd_op serve at {self.url}: {e.reason}") from None
+
+    def health(self):
+        """``GET /healthz`` — liveness plus the CLI version the server runs."""
+        return self._request("GET", "/healthz")
+
+    def exec(self, args, timeout=None):
+        """``POST /v1/exec`` — run one CLI command line as an argv list."""
+        if not args:
+            raise CmdOpError(-1, "exec(args): pass at least one CLI argument")
+        return self._request("POST", "/v1/exec", {"args": list(args)}, timeout=timeout)
+
+
 def install():
     """Install the cmd_op CLI binary via its OFFICIAL installer — install.sh on
     unix, install.ps1 on Windows. Reuses cmd_op's own installers (platform
@@ -610,7 +700,8 @@ def install():
 
 # Advertised surface = the command shell + its error. pipe_paths stays importable
 # (cmd_op.pipe_paths) as a debug helper but isn't part of the command API.
-__all__ = ["open", "create", "install", "Document", "CmdOpError"]
+__all__ = ["open", "create", "install", "diff", "export_pdf", "cli_path",
+           "Document", "ServeClient", "CmdOpError"]
 
 
 if __name__ == "__main__":

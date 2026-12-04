@@ -101,6 +101,30 @@ own — run `cmd_op help` (or see the batch docs) for the full reference.
 `send(..., as_json=False)` requests plain-text output (e.g. `view` / `raw` /
 `dump`), mirroring the CLI's `--json` toggle.
 
+## Diff, PDF, and the local HTTP API
+
+```python
+import subprocess
+import cmd_op
+
+# Structured line diff: {"format", "identical", "added", "removed", "sections"}
+result = cmd_op.diff("old.xlsx", "new.xlsx")
+print(result["identical"], result["added"], result["removed"])
+
+# PDF export: exporter plugin if installed, else built-in HTML → Chrome/Edge print
+pdf_path = cmd_op.export_pdf("report.docx", "report.pdf")
+
+# Talk to a local `cmd_op serve` (start it yourself)
+proc = subprocess.Popen([cmd_op.cli_path(), "serve", "--port", "26316"])
+api = cmd_op.ServeClient()                 # http://127.0.0.1:26316
+api.health()                               # {"ok": True, "name": "cmd_op", "version": ...}
+r = api.exec(["diff", "old.xlsx", "new.xlsx"])   # {"exit": 1, "stdout": ..., "stderr": ...}
+proc.terminate()
+```
+
+Loopback binds need no token; a non-loopback `serve` requires one (pass
+`token=...` or set `CMD_OP_SERVE_TOKEN`).
+
 ## Errors & resilience
 
 - Transport/process failures raise `cmd_op.CmdOpError` (`.code` carries the

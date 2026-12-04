@@ -57,10 +57,37 @@ await doc.send({ command: 'get', path: '/body/p[1]' });
 - `Document.batch(items, { force = true, stopOnError = false, timeoutMs? })`.
 - `Document.alive(timeoutMs?)` — is a resident serving this file?
 - `Document.close()` — stop the resident (flushes to disk).
+- `await diff(oldPath, newPath, options?)` → `DiffResult` — structured line diff
+  (`cmd_op diff --json`). Differences resolve normally with `identical: false`;
+  only real errors throw.
+- `await exportPdf(filePath, outputPath?, options?)` → output path — PDF via an
+  exporter plugin when installed, otherwise the built-in HTML → headless
+  Chrome/Edge print path.
+- `new ServeClient({ url?, token?, timeoutMs? })` — client for a local
+  `cmd_op serve` HTTP API: `health()` and `exec(argv, { timeoutMs? })` →
+  `{ exit, stdout, stderr }`.
+- `cliPath(binary?)` — resolve the CLI binary this SDK uses (e.g. to spawn
+  `serve` yourself).
 - `install()` — run the official installer (unix only).
 
 `options`: `{ binary?, timeoutMs?, autoInstall? }`. Pass `binary` to point at a
 specific cmd_op; `autoInstall: false` to disable provisioning a missing CLI.
+
+## Diff, PDF, and the local HTTP API
+
+```js
+const oc = require('cmd-op-sdk');
+
+const result = await oc.diff('old.xlsx', 'new.xlsx'); // { identical, added, removed, sections }
+const pdf = await oc.exportPdf('report.docx', 'report.pdf');
+
+const { spawn } = require('node:child_process');
+const server = spawn(oc.cliPath(), ['serve', '--port', '26316']);
+const api = new oc.ServeClient(); // http://127.0.0.1:26316
+await api.health();                              // { ok, name, version }
+const r = await api.exec(['diff', 'old.xlsx', 'new.xlsx']); // { exit: 1, stdout, stderr }
+server.kill();
+```
 
 ## Errors vs business outcomes
 
