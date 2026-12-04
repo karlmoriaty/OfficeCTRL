@@ -98,8 +98,22 @@ jobs:
             echo "::notice::${{ matrix.package }} does not exist on npm yet — first publish must be manual; skipping."
           fi
 
+      - name: Skip if this version is already on npm
+        # Re-publishing a release (e.g. after re-uploading its assets) fires
+        # this workflow again; npm rejects duplicate versions, so detect and
+        # skip instead of failing the run.
+        id: pub
+        working-directory: npm
+        run: |
+          if npm view '${{ matrix.package }}@${{ steps.ver.outputs.version }}' version >/dev/null 2>&1; then
+            echo "::notice::${{ matrix.package }}@${{ steps.ver.outputs.version }} is already published — skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish to npm
-        if: steps.pkg.outputs.exists == 'true'
+        if: steps.pkg.outputs.exists == 'true' && steps.pub.outputs.skip != 'true'
         working-directory: npm
         run: |
           TAG='${{ github.event.inputs.dist_tag }}'
