@@ -28,6 +28,30 @@ Options:
 
 Long-running commands (`serve`, `watch`, `mcp`, `mcp-serve`, `__resident-serve__`, `install`) are rejected with HTTP 400 — the endpoint is for one-shot operations. Requests are serialized because CLI stdout/stderr capture is process-global.
 
+## Scope and limits — what this is not
+
+`serve` is a **local integration surface** for SDKs, scripts, and workflow
+tools on the same machine. It is **not a production server**, and it is not
+hardened for hostile networks:
+
+- **One process, one command at a time.** Requests are serialized (CLI
+  stdout/stderr capture is process-global), so it is unsuitable as a
+  high-concurrency service.
+- **Plain HTTP, no TLS, no rate limiting, no per-user accounts.** The bearer
+  token only proves "knows the secret"; it does not encrypt traffic.
+- **No sandbox.** Anyone who can reach the endpoint can run any one-shot CLI
+  command — including reading, editing, and deleting files the process can
+  access.
+- **Do not expose it directly to the internet.** If remote access is
+  unavoidable, put it behind a reverse proxy that terminates TLS and enforces
+  authentication/authorization, restrict it to a trusted network, and prefer
+  running the CLI (or MCP server) on the remote host instead.
+- **Bounded payloads.** Request bodies are capped at 1 MiB; responses are
+  buffered in memory, so avoid commands that emit very large text.
+
+For agent integrations, prefer the MCP server (`cmd_op mcp`) or the SDKs; for
+one-off work, the CLI itself.
+
 ## Auth and binding
 
 - Default bind is `127.0.0.1` and auth is off (local-only).
@@ -44,7 +68,8 @@ curl -s -X POST http://127.0.0.1:26316/v1/exec \
   -H 'Content-Type: application/json' \
   -d '{"args":["view","examples/ppt/diagram.pptx","stats"]}'
 
-# Remote/multi-user host
+# Non-loopback: trusted networks only — requires a token, and still no TLS.
+# See "Scope and limits"; do not publish this directly to the internet.
 cmd_op serve --host 0.0.0.0 --port 26316 --token "$CMD_OP_SERVE_TOKEN"
 ```
 

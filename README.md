@@ -150,6 +150,8 @@ curl -s -X POST localhost:26316/v1/exec \
 
 PDF export prints the exact HTML preview (hidden sidebars, one page per sheet/slide, `print-color-adjust: exact`), so what you see is what lands on paper. `diff` compares the same text model as `view text`, with xlsx rows and pptx slides as named sections.
 
+`serve` is a **local integration surface**, not a production server: loopback-only by default, one command at a time, plain HTTP with no TLS or rate limiting, and any caller that can reach it can run any one-shot CLI command. Keep it on the same machine; for remote access use a reverse proxy with TLS and auth (see [`docs/commands/serve.md`](docs/commands/serve.md)).
+
 ### Formula & pivot engine
 
 350+ Excel functions evaluate automatically on write — write `=SUM(A1:A2)`, `get` the cell, and the value is already there. Covers spilling dynamic arrays (`FILTER` / `SORT` / `UNIQUE` / `SEQUENCE` / `LET` / `LAMBDA` / `MAP`), `VLOOKUP` / `XLOOKUP` / `INDEX` / `MATCH`, financial and bond math (`XIRR` / `PRICE` / `YIELD` / `DURATION` / `COUPNUM`), statistical distributions and regression (`NORM.DIST` / `T.TEST` / `LINEST`), plus date and text functions.

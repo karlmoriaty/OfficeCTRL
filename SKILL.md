@@ -348,7 +348,7 @@ Supports: `add`, `set`, `get`, `query`, `remove`, `move`, `swap`, `view`, `raw`,
 
 ## HTTP API (ecosystem integration)
 
-`cmd_op serve [--host 127.0.0.1] [--port 26316] [--token …]` exposes the CLI over HTTP for SDKs, n8n/Dify, and services in other languages. `GET /healthz`; `POST /v1/exec` with `{"args":["view","file.docx","stats"]}` returns `{exit,stdout,stderr}`. Default loopback-only; non-loopback binds require a bearer token (`Authorization: Bearer …` or `X-Cmd-Op-Token`). Long-running commands (`serve`/`watch`/`mcp`) are rejected.
+`cmd_op serve [--host 127.0.0.1] [--port 26316] [--token …]` exposes the CLI over HTTP for SDKs, n8n/Dify, and services in other languages. `GET /healthz`; `POST /v1/exec` with `{"args":["view","file.docx","stats"]}` returns `{exit,stdout,stderr}`. Default loopback-only; non-loopback binds require a bearer token (`Authorization: Bearer …` or `X-Cmd-Op-Token`). It is a local integration surface, not a hardened server: one command at a time, no TLS or rate limiting, and callers can run any one-shot CLI command. Keep it on the same machine; don't expose it directly to the internet. Long-running commands (`serve`/`watch`/`mcp`) are rejected.
 
 ## L3: Raw XML
 

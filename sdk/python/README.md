@@ -123,7 +123,9 @@ proc.terminate()
 ```
 
 Loopback binds need no token; a non-loopback `serve` requires one (pass
-`token=...` or set `CMD_OP_SERVE_TOKEN`).
+`token=...` or set `CMD_OP_SERVE_TOKEN`). This is a local integration surface,
+not a hardened server: one command at a time, no TLS or rate limiting — don't
+expose it directly to the internet (see `docs/commands/serve.md`).
 
 ## Errors & resilience
 

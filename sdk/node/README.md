@@ -89,6 +89,8 @@ const r = await api.exec(['diff', 'old.xlsx', 'new.xlsx']); // { exit: 1, stdout
 server.kill();
 ```
 
+`serve` is a local integration surface: loopback by default, one command at a time, plain HTTP with no TLS or rate limiting. Keep it on the same machine — see [`docs/commands/serve.md`](../commands/serve.md) for the limits.
+
 ## Errors vs business outcomes
 
 Transport/process failures throw `CmdOpError`. Business outcomes are **not**
