@@ -110,9 +110,13 @@ cmd_op validate <file>             # Validate against OpenXML schema
 | `text` | Plain text extraction | `--start N --end N`, `--max-lines N` |
 | `annotated` | Text with formatting annotations | |
 | `html` | Static HTML snapshot — same renderer as `watch`, no server needed | `--browser`, `--page N` (docx), `--start N --end N` (pptx) |
-| `screenshot` / `svg` / `pdf` / `forms` | PNG via headless browser / SVG (pptx slide) / PDF via exporter plugin / form-fields JSON via format-handler plugin | `-o`, `--screenshot-width/-height`, pptx `--grid N` |
+| `screenshot` / `svg` / `pdf` / `forms` | PNG via headless browser / SVG (pptx slide) / PDF (exporter plugin if installed, else built-in HTML→Chrome/Edge print) / form-fields JSON via format-handler plugin | `-o`, `--screenshot-width/-height`, pptx `--grid N` |
 
 Use `view html` for one-shot snapshots (CI artifacts, archival, diffing); use `watch` when you need live refresh or browser-side click-to-select.
+
+### diff (`cmd_op diff <old> <new>`)
+
+Line-level comparison of two documents of the same type: docx = one `document` section, xlsx = sheets (rows as `A=value`), pptx = slides (non-empty text lines). Exit codes: 0 identical, 1 differences, 2 error. Use `--json` for `{format, identical, added, removed, sections[{name,status,changes[{type,line}]}]}`. Typical uses: contract redlines, spreadsheet change review, deck version comparison.
 
 ### get
 
@@ -326,7 +330,7 @@ When using `--after` or `--before`, `--to` can be omitted — the target contain
 
 **Atomic by default (v1.0.137+):** every item still runs and is reported (so `N succeeded, M failed` stays meaningful and every failure surfaces), but if *any* item fails the whole batch rolls back — the file on disk is left byte-identical to before the batch ran (confirmed live in both standalone and resident mode). Use `--best-effort` to restore the old apply-what-succeeds behavior (useful for lossy `dump→batch` replays where losing the whole thing over one unsupported item is worse than a partial result). `--stop-on-error` only changes how early the run stops (remaining items are `skipped`), not whether what ran gets kept — combine it with `--best-effort` if you want "stop at first failure but keep what already succeeded." `--force` is unrelated — it's only the docx-protection bypass. Failed items carry a machine-readable `code` field (same list as `error.code`); a rolled-back batch's JSON summary carries `"atomicRolledBack": true`.
 
-`cmd_op dump <file> [<path>]` emits a replayable batch JSON for round-trip — `.docx` (full coverage), `.pptx` (text/tables/pictures/charts/notes/theme + OLE/3D/video/audio/SmartArt/morph/p15 transitions via raw-set passthrough), and `.xlsx` (cells/formulas/styles + tables, conditional formatting, validations, comments, charts, sparklines, pictures, shapes, pivot tables; slicers/chartEx/OLE via verbatim carrier). Path defaults to `/` (whole document); pass a subtree path (docx: `/body`, `/body/p[N]`, `/body/tbl[N]`, `/theme`, `/settings`, `/numbering`, `/styles`; xlsx: `/SheetName`, `/sheet[N]`) to scope the dump. `cmd_op refresh <file.docx>` recalculates TOC page numbers / PAGE / cross-references after replay (Word backend on Windows; headless-HTML fallback elsewhere). `cmd_op plugins list` extends support to `.doc`, `.hwpx`, `.pdf` export.
+`cmd_op dump <file> [<path>]` emits a replayable batch JSON for round-trip — `.docx` (full coverage), `.pptx` (text/tables/pictures/charts/notes/theme + OLE/3D/video/audio/SmartArt/morph/p15 transitions via raw-set passthrough), and `.xlsx` (cells/formulas/styles + tables, conditional formatting, validations, comments, charts, sparklines, pictures, shapes, pivot tables; slicers/chartEx/OLE via verbatim carrier). Path defaults to `/` (whole document); pass a subtree path (docx: `/body`, `/body/p[N]`, `/body/tbl[N]`, `/theme`, `/settings`, `/numbering`, `/styles`; xlsx: `/SheetName`, `/sheet[N]`) to scope the dump. `cmd_op refresh <file.docx>` recalculates TOC page numbers / PAGE / cross-references after replay (Word backend on Windows; headless-HTML fallback elsewhere). `cmd_op plugins list` extends support to `.doc` and `.hwpx`, and to PDF export via exporter plugins — PDF export also works without plugins through built-in HTML→Chrome/Edge printing.
 
 ```bash
 echo '[
@@ -341,6 +345,10 @@ cmd_op batch data.xlsx --input updates.json --best-effort --json   # keep whatev
 Supports: `add`, `set`, `get`, `query`, `remove`, `move`, `swap`, `view`, `raw`, `raw-set`, `validate`. Fields: `command` (or `op`), `path`, `parent`, `type`, `from`, `to`, `index`, `after`, `before`, `props`, `selector`, `mode`, `depth`, `part`, `xpath`, `action`, `xml`.
 
 ---
+
+## HTTP API (ecosystem integration)
+
+`cmd_op serve [--host 127.0.0.1] [--port 26316] [--token …]` exposes the CLI over HTTP for SDKs, n8n/Dify, and services in other languages. `GET /healthz`; `POST /v1/exec` with `{"args":["view","file.docx","stats"]}` returns `{exit,stdout,stderr}`. Default loopback-only; non-loopback binds require a bearer token (`Authorization: Bearer …` or `X-Cmd-Op-Token`). Long-running commands (`serve`/`watch`/`mcp`) are rejected.
 
 ## L3: Raw XML
 

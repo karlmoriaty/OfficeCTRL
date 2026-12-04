@@ -33,3 +33,9 @@ Options:
   -?, -h, --help                           Show help and usage information
 
 ```
+
+## PDF mode
+
+`view <file> pdf` uses an installed exporter plugin when one handles the source→`.pdf` conversion. With no plugin, it falls back to the built-in pipeline: render the HTML preview, then print it with headless Chrome/Chromium/Edge. Page size follows the document — pptx uses the slide's native size, docx uses the first section's page size, xlsx uses A4 landscape. Preview chrome (sidebars, slide labels, sheet tabs) is hidden and each page/slide starts a new sheet.
+
+Chrome/Edge must be installed for the built-in path; otherwise install an exporter plugin (`cmd_op plugins list`).

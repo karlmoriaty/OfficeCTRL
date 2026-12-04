@@ -18,6 +18,10 @@ bench/out/
 # Rust build output
 rust/target/
 
+# Python packaging output
+*.egg-info/
+__pycache__/
+
 # Local scratch / editor state
 .tmp/
 .workbuddy/

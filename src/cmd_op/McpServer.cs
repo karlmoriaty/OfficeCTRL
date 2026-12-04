@@ -298,6 +298,16 @@ public static class McpServer
         // here from the same SkillInstaller the CLI uses.
         if (argv[0] is "load_skill" or "skill" or "skills")
             return (new[] { new McpContent("text", Text: HandleSkillCommand(argv)) }, false);
+        // Both block until interrupted, which would hang the stdio server.
+        if (argv[0] is "serve" or "watch")
+            return (new[] { new McpContent("text", Text: $"'{argv[0]}' is a long-running command and cannot run inside the MCP server.") }, true);
+        // diff exit 1 means "differences found" — a successful comparison, not
+        // a tool failure. Only exit 2 (or a failure with no output) is an error.
+        if (argv[0] == "diff")
+        {
+            var diffResult = RunCliRaw(argv);
+            return (SurfaceCliResult(diffResult).Contents, diffResult.Exit > 1);
+        }
         if (IsScreenshot(argv))
             return (RunScreenshotArgv(argv), false);
         return SurfaceCliResult(RunCliRaw(argv));
@@ -437,7 +447,7 @@ public static class McpServer
     private static RootCommand? _rootCommand;
     private static RootCommand RootCommand => _rootCommand ??= CommandBuilder.BuildRootCommand();
 
-    private readonly record struct CliResult(int Exit, string Stdout, string Stderr);
+    internal readonly record struct CliResult(int Exit, string Stdout, string Stderr);
 
     /// <summary>
     /// Parse+invoke argv through the shared CLI root, capturing stdout AND
@@ -453,7 +463,7 @@ public static class McpServer
     /// stripped one-liner. Surfacing only `pr.Errors` here used to drop that
     /// usage block, making MCP less informative than the bare CLI.
     /// </summary>
-    private static CliResult RunCliRaw(string[] argv)
+    internal static CliResult RunCliRaw(string[] argv)
     {
         var pr = RootCommand.Parse(argv);
         var prevOut = Console.Out;

@@ -81,34 +81,93 @@ static partial class CommandBuilder
                 throw new CmdOp.Core.CliException($"Invalid --render value: {renderMode}. Valid: auto, native, html") { Code = "invalid_render", ValidValues = ["auto", "native", "html"] };
             var withPages = result.GetValue(withPagesOpt);
 
-            // pdf mode runs entirely through an exporter plugin (no handler
-            // open, no resident hop — the plugin gets a snapshot of the
-            // source and writes the PDF). Handled before TryResident
-            // because exporter invocation needs the file lock released, and
-            // ExporterInvoker closes the resident itself when present.
+            // pdf mode: prefer an exporter plugin (it gets a snapshot of the
+            // source and writes the PDF). With no plugin installed, fall back
+            // to the built-in HTML-preview → headless Chrome print pipeline so
+            // PDF works out of the box. Handled before TryResident because
+            // export needs the file lock released, and the built-in path opens
+            // its own handler.
             if (mode.ToLowerInvariant() is "pdf")
             {
                 var pdfPath = outArg ?? Path.ChangeExtension(file.FullName, "pdf");
-                var exp = CmdOp.Core.Plugins.ExporterInvoker.Run(file.FullName, ".pdf", pdfPath);
-                if (json)
+                if (CmdOp.Core.Plugins.ExporterInvoker.Resolve(Path.GetExtension(file.FullName), ".pdf") is not null)
                 {
-                    Console.WriteLine(OutputFormatter.WrapEnvelopeText(exp.OutputPath));
+                    var exp = CmdOp.Core.Plugins.ExporterInvoker.Run(file.FullName, ".pdf", pdfPath);
+                    if (json)
+                    {
+                        Console.WriteLine(OutputFormatter.WrapEnvelopeText(exp.OutputPath));
+                    }
+                    else
+                    {
+                        Console.WriteLine(Path.GetFullPath(exp.OutputPath));
+                        if (exp.ResidentClosed)
+                            Console.Error.WriteLine($"[note] resident closed to release lock; reopen with `cmd_op open` if needed");
+                    }
+                    OpenInShell(exp.OutputPath, browser);
+                    return 0;
                 }
+
+                // Built-in fallback. Close the resident first: its editable
+                // handler holds a write handle, and the print pipeline opens
+                // the source directly (mirrors the exporter path).
+                bool residentClosed = false;
+                if (ResidentClient.TryConnect(file.FullName, out _)
+                    && ResidentClient.SendCloseWithResponse(file.FullName, out _))
+                    residentClosed = true;
+
+                using var pdfHandler = DocumentHandlerFactory.Open(file.FullName);
+                var pdfHtml = RenderViewHtml(pdfHandler, pageFilter, start, end)
+                    ?? throw new CmdOp.Core.CliException("PDF export is only supported for .docx, .xlsx, and .pptx files.")
+                    {
+                        Code = "unsupported_type",
+                        Suggestion = "Use a .docx, .xlsx, or .pptx file, or install an exporter plugin for this format.",
+                    };
+
+                // Page size follows the document's own geometry so the PDF is
+                // not letterboxed: slides at their native pixel size, docx at
+                // the first section's page size, xlsx on A4 landscape.
+                int? pdfW = null, pdfH = null;
+                if (pdfHandler is PowerPointHandler pdfPpt)
+                {
+                    var (nw, nh) = pdfPpt.GetSlideNativePixels();
+                    pdfW = nw; pdfH = nh;
+                }
+                else if (pdfHandler is WordHandler pdfWord)
+                {
+                    var (nw, nh) = pdfWord.GetPageNativePixels();
+                    pdfW = nw; pdfH = nh;
+                }
+                else if (pdfHandler is ExcelHandler)
+                {
+                    pdfW = 1123; pdfH = 794; // A4 landscape at 96 DPI
+                }
+
+                var tmpPdfHtml = Path.Combine(Path.GetTempPath(),
+                    $"cmd_op_pdf_{Path.GetFileNameWithoutExtension(file.Name)}_{Guid.NewGuid():N}.html");
+                try
+                {
+                    File.WriteAllText(tmpPdfHtml, pdfHtml);
+                    if (!CmdOp.Core.HtmlScreenshot.PrintToPdf(tmpPdfHtml, pdfPath, pdfW, pdfH, out var pdfErr))
+                        throw new CmdOp.Core.CliException($"Built-in PDF export failed: {pdfErr}")
+                        {
+                            Code = "pdf_export_failed",
+                            Suggestion = "Install Chrome/Chromium/Edge for built-in PDF export, or install an exporter plugin (`cmd_op plugins list`).",
+                        };
+                }
+                finally
+                {
+                    try { File.Delete(tmpPdfHtml); } catch { /* ages out of TEMP */ }
+                }
+
+                var fullPdf = Path.GetFullPath(pdfPath);
+                if (json) Console.WriteLine(OutputFormatter.WrapEnvelopeText(fullPdf));
                 else
                 {
-                    Console.WriteLine(Path.GetFullPath(exp.OutputPath));
-                    if (exp.ResidentClosed)
-                        Console.Error.WriteLine($"[note] resident closed to release lock; reopen with `cmd_op open` if needed");
+                    Console.WriteLine(fullPdf);
+                    if (residentClosed)
+                        Console.Error.WriteLine("[note] resident closed to release lock; reopen with `cmd_op open` if needed");
                 }
-                if (browser)
-                {
-                    try
-                    {
-                        var psi = new System.Diagnostics.ProcessStartInfo(exp.OutputPath) { UseShellExecute = true };
-                        System.Diagnostics.Process.Start(psi);
-                    }
-                    catch { /* silently ignore if no default PDF viewer */ }
-                }
+                OpenInShell(fullPdf, browser);
                 return 0;
             }
 
@@ -143,6 +202,18 @@ static partial class CommandBuilder
         }, json); });
 
         return viewCommand;
+    }
+
+    /// <summary>Best-effort open of an exported file in the OS default viewer.</summary>
+    private static void OpenInShell(string path, bool open)
+    {
+        if (!open) return;
+        try
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true };
+            System.Diagnostics.Process.Start(psi);
+        }
+        catch { /* no default viewer — the path is already on stdout */ }
     }
 
     /// <summary>

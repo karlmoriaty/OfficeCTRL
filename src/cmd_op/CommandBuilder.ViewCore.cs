@@ -33,6 +33,50 @@ static partial class CommandBuilder
     /// arguments, so the two paths cannot drift (issue #485). `pdf` is
     /// handled by the front-end alone (exporter plugin, no handler).
     /// </summary>
+    /// <summary>
+    /// Render the same HTML preview `view html` emits. Shared by html mode,
+    /// screenshot mode's HTML backend, and built-in PDF export so the three
+    /// cannot drift on page selection/validation.
+    /// </summary>
+    private static string? RenderViewHtml(IDocumentHandler handler, string? pageFilter, int? start, int? end)
+    {
+        if (handler is CmdOp.Handlers.PowerPointHandler pptHandler)
+        {
+            // BUG-R36-B7: --page on pptx html previously fell through to
+            // start/end via the parser default (no value), so --page 99
+            // silently rendered all slides. Honor --page with strict
+            // range checking, matching SVG mode's CONSISTENCY(strict-page).
+            var (pStart, pEnd) = ParsePptHtmlPage(pageFilter, start, end, pptHandler);
+            return RenderViaRegistry(handler, "pptx",
+                new CmdOp.Core.Rendering.RenderOptions { StartPage = pStart, EndPage = pEnd });
+        }
+        if (handler is CmdOp.Handlers.ExcelHandler)
+            return RenderViaRegistry(handler, "xlsx", new CmdOp.Core.Rendering.RenderOptions());
+        if (handler is CmdOp.Handlers.WordHandler)
+        {
+            ValidateDocxPageSpec(pageFilter);
+            // A page past the end used to render as an empty document with
+            // exit 0. Bound it the same way screenshot mode does.
+            if (!string.IsNullOrEmpty(pageFilter) && handler is CmdOp.Handlers.WordHandler docxHtmlHandler)
+            {
+                var htmlSel = ParseDocxPageSelection(pageFilter, int.MaxValue);
+                var firstPage = htmlSel.Count > 0 ? htmlSel.Min() : 1;
+                if (firstPage > 1)
+                {
+                    var total = DocxPreviewPageCount(docxHtmlHandler);
+                    if (total.HasValue && firstPage > total.Value)
+                        throw new CmdOp.Core.CliException($"--page {firstPage} out of range (total pages: {total.Value}).") { Code = "out_of_range" };
+                    if (!total.HasValue) WarnDocxPageNotChecked(pageFilter);
+                }
+            }
+            return RenderViaRegistry(handler, "docx",
+                new CmdOp.Core.Rendering.RenderOptions { PageFilter = pageFilter });
+        }
+        if (handler is CmdOp.Core.Plugins.FormatHandlerProxy proxy)
+            return proxy.ViewAsHtml(int.TryParse(pageFilter, out var p) ? p : (int?)null);
+        return null;
+    }
+
     /// <summary>A produced file's path: bare on stdout, or in the read envelope under --json.</summary>
     private static void EmitPathOrText(string text, bool json)
     {
@@ -76,41 +120,7 @@ static partial class CommandBuilder
 
         if (mode.ToLowerInvariant() is "html" or "h")
         {
-            string? html = null;
-            if (handler is CmdOp.Handlers.PowerPointHandler pptHandler)
-            {
-                // BUG-R36-B7: --page on pptx html previously fell through to
-                // start/end via the parser default (no value), so --page 99
-                // silently rendered all slides. Honor --page with strict
-                // range checking, matching SVG mode's CONSISTENCY(strict-page).
-                var (pStart, pEnd) = ParsePptHtmlPage(pageFilter, start, end, pptHandler);
-                html = RenderViaRegistry(handler, "pptx",
-                    new CmdOp.Core.Rendering.RenderOptions { StartPage = pStart, EndPage = pEnd });
-            }
-            else if (handler is CmdOp.Handlers.ExcelHandler)
-                html = RenderViaRegistry(handler, "xlsx", new CmdOp.Core.Rendering.RenderOptions());
-            else if (handler is CmdOp.Handlers.WordHandler)
-            {
-                ValidateDocxPageSpec(pageFilter);
-                // A page past the end used to render as an empty document with
-                // exit 0. Bound it the same way screenshot mode does.
-                if (!string.IsNullOrEmpty(pageFilter) && handler is CmdOp.Handlers.WordHandler docxHtmlHandler)
-                {
-                    var htmlSel = ParseDocxPageSelection(pageFilter, int.MaxValue);
-                    var firstPage = htmlSel.Count > 0 ? htmlSel.Min() : 1;
-                    if (firstPage > 1)
-                    {
-                        var total = DocxPreviewPageCount(docxHtmlHandler);
-                        if (total.HasValue && firstPage > total.Value)
-                            throw new CmdOp.Core.CliException($"--page {firstPage} out of range (total pages: {total.Value}).") { Code = "out_of_range" };
-                        if (!total.HasValue) WarnDocxPageNotChecked(pageFilter);
-                    }
-                }
-                html = RenderViaRegistry(handler, "docx",
-                    new CmdOp.Core.Rendering.RenderOptions { PageFilter = pageFilter });
-            }
-            else if (handler is CmdOp.Core.Plugins.FormatHandlerProxy proxy)
-                html = proxy.ViewAsHtml(int.TryParse(pageFilter, out var p) ? p : (int?)null);
+            var html = RenderViewHtml(handler, pageFilter, start, end);
 
             if (html != null)
             {

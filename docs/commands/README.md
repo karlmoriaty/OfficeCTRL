@@ -7,7 +7,8 @@ authoritative, version-matched text.
 | Page | Command | Purpose |
 |---|---|---|
 | [create](create.md) | `create` | Create a blank .docx/.xlsx/.pptx |
-| [view](view.md) | `view` | View as text, outline, stats, issues, html, svg, screenshot |
+| [view](view.md) | `view` | View as text, outline, stats, issues, html, svg, screenshot, pdf |
+| [diff](diff.md) | `diff` | Compare two documents line by line (docx/xlsx/pptx) |
 | [get](get.md) | `get` | Read one element and its children |
 | [query](query.md) | `query` | CSS-like selectors, including row-by-column filters |
 | [set](set.md) | `set` | Modify element properties |
@@ -22,6 +23,7 @@ authoritative, version-matched text.
 | [merge](merge.md) | `merge` | Template merge with JSON data |
 | [plugins](plugins.md) | `plugins` | List, inspect and lint plugins |
 | [mcp](mcp.md) | `mcp` | Run the MCP stdio server / register with a client |
+| [serve](serve.md) | `serve` | Local HTTP API (`/healthz`, `/v1/exec`) for SDKs and workflow tools |
 | [skills](skills.md) | `skills` | Install agent skill definitions |
 | [install](install.md) | `install` | Install binary + skills + MCP |
 | [load_skill](load_skill.md) | `load_skill` | Print an embedded SKILL.md |

@@ -1,0 +1,60 @@
+# cmd_op serve
+
+> Generated from `cmd_op help serve` (v1.3.3). The CLI's help output is authoritative; regenerate this page after CLI changes.
+
+```text
+Description:
+  Run a local HTTP API for automation/SDKs. GET /healthz returns status; POST /v1/exec with {"args":["view","file","stats"]} runs one CLI command and returns {exit,stdout,stderr}. Binds loopback by default.
+
+Usage:
+  cmd_op serve [options]
+
+Options:
+  --host <host>    Bind address (default 127.0.0.1). Non-loopback hosts require --token. [default: 127.0.0.1]
+  --port <port>    Bind port (default 26316) [default: 26316]
+  --token <token>  Bearer token required on every request. Also read from CMD_OP_SERVE_TOKEN. Required for non-loopback binds.
+  --json           Output as JSON (AI-friendly)
+  -?, -h, --help   Show help and usage information
+```
+
+## Endpoints
+
+| Method | Path | Body | Response |
+|---|---|---|---|
+| `GET` | `/healthz` (or `/v1/health`) | — | `{"ok":true,"name":"cmd_op","version":"x.y.z"}` |
+| `POST` | `/v1/exec` | `{"args":["view","deck.pptx","stats"]}` | `{"exit":0,"stdout":"…","stderr":""}` |
+
+`args` is the argv vector **without** the `cmd_op` binary name. Commands run in-process through the same parser as the CLI, so behavior matches a terminal call exactly. Body size is capped at 1 MiB.
+
+Long-running commands (`serve`, `watch`, `mcp`, `mcp-serve`, `__resident-serve__`, `install`) are rejected with HTTP 400 — the endpoint is for one-shot operations. Requests are serialized because CLI stdout/stderr capture is process-global.
+
+## Auth and binding
+
+- Default bind is `127.0.0.1` and auth is off (local-only).
+- A non-loopback bind (`--host 0.0.0.0`) **requires** `--token`; the server refuses to start without one because requests can create, edit, and delete files.
+- Send the token as `Authorization: Bearer <token>` or `X-Cmd-Op-Token: <token>`.
+- The token can also come from `CMD_OP_SERVE_TOKEN`, keeping it out of shell history.
+
+## Examples
+
+```bash
+cmd_op serve --port 26316
+curl -s http://127.0.0.1:26316/healthz
+curl -s -X POST http://127.0.0.1:26316/v1/exec \
+  -H 'Content-Type: application/json' \
+  -d '{"args":["view","examples/ppt/diagram.pptx","stats"]}'
+
+# Remote/multi-user host
+cmd_op serve --host 0.0.0.0 --port 26316 --token "$CMD_OP_SERVE_TOKEN"
+```
+
+```python
+import requests
+r = requests.post("http://127.0.0.1:26316/v1/exec",
+                  json={"args": ["view", "report.docx", "stats"]},
+                  timeout=120).json()
+print(r["exit"], r["stdout"])
+```
+
+> On Windows, a non-loopback `HttpListener` prefix may need a one-time URL reservation:
+> `netsh http add urlacl url=http://0.0.0.0:26316/ user=%USERNAME%`

@@ -187,6 +187,8 @@ static partial class CommandBuilder
         var getMarksBc = BuildGetMarksCommand(jsonOption);  getMarksBc.Hidden = true; rootCommand.Add(getMarksBc);
         var gotoBc = BuildGotoCommand(jsonOption);          gotoBc.Hidden = true; rootCommand.Add(gotoBc);
         rootCommand.Add(BuildViewCommand(jsonOption));
+        rootCommand.Add(BuildDiffCommand(jsonOption));
+        rootCommand.Add(BuildServeCommand(jsonOption));
         rootCommand.Add(BuildGetCommand(jsonOption));
         rootCommand.Add(BuildQueryCommand(jsonOption));
         rootCommand.Add(BuildSetCommand(jsonOption));
@@ -702,7 +704,7 @@ static partial class CommandBuilder
     // Keep this as a tiny string check so it can run on every batch item.
     private static bool ContainsNullByte(string? s) => s != null && s.IndexOf('\0') >= 0;
 
-    internal static int SafeRun(Func<int> action, bool json = false)
+    internal static int SafeRun(Func<int> action, bool json = false, int errorExitCode = 1)
     {
         if (!CmdOp.Core.CliLogger.Enabled)
         {
@@ -713,7 +715,7 @@ static partial class CommandBuilder
             catch (Exception ex)
             {
                 WriteError(ex, json);
-                return 1;
+                return errorExitCode;
             }
         }
 
@@ -736,7 +738,7 @@ static partial class CommandBuilder
             WriteError(ex, json);
             var stderr = stderrWriter.ToString().TrimEnd('\r', '\n');
             CmdOp.Core.CliLogger.LogError(stderr);
-            return 1;
+            return errorExitCode;
         }
         finally
         {

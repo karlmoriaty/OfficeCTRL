@@ -128,6 +128,28 @@ cmd_op watch deck.pptx                             # http://localhost:26315
 
 > Without visualization, an agent generating slides is flying blind — it can read the DOM but can't tell whether the title overflows or two shapes overlap. Because rendering is built in, the loop works in CI, in Docker, and on a server with no display.
 
+### PDF, diff, and a local HTTP API
+
+Three delivery surfaces built on the same engine:
+
+```bash
+# PDF / print: built in (Chrome/Edge), exporter plugin wins when installed
+cmd_op view deck.pptx pdf -o deck.pdf      # slide-native 13.33×7.5in pages
+cmd_op view report.docx pdf -o report.pdf  # first-section page size
+
+# Document comparison: line-level, sectioned by format
+cmd_op diff v1.docx v2.docx                # exit 0 identical, 1 changed
+cmd_op diff old.xlsx new.xlsx --json       # {format, identical, added, removed, sections[]}
+
+# HTTP API for SDKs / workflow tools
+cmd_op serve --port 26316
+curl -s localhost:26316/healthz
+curl -s -X POST localhost:26316/v1/exec \
+  -d '{"args":["view","deck.pptx","stats"]}'   # -> {exit,stdout,stderr}
+```
+
+PDF export prints the exact HTML preview (hidden sidebars, one page per sheet/slide, `print-color-adjust: exact`), so what you see is what lands on paper. `diff` compares the same text model as `view text`, with xlsx rows and pptx slides as named sections.
+
 ### Formula & pivot engine
 
 350+ Excel functions evaluate automatically on write — write `=SUM(A1:A2)`, `get` the cell, and the value is already there. Covers spilling dynamic arrays (`FILTER` / `SORT` / `UNIQUE` / `SEQUENCE` / `LET` / `LAMBDA` / `MAP`), `VLOOKUP` / `XLOOKUP` / `INDEX` / `MATCH`, financial and bond math (`XIRR` / `PRICE` / `YIELD` / `DURATION` / `COUPNUM`), statistical distributions and regression (`NORM.DIST` / `T.TEST` / `LINEST`), plus date and text functions.
@@ -551,7 +573,8 @@ cmd_op --help                     # full overview
 | Command | Description |
 |---------|-------------|
 | [`create`](docs/commands/create.md) | Create a blank .docx, .xlsx, or .pptx (type from extension) |
-| [`view`](docs/commands/view.md) | View content (modes: `outline`, `text`, `annotated`, `stats` (`--page-count`), `issues`, `html`, `svg`, `screenshot`, `pdf` (via exporter plugin), `forms` (via format-handler plugin)). docx supports `--render auto\|native\|html`. |
+| [`view`](docs/commands/view.md) | View content (modes: `outline`, `text`, `annotated`, `stats` (`--page-count`), `issues`, `html`, `svg`, `screenshot`, `pdf`, `forms` (via format-handler plugin)). PDF uses an exporter plugin when installed, otherwise the built-in HTML → Chrome/Edge print pipeline. docx supports `--render auto\|native\|html`. |
+| [`diff`](docs/commands/diff.md) | Compare two documents line by line (docx paragraphs, xlsx sheet rows, pptx slide text). Exit 0 = identical, 1 = differences, 2 = error; `--json` for structured changes. |
 | [`load_skill`](docs/commands/skills.md) | Print embedded SKILL.md content for a specialized skill (no install) |
 | [`get`](docs/commands/get.md) | Get element and children (`--depth N`, `--json`) |
 | [`query`](docs/commands/query.md) | CSS-like query with boolean `and`/`or`, row-by-column-name (`row[Salary>5000]`), `--find` flag |
@@ -568,6 +591,7 @@ cmd_op --help                     # full overview
 | [`plugins`](docs/commands/plugins.md) | List / inspect / lint installed plugins (extend to `.doc`, `.hwpx`, `.pdf` export via dump-reader / exporter / format-handler kinds) |
 | [`merge`](docs/commands/merge.md) | Template merge — replace `{{key}}` placeholders with JSON data |
 | [`watch`](docs/commands/watch.md) | Live HTML preview in browser with auto-refresh |
+| [`serve`](docs/commands/serve.md) | Local HTTP API (`GET /healthz`, `POST /v1/exec`) for SDKs, n8n/Dify, and other-language automation. Loopback by default; `--token` for remote binds. |
 | [`mcp`](docs/commands/mcp.md) | Start MCP server for AI tool integration |
 | [`raw`](docs/commands/raw.md) | View raw XML of a document part |
 | [`raw-set`](docs/commands/raw.md) | Modify raw XML via XPath |

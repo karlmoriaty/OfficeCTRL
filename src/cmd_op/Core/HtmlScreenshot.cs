@@ -104,6 +104,101 @@ internal static class HtmlScreenshot
         return ok && File.Exists(outPath) && new FileInfo(outPath).Length > 0;
     }
 
+    /// <summary>
+    /// Print <paramref name="htmlPath"/> to PDF in a chrome-family browser.
+    /// A print stylesheet is injected into a temp copy (never the source HTML):
+    /// preview chrome (sidebar, labels, tab bar) is hidden and each page/slide
+    /// starts on a fresh sheet. When <paramref name="widthPx"/>/
+    /// <paramref name="heightPx"/> are positive they become the CSS
+    /// <c>@page</c> size (1px = 1/96in, so 1280x720 is a 13.33x7.5in slide).
+    /// </summary>
+    public static bool PrintToPdf(string htmlPath, string outPath, int? widthPx, int? heightPx,
+                                  out string? error, int timeoutMs = 120000)
+    {
+        error = null;
+        var bin = FindChrome();
+        if (bin == null)
+        {
+            error = "no Chrome/Chromium/Edge found on PATH or in the standard install locations";
+            return false;
+        }
+
+        outPath = Path.GetFullPath(outPath);
+        var outDir = Path.GetDirectoryName(outPath);
+        if (!string.IsNullOrEmpty(outDir)) Directory.CreateDirectory(outDir);
+
+        var html = File.ReadAllText(htmlPath);
+        var css = new System.Text.StringBuilder();
+        css.Append("<style id=\"cmdop-print\">");
+        css.Append("@media print{html,body{background:#fff !important;margin:0 !important;padding:0 !important;");
+        css.Append("height:auto !important;min-height:0 !important;overflow:visible !important;display:block !important;}");
+        css.Append(".sidebar,.sidebar-toggle,.toggle-zone,.slide-label,.slide-notes,.file-title,");
+        css.Append(".sheet-tabs,.thumb,.thumb-num,.toolbar,.statusbar,.nav,.header{display:none !important;}");
+        css.Append(".main{flex:none !important;overflow:visible !important;height:auto !important;");
+        css.Append("margin-left:0 !important;padding:0 !important;gap:0 !important;display:block !important;}");
+        css.Append(".page-wrapper{margin:0 !important;flex:none !important;}");
+        css.Append(".page-wrapper~.page-wrapper{break-before:page !important;page-break-before:always !important;}");
+        css.Append(".page{box-shadow:none !important;margin:0 !important;transform:none !important;flex:none !important;}");
+        css.Append(".slide-container{padding:0 !important;margin:0 !important;display:block !important;}");
+        css.Append(".slide-container~.slide-container{break-before:page !important;page-break-before:always !important;}");
+        css.Append(".slide-wrapper{box-shadow:none !important;margin:0 !important;}");
+        css.Append("tr,img{break-inside:avoid !important;page-break-inside:avoid !important;}");
+        css.Append("*{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}");
+        css.Append("}");
+        if (widthPx is > 0 && heightPx is > 0)
+            css.Append($"@page{{size:{widthPx}px {heightPx}px;margin:0;}}");
+        css.Append("</style>");
+
+        var marker = html.IndexOf("</head>", StringComparison.OrdinalIgnoreCase);
+        var printHtml = marker >= 0 ? html.Insert(marker, css.ToString()) : css + html;
+
+        var tmpHtml = Path.Combine(Path.GetTempPath(), $"cmd_op_print_{Guid.NewGuid():N}.html");
+        try
+        {
+            File.WriteAllText(tmpHtml, printHtml);
+            var url = new Uri(tmpHtml).AbsoluteUri + "#screenshot";
+            var args = new[]
+            {
+                "--headless=new",
+                "--disable-gpu",
+                "--no-sandbox",
+                "--no-pdf-header-footer",
+                "--print-to-pdf-no-header",
+                $"--print-to-pdf={outPath}",
+                "--virtual-time-budget=15000",
+                "--timeout=20000",
+                url,
+            };
+            var (ok, stderr) = RunBinary(bin, args);
+            if (!File.Exists(outPath) || new FileInfo(outPath).Length < 5)
+            {
+                error = ok
+                    ? "browser reported success but wrote no PDF (is the file open in another program?)"
+                    : $"browser print failed: {stderr?.Trim()}";
+                return false;
+            }
+            using (var fs = File.OpenRead(outPath))
+            {
+                var head = new byte[4];
+                if (fs.Read(head, 0, 4) != 4 || head[0] != '%' || head[1] != 'P' || head[2] != 'D' || head[3] != 'F')
+                {
+                    error = "browser output is not a PDF";
+                    return false;
+                }
+            }
+            return true;
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+            return false;
+        }
+        finally
+        {
+            try { File.Delete(tmpHtml); } catch { /* ages out of TEMP */ }
+        }
+    }
+
     public static PaginationResult? GetPaginationFromDom(string htmlPath, int timeoutMs = 60000)
     {
         var stdout = DumpDom(htmlPath, timeoutMs);
