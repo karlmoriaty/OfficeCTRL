@@ -27,10 +27,10 @@ generic client config in the root README.
 | Platform | Mechanism | State |
 |---|---|---|
 | Official MCP Registry | `server.json` + `publish-mcp-registry.yml` | **Live:** `io.github.karlmoriaty/cmd_op@1.3.4` (verified 2026-12-04) |
-| Glama | submit + claim from a GitHub repository | **Not listed** — every listing URL pattern returns 404 (2026-12-04); submit and claim |
+| Glama | submit + claim from a GitHub repository | **Live** — submitted and claimed by `karlmoriaty`; <https://glama.ai/mcp/servers/karlmoriaty/office-command-operate> |
 | mcp.so | submit form | Skipped — the submit page only offers a $39 paid listing |
 | PulseMCP | submit form | Paused by PulseMCP since 2026-09-03; they pick up the official registry automatically when they reopen |
-| awesome-mcp-servers | PR to `punkpeye/awesome-mcp-servers` | **Blocked** until the Glama listing exists (backlink required) |
+| awesome-mcp-servers | PR to `punkpeye/awesome-mcp-servers` | **PR opened** — [#21716](https://github.com/punkpeye/awesome-mcp-servers/pull/21716) (2026-12-04); backlink in README under "Listed on Glama" |
 | Smithery | publish URL or `.mcpb` | Not applicable yet — stdio-only, no hosted endpoint |
 
 ## Official MCP Registry
@@ -58,10 +58,14 @@ mcp-publisher publish
 
 ## Glama
 
-Glama ingests the official MCP registry, but as of 2026-12-04 none of the
-listing URLs exist (`/karlmoriaty/office-command-operate`, `/karlmoriaty/cmd_op`,
-and the old `/karlmoriaty/officectrl` all return 404), so the listing must be
-submitted and claimed manually.
+Glama ingests the official MCP registry, but the listing did not appear on its
+own: on 2026-12-04 the public page returned 404 until it was submitted and
+claimed manually. It is now live, and both the listing page and the score
+badge return 200.
+
+The submission and claim below are kept as a reference for future repo
+renames; the admin page is
+<https://glama.ai/mcp/servers/karlmoriaty/office-command-operate/admin>.
 
 1. Submit: open <https://glama.ai/mcp/servers/submit> and fill in the
    GitHub repository URL, display name `cmd_op`, and the canonical
@@ -99,7 +103,10 @@ From `CONTRIBUTING.md` in `punkpeye/awesome-mcp-servers`:
 - one server per line, alphabetical within the category, matching the existing
   format.
 
-Only after the Glama listing is live:
+The Glama listing is live and the root `README.md` carries the backlink, so
+the PR is open at
+<https://github.com/punkpeye/awesome-mcp-servers/pull/21716>. The steps below
+are the reproducible path for any future submission:
 
 1. Add a Glama section to the root `README.md` (the backlink the reviewers
    check):
