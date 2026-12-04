@@ -40,6 +40,7 @@
   .nav { display: flex; align-items: center; gap: 22px; height: 64px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; color: var(--text); }
   .brand:hover { text-decoration: none; }
+  .brand .us-sm { display: inline-block; width: .5em; height: .1em; border-radius: 2px; background: var(--text); margin: 0 .03em; vertical-align: -.02em; }
   .mark { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #08090d; font-family: Consolas, monospace; font-weight: 700; }
   .nav .spacer { flex: 1; }
   .nav a:not(.brand) { color: var(--muted); font-size: 14px; }
@@ -47,7 +48,9 @@
   main { padding: 80px 0 40px; }
   .hero { text-align: center; }
   .eyebrow { display: inline-block; color: var(--muted); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: var(--panel); }
-  h1 { font-size: clamp(56px, 10vw, 104px); line-height: .95; margin: 26px 0 18px; letter-spacing: -.04em; font-weight: 800; background: linear-gradient(180deg, #ffffff, #aab6d6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { font-size: clamp(56px, 10vw, 104px); line-height: 1.02; margin: 26px 0 18px; letter-spacing: -.04em; font-weight: 800; white-space: nowrap; }
+  h1 .g { background: linear-gradient(180deg, #ffffff, #aab6d6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 .us { display: inline-block; width: .34em; height: .085em; border-radius: 3px; background: linear-gradient(90deg, #f2f5ff, #aab6d6); margin: 0 .04em; vertical-align: -.03em; }
   .tagline { font-size: clamp(22px, 3.2vw, 30px); margin: 0 0 10px; font-weight: 650; }
   .sub { color: var(--muted); max-width: 700px; margin: 0 auto 30px; font-size: 17px; }
   .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 34px; }
@@ -59,7 +62,7 @@
   .install div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; }
   .install span { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px; }
   code, pre { font-family: Consolas, "Cascadia Mono", monospace; }
-  .install code { color: var(--code); font-size: 13px; white-space: nowrap; }
+  .install code { color: var(--code); font-size: 12.5px; white-space: pre-wrap; word-break: break-all; }
   .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 26px; color: var(--muted); font-size: 14px; margin: 44px 0 10px; }
   .stats b { color: var(--text); }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 46px 0; }
@@ -86,7 +89,7 @@
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="./"><span class="mark">c</span> cmd_op</a>
+    <a class="brand" href="./"><span class="mark">c</span> cmd<span class="us-sm"></span>op</a>
     <span class="spacer"></span>
     <a href="https://github.com/karlmoriaty/office-command-operate">GitHub</a>
     <a href="https://github.com/karlmoriaty/office-command-operate/tree/main/docs">Docs</a>
@@ -98,7 +101,7 @@
 <main class="wrap">
   <section class="hero">
     <span class="eyebrow">office-command-operate</span>
-    <h1>cmd_op</h1>
+    <h1><span class="g">cmd</span><span class="us"></span><span class="g">op</span></h1>
     <p class="tagline">The Office suite built for AI agents.</p>
     <p class="sub">Create, read, and edit Word, Excel, and PowerPoint from one self-contained binary. Deterministic JSON, built-in HTML/PNG rendering, and no Microsoft Office required.</p>
     <div class="cta">
