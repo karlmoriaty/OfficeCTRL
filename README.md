@@ -683,6 +683,13 @@ Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download) for compilatio
 - **[tools/envelope-check](tools/envelope-check/README.md)** — scenario-driven black-box runner for the `--json` envelope contract; CI drives the latest release asset through it on Linux and Windows.
 - **[tools/capability-index](tools/capability-index/README.md)** — typed catalog generated from `schemas/help` with a consistency audit and a documentation drift check (`docs`) covering both `docs/reference` element trees and the `--prop` keys used in this guide and `SKILL.md`; CI fails if the committed catalog or any guide drifts from the schemas.
 
+## Listed on Glama
+
+[![cmd_op MCP server](https://glama.ai/mcp/servers/karlmoriaty/office-command-operate/badges/score.svg)](https://glama.ai/mcp/servers/karlmoriaty/office-command-operate)
+
+Browse the server's tools and quality score, or test it online with the
+[MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## License
 
 [Apache License 2.0](LICENSE) · © 2026 karlmoriaty
