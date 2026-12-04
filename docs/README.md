@@ -27,6 +27,7 @@ served by the CLI itself: `cmd_op help <format> <element>`.
 ## Elsewhere in the repository
 
 - [README](../README.md) - overview, install, quick start
+- [CONTRIBUTING.md](../CONTRIBUTING.md) - the two PR rules and co-maintainer openings
 - [SKILL.md](../SKILL.md) - agent-facing skill definition and install flow
 - [examples/](../examples/README.md) - runnable CLI and SDK examples
 - [sdk/](../sdk) - Node and Python SDKs

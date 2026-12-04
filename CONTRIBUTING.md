@@ -6,6 +6,47 @@
 > docs are handled by the maintainer in post-merge cleanup — do not worry
 > about them.
 
+## Looking for co-maintainers
+
+cmd_op is currently maintained by one person. To keep review latency low and
+cover more of the surface, the project is looking for one or two
+co-maintainers.
+
+**Where help matters most**
+
+- **Core (.NET / OOXML)** — Word, Excel, and PowerPoint handlers under
+  `src/cmd_op/Handlers/`; bug fixes need a reproducing command sequence.
+- **SDKs** — `sdk/node` and `sdk/python`: the resident-pipe client,
+  `diff`/PDF helpers, and `ServeClient`.
+- **CI and release engineering** — `.github/workflows/`: build,
+  npm/PyPI/MCP publishing, and smoke tests.
+- **Docs and examples** — `docs/`, `examples/`, and the translated READMEs.
+- **Triage** — reproduce reports, label issues, confirm or close duplicates.
+
+**What it takes**
+
+- About 2–4 hours a week, with a reply within a few days on issues and PRs in
+  the area you own.
+- English or Chinese is fine.
+
+**How to start**
+
+1. Pick a [`good first issue`](https://github.com/karlmoriaty/office-command-operate/labels/good%20first%20issue),
+   or say in the
+   [co-maintainer thread](https://github.com/karlmoriaty/office-command-operate/discussions/1)
+   which area you want to work on.
+2. Land one or two PRs there.
+3. Ask for review rights in that area; after a few solid reviews you can be
+   added as a maintainer for it.
+
+**What maintainership means here**
+
+- Commit/review access scoped to your area, credit in release notes, and a
+  say in that area's roadmap.
+- Publishing credentials (npm, PyPI, MCP registry) are shared only after a
+  sustained track record — they are account-level secrets, not a badge.
+- Low ceremony: no CLA, no foundation paperwork, Apache-2.0 throughout.
+
 ## Rule 1: One PR = one atomic change
 
 A PR must contain exactly one feature or one bug fix that cannot be further

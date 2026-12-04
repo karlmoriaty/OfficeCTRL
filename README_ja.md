@@ -638,6 +638,8 @@ cmd_op
 
 バグ報告やコントリビューションは [GitHub Issues](https://github.com/karlmoriaty/office-command-operate/issues) まで歓迎します。
 
+共同メンテナーを募集しています。詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) と[募集スレッド](https://github.com/karlmoriaty/office-command-operate/discussions/1) をご覧ください。
+
 ---
 
 <p align="center">cmd_op が役に立ったら、ぜひ <a href="https://github.com/karlmoriaty/office-command-operate">スターを付けてください</a> — より多くの人にプロジェクトを届ける力になります。</p>

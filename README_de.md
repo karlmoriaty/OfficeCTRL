@@ -638,6 +638,8 @@ Zur Kompilierung wird nur das [.NET 10 SDK](https://dotnet.microsoft.com/downloa
 
 Fehlerberichte und Beiträge sind willkommen unter [GitHub Issues](https://github.com/karlmoriaty/office-command-operate/issues).
 
+Das Projekt sucht Co-Maintainer — siehe [CONTRIBUTING.md](CONTRIBUTING.md) und den [Co-Maintainer-Thread](https://github.com/karlmoriaty/office-command-operate/discussions/1).
+
 ---
 
 <p align="center">Wenn cmd_op für dich nützlich ist, <a href="https://github.com/karlmoriaty/office-command-operate">gib ihm einen Stern</a> — das hilft anderen, das Projekt zu finden.</p>

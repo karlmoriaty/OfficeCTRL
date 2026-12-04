@@ -689,6 +689,8 @@ Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download) for compilatio
 
 Bug reports and contributions are welcome on [GitHub Issues](https://github.com/karlmoriaty/office-command-operate/issues).
 
+The project is looking for co-maintainers — see [CONTRIBUTING.md](CONTRIBUTING.md) and the [co-maintainer thread](https://github.com/karlmoriaty/office-command-operate/discussions/1).
+
 ---
 
 <p align="center">If cmd_op is useful to you, <a href="https://github.com/karlmoriaty/office-command-operate">give it a star</a> — it helps others find the project.</p>

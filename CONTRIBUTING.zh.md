@@ -5,6 +5,44 @@
 > 你必须遵守下面两条规则。代码风格、依赖、测试、文档由维护者在 merge 之后通过
 > follow-up commit 处理 —— 不用操心。
 
+## 招募共同维护者
+
+cmd_op 目前由一人维护。为了压低 review 延迟、覆盖更多模块，现在招募 1–2 位
+共同维护者。
+
+**最需要人手的地方**
+
+- **核心（.NET / OOXML）** —— `src/cmd_op/Handlers/` 下的 Word / Excel /
+  PowerPoint handler；bug 修复需要附带可复现的命令序列。
+- **SDK** —— `sdk/node` 与 `sdk/python`：resident pipe 客户端、`diff`/PDF
+  辅助函数、`ServeClient`。
+- **CI 与发布工程** —— `.github/workflows/`：构建、npm/PyPI/MCP 发布、
+  smoke 测试。
+- **文档与示例** —— `docs/`、`examples/` 以及各语言 README。
+- **Issue 分诊** —— 复现报告、打标签、确认或关闭重复 issue。
+
+**投入要求**
+
+- 每周约 2–4 小时；你负责的范围内，issue 和 PR 尽量在几天内回复。
+- 中英文均可。
+
+**如何开始**
+
+1. 挑一个 [`good first issue`](https://github.com/karlmoriaty/office-command-operate/labels/good%20first%20issue)，
+   或在[招募帖](https://github.com/karlmoriaty/office-command-operate/discussions/1)
+   里说明你想接手的模块。
+2. 在该模块提交一到两个 PR。
+3. 申请该模块的 review 权限；经过几次稳定的 review 后，会被加为该模块的
+   maintainer。
+
+**共同维护者意味着什么**
+
+- 按模块授予 commit/review 权限，release notes 中署名，并对该模块的路线图有
+  发言权。
+- npm、PyPI、MCP registry 的发布凭据只会在长期可靠贡献之后共享 —— 它们是账号
+  级密钥，不是荣誉徽章。
+- 低流程：不需要 CLA，不需要基金会手续，全程 Apache-2.0。
+
 ## Rule 1: 一个 PR 只做一件不可再拆的事
 
 一个 PR 必须包含且仅包含一个 feature 或一个 bug 修复,而且这个单元不能再被拆分。

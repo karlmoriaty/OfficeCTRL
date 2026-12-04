@@ -638,6 +638,8 @@ cmd_op
 
 欢迎通过 [GitHub Issues](https://github.com/karlmoriaty/office-command-operate/issues) 提交 Bug 报告和贡献代码。
 
+项目正在招募共同维护者，详见 [CONTRIBUTING.zh.md](CONTRIBUTING.zh.md) 与[招募帖](https://github.com/karlmoriaty/office-command-operate/discussions/1)。
+
 ---
 
 <p align="center">如果 cmd_op 对你有帮助，欢迎 <a href="https://github.com/karlmoriaty/office-command-operate">点个 Star</a> —— 它能帮助更多人发现这个项目。</p>

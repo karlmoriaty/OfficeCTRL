@@ -638,6 +638,8 @@ cmd_op
 
 버그 리포트와 기여는 [GitHub Issues](https://github.com/karlmoriaty/office-command-operate/issues)에서 환영합니다.
 
+공동 메인테이너를 모집하고 있습니다. 자세한 내용은 [CONTRIBUTING.md](CONTRIBUTING.md)와 [모집 스레드](https://github.com/karlmoriaty/office-command-operate/discussions/1)를 참고하세요.
+
 ---
 
 <p align="center">cmd_op이 유용하다면 <a href="https://github.com/karlmoriaty/office-command-operate">스타를 눌러주세요</a> — 더 많은 사람이 프로젝트를 발견하는 데 도움이 됩니다.</p>
