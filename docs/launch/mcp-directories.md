@@ -5,11 +5,10 @@ remaining click per platform. Repo-side prerequisites are committed:
 `server.json` (official registry), `mcpName` in `npm/package.json`, and the
 generic client config in the root README.
 
-> **Paused (2026-12):** the project was renamed from `officectrl` to `cmd_op`
-> and the GitHub repository to `office-command-operate`. All directory
-> submissions stay paused until the new npm packages are published manually
-> for the first time; the old `officectrl` listings remain live and redirect
-> to the renamed repository.
+> **Status (2026-12-04):** the rename is complete, npm `cmd_op@1.3.4` and
+> PyPI `cmd-op-sdk@1.3.4` are live, and the official registry entry
+> `io.github.karlmoriaty/cmd_op@1.3.4` is active. Directory work resumes;
+> Glama is the only remaining blocker for the awesome-list PR.
 
 ## Canonical copy
 
@@ -27,43 +26,44 @@ generic client config in the root README.
 
 | Platform | Mechanism | State |
 |---|---|---|
-| Official MCP Registry | `server.json` + `mcp-publisher` | Old `io.github.karlmoriaty/officectrl@1.3.1` is live; new `io.github.karlmoriaty/cmd_op` waits until npm `cmd_op` exists (ownership is proved by `mcpName`) |
-| Glama | submit + claim from a GitHub repository | Paused with the rename; the former listing redirects from the old repo URL, re-claim after the next release |
+| Official MCP Registry | `server.json` + `publish-mcp-registry.yml` | **Live:** `io.github.karlmoriaty/cmd_op@1.3.4` (verified 2026-12-04) |
+| Glama | submit + claim from a GitHub repository | **Not listed** — every listing URL pattern returns 404 (2026-12-04); submit and claim |
 | mcp.so | submit form | Skipped — the submit page only offers a $39 paid listing |
 | PulseMCP | submit form | Paused by PulseMCP since 2026-09-03; they pick up the official registry automatically when they reopen |
-| awesome-mcp-servers | PR to `punkpeye/awesome-mcp-servers` | Blocked until the Glama listing exists (backlink required) |
+| awesome-mcp-servers | PR to `punkpeye/awesome-mcp-servers` | **Blocked** until the Glama listing exists (backlink required) |
 | Smithery | publish URL or `.mcpb` | Not applicable yet — stdio-only, no hosted endpoint |
 
 ## Official MCP Registry
 
-`server.json` at the repository root already carries the npm package and the
-`mcp` positional argument, and `npm/package.json` has the matching `mcpName`,
-which is how the registry verifies package ownership. The registry caps
-`description` at 100 characters, so keep it short; `mcp-publisher validate`
-checks the file against the live registry and is expected to print
-`✅ server.json is valid`.
+`server.json` at the repository root carries the npm package and the `mcp`
+positional argument, and `npm/package.json` has the matching `mcpName`, which
+is how the registry verifies package ownership. The entry is live at
+`1.3.4`.
 
-Do not publish the new registry entry before the first manual npm publish:
-the registry rejects ownership when the npm version in `server.json` is not
-live. The old `officectrl` entry stays as-is until then.
+Future releases publish automatically: `.github/workflows/publish-mcp-registry.yml`
+runs when a draft release is published, logs in with GitHub OIDC, and retries
+while the npm version propagates. Verify with:
 
 ```bash
-# from anywhere; prebuilt binaries at github.com/modelcontextprotocol/registry/releases
+curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=cmd_op&version=latest"
+```
+
+If the workflow fails, republish manually (prebuilt binaries at
+<https://github.com/modelcontextprotocol/registry/releases>):
+
+```bash
 mcp-publisher login github
-cd path/to/cmd_op
 mcp-publisher publish
 ```
 
-Wait until `npm view cmd_op version` prints the version in `server.json` — npm
-staged publishing can take about an hour after the release workflow succeeds.
-
 ## Glama
 
-Glama ingests the official MCP registry, so the listing may appear on its own.
-Check <https://glama.ai/mcp/servers/karlmoriaty/office-command-operate> first;
-the old `officectrl` listing redirects to the renamed repository.
+Glama ingests the official MCP registry, but as of 2026-12-04 none of the
+listing URLs exist (`/karlmoriaty/office-command-operate`, `/karlmoriaty/cmd_op`,
+and the old `/karlmoriaty/officectrl` all return 404), so the listing must be
+submitted and claimed manually.
 
-1. Submit (skip if the page above already exists): open
+1. Submit: open
    <https://glama.ai/mcp/servers>, click **Add MCP Server**, and fill in the
    GitHub repository URL, display name `cmd_op`, and the canonical
    one-liner. Indexing runs license detection, a security scan, and a health

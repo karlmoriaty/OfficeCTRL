@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cmd_op — The Office suite for AI agents</title>
+<meta name="description" content="Create, read, and edit Word, Excel, and PowerPoint from one self-contained binary. Deterministic JSON, built-in rendering, no Microsoft Office required.">
+<meta property="og:title" content="cmd_op — The Office suite for AI agents">
+<meta property="og:description" content="One self-contained binary for .docx, .xlsx, and .pptx. Deterministic JSON, built-in HTML/PNG rendering, no Microsoft Office required.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karlmoriaty.github.io/office-command-operate/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0d12'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%237aa2ff' font-family='monospace'>c</text></svg>">
+<style>
+  :root {
+    --bg: #08090d;
+    --panel: #0f1218;
+    --line: #1e2430;
+    --text: #e8ebf2;
+    --muted: #9aa3b2;
+    --accent: #7aa2ff;
+    --accent-2: #9d7aff;
+    --code: #c9d4ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(122,162,255,.18), transparent 60%),
+      radial-gradient(700px 400px at 90% 10%, rgba(157,122,255,.10), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); background: rgba(8,9,13,.75); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 10; }
+  .nav { display: flex; align-items: center; gap: 22px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; color: var(--text); }
+  .brand:hover { text-decoration: none; }
+  .mark { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #08090d; font-family: Consolas, monospace; font-weight: 700; }
+  .nav .spacer { flex: 1; }
+  .nav a:not(.brand) { color: var(--muted); font-size: 14px; }
+  .nav a:not(.brand):hover { color: var(--text); text-decoration: none; }
+  main { padding: 80px 0 40px; }
+  .hero { text-align: center; }
+  .eyebrow { display: inline-block; color: var(--muted); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: var(--panel); }
+  h1 { font-size: clamp(56px, 10vw, 104px); line-height: .95; margin: 26px 0 18px; letter-spacing: -.04em; font-weight: 800; background: linear-gradient(180deg, #ffffff, #aab6d6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { font-size: clamp(22px, 3.2vw, 30px); margin: 0 0 10px; font-weight: 650; }
+  .sub { color: var(--muted); max-width: 700px; margin: 0 auto 30px; font-size: 17px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 11px 18px; border-radius: 10px; font-size: 15px; font-weight: 600; }
+  .btn:hover { text-decoration: none; border-color: #33405a; background: #121724; }
+  .btn.primary { background: linear-gradient(135deg, #6f96ff, #8f6bff); border-color: transparent; color: #0a0c12; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .install { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 860px; margin: 0 auto; text-align: left; }
+  .install div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; }
+  .install span { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px; }
+  code, pre { font-family: Consolas, "Cascadia Mono", monospace; }
+  .install code { color: var(--code); font-size: 13px; white-space: nowrap; }
+  .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 26px; color: var(--muted); font-size: 14px; margin: 44px 0 10px; }
+  .stats b { color: var(--text); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 46px 0; }
+  .card { background: linear-gradient(180deg, #10141b, #0c0f15); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card .ico { font-size: 20px; margin-bottom: 10px; }
+  .snippet { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; overflow-x: auto; }
+  .snippet .label { color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+  .snippet pre { margin: 0; color: var(--code); font-size: 13.5px; }
+  .snippet .k { color: #9d7aff; }
+  .snippet .s { color: #7ad6a4; }
+  footer { border-top: 1px solid var(--line); margin-top: 70px; padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+  footer .row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  footer .row .spacer { flex: 1; }
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; }
+    .install { grid-template-columns: 1fr; }
+    .nav a:not(.brand) { display: none; }
+    main { padding-top: 56px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./"><span class="mark">c</span> cmd_op</a>
+    <span class="spacer"></span>
+    <a href="https://github.com/karlmoriaty/office-command-operate">GitHub</a>
+    <a href="https://github.com/karlmoriaty/office-command-operate/tree/main/docs">Docs</a>
+    <a href="https://www.npmjs.com/package/cmd_op">npm</a>
+    <a href="https://pypi.org/project/cmd-op-sdk/">PyPI</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">office-command-operate</span>
+    <h1>cmd_op</h1>
+    <p class="tagline">The Office suite built for AI agents.</p>
+    <p class="sub">Create, read, and edit Word, Excel, and PowerPoint from one self-contained binary. Deterministic JSON, built-in HTML/PNG rendering, and no Microsoft Office required.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/karlmoriaty/office-command-operate">View on GitHub</a>
+      <a class="btn" href="https://github.com/karlmoriaty/office-command-operate#quick-start">Quick start</a>
+      <a class="btn" href="https://github.com/karlmoriaty/office-command-operate/blob/main/docs/commands/README.md">Command reference</a>
+    </div>
+    <div class="install">
+      <div>
+        <span>Linux</span>
+        <code>curl -fsSL https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.sh | bash</code>
+      </div>
+      <div>
+        <span>Windows</span>
+        <code>irm https://raw.githubusercontent.com/karlmoriaty/office-command-operate/main/install.ps1 | iex</code>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <span><b>1</b> binary</span>
+    <span><b>3</b> formats</span>
+    <span><b>350+</b> functions</span>
+    <span><b>0</b> dependencies</span>
+    <span><b>JSON</b> everywhere</span>
+  </div>
+
+  <section class="grid">
+    <div class="card">
+      <div class="ico">◉</div>
+      <h3>An agent that can see</h3>
+      <p>Render documents to HTML or PNG, inspect the real layout, and fix overflow or overlap without a human in the loop.</p>
+    </div>
+    <div class="card">
+      <div class="ico">⌘</div>
+      <h3>One CLI, every format</h3>
+      <p>Word, Excel, and PowerPoint share one command surface and stable DOM paths, so scripts and agents stay simple.</p>
+    </div>
+    <div class="card">
+      <div class="ico">⚡</div>
+      <h3>Built for automation</h3>
+      <p>Deterministic JSON envelopes, a resident pipe for fast edit loops, an MCP server, and Node/Python SDKs.</p>
+    </div>
+    <div class="card">
+      <div class="ico">⊞</div>
+      <h3>No Office install</h3>
+      <p>Runs headless on Linux and Windows — CI, Docker, and servers included.</p>
+    </div>
+    <div class="card">
+      <div class="ico">ƒ</div>
+      <h3>350+ Excel functions</h3>
+      <p>Formulas are evaluated on write, so agents can verify values instead of guessing.</p>
+    </div>
+    <div class="card">
+      <div class="ico">⧉</div>
+      <h3>Diff and export</h3>
+      <p>Compare two documents line by line and export to PDF, with a local HTTP API for tool integration.</p>
+    </div>
+  </section>
+
+  <section class="snippet">
+    <div class="label">One command, deterministic JSON</div>
+    <pre><span class="k">"command"</span>: <span class="s">"set"</span>,  <span class="k">"path"</span>: <span class="s">"/Sheet1/A1"</span>,  <span class="k">"props"</span>: { <span class="k">"text"</span>: <span class="s">"Q4 revenue"</span> }</pre>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>Apache-2.0 · © 2026 karlmoriaty</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/karlmoriaty/office-command-operate">GitHub</a>
+    <a href="https://github.com/karlmoriaty/office-command-operate/releases">Releases</a>
+    <a href="https://www.npmjs.com/package/cmd_op">npm</a>
+    <a href="https://pypi.org/project/cmd-op-sdk/">PyPI</a>
+    <a href="https://github.com/karlmoriaty/office-command-operate/issues">Issues</a>
+  </div>
+</footer>
+</body>
+</html>
