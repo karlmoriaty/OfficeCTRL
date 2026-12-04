@@ -63,8 +63,7 @@ listing URLs exist (`/karlmoriaty/office-command-operate`, `/karlmoriaty/cmd_op`
 and the old `/karlmoriaty/officectrl` all return 404), so the listing must be
 submitted and claimed manually.
 
-1. Submit: open
-   <https://glama.ai/mcp/servers>, click **Add MCP Server**, and fill in the
+1. Submit: open <https://glama.ai/mcp/servers/submit> and fill in the
    GitHub repository URL, display name `cmd_op`, and the canonical
    one-liner. Indexing runs license detection, a security scan, and a health
    test; most submissions pass within minutes.
