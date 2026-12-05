@@ -1,14 +1,16 @@
 # MCP directory submissions
 
-Status of cmd_op in the MCP ecosystem, with the exact copy and the one
-remaining click per platform. Repo-side prerequisites are committed:
+Status of cmd_op in the MCP ecosystem, with the exact copy and reproducible
+steps for each platform. Repo-side prerequisites are committed:
 `server.json` (official registry), `mcpName` in `npm/package.json`, and the
 generic client config in the root README.
 
-> **Status (2026-12-04):** the rename is complete, npm `cmd_op@1.3.4` and
+> **Status (2026-12-05):** the rename is complete, npm `cmd_op@1.3.4` and
 > PyPI `cmd-op-sdk@1.3.4` are live, and the official registry entry
-> `io.github.karlmoriaty/cmd_op@1.3.4` is active. Directory work resumes;
-> Glama is the only remaining blocker for the awesome-list PR.
+> `io.github.karlmoriaty/cmd_op@1.3.4` is active. The Glama listing is live,
+> and the awesome-list PR
+> ([#21716](https://github.com/punkpeye/awesome-mcp-servers/pull/21716)) is
+> open and mergeable, waiting on review.
 
 ## Canonical copy
 
